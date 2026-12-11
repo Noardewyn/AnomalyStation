@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Translated: the vars, Load (over the host file seam, DmWorldState.Files), full_wipe, admin_reload, Destroy, the error procs, InitEntries,
 // RemoveEntry, LoadEntries, Get, Set and DelayedMessageAdmins. Deferred leaves (rules 1.4; nothing in M0 reads what they
-// set): loadmaplist (M3, map rotation), LoadMOTD, LoadPolicy, LoadChatFilter (M9, client login and chat) and
+// set): LoadMOTD, LoadPolicy, LoadChatFilter (M9, client login and chat) and
 // validate_job_config (M10, jobs). Not translated: the
 // chat filter internals (they compile /regex, which the shim does not have yet, M9) and the
 // VV procs can_vv_get and vv_edit_var (VV, rules 13; their /datum roots do not exist in the port).
@@ -40,10 +40,7 @@ public partial class datum_controller_configuration : datum_controller
     // tg: code/controllers/configuration/configuration.dm:11
     public DmList maplist;
     // tg: code/controllers/configuration/configuration.dm:12
-    // GAP(M3): var/datum/map_config/defaultmap. /datum/map_config has no class yet; its [DmPath] belongs on
-    // controllers/subsystem/mapping.cs (mapping.dm:974 declares it first in .dme order, rules 2.3), which the translation of
-    // SSmapping (M3) completes. Typed datum, its nearest translated ancestor, until the class exists.
-    public datum defaultmap;
+    public datum_map_config defaultmap;
 
     // tg: code/controllers/configuration/configuration.dm:14
     public DmList modes; // allowed modes
@@ -524,9 +521,97 @@ public partial class datum_controller_configuration : datum_controller
     }
 
     // tg: code/controllers/configuration/configuration.dm:378
+    // The map rotation's list: the host copies its config folder's maps.txt into the world and mounts every converted map's json at
+    // _maps/map_jsons/, so load_map_config reads each listed station as tg's does.
     public virtual void loadmaplist(object filename = null)
     {
-        Dm.Deferred("code/controllers/configuration/configuration.dm:378", "loadmaplist: the map rotation list (map configs, M3)");
+        log_config(Dm.text("Loading config file []...", filename));
+        filename = Dm.text("[]/[]", directory, filename);
+        DmList Lines = world.file2list(filename) as DmList;
+
+        datum_map_config currentmap = null;
+        foreach (object line in Dm.each(Lines))
+        {
+            object t = line;
+            if (!Dm.truthy(t))
+                continue;
+
+            t = trim(t);
+            if (Dm.length(t) == 0)
+                continue;
+            else if (Dm.eq(Dm.str(t)[0].ToString(), "#"))
+                continue;
+
+            float pos = Dm.num(findtext(t, " "));
+            string command = null;
+            object data = null;
+
+            if (Dm.truthy(pos))
+            {
+                command = LOWER_TEXT(copytext(t, 1, pos));
+                data = copytext(t, pos + 1); // pos + length(t[pos]): the space is one character
+            }
+            else
+                command = LOWER_TEXT(t);
+
+            if (!Dm.truthy(command))
+                continue;
+
+            if (currentmap == null && command != "map")
+                continue;
+
+            switch (command)
+            {
+                case "map":
+                    currentmap = load_map_config(data, MAP_DIRECTORY_MAPS) as datum_map_config;
+                    if (Dm.truthy(currentmap.defaulted))
+                    {
+                        string error_message = Dm.text("Failed to load map config for []!", data);
+                        log_config(error_message);
+                        log_mapping(error_message, TRUE);
+                        currentmap = null;
+                    }
+                    break;
+                case "minplayers":
+                case "minplayer":
+                    currentmap.config_min_users = Dm.num(text2num(data));
+                    break;
+                case "maxplayers":
+                case "maxplayer":
+                    currentmap.config_max_users = Dm.num(text2num(data));
+                    break;
+                case "weight":
+                case "voteweight":
+                    currentmap.voteweight = Dm.num(text2num(data));
+                    break;
+                case "default":
+                case "defaultmap":
+                    defaultmap = currentmap;
+                    break;
+                case "votable":
+                    currentmap.votable = TRUE;
+                    break;
+                case "endmap":
+                    maplist ??= Dm.list(); // LAZYINITLIST(maplist)
+                    maplist[currentmap.map_name] = currentmap;
+                    currentmap = null;
+                    break;
+                case "disabled":
+                    currentmap = null;
+                    break;
+                case "feedbacklink":
+                    if (Dm.eq(currentmap.map_name, SSmapping?.current_map?.map_name))
+                        SSmapping.current_map.feedback_link = data;
+                    break;
+                case "webmap_url":
+                    if (Dm.eq(currentmap.map_name, SSmapping?.current_map?.map_name))
+                        SSmapping.current_map.mapping_url = data;
+                    break;
+                default:
+                    log_config(Dm.text("Unknown command in map vote config: '[]'", command));
+                    break;
+            }
+        }
     }
 
     // tg: code/controllers/configuration/configuration.dm:443

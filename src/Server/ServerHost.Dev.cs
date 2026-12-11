@@ -206,8 +206,12 @@ public sealed partial class ServerHost
                 return dev.Mode == "time" ? DevCommands.ShuttleTime(dev.X.Value) : DevCommands.Shuttle(dev.Mode, requester);
             case DevVerb.Reboot:
                 return DevCommands.Reboot(dev.Number, requester, dev.Mode == "now");
+            case DevVerb.EndRound:
+                return DevCommands.EndRound();
             case DevVerb.ChangeMap:
                 return ChangeMap(dev.Mode, requester);
+            case DevVerb.RevertMap:
+                return RevertMap(requester);
             case DevVerb.ForceNukies:
                 return ForceNukies(dev.Mode != "off", requester);
             case DevVerb.Breach:

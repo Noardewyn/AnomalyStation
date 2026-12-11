@@ -102,9 +102,7 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         if (Dm.truthy(current_map.defaulted))
         {
             datum_map_config old_config = current_map;
-            // tg: current_map = config.defaultmap (the maps.txt default, controllers/configuration: not loaded in M3, D108)
-            Dm.Deferred("code/controllers/subsystem/mapping.dm:108", "Initialize: config.defaultmap (maps.txt and the map vote are not translated): the defaulted config stays");
-            current_map = null;
+            current_map = config.defaultmap; // maps.txt's default map
             if (current_map == null || Dm.truthy(current_map.defaulted))
             {
                 to_chat(world, span_boldannounce(Dm.text("Unable to load next or default map config, defaulting to [].", old_config.map_name)));

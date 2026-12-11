@@ -218,7 +218,6 @@ Dm.Deferred	564	code/modules/client/client_procs.dm:1181	C	the BYOND skin and hu
 Dm.Deferred	571	code/modules/paperwork/paperwork.dm:65	B	4: antag: chameleon kit		item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)	src/Core/Tg/modules/paperwork/paperwork.cs:63	
 Dm.Deferred	574	code/modules/uplink/uplink_purchase_log.dm:88	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		set_item: icon2base64html, the purchase's picture in the round-end report (the chat icons)	src/Core/Tg/modules/uplink/uplink_purchase_log.cs:153	B7
 Dm.Deferred	576	code/controllers/configuration/configuration.dm:327	B	2: interface: the MOTD		LoadMOTD: the message of the day (client login, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:470	B6
-Dm.Deferred	578	code/controllers/configuration/configuration.dm:378	B	3: round: the map rotation and vote		loadmaplist: the map rotation list (map configs, M3)	src/Core/Tg/controllers/configuration/configuration.cs:501	
 Dm.Deferred	579	code/controllers/configuration/configuration.dm:443	B	2: interface: the chat filter		LoadChatFilter: the IC/OOC word filter (chat, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:507	B6
 Dm.Deferred	585	code/controllers/subsystem/polling.dm:98	C	the BYOND skin and hub (rules 13)		poll_candidates: window_flash(client), the game window's taskbar flash (the client window)	src/Core/Tg/controllers/subsystem/polling.cs:123	
 Dm.Deferred	587	code/controllers/subsystem/air.dm:217	B	2: admin: the atmos control panel		fire: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10+)	src/Core/Tg/controllers/subsystem/air.cs:266	B23
@@ -226,7 +225,6 @@ Dm.Deferred	588	code/controllers/subsystem/air.dm:456	C	logs, statistics and pro
 Dm.Deferred	589	code/controllers/subsystem/air.dm:609	C	logs, statistics and profiling (rules 13)		log_active_turfs: the per-level mapping log and SSblackbox feedback of roundstart active turfs (M10+)	src/Core/Tg/controllers/subsystem/air.cs:820	
 Dm.Deferred	592	code/controllers/subsystem/minor_mapping.dm:108	B	4: antag: void raptor's hull weakpoints		place_weakpoints: the hull weakpoints (the weakpoint stays inert, with the void raptor's assault)	src/Core/Tg/controllers/subsystem/minor_mapping.cs:98	
 Dm.Deferred	593	code/controllers/subsystem/blackbox.dm:231	C	logs, statistics and profiling (rules 13)		record_feedback: round statistics (M10+); nothing in M0 reads them	src/Core/Tg/controllers/subsystem/blackbox.cs:53	
-Dm.Deferred	595	code/controllers/subsystem/mapping.dm:108	B	3: round: the map rotation and vote		Initialize: config.defaultmap (maps.txt and the map vote are not translated): the defaulted config stays	src/Core/Tg/controllers/subsystem/mapping.cs:95	
 Dm.Deferred	596	code/controllers/subsystem/mapping.dm:113	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Initialize: the plane cube (create_plane_offsets) is BYOND client presentation	src/Core/Tg/controllers/subsystem/mapping.cs:107	
 Dm.Deferred	598	code/controllers/subsystem/explosions.dm:375	C	logs, statistics and profiling (rules 13)		propagate_blastwave: SSblackbox.record_feedback of the explosion (round statistics, M10+)	src/Core/Tg/controllers/subsystem/explosions.cs:300	
 Dm.Deferred	599	code/controllers/subsystem/explosions.dm:470	C	logs, statistics and profiling (rules 13)		propagate_blastwave: debug_world, the explosion's timing line in the world chat (the admins' DebugGame verb, M10+)	src/Core/Tg/controllers/subsystem/explosions.cs:472	
@@ -379,7 +377,6 @@ live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: her
 not-translated s1	line 27	code/controllers/subsystem/blackbox.dm:231	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 29	code/__HELPERS/guid.dm:6	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 31	code/controllers/configuration/configuration.dm:327	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 33	code/controllers/configuration/configuration.dm:378	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 34	code/controllers/configuration/configuration.dm:443	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 36	code/game/world.dm:263	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 37	code/controllers/subsystem/air.dm:217	SITE	the register row of a current Dm.Deferred site				
@@ -420,7 +417,6 @@ not-translated s1	line 90	code/modules/mob/login.dm:45	SITE	the register row of 
 not-translated s1	line 91	code/modules/mob/login.dm:94	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 94	code/game/world.dm:393	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 96	code/modules/mapping/space_management/traits.dm:5	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 97	code/controllers/subsystem/mapping.dm:108	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 98	code/controllers/subsystem/mapping.dm:113	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 101	code/game/turfs/change_turf.dm:203	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 102	code/modules/mapping/reader.dm:526	SITE	the register row of a current Dm.Deferred site				
@@ -704,7 +700,6 @@ not-translated s120		Thermometer.jsx	C	BYOND winset (window transparency)
 not-translated s140		modules_ninja.dm:464-480	B	4: antag: ninja				
 not-translated s140		gygax.dm:78, honker.dm:61, marauder.dm:196 (add_minimap_blip)	B	2: minimap (blips)				B12
 not-translated s140		marauder.dm:131 (view_size.setTo(4.5))	C	DV358: tile view size has no first-person counterpart				
-not-translated s142		datums/votes/map_vote.dm, controllers/subsystem/map_vote.dm	B	3: round: map rotation and map vote (loadmaplist)				
 not-translated s143		code/datums/elements/turf_transparency.dm:201, :228	SITE					
 not-translated s143		code/datums/elements/turf_transparency.dm:1-174	C	presentation: z pillars (3D client draws every level)				
 not-translated s144		code/game/objects/structures/stairs.dm:126-164, ladders.dm:200	B	2: minimap (blips)				B12
@@ -784,7 +779,6 @@ not-translated s184		negative_traits.dm:477, station.dm:29	SITE
 not-translated s184		neutral_traits.dm:558, :566, basic/pets/pet_designer.dm	SITE					
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
 not-translated s184		wallets.dm:79, :83	SITE					
-not-translated s186		emergency.dm:245	B	3: round: map rotation and map vote				
 not-translated s185		brain_damage/imaginary_friend.dm:234, :238	SITE					
 not-translated s185		brain_damage/imaginary_friend.dm:274, :366-373	B	2: admin tools (lag switch, mutes); the ban checks are SQL (DV194)				B14
 not-translated s185		antagonists/voidwalker/voidwalker_traumas.dm	B	4: antag: voidwalker				
@@ -1128,3 +1122,6 @@ not-translated s363		`code/modules/client/client_procs.dm:953`	SITE	the register
 not-translated s364		`code/datums/keybinding/mob.dm:159`	SITE	the register row of a current Dm.Deferred site		new since the plan: the target keys' `log_manual_zone_selected_update` (the game log), as `set_selected_zone`'s (section 1)	`datums/keybinding/mob.cs`	
 not-translated s364		`code/datums/keybinding/client.dm:21`	C	a seam, BYOND-only or never: none		new since the plan: the screenshot keys (BYOND's `.screenshot`): the client has no screenshot key, so they are not on its Controls page	`datums/keybinding/client.cs`	
 not-translated s317		`persistence/_persistence.dm:98`	C	a seam, BYOND-only or never: never		new since the plan: `load_poly`: tg's `twitterize` exports Poly's phrases to `data/npc_saves/polytalk.json`, a log nothing reads back, only 	`_persistence.cs`	
+not-translated s318		`preferences/preferred_map.dm:3`	B	3: the game preferences window (s79, with the Loadout page, A7)		new since the plan: the preferred map's control: a game preference, on tg's game preferences page, which the port has not got (section 79); 	`modules/client/preferences/preferred_map.cs`	
+not-translated s318		`admin/verbs/maprotation.dm:24`	C	a seam, BYOND-only or never: never (the map format, D108)		new since the plan: Change Map's custom map (an uploaded `.dmm` and its json): the port loads only converted maps, so the dev command offers	`src/Server/ServerHost.Round.cs`	
+not-translated s318		`game/world.dm:439`	C	a seam, BYOND-only or never: never		new since the plan: the hub status's Next map: BYOND's hub entry, which the port has not got	(none)	

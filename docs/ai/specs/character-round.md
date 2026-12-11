@@ -101,7 +101,7 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 | A6 | Personalities (done) | 9 | 0.5 d |
 | A7 | The loadout and the character page's last preferences | 1 | 1 d |
 | A8 | Persistence between rounds (done) | 30 | 1.5 d |
-| A9 | The map rotation and the map vote (after A8, Q2) | 4 | 0.5 d |
+| A9 | The map rotation and the map vote (done) | 4 | 0.5 d |
 | A10 | The creatures: the morph, the mega arachnid, the seedling (done) | 2 | 0.5 d |
 | A11 | The away missions (after Q3) | 7 | 1.5 d |
 | A12 | IceBox and the ice moon (only if Q4 says now) | 1 | 2 d |
@@ -263,6 +263,20 @@ preferences page: a survivor's scars are back on that character next round, a de
 place of BYOND's), with `collect_data` waiting for the scars' save at the round's end as tg's does. Inventory: the closed rows of
 sections 79, 120, 154, 280 and 317 removed. Left (not-translated.md 317): Poly's phrase export, a log tg ships off. Tests:
 `PersistenceTests` (seeds 18570-18593), server `PersistenceGameplayTests` (18580).
+
+**A9 (done, 2026-12-10).** Ported: `loadmaplist` over the config folder's `maps.txt` (D381: MetaStation, Tram and the North Star with
+tg's settings, `config/maps.txt`; the host puts every converted map's json and map files at tg's paths, `src/Server/RotationMapFiles.cs`),
+SSmapping's `config.defaultmap`, `SSmap_vote` and `/datum/vote/map_vote` whole (the choices by the population and A8's recent maps, the
+tallies with tg's weight, flat bonus, reset and carry-over in the persistence folder's `map_vote_cache.json`, the one-choice rotation),
+the vote at the emergency shuttle's departure, the restart vote's revert, the Status tab's Next Map, the Show Map Vote Tallies verb and the
+`preferred_map` preference datum (its control waits for the game preferences page, section 79). The winner's `next_map.json` is read by
+the host at the reboot and the next round is built on that map (DV1180: kept in the host's memory). Change Map goes through
+`set_next_map` with the admin override (the dev command keeps the maps folder's maps as its choices); new dev commands `endround` (tg's
+End Round, R_SERVER) and `revertmap` (Revert Map Vote, R_SERVER). Inventory: the four rows removed (`configuration.dm:378`,
+`mapping.dm:108`, s142, s186). Left (not-translated.md 318): the preferred map's control, Change Map's custom map, the hub status. Open
+(owner): with tg's minimum players (25, 35, 50) a server under 25 players never gets the map vote (tg keeps Kilo without a minimum
+for that). Tests: `MapVoteTests` (seeds 18640-18645), server `MapVoteGameplayTests` (18650) and the departure's vote in
+`ShuttleGameplayTests`.
 
 **A10 (done, 2026-12-10).** Ported: the morph whole (`space_fauna/morph.dm` and `actions/mobs/assume_form.dm`: the disguise copies
 the clicked object's or mob's look, name and description, with the weaker bite, the faster walk, tg's tell within three tiles on

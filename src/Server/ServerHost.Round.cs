@@ -40,14 +40,18 @@ public sealed partial class ServerHost
     /// <summary>D306: the sessions waiting between rounds.</summary>
     public IReadOnlyList<Session> WaitingSessions => _waiting;
 
-    /// <summary>tg's <c>SSmap_vote.next_map_config</c> set by the admin Change Map verb: the map every later round builds (null: the config's map).</summary>
+    /// <summary>
+    /// DEVIATION(DV1180): tg's <c>data/next_map.json</c>, which SSmap_vote's <c>set_next_map</c> writes (the map vote's winner, an admin's Change
+    /// Map): the map every later round builds (null: the config's map). The host keeps it in memory, so a server started again starts the
+    /// config's map.
+    /// </summary>
     private volatile string _nextMap;
 
     /// <summary>The map the next world is built from: an admin's Change Map, else the config's <c>map</c> (null: the test room).</summary>
     public string MapName => _nextMap ?? _config.Map;
 
-    // tg: admin/verbs/maprotation.dm:1 ADMIN_VERB(admin_change_map): the choices are the maps of the maps folder (tg's config.maplist), the
-    // chosen one loads at the next round. No custom .dmm upload (the port loads only converted maps), no player-count ranges (no maps.txt).
+    // tg: admin/verbs/maprotation.dm:1 ADMIN_VERB(admin_change_map): the choices are the maps of the maps folder (tg's config.maplist and
+    // the port's own maps), the chosen one loads at the next round. No custom .dmm upload (the port loads only converted maps).
     private string ChangeMap(string map, mob user)
     {
         string folder = ResolveMapsFolder(_config.MapsFolder, MapName ?? "metastation");
@@ -60,10 +64,52 @@ public sealed partial class ServerHost
         if (chosen == null)
             return "changemap: no map '" + map + "' (maps: " + string.Join(", ", maps) + ")";
         string by = user != null ? Dm.str(key_name_admin(user)) : ConsoleName;
-        log_admin(Dm.text("[] is changing the map to []", by, chosen));
-        _nextMap = chosen; // tg: SSmap_vote.set_next_map(virtual_map); admin_override = TRUE
-        message_admins(Dm.text("[] has changed the map to []", by, chosen));
+        // maps.txt's config of the map (its name in the rotation), else the map's own json as tg's custom map
+        datum_map_config virtual_map = null;
+        foreach (object name in Dm.each(config.maplist ?? Dm.list()))
+        {
+            if (config.maplist[name] is datum_map_config listed && listed.config_filename == Defines.MAP_DIRECTORY_MAPS + "/" + chosen + ".json")
+            {
+                virtual_map = listed;
+                break;
+            }
+        }
+        virtual_map ??= load_map_config(chosen, Defines.MAP_DIRECTORY_MAPS) as datum_map_config;
+        message_admins(Dm.text("[] is changing the map to []", by, virtual_map.map_name));
+        log_admin(Dm.text("[] is changing the map to []", by, virtual_map.map_name));
+        if (SSmap_vote == null || Dm.truthy(SSmap_vote.set_next_map(virtual_map)))
+        {
+            _nextMap = chosen;
+            message_admins(Dm.text("[] has changed the map to []", by, virtual_map.map_name));
+            if (SSmap_vote != null)
+                SSmap_vote.admin_override = Dm.TRUE;
+        }
         return "the next round loads " + chosen + " (reboot to start it)";
+    }
+
+    // tg: admin/verbs/maprotation.dm:118 ADMIN_VERB(admin_revert_map): the map vote may be held again. As in tg, the map already chosen
+    // stays the next round's (data/next_map.json is kept) until a new vote or Change Map picks another.
+    private string RevertMap(mob user)
+    {
+        if (SSmap_vote?.next_map_config == null)
+            return "revertmap: no next map was selected this round";
+        SSmap_vote.revert_next_map(user?.client);
+        return "the next map selection is reverted: voting is enabled again";
+    }
+
+    /// <summary>
+    /// The converted map whose json tg's <c>MakeNextMap</c> copied into <c>data/next_map.json</c> (<paramref name="nextMapJson"/>), or null:
+    /// the map json of the maps folder with the same text.
+    /// </summary>
+    private string MapOfNextMapJson(string nextMapJson)
+    {
+        if (string.IsNullOrEmpty(nextMapJson))
+            return null;
+        string folder = Path.Combine(ResolveMapsFolder(_config.MapsFolder, MapName ?? "metastation"), "map_jsons");
+        if (!Directory.Exists(folder))
+            return null;
+        return Directory.GetFiles(folder, "*.json").Order(StringComparer.Ordinal)
+            .FirstOrDefault(f => File.ReadAllText(f) == nextMapJson) is string path ? Path.GetFileNameWithoutExtension(path) : null;
     }
 
     // DV704: the flag file lives in the world's files (Dynamic reads and deletes it at roundstart); RestartWorld carries it over.
@@ -148,6 +194,12 @@ public sealed partial class ServerHost
                 _forcedNukies = DmWorldState.Of(World).Files.ReadText(datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE);
             using (World.Enter())
                 _serverLastRoundendReport = DmWorldState.Of(World).Files.ReadText(ServerLastRoundendReportFile);
+            // the map vote's winner or an admin's Change Map: tg's next_map.json, the map the next world builds
+            string nextMapJson;
+            using (World.Enter())
+                nextMapJson = DmWorldState.Of(World).Files.ReadText(Defines.PATH_TO_NEXT_MAP_JSON);
+            if (MapOfNextMapJson(nextMapJson) is string nextMap)
+                _nextMap = nextMap;
             // Gaps R6 (D332): the next round's date goes on from where this one ended (world.realtime keeps running over BYOND's reboot)
             if (_realtimeStart != 0d)
                 _realtimeStart = DmWorldState.Of(World).RealtimeStart + World.Time;

@@ -1,3 +1,4 @@
+using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Core.DmShim;
@@ -18,7 +19,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// at the bridge's communications console (tg's CommunicationsConsole window), calls the emergency shuttle with a reason and recalls
 /// it; the dev command <c>shuttle call</c> (tg's admin Call Shuttle) calls it again. The shuttle flies from its CentCom stand-in
 /// dock (DV190) and docks at Meta's evac bay, Bob boards it, it leaves into a transit dock of the reserved level with him (his own
-/// client follows him onto z 2) and docks at CentCom: SHUTTLE_ENDGAME. The test shortens tg's call, dock and escape times as an admin
+/// client follows him onto z 2), which opens the map vote of the server's maps.txt, and docks at CentCom: SHUTTLE_ENDGAME. The test shortens tg's call, dock and escape times as an admin
 /// would (10 s, 20 s, 5 s).
 /// </summary>
 public class ShuttleGameplayTests(ITestOutputHelper output)
@@ -55,8 +56,15 @@ public class ShuttleGameplayTests(ITestOutputHelper output)
     [MetaServerFact]
     public void Alice_calls_and_recalls_the_shuttle_at_the_bridge_console_and_the_called_shuttle_takes_Bob_to_centcom()
     {
-        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 31, TimeoutSteps = 40000 },
-            MapJoinTests.MapConfig("metastation", MetaServer.Folder(), noInterest: true) /* Bob is followed from the bay into transit */, strict: false);
+        // the server's config folder names two stations in maps.txt, so the departure opens the map vote
+        string configFolder = Directory.CreateTempSubdirectory("anomaly-shuttle-").FullName;
+        File.WriteAllText(Path.Combine(configFolder, "maps.txt"), "map metastation\n\tvotable\nendmap\nmap tramstation\n\tvotable\nendmap\n");
+        var config = new ServerConfig
+        {
+            Seed = 7, Console = false, StatusEveryTicks = 100000, Map = "metastation", MapsFolder = MetaServer.Folder(), MoveSpeedScale = 1f,
+            NoInterest = true, /* Bob is followed from the bay into transit */ ConfigFile = Path.Combine(configFolder, "server.txt"),
+        };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 31, TimeoutSteps = 40000 }, config, strict: false);
         RealHeadlessWorld.Player alice = w.Join("Alice");
         RealHeadlessWorld.Player bob = w.Join("Bob");
         var aliceMob = (mob_living_carbon_human)w.MobOf(alice);
@@ -131,6 +139,9 @@ public class ShuttleGameplayTests(ITestOutputHelper output)
         w.Run(Second);
         RunUntil(w, () => Dm.eq(SSshuttle.emergency.mode, SHUTTLE_ESCAPE), 40 * Second, "the shuttle leaves into transit");
         w.Run(Second);
+        // the departure opens the map vote (emergency.dm:245)
+        Assert.IsType<datum_vote_map_vote>(In(w, () => SSvote.current_vote));
+        Assert.Contains(texts, t => t.Contains("Map vote started by Map Rotation.", StringComparison.Ordinal));
         Assert.True(In(w, () => Dm.truthy(is_reserved_level(bobMob.z))), "Bob rides along onto the reserved level");
         (float _, float _, int bz) = bob.Session.Prediction.RenderPosition();
         Assert.Equal(In(w, () => (int)bobMob.z), bz); // his client follows him there

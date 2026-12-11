@@ -5,7 +5,7 @@ namespace Anomaly.Server;
 /// <summary>
 /// The files tg keeps between rounds, on the host's persistence folder (<c>--persistence-saves</c>): each of tg's persistence paths
 /// under the world's <c>data/</c> (the paintings, the photo frames and albums, the picture logs, the piggy banks, the trophy fish, the
-/// message bottles, the engravings and tattoos, the trophies, the randomized recipes, the custom outfits, the recent maps) is the file
+/// message bottles, the engravings and tattoos, the trophies, the randomized recipes, the custom outfits, the recent maps and the map vote's tallies) is the file
 /// of the same name in the folder, in tg's JSON format; tg's <c>data/persistence/</c> counters (DV220) are at the folder's root, as
 /// before. Every other path of the world stays where it was, so the folder holds what persists and nothing else.
 /// </summary>
@@ -24,6 +24,7 @@ public sealed class PersistenceFiles : IDmFileSystem
         "RandomizedChemRecipes.json", // persistence/recipes.dm:3
         "custom_outfits.json",       // persistence/custom_outfits.dm:3
         "RecentMaps.json",           // persistence/_persistence.dm:1
+        "map_vote_cache.json",       // subsystem/map_vote.dm:1, the map vote's tallies
     };
 
     /// <summary>The folders under tg's <c>data/</c> that persistence writes.</summary>

@@ -1387,6 +1387,19 @@ public static class DevCommands
     }
 
     /// <summary>
+    /// <c>endround</c> is tg's admin End Round (<c>admin/verbs/server.dm:84</c>) without its confirmation (the dev console is the
+    /// operator's): the ticker ends the round at its next fire, as an escape shuttle's arrival does, and the server restarts after the
+    /// round-end report as normal.
+    /// </summary>
+    public static string EndRound()
+    {
+        if (SSticker == null)
+            return "endround: no round";
+        SSticker.force_ending = FORCE_END_ROUND;
+        return "the round ends";
+    }
+
+    /// <summary>
     /// M10 slice G5 (D273): <c>shuttle call [norecall]</c> is tg's admin Call Shuttle (<c>admin/verbs/adminshuttle.dm:33</c>) and
     /// <c>shuttle recall</c> its Cancel Shuttle (:50), without the rights check and the confirmation (the dev console is the
     /// operator's); the line replaces tg's admin messages. A called shuttle flies with tg's timers, announcements and recall rules.

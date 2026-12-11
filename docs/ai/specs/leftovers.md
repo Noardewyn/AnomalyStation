@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 91 | 221 | 0 | 0 | 5 | 317 |
+| `Dm.Deferred` sites | 0 | 89 | 221 | 0 | 0 | 5 | 315 |
 | `live-partial.txt` rows | 0 | 85 | 28 | 0 | 0 | 0 | 113 |
-| `not-translated.md` rows | 2 | 273 | 217 | 0 | 198 | 0 | 690 |
+| `not-translated.md` rows | 2 | 272 | 219 | 0 | 196 | 0 | 689 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 454 | 467 | 0 | 198 | 5 | 1126 |
+| All | 2 | 451 | 469 | 0 | 196 | 5 | 1123 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -622,7 +622,7 @@ D359); the achievements (D332's, allowed by D359).
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
 | one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
-### Group 3: jobs and the character, the creatures, the round, off-station (18 items; planned in `character-round.md`)
+### Group 3: jobs and the character, the creatures, the round, off-station (15 items; planned in `character-round.md`)
 
 ### Group 3: jobs and the character, the creatures, the round, off-station (70 items; planned in `character-round.md`)
 
@@ -637,10 +637,8 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | System | Items | Examples |
 |---|---|---|
 | offstation: away missions | 4 | the other consoles that show a map view ; `mail.dm:365`, `stationCollision.dm:87-1; mission_code/Cabin.dm:89-140; awaymissions/mission_code/heretic/naval_ |
-| round: the map rotation and vote | 2 | code/controllers/configuration/configura; code/controllers/subsystem/mapping.dm:10 |
-| round: map rotation and map vote | 2 | datums/votes/map_vote.dm, controllers/su; emergency.dm:245 |
 | offstation: one item each | 6 | structures/toiletbong.dm, museum.dm:174,; datums/mapgen/Cavegens/IcemoonCaves.dm, ; step_triggers.dm:47-190, :238-; code/controllers/subsystem/mapping.dm:15 ... |
-| one item each | 4 | the loadout and the game preferences win; `controllers/subsystem/persistence/*.dm`; `CharacterPreferences/QuirksPage.tsx` Qu; code/modules/client/client_procs.dm:953 |
+| one item each | 5 | the loadout and the game preferences win; `preferences/preferred_map.dm:3`; `controllers/subsystem/persistence/*.dm`; `CharacterPreferences/QuirksPage.tsx` Qu ... |
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 

@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The owner (2026-11-08): the whole file but the map vote's revert (SSmap_vote is not ported: no map rotation list). The var block
-// is generated.
+// The whole file. The var block is generated.
 
 // tg: code/datums/votes/restart_vote.dm:4
 public partial class datum_vote_restart_vote : datum_vote
@@ -94,8 +93,12 @@ public partial class datum_vote_restart_vote : datum_vote
             }
 
             // If there was a previous map vote, we revert the change.
-            // tg: restart_vote.dm:61-64  if(!isnull(SSmap_vote.next_map_config)) ... revert_next_map(): SSmap_vote is not ported (no map
-            // rotation list, loadmaplist is deferred), so no next map is ever set and the branch never runs
+            if (SSmap_vote.next_map_config != null)
+            {
+                log_game("The next map has been reset due to successful restart vote.");
+                send_to_playing_players(span_boldannounce(I18n.T("The next map has been reset due to successful restart vote.")));
+                SSmap_vote.revert_next_map();
+            }
 
             SSticker.force_ending = FORCE_END_ROUND;
             log_game("End round forced by successful restart vote.");

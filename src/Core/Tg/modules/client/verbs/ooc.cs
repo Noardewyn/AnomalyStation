@@ -247,6 +247,19 @@ public partial class client : datum
         Waiting.Detach(__gvb_show_servers_last_roundend_report(Dm.list()));
     }
 
+    // tg: code/modules/client/verbs/ooc.dm:423  GAME_VERB_DESC(/client, map_vote_tally_count, "Show Map Vote Tallies", ...): the body
+    public virtual async DmTask __gvb_map_vote_tally_count(DmList structured_args = null)
+    {
+        to_chat(mob, SSmap_vote.tally_printout);
+        await DmTask.CompletedTask;
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:423  the verb
+    public virtual void map_vote_tally_count(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_map_vote_tally_count(Dm.list()));
+    }
+
     // tg: code/modules/client/verbs/ooc.dm:414  GAME_VERB_HIDDEN(/client, fix_stat_panel, "Fix Stat Panel"): the body
     public virtual async DmTask __gvb_fix_stat_panel(DmList structured_args = null)
     {

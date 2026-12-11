@@ -1375,9 +1375,9 @@ public partial class datum_controller_subsystem_map_previews : datum_controller_
     }
 }
 
-// tg: code/controllers/subsystem/map_vote.dm:4
-[DmPath("/datum/controller/subsystem/map_vote"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_map_vote : datum_controller_subsystem
+// tg: code/controllers/subsystem/map_vote.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/map_vote")]
+public partial class datum_controller_subsystem_map_vote
 {
     public float admin_override = 0; // tg: code/controllers/subsystem/map_vote.dm:8
     public float already_voted = 0; // tg: code/controllers/subsystem/map_vote.dm:11

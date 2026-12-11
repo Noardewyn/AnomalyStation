@@ -81,8 +81,14 @@ public enum DevVerb : byte
     /// <summary>M10 slice J: <c>reboot [SECONDS]</c> is tg's admin Reboot World (its regular restart, with a delay): the round ends and the server starts the next one.</summary>
     Reboot,
 
+    /// <summary><c>endround</c> is tg's admin End Round: the round ends (tg's FORCE_END_ROUND) and the server restarts after it as normal.</summary>
+    EndRound,
+
     /// <summary><c>changemap [MAP]</c> is tg's admin Change Map: the next round loads MAP; without one, the maps.</summary>
     ChangeMap,
+
+    /// <summary><c>revertmap</c> is tg's admin Revert Map Vote: the next map's selection is undone, so the map vote may be held again.</summary>
+    RevertMap,
 
     /// <summary>DV704: <c>forcenukies [off]</c>: the next roundstart with at least 5 ready players runs the nuclear operatives (off: cancelled).</summary>
     ForceNukies,
@@ -451,7 +457,9 @@ public static class DevCommandLine
         + "  shuttle time SECONDS                     tg's admin shuttle timers: the call, dock and escape times, and the running timer\n"
         + "  reboot [SECONDS]                         tg's admin Reboot World: the world reboots after SECONDS (default 1) into the next round\n"
         + "  reboot now                               tg's Hard Restart: the world reboots at once, with no countdown\n"
+        + "  endround                                 tg's admin End Round: the round ends and the server restarts after it as normal\n"
         + "  changemap [MAP]                          tg's admin Change Map: the next round loads MAP (without one: the maps)\n"
+        + "  revertmap                                tg's admin Revert Map Vote: the next map's selection is undone, the map vote may be held again\n"
         + "  forcenukies [off]                        the next roundstart with 5+ ready players runs the nuclear operatives (off: cancel)\n"
         + "  give WHO TYPE                            a new item of tg's TYPE (/obj/item/...) in WHO's hands (D130; /obj/item/card/id/advanced/debug: all access)\n"
         + "  drop WHO SLOT                            drops what WHO wears in SLOT (back, suit, head, mask, ...) to the floor (tg's dropItemToGround)\n"
@@ -1244,6 +1252,14 @@ public static class DevCommandLine
                 if (w.Length > 2) return Fail("usage: changemap [MAP]", out error);
                 command = new DevCommand(verb, Mode: w.Length == 2 ? w[1] : null);
                 return true;
+            case DevVerb.EndRound:
+                if (w.Length != 1) return Fail("usage: endround", out error);
+                command = new DevCommand(verb);
+                return true;
+            case DevVerb.RevertMap:
+                if (w.Length != 1) return Fail("usage: revertmap", out error);
+                command = new DevCommand(verb);
+                return true;
             case DevVerb.ForceNukies:
                 if (w.Length > 2 || (w.Length == 2 && w[1] != "off")) return Fail("usage: forcenukies [off]", out error);
                 command = new DevCommand(verb, Mode: w.Length == 2 ? w[1] : null);
@@ -1391,7 +1407,9 @@ public static class DevCommandLine
             case "nukecode": verb = DevVerb.NukeCode; return true;
             case "shuttle": verb = DevVerb.Shuttle; return true;
             case "reboot": verb = DevVerb.Reboot; return true;
+            case "endround": verb = DevVerb.EndRound; return true;
             case "changemap": verb = DevVerb.ChangeMap; return true;
+            case "revertmap": verb = DevVerb.RevertMap; return true;
             case "forcenukies": verb = DevVerb.ForceNukies; return true;
             case "give": verb = DevVerb.Give; return true;
             case "outfit": verb = DevVerb.Outfit; return true;

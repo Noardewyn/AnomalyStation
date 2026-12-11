@@ -3588,18 +3588,18 @@ type	/datum/controller/subsystem/map_previews	/datum/controller/subsystem	code/c
 proc	/datum/controller/subsystem/map_previews	New	code/controllers/subsystem/map_preview.dm:1		no	-	proc
 proc	/datum/controller/subsystem/map_previews	Initialize	code/controllers/subsystem/map_preview.dm:9		no	-	proc
 proc	/datum/controller/subsystem/map_previews	generate_map_previews	code/controllers/subsystem/map_preview.dm:17		no	-	proc root
-type	/datum/controller/subsystem/map_vote	/datum/controller/subsystem	code/controllers/subsystem/map_vote.dm:4	inert	datum_controller_subsystem_map_vote	0	0
-proc	/datum/controller/subsystem/map_vote	New	code/controllers/subsystem/map_vote.dm:3		no	-	proc
-proc	/datum/controller/subsystem/map_vote	Initialize	code/controllers/subsystem/map_vote.dm:31		no	-	proc
-proc	/datum/controller/subsystem/map_vote	write_cache	code/controllers/subsystem/map_vote.dm:43		no	-	proc root
-proc	/datum/controller/subsystem/map_vote	sanitize_cache	code/controllers/subsystem/map_vote.dm:46		no	-	proc root
-proc	/datum/controller/subsystem/map_vote	send_map_vote_notice	code/controllers/subsystem/map_vote.dm:55		no	-	proc root
-proc	/datum/controller/subsystem/map_vote	finalize_map_vote	code/controllers/subsystem/map_vote.dm:64	map_vote	no	-	proc root
-proc	/datum/controller/subsystem/map_vote	get_valid_map_vote_choices	code/controllers/subsystem/map_vote.dm:112		no	-	proc root
-proc	/datum/controller/subsystem/map_vote	filter_cache_to_valid_maps	code/controllers/subsystem/map_vote.dm:152		no	-	proc root
-proc	/datum/controller/subsystem/map_vote	set_next_map	code/controllers/subsystem/map_vote.dm:166	change_to	no	-	proc root
-proc	/datum/controller/subsystem/map_vote	revert_next_map	code/controllers/subsystem/map_vote.dm:174	user	no	-	proc root
-proc	/datum/controller/subsystem/map_vote	update_tally_printout	code/controllers/subsystem/map_vote.dm:192		no	-	proc root
+type	/datum/controller/subsystem/map_vote	/datum/controller/subsystem	code/controllers/subsystem/map_vote.dm:4	live	datum_controller_subsystem_map_vote	1	0
+proc	/datum/controller/subsystem/map_vote	New	code/controllers/subsystem/map_vote.dm:3		yes	full	proc
+proc	/datum/controller/subsystem/map_vote	Initialize	code/controllers/subsystem/map_vote.dm:31		yes	full	proc
+proc	/datum/controller/subsystem/map_vote	write_cache	code/controllers/subsystem/map_vote.dm:43		yes	full	proc root
+proc	/datum/controller/subsystem/map_vote	sanitize_cache	code/controllers/subsystem/map_vote.dm:46		yes	full	proc root
+proc	/datum/controller/subsystem/map_vote	send_map_vote_notice	code/controllers/subsystem/map_vote.dm:55		yes	full	proc root
+proc	/datum/controller/subsystem/map_vote	finalize_map_vote	code/controllers/subsystem/map_vote.dm:64	map_vote	yes	full	proc root
+proc	/datum/controller/subsystem/map_vote	get_valid_map_vote_choices	code/controllers/subsystem/map_vote.dm:112		yes	full	proc root
+proc	/datum/controller/subsystem/map_vote	filter_cache_to_valid_maps	code/controllers/subsystem/map_vote.dm:152		yes	full	proc root
+proc	/datum/controller/subsystem/map_vote	set_next_map	code/controllers/subsystem/map_vote.dm:166	change_to	yes	full	proc root
+proc	/datum/controller/subsystem/map_vote	revert_next_map	code/controllers/subsystem/map_vote.dm:174	user	yes	full	proc root
+proc	/datum/controller/subsystem/map_vote	update_tally_printout	code/controllers/subsystem/map_vote.dm:192		yes	full	proc root
 type	/datum/controller/subsystem/mapping	/datum/controller/subsystem	code/controllers/subsystem/mapping.dm:2	base	datum_controller_subsystem_mapping	1	0
 proc	/datum/controller/subsystem/mapping	New	code/controllers/subsystem/mapping.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/mapping	PreInit	code/controllers/subsystem/mapping.dm:97		yes	full	proc
@@ -4358,7 +4358,7 @@ proc	/datum/controller/configuration	Get	code/controllers/configuration/configur
 proc	/datum/controller/configuration	Set	code/controllers/configuration/configuration.dm:314	entry_type,new_val	yes	full	proc root
 proc	/datum/controller/configuration	LoadMOTD	code/controllers/configuration/configuration.dm:327		yes	deferred	proc root
 proc	/datum/controller/configuration	LoadPolicy	code/controllers/configuration/configuration.dm:366		yes	full	proc root
-proc	/datum/controller/configuration	loadmaplist	code/controllers/configuration/configuration.dm:378	filename	yes	deferred	proc root
+proc	/datum/controller/configuration	loadmaplist	code/controllers/configuration/configuration.dm:378	filename	yes	full	proc root
 proc	/datum/controller/configuration	LoadChatFilter	code/controllers/configuration/configuration.dm:443		yes	deferred	proc root
 proc	/datum/controller/configuration	load_legacy_chat_filter	code/controllers/configuration/configuration.dm:466		yes	skeleton	proc root
 proc	/datum/controller/configuration	update_chat_filter_regexes	code/controllers/configuration/configuration.dm:490		yes	skeleton	proc root
@@ -27940,11 +27940,11 @@ type	/datum/preference/choiced/phobia	/datum/preference/choiced	code/modules/cli
 proc	/datum/preference/choiced/phobia	init_possible_values	code/modules/client/preferences/phobia.dm:7		yes	full	proc
 proc	/datum/preference/choiced/phobia	is_accessible	code/modules/client/preferences/phobia.dm:10	preferences	yes	full	proc
 proc	/datum/preference/choiced/phobia	apply_to_human	code/modules/client/preferences/phobia.dm:16	target,value,preferences	yes	full	proc
-type	/datum/preference/choiced/preferred_map	/datum/preference/choiced	code/modules/client/preferences/preferred_map.dm:3	inert	datum_preference_choiced_preferred_map	0	0
-proc	/datum/preference/choiced/preferred_map	init_possible_values	code/modules/client/preferences/preferred_map.dm:7		no	-	proc
-proc	/datum/preference/choiced/preferred_map	create_default_value	code/modules/client/preferences/preferred_map.dm:20		no	-	proc
-proc	/datum/preference/choiced/preferred_map	compile_constant_data	code/modules/client/preferences/preferred_map.dm:23		no	-	proc
-proc	/datum/preference/choiced/preferred_map	is_accessible	code/modules/client/preferences/preferred_map.dm:48	preferences	no	-	proc
+type	/datum/preference/choiced/preferred_map	/datum/preference/choiced	code/modules/client/preferences/preferred_map.dm:3	live	datum_preference_choiced_preferred_map	1	0
+proc	/datum/preference/choiced/preferred_map	init_possible_values	code/modules/client/preferences/preferred_map.dm:7		yes	full	proc
+proc	/datum/preference/choiced/preferred_map	create_default_value	code/modules/client/preferences/preferred_map.dm:20		yes	full	proc
+proc	/datum/preference/choiced/preferred_map	compile_constant_data	code/modules/client/preferences/preferred_map.dm:23		yes	full	proc
+proc	/datum/preference/choiced/preferred_map	is_accessible	code/modules/client/preferences/preferred_map.dm:48	preferences	yes	full	proc
 type	/datum/preference/choiced/prisoner_crime	/datum/preference/choiced	code/modules/client/preferences/prisoner_crime.dm:3	live	datum_preference_choiced_prisoner_crime	1	0
 proc	/datum/preference/choiced/prisoner_crime	init_possible_values	code/modules/client/preferences/prisoner_crime.dm:8		yes	full	proc
 proc	/datum/preference/choiced/prisoner_crime	apply_to_human	code/modules/client/preferences/prisoner_crime.dm:11	target,value,preferences	yes	full	proc
@@ -31007,15 +31007,15 @@ proc	/datum/vote/custom_vote	reset	code/datums/votes/custom_vote.dm:12		yes	full
 proc	/datum/vote/custom_vote	can_be_initiated	code/datums/votes/custom_vote.dm:18	forced	yes	full	proc
 proc	/datum/vote/custom_vote	create_vote	code/datums/votes/custom_vote.dm:29	vote_creator	yes	full	proc
 proc	/datum/vote/custom_vote	initiate_vote	code/datums/votes/custom_vote.dm:116	initiator,duration	yes	full	proc
-type	/datum/vote/map_vote	/datum/vote	code/datums/votes/map_vote.dm:2	inert	datum_vote_map_vote	0	0
-proc	/datum/vote/map_vote	New	code/datums/votes/map_vote.dm:8		no	-	proc
-proc	/datum/vote/map_vote	create_vote	code/datums/votes/map_vote.dm:12		no	-	proc
-proc	/datum/vote/map_vote	toggle_votable	code/datums/votes/map_vote.dm:31		no	-	proc
-proc	/datum/vote/map_vote	is_config_enabled	code/datums/votes/map_vote.dm:34		no	-	proc
-proc	/datum/vote/map_vote	can_be_initiated	code/datums/votes/map_vote.dm:37	forced	no	-	proc
-proc	/datum/vote/map_vote	get_result_text	code/datums/votes/map_vote.dm:57	all_winners,real_winner,non_voters	no	-	proc
-proc	/datum/vote/map_vote	get_vote_result	code/datums/votes/map_vote.dm:60	non_voters	no	-	proc
-proc	/datum/vote/map_vote	finalize_vote	code/datums/votes/map_vote.dm:78	winning_option	no	-	proc
+type	/datum/vote/map_vote	/datum/vote	code/datums/votes/map_vote.dm:2	live	datum_vote_map_vote	1	0
+proc	/datum/vote/map_vote	New	code/datums/votes/map_vote.dm:8		yes	full	proc
+proc	/datum/vote/map_vote	create_vote	code/datums/votes/map_vote.dm:12		yes	full	proc
+proc	/datum/vote/map_vote	toggle_votable	code/datums/votes/map_vote.dm:31		yes	full	proc
+proc	/datum/vote/map_vote	is_config_enabled	code/datums/votes/map_vote.dm:34		yes	full	proc
+proc	/datum/vote/map_vote	can_be_initiated	code/datums/votes/map_vote.dm:37	forced	yes	full	proc
+proc	/datum/vote/map_vote	get_result_text	code/datums/votes/map_vote.dm:57	all_winners,real_winner,non_voters	yes	full	proc
+proc	/datum/vote/map_vote	get_vote_result	code/datums/votes/map_vote.dm:60	non_voters	yes	full	proc
+proc	/datum/vote/map_vote	finalize_vote	code/datums/votes/map_vote.dm:78	winning_option	yes	full	proc
 type	/datum/vote/restart_vote	/datum/vote	code/datums/votes/restart_vote.dm:5	live	datum_vote_restart_vote	1	0
 proc	/datum/vote/restart_vote	admins_present	code/datums/votes/restart_vote.dm:14		yes	full	proc root
 proc	/datum/vote/restart_vote	toggle_votable	code/datums/votes/restart_vote.dm:23		yes	full	proc
@@ -111468,8 +111468,8 @@ proc	/client	fix_stat_panel	code/modules/client/verbs/ooc.dm:414		yes	full	verb 
 proc	/client	__gvb_fix_stat_panel	code/modules/client/verbs/ooc.dm:414	structured_args	yes	full	proc root
 proc	/client	export_preferences	code/modules/client/verbs/ooc.dm:417		no	-	proc root
 proc	/client	__gvb_export_preferences	code/modules/client/verbs/ooc.dm:417	structured_args	no	-	proc root
-proc	/client	map_vote_tally_count	code/modules/client/verbs/ooc.dm:423		no	-	verb root
-proc	/client	__gvb_map_vote_tally_count	code/modules/client/verbs/ooc.dm:423	structured_args	no	-	proc root
+proc	/client	map_vote_tally_count	code/modules/client/verbs/ooc.dm:423		yes	full	verb root
+proc	/client	__gvb_map_vote_tally_count	code/modules/client/verbs/ooc.dm:423	structured_args	yes	full	proc root
 proc	/client	__gvb_linkforumaccount	code/modules/client/verbs/ooc.dm:427	structured_args	no	-	proc root
 proc	/client	linkforumaccount	code/modules/client/verbs/ooc.dm:427		no	-	verb root
 proc	/client	generate_account_link_token	code/modules/client/verbs/ooc.dm:454		no	-	proc root

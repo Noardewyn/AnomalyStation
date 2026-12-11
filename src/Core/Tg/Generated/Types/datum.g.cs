@@ -21178,9 +21178,9 @@ public partial class datum_vote_custom_vote
     }
 }
 
-// tg: code/datums/votes/map_vote.dm:2
-[DmPath("/datum/vote/map_vote"), DmGeneratedOnly, DmInert]
-public partial class datum_vote_map_vote : datum_vote
+// tg: code/datums/votes/map_vote.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/vote/map_vote")]
+public partial class datum_vote_map_vote
 {
     // tg: code/datums/votes/map_vote.dm:2
     public datum_vote_map_vote()

@@ -757,9 +757,9 @@ public partial class datum_preference_choiced_phobia
     }
 }
 
-// tg: code/modules/client/preferences/preferred_map.dm:3
-[DmPath("/datum/preference/choiced/preferred_map"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_preferred_map : datum_preference_choiced
+// tg: code/modules/client/preferences/preferred_map.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/preferred_map")]
+public partial class datum_preference_choiced_preferred_map
 {
     // tg: code/modules/client/preferences/preferred_map.dm:3
     public datum_preference_choiced_preferred_map()

@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M10 slice G4 (D272): the whole file but the database's shuttle name (ShuttleDBStuff, M10+),
-// the heart poll and the map vote at the departure (after M10). Syndicate N1b (D316): the hijacked shuttle's dock at the syndicate base.
+// M10 slice G4 (D272): the whole file but the database's shuttle name (ShuttleDBStuff, M10+). Syndicate N1b (D316): the hijacked shuttle's dock at the syndicate base.
 
 // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:1
 [DmPath("/obj/docking_port/mobile/emergency")]
@@ -306,8 +305,8 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
                     sender_override: "Emergency Shuttle Uplink Alert",
                     color_override: "orange");
                 SSticker.poll_hearts(); // INVOKE_ASYNC(SSticker, TYPE_PROC_REF(/datum/controller/subsystem/ticker, poll_hearts)): it does not sleep (gaps R5)
-                // tg: :245  INVOKE_ASYNC(SSvote, initiate_vote, /datum/vote/map_vote, "Map Rotation", forced = TRUE): the map vote is not ported
-                // (no map rotation, not-translated.md 142)
+                if (SSvote != null) // PORT(harness): the toy worlds run without SSvote
+                    Waiting.Detach(SSvote.initiate_vote(typeof(datum_vote_map_vote), vote_initiator_name: "Map Rotation", forced: TRUE)); // INVOKE_ASYNC
 
                 if (!Dm.truthy(is_reserved_level(z)))
                     throw Dm.CRASH("Emergency shuttle did not move to transit z-level!", "code/modules/shuttle/mobile_port/variants/emergency/emergency.dm", 248);

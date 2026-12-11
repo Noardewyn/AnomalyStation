@@ -486,7 +486,9 @@ public sealed partial class ServerHost
         {
             DevVerb.Shuttle => R_ADMIN, // Call Shuttle
             DevVerb.Reboot => R_SERVER, // Reboot World
+            DevVerb.EndRound => R_SERVER, // End Round
             DevVerb.ChangeMap => R_SERVER, // Change Map
+            DevVerb.RevertMap => R_SERVER, // Revert Map Vote
             DevVerb.ForceNukies => R_SERVER,
             _ => R_DEBUG,               // the debug tools
         },

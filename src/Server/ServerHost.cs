@@ -332,6 +332,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             // what a round keeps for the next ones (D381): tg's persistence files under data/ are the persistence folder's
             if (_config.PersistenceSavesFolder != null)
                 state.Files = new PersistenceFiles(state.Files, new DmDirectoryFiles(_config.PersistenceSavesFolder));
+            // the map rotation (D381): every converted map's json and map files at tg's paths, for maps.txt's stations and Change Map
+            state.Files = new RotationMapFiles(state.Files, ResolveMapsFolder(_config.MapsFolder, MapName ?? "metastation"));
             // tg's round logs (world/SetupLogs names data/logs/DATE/round-N); TgConfigText turns tg's logging flags on with it
             if (_logsFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/logs/", new RoundLogFiles(new DmDirectoryFiles(_logsFolder),
@@ -360,7 +362,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             // member keeps tg's "Unknown" (CrewStandIn.Name).
             MountTgStrings(state);
             // tg's config files a host edits, from the config folder, over the clone's: Dynamic's (syndicate A3, D316: dynamic.toml, read
-            // by SSdynamic's load_config) and the custom AI law board's laws (silicon_laws.txt, /datum/ai_laws/custom/New; tg's own by default)
+            // by SSdynamic's load_config), the custom AI law board's laws (silicon_laws.txt, /datum/ai_laws/custom/New; tg's own by default)
+            // and the map rotation's stations (maps.txt, D381: read by loadmaplist)
             _tgConfigFiles ??= TgConfigFiles.Select(name => (name, ReadConfigText(name))).Where(f => f.Item2 != null).ToArray();
             foreach ((string name, string text) in _tgConfigFiles)
                 state.Files.WriteText("config/" + name, text);
@@ -461,7 +464,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     private (string Name, string Text)[] _tgConfigFiles;
     private const string ServerLastRoundendReportFile = "data/server_last_roundend_report.html"; // roundend.dm:397
 
-    private static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt" };
+    private static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt", "maps.txt" };
 
     // M10x slice H (DV200): the port's changelog, CHANGELOG.md (found as the model catalog is), for tg's changelog window and its
     // unread notice (world/SetupLogs' changelog_hash)
@@ -541,6 +544,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + "EMERGENCY_SHUTTLE_AUTOCALL_THRESHOLD 0.2\nALLOW_VOTE_RESTART\n" // the owner (2026-11-08): tg's crew-death shuttle call at its suggested 20% (game_options.txt:480) and players' restart votes (config.txt:117)
             + "EMOJIS\n" // :emoji: words become tg's emoji pictures in OOC, dead chat and PDA messages, as tgstation ships it (game_options.txt:20)
             + "COMMENDATION_PERCENT_POLL 0.05\n" // gaps R5: the end-of-round commendations' poll, as tgstation ships it (game_options.txt:24)
+            + "PREFERENCE_MAP_VOTING\n" // a player who does not vote in the map vote gives it to his preferred map, as tgstation ships it (config.txt:369)
             + "ROUNDSTART_TRAITS\n" // the quirks picked on the Quirks page given at the round start and the late join, as tgstation ships it (game_options.txt:484)
             + RoundstartRaces(config)
             + (config.StationTraits ? "" : "FORBID_STATION_TRAITS\n") // gaps R2: tg's station traits only when the config turns them on (game_options.txt:158)

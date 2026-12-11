@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file. Each client's stat panel is its tgui window "statbrowser" (client/New); what this subsystem sends there goes
 // out as the window's messages (tgui_window send_message, DV44), which the replicator hands to the client's stat panel window.
-// DEVIATION(DV1310): the Status tab leaves out what has no source in the port: the next map (SSmap_vote is not ported), the
+// DEVIATION(DV1310): the Status tab leaves out what has no source in the port: the
 // time dilation line (SStime_track is not ported, as DV205's escape menu) and BYOND's map feedback and web map links. The MC
 // tab's byond-tracy lines are under MC_TAB_TRACY_INFO, not defined in a build.
 // The var block (name, wait 4, priority, runlevels, SS_NO_INIT, currentrun, global_data, mc_data, the waits, num_fires) is generated.
@@ -43,13 +43,16 @@ public partial class datum_controller_subsystem_statpanels : datum_controller_su
         if (!Dm.truthy(resumed))
         {
             num_fires++;
-            // var/datum/map_config/cached = SSmap_vote.next_map_config: DV1310
+            datum_map_config cached = SSmap_vote?.next_map_config; // PORT(harness): a test world may run without SSmap_vote
 
             datum_map_config current_map = SSmapping?.current_map;
             if (current_map == null)
                 global_data = Dm.list("Loading");
             else
                 global_data = Dm.list(Dm.text("Map: []", current_map.map_name)); // DV1310: the feedback link is not shown
+
+            if (cached != null)
+                global_data.Add(Dm.text("Next Map: []", cached.map_name));
 
             global_data.Add(
                 Dm.text("Round ID: []", Dm.truthy(GLOB.round_id) ? GLOB.round_id : "NULL"),

@@ -28,7 +28,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/controllers/master.dm:251` | `SStgui.update_uis(src)` in `check_and_perform_fast_update`: refreshes the MC overview UI for its viewers | `Master.Loop` (`controllers/master.dm:792`), only when `overview_fast_update` is set, which only the UI does (never in M0) | M9-M10 (tgui) | `controllers/master.cs` |
 | `code/__HELPERS/guid.dm:6` | `GUID`: a GUID-like id from md5 of BYOND's hub, address and port vars (the shim has neither md5 nor those vars) | `/world/proc/Genesis` (`game/world.dm:91`), naming the temporary config_error log | when md5 and the hub/address world vars reach the shim (M1 server, or M10) | `__HELPERS/guid.cs` |
 | `code/controllers/configuration/configuration.dm:327` | `LoadMOTD`: the message of the day | `/datum/controller/configuration/proc/Load` (`configuration.dm:110`) | M9 (client login) | `controllers/configuration/configuration.cs` |
-| `code/controllers/configuration/configuration.dm:378` | `loadmaplist`: the map rotation list and its map configs (`maps.txt`) | `Load` (`configuration.dm:109`) | M10 (the map vote and rotation; M3 loads the host's selected map, D108) | `controllers/configuration/configuration.cs` |
 | `code/controllers/configuration/configuration.dm:443` | `LoadChatFilter`: the IC/OOC word filter (needs `/regex`) | `Load` (`configuration.dm:112`) | M9 (chat) | `controllers/configuration/configuration.cs` |
 | `code/game/world.dm:263` | `SetupLogs`: `log_runtime(GLOB.revdata.get_log_message())`, the commit info for the runtime log (`/datum/getrev`) | `SetupLogs` | M10 | `game/world.cs` |
 | `code/controllers/subsystem/air.dm:217` | `fire`: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10) | `fire` | M10 (tgui) | `controllers/subsystem/air.cs` |
@@ -76,7 +75,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/mob/login.dm:94` | Login: `add_click_catcher()` | `mob/Login` | M2 (clicks) | `modules/mob/login.cs` |
 | `code/game/world.dm:393` | update_status: the BYOND hub status line (`world.status`, `game_state`) | `mob/Login`, `client/New` (the first host) | never (the BYOND hub, rules 13) | `game/world.cs` |
 | `code/modules/mapping/space_management/traits.dm:5` | `SSmapping.level_trait` without `z_list` (tg's `DEFAULT_MAP_TRAITS` branch, the compiled-in CentCom level): returns null, so a world SSmapping manages no level of (the host-built test and toy rooms) has no trait (no secret, CentCom or away level). The `z_list` branch is translated (M3 P2) | the `is_*_level` macros (`__HELPERS/_level_traits.dm`) in `/mob/abstract_move` and `client/Move` (M1, M2), `generate_linkages_for_z_level`, `calculate_z_level_gravity` | never for the host-built rooms; a map world has `z_list` (D108) | `modules/mapping/space_management/traits.cs` |
-| `code/controllers/subsystem/mapping.dm:108` | `SSmapping/Initialize`: `current_map = config.defaultmap` when the loaded config is defaulted (the `maps.txt` default) | `SSmapping/Initialize`, only when `load_map_config` fell back to the default config | M10 (the map vote and rotation; the host's map selection is tg's FORCE_MAP, D108) | `controllers/subsystem/mapping.cs` |
 | `code/controllers/subsystem/mapping.dm:113` | `SSmapping/Initialize`: the plane cube (`plane_offset_to_true`, `true_to_offset_planes`, `plane_to_offset`, the blacklists, `critical_planes`, `create_plane_offsets(0, 0)`): BYOND's plane masters; the lists stay null so the plane macros keep their base case | `SSmapping/Initialize` (a map world) | never as such (BYOND client presentation; the 3D client has no plane masters, D104) | `controllers/subsystem/mapping.cs` |
 | `code/game/turfs/change_turf.dm:203` | `ChangeTurf`: the area's `lighting_effects` overlay of an offset plane | `ChangeTurf` on a level with a plane offset | never as such: BYOND lighting (D114) on stacked levels | `game/turfs/change_turf.cs` |
 | `code/modules/mapping/reader.dm:526` | `/datum/parsed_map/_dmm_load`: the row-wise DMM loader | `_load_impl` for a non-TGM map (never: the engine reader gives the TGM shape, and the converter reads DMM syntax) | never (unreachable, docs/ai/specs/map-format.md 5) | `modules/mapping/reader.cs` |
@@ -2027,9 +2025,7 @@ link, run as the verb (DV364).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `datums/votes/map_vote.dm`, `controllers/subsystem/map_vote.dm` | the map vote and SSmap_vote (tallies, `next_map.json`): without the map rotation list (`loadmaplist`, row of section 1) there is no choice, so tg's own `is_accessible_vote` leaves the map vote out; the restart vote's revert of a chosen map (`restart_vote.dm:61`) never runs | a map vote | the map rotation (M10) | `datums/votes/restart_vote.cs` |
-
-## 143. Multi-z: open space and falls (the owner, 2026-11-09, D325)
+The map vote and SSmap_vote are translated too (section 318). Nothing is left.
 
 Translated: `game/turfs/open/openspace.dm` (open space, its falls on `Enter`/`Entered`, the ice moon's chasm), `turf.dm`'s `zFall` and
 `zImpact`, `mob/living`'s `onZImpact` and `ZImpactDamage` (tg's fall damage, the parkour and wings landing, the cat's landing),
@@ -2926,7 +2922,6 @@ Translated whole: `__HELPERS/hearted.dm` (`poll_hearts`, `handle_hearts`, `query
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `screen_objects/credits.dm:11-22` | the credits' roll: the contributors' portraits of `config/contributors.dmi` in the order of its icon states (tgstation ships no such file, so tg's servers roll none either) | a host that adds a contributors.dmi | when the server reads icon files (D104) or the client reads the file | `_onclick/hud/screen_objects/credits.cs` |
-| `emergency.dm:245` | the map vote at the shuttle's departure | the shuttle leaving | no map rotation (section 142) | `modules/shuttle/mobile_port/variants/emergency/emergency.cs` |
 
 ## 185. The brain traumas (gaps B1, D327)
 
@@ -4903,6 +4898,20 @@ cards with their colours and the reason a card can't be picked as its tooltip; t
 maximum is unlimited, here it disables none), and the sites (`operative.dm:48`, `fearful.dm:88`, `statues.dm:416-419`,
 `paintings.dm:651-654`, `elephantgraveyard.dm:271`). The personality procs of `status_procs.dm`, the revolution handler's, the
 landmarks' and the drinks' personality reads were done before; with them section 77's personalities row is closed. Nothing is left.
+## 318. The map rotation and the map vote (group 3's A9, D381)
+Translated: `loadmaplist` (`configuration.dm:378`) over the config folder's `maps.txt` (D381: MetaStation, Tram and the North Star at
+tg's settings; the host mounts every converted map's json and map files at tg's paths, `src/Server/RotationMapFiles.cs`), SSmapping's
+`config.defaultmap` (`mapping.dm:108`), `controllers/subsystem/map_vote.dm` and `datums/votes/map_vote.dm` whole (the tallies in the
+persistence folder's `map_vote_cache.json`, the recent maps of section 317, the winner's `next_map.json`, which the host reads at the
+reboot to build the next round's map, DV1180), the vote at the emergency shuttle's departure (`emergency.dm:245`), the restart vote's
+revert (`restart_vote.dm:61`), the Status tab's Next Map (`statpanel.dm:35`), the Show Map Vote Tallies verb (`ooc.dm:423`), the
+`preferred_map` preference datum, and the admin verbs Change Map (onto SSmap_vote's `set_next_map`), Revert Map Vote and End Round
+(dev commands `changemap`, `revertmap`, `endround`). Left:
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `preferences/preferred_map.dm:3` | the preferred map's control: a game preference, on tg's game preferences page, which the port has not got (section 79); until then every player has the default, so a non-voter's vote goes to maps.txt's default map | the game preferences window | section 79's page | `modules/client/preferences/preferred_map.cs` |
+| `admin/verbs/maprotation.dm:24` | Change Map's custom map (an uploaded `.dmm` and its json): the port loads only converted maps, so the dev command offers the maps folder's maps | an admin's custom map | never (the map format, D108) | `src/Server/ServerHost.Round.cs` |
+| `game/world.dm:439` | the hub status's Next map: BYOND's hub entry, which the port has not got | never (BYOND's hub) | never | (none) |
 
 ## 319. The creatures: the morph, the mega arachnid and the seedling (group 3's A10, D381)
 

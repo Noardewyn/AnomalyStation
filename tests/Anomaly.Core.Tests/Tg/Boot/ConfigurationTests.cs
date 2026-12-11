@@ -299,7 +299,7 @@ public class ConfigurationTests
         using var w = new BootPieces();
         w.LoadConfig();
         IReadOnlyList<string> sites = DmWorldState.Of(w.World).DeferredSites;
-        Assert.Contains("code/controllers/configuration/configuration.dm:378", sites); // loadmaplist (M3)
+        Assert.DoesNotContain("code/controllers/configuration/configuration.dm:378", sites); // loadmaplist is translated (the map rotation)
         Assert.Contains("code/controllers/configuration/configuration.dm:327", sites); // LoadMOTD (M9)
         Assert.DoesNotContain("code/controllers/configuration/configuration.dm:366", sites); // LoadPolicy is translated
         Assert.Contains("code/controllers/configuration/configuration.dm:443", sites); // LoadChatFilter (M9)

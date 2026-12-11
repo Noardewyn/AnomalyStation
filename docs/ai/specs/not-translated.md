@@ -5010,11 +5010,13 @@ buckler, the blessing), the plasma airlock and the EisT and fake bombable poster
 (DV1191). The gateway control console's picture of its destination (tg's `gateway_port`, `gateway.dm:405-460`, D383): the server
 sends the map's 3 by 3 tiles as its view area and the client draws them from above on the destination's level, for the window's
 camera alone, under tg's blue scanline (DV1193). A player steps through the station's gateway to the round start's mission and back
-(`AwayMissionGameplayTests`). Left:
+(`AwayMissionGameplayTests`). A level added after the players joined (an admin's Load Away Mission, tg's `add_new_zlevel` in the round,
+or a map wider than the world) reaches the joined clients as a growth MapGrid before the Delta that names it, and they keep playing
+(D384, protocol 110; `MidRoundLevelGameplayTests` and `AwayMissionGameplayTests`); a level never goes away in a round (tg removes none,
+a reservation reuses its own, and the port neither). Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/admin/verbs/mapping.dm` (Load Away Mission), `controllers/subsystem/mapping.dm` (`add_new_zlevel` mid-round) | a level added after the players joined: the replicator rebuilds its tables (`Replicator.MapSizeChanged`) but sends the joined clients no new MapGrid, so the first cell change on the new level closes every client ("out of sync with the server: a cell change at x,y,z is outside the map"). An admin's Load Away Mission mid-round disconnects everyone; the round start's away mission (`ROUNDSTART_AWAY`) is loaded before anyone joins and works. The same holds for any level tg adds mid-round (a reservation's new transit level) | an admin loading an away mission mid-round | the replication (an owner decision: send the grown map to the joined clients) | `src/Server/Replication/Replicator.cs` |
 | `code/modules/awaymissions/zlevel.dm:3` | the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mounts no such folder, so the list stays empty (DV1190) | a host's own away map | a seam (the port loads converted maps only) | `modules/awaymissions/zlevel.cs` |
 | `basic/cult/constructs/artificer.dm:74`, `harvester.dm:2`, `:134`, `juggernaut.dm:56`, `wraith.dm:2` | the constructs on the Academy and heretic maps (the non-cult artificer, the harvesters, the angelic juggernaut, the wraith) | the Academy and heretic away missions | the cult and the heretics (D333) | their generated types |
 | `basic/heretic/ash_spirit.dm:5`, `fire_shark.dm:2`, `:39`, `maid_in_the_mirror.dm:3`, `raw_prophet.dm:7`, `flesh_stalker.dm:3` | the heretic summons on the Academy and heretic maps | the Academy and heretic away missions | the heretics (D333) | their generated types |

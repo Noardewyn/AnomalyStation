@@ -380,6 +380,7 @@ public partial class LightLayer : Node3D
             _replica.StarlightChanged += OnStarlightChanged;
             _replica.CellsChanged += OnCellsChanged;
             _replica.TurfLightChanged += OnTurfLightsChanged;
+            _replica.MapGrown += OnMapGrown;
             feed.Despawned += OnDespawned;
             foreach (ReplicaEntity e in feed.Entities)
                 TrackEntity(e);
@@ -1874,6 +1875,21 @@ public partial class LightLayer : Node3D
         }
     }
 
+    // Version 110: the map grew in the round. A map that only gained levels keeps its grid (a level's is made when the eye first goes there)
+    // and takes the new turfs' own lights; a wider or longer map moved every cell, so the layer starts again over it.
+    private void OnMapGrown(MapGrowth growth)
+    {
+        if (growth.Relaid)
+        {
+            Attach(_feed, _camera);
+            return;
+        }
+        _levels = growth.Levels;
+        _exteriorDirty = _exteriorFull = true;
+        _globalsDirty = true;
+        OnTurfLightsChanged(_replica.TurfLights.Where(c => growth.IsNew(c.X, c.Y, c.Z)).ToList());
+    }
+
     private void Detach()
     {
         if (_replica != null)
@@ -1882,6 +1898,7 @@ public partial class LightLayer : Node3D
             _replica.StarlightChanged -= OnStarlightChanged;
             _replica.CellsChanged -= OnCellsChanged;
             _replica.TurfLightChanged -= OnTurfLightsChanged;
+            _replica.MapGrown -= OnMapGrown;
         }
 
         if (_feed != null)

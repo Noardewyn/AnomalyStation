@@ -86,6 +86,7 @@ public partial class GasLayer : Node3D
         _replica = replica;
         _icons = icons;
         _replica.GasChanged += OnGasChanged;
+        _replica.MapGrown += OnMapGrown;
         _multimesh = new MultiMesh
         {
             TransformFormat = MultiMesh.TransformFormatEnum.Transform3D,
@@ -105,9 +106,13 @@ public partial class GasLayer : Node3D
 
     public override void _ExitTree()
     {
-        if (_replica != null)
-            _replica.GasChanged -= OnGasChanged;
+        if (_replica == null) return;
+        _replica.GasChanged -= OnGasChanged;
+        _replica.MapGrown -= OnMapGrown;
     }
+
+    // Version 110: the map grew in the round; the new cells' gases came with it (and a wider map moved every cell's key).
+    private void OnMapGrown(MapGrowth growth) => Reload();
 
     /// <summary>Takes every cell from the replica again (after a map arrived).</summary>
     public void Reload()

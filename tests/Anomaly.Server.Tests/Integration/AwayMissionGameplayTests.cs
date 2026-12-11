@@ -152,6 +152,64 @@ public class AwayMissionGameplayTests(ITestOutputHelper output)
         Directory.Delete(folder, recursive: true);
     }
 
+    // An admin's Load Away Mission in the round (tg's mapping.dm verb; SSmapping.add_new_zlevel after the players joined): both joined
+    // clients get the grown map before the Delta that names the new level, keep everything they held (no Snapshot again) and stay; Boss,
+    // the admin, jumps onto the secret museum and his client has its turfs and its gateway; a wall built there reaches Alice on the station.
+    [MetaServerFact]
+    public void An_away_mission_an_admin_loads_mid_round_reaches_the_joined_clients()
+    {
+        string folder = MuseumConfigFolder();
+        File.WriteAllText(Path.Combine(folder, "admin_ranks.txt"), "Name = Host\nInclude = EVERYTHING\nExclude =\nEdit = EVERYTHING\n");
+        File.WriteAllText(Path.Combine(folder, "admins.txt"), "Boss = Host\n");
+        var config = new ServerConfig
+        {
+            Seed = 7, Console = false, StatusEveryTicks = 100000, Map = "metastation", MapsFolder = MetaServer.Folder(), MoveSpeedScale = 1f,
+            ConfigFile = Path.Combine(folder, "server.txt"), TgConfig = ["GATEWAY_DELAY 0"],
+        };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 18745, TimeoutSteps = 40000 }, config, strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice"), boss = w.Join("Boss");
+        mob bossMob = w.MobOf(boss);
+        w.Run(Second);
+        int levels = In(w, () => (int)Dm.world.maxz);
+        Assert.Empty(In(w, () => Dm.each<obj_machinery_gateway_away>(Dm.world).ToList()));
+        var grown = new List<MapGrowth>();
+        alice.Session.Replica.MapGrown += grown.Add;
+        boss.Session.Replica.MapGrown += grown.Add;
+
+        MidRoundLevelGameplayTests.LoadAwayMission(w, boss, "museum", gatewayOnStation: true);
+        obj_machinery_gateway_away away = In(w, () => Dm.each<obj_machinery_gateway_away>(Dm.world).Single());
+        int awayZ = In(w, () => (int)away.z), maxz = In(w, () => (int)Dm.world.maxz);
+        Assert.True(awayZ > levels, $"the museum is on level {awayZ}, the station had {levels}");
+        foreach (RealHeadlessWorld.Player p in new[] { alice, boss })
+        {
+            MidRoundLevelGameplayTests.AssertStillPlaying(p);
+            Assert.Equal(maxz, p.Session.Replica.Map.Levels);
+        }
+        Assert.Equal(levels, grown.Min(g => g.OldLevels));
+        Assert.All(grown, g => Assert.False(g.Relaid)); // MetaStation is as wide as the museum: levels only
+        turf awayFront = In(w, () => get_step(away, SOUTH));
+        int fx = (int)awayFront.x, fy = (int)awayFront.y;
+        Assert.Equal(In(w, () => DmTypes.PathOf(awayFront.GetType())), alice.Session.Replica.TurfTypeAt(fx, fy, awayZ));
+
+        // Boss jumps onto the museum's arrival tile: his client has him there, with the museum's gateway in front of him
+        boss.Session.DevCommand($"tp me {fx} {fy} {awayZ}");
+        w.Run(2 * Second);
+        Assert.Same(awayFront, In(w, () => bossMob.loc));
+        Assert.True(boss.Session.Replica.TryGet(bossMob.dm_id, out ReplicaEntity there) && there.State.Z == awayZ, "Boss's client has him on the museum");
+        Assert.True(boss.Session.Replica.TryGet(away.dm_id, out ReplicaEntity gateway) && gateway.State.Z == awayZ, "the museum's gateway reaches Boss");
+        Assert.Equal(awayZ, boss.Session.Prediction.RenderPosition().Z);
+
+        // a wall built beside him on the new level reaches Alice on the station
+        turf built = In(w, () => (turf)Waiting.NoSleep(locate(fx + 2, fy, awayZ).ChangeTurf(typeof(turf_closed_wall))));
+        w.Run(Second);
+        Assert.Equal("/turf/closed/wall", alice.Session.Replica.TurfTypeAt(fx + 2, fy, awayZ));
+        Assert.True(alice.Session.Replica.IsSolidServer(fx + 2, fy, awayZ));
+        foreach (RealHeadlessWorld.Player p in new[] { alice, boss })
+            MidRoundLevelGameplayTests.AssertStillPlaying(p);
+        output.WriteLine($"the museum on level {awayZ} of {maxz}; {grown.Count} growths; Boss at {fx},{fy}; {built.GetType().Name} built");
+        Directory.Delete(folder, recursive: true);
+    }
+
     // The console's teleport onto the museum, whose ztrait injector makes its level secret (tg's ZTRAIT_SECRET): mob/abstract_move keeps
     // Alice, no admin, on the station and the console says why; Boss, an admin, arrives, and his own client follows him to the away level.
     [MetaServerFact]

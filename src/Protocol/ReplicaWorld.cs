@@ -80,7 +80,7 @@ public sealed partial class ReplicaWorld
     /// <summary>Samples kept per entity.</summary>
     public int History { get; }
 
-    /// <summary>The map of the join sequence, null before it arrived.</summary>
+    /// <summary>The map of the join sequence, null before it arrived; after a growth (version 110), the grown map as the replica held it then.</summary>
     public MapGrid Map => _map;
 
     /// <summary>True once a Snapshot has been applied.</summary>
@@ -151,10 +151,16 @@ public sealed partial class ReplicaWorld
             covered += run.Count;
         }
 
-        if (covered != grid.CellCount)
-            throw Bad("the map runs cover " + covered + " of " + grid.CellCount + " cells");
+        if (covered != grid.SentCellCount)
+            throw Bad("the map runs cover " + covered + " of " + grid.SentCellCount + " cells");
+        if (grid.IsGrowth)
+        {
+            Grow(grid); // version 110: the world grew in the round; what the replica holds stays
+            return;
+        }
         TakeMapCells(grid);
         _map = grid;
+        _grownPending = null;
         TakeCeilings(grid);
         TakeTurfLights(grid); // version 96
         TakeMapCellsV3(grid);
@@ -459,7 +465,9 @@ public sealed partial class ReplicaWorld
     private void Raise()
     {
         // Events fire once the table is complete, so a handler sees the whole tick: the entities first, then the cells, then
-        // the private block's (the own state last: the predictor's reconciliation point).
+        // the private block's (the own state last: the predictor's reconciliation point). A map grown before this message goes first:
+        // the things on its new cells are drawn on a map that has them.
+        RaiseMapGrown();
         if (_spawnedScratch.Count > 0 || _despawnedScratch.Count > 0)
         {
             ReplicaEntity[] spawned = _spawnedScratch.ToArray();

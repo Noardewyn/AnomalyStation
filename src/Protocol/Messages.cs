@@ -114,11 +114,11 @@ public sealed partial class MapGrid
     /// <summary>
     /// The runs expanded: one entry per cell in the order of <see cref="Runs"/> (x fastest, then y, then z), each the index
     /// into <see cref="TurfTypes"/> (an addition of P2 for the client's mesh and for tests). Throws
-    /// <see cref="InvalidOperationException"/> when the runs do not cover exactly <see cref="CellCount"/> cells.
+    /// <see cref="InvalidOperationException"/> when the runs do not cover exactly <see cref="SentCellCount"/> cells (every cell of a whole map).
     /// </summary>
     public ushort[] ExpandCells()
     {
-        var cells = new ushort[CellCount];
+        var cells = new ushort[SentCellCount];
         int next = 0;
         foreach (TurfRun run in Runs)
         {

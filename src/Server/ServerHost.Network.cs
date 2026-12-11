@@ -805,6 +805,8 @@ public sealed partial class ServerHost
             // The session's private block (D40: its own motion state, the jitter buffer depth, its client.screen), built after
             // the tick outside the world, appended after the shared body.
             PrivateFrame own = _replicator.BuildPrivate(frame.Tick, PrivateInputsOf(s));
+            if (frame.MapGrowth is { Length: > 0 })
+                Send(s, Channel.State, frame.MapGrowth); // version 110: the world grew in the tick; the new cells go before the Delta that may name them
             int need = _codec.MaxDeltaHeaderBytes + frame.Body.Length + own.Bytes.Length;
             if (_deltaBuffer.Length < need) _deltaBuffer = new byte[Math.Max(need, _deltaBuffer.Length * 2)];
             int n = _codec.EncodeDelta(frame.Tick, s.LastAppliedInputSeq, _locomotion.OwnBody(World, s.OwnEntity), frame.Body.Span, own.Bytes.Span, _deltaBuffer);

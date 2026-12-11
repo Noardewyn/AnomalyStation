@@ -472,12 +472,17 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         _replica.CellsChanged -= OnCellsChanged;
         _replica.CellsChanged += OnCellsChanged;
+        _replica.MapGrown -= OnMapGrown;
+        _replica.MapGrown += OnMapGrown; // version 110 (MapRenderer.Growth.cs)
     }
 
     public override void _ExitTree()
     {
         if (_replica != null)
+        {
             _replica.CellsChanged -= OnCellsChanged;
+            _replica.MapGrown -= OnMapGrown;
+        }
         if (_watchingAdds)
             GetTree().NodeAdded -= OnNodeAdded;
         _watchingAdds = false;

@@ -42,6 +42,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Window buttons that tg puts on the right or in the middle, such as a panel's close cross or its Done button, now sit there.
 - The dev console's teleport no longer reports a jump to a secret level, such as the museum, that only an admin may make: it says why.
+- An away mission an admin loads mid-round no longer disconnects everyone: the joined players get the new level and keep playing.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

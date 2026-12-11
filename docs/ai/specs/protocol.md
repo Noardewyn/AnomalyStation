@@ -3761,3 +3761,31 @@ has a bucket of its own (20, 10 a second), and a key over it is dropped silently
 
 Tests: `Protocol/ProtocolV109Tests`, `Client/Play/TgKeybindingKeysTests`, `Integration/KeybindingDatumGameplayTests`, core
 `Keybindings/PreferenceReadersTests`.
+
+## 114. Version 110 (D384: a level added mid-round reaches the joined clients)
+
+The world grows in a round when tg adds a level (`SSmapping.add_new_zlevel`: an admin's Load Away Mission, `code/modules/admin/verbs/mapping.dm`;
+a reservation's new level) or loads a map wider or longer than the world (`world.increase_max_x`, `increase_max_y`). tg never takes a level away
+(a reservation reuses its own) and neither does the port, so the map only grows within a round; a new round's world comes with its own join
+(D306).
+
+**MapGrid** gets three varuints after the level count: `[grown-from width] [grown-from height] [grown-from levels]`, all 0 for a whole map (a
+join's). A growth MapGrid's grown-from size is the map the client holds, from 1 up to the message's own size in each direction and smaller in at
+least one (`MapGrid.IsGrowth`, `SentCellCount`). Its turf type runs, appearance runs, solidity bits, flag runs and base-light runs cover only the
+cells outside the grown-from box, in the map's cell order (x fastest, then y, then z: `MapGrowth.NewCells`); its gas cells, turf lights and
+ceilings name only such cells; its turf type, base-light and gas kind tables are whole (the client's are a prefix of them), as are its
+no-parallax and linked-below level lists. Its tick is the tick of the Delta it goes before; its starlight, look and wall height are the map's
+and the client keeps its own.
+
+The server (`Replicator.GrowCells`) lays its cell tables out for the new size, keeping each held cell's state and pending marks, reads the new
+cells from the world, and sends every session joined before the tick the growth MapGrid (`DeltaFrame.MapGrowth`) on the State channel right
+before the tick's Delta; that Delta's table additions start after the growth's tables. A session that joins in the tick gets the whole map in
+its join. The client's replica (`ReplicaWorld.Grow`) refuses a growth from another size than it holds or one that names a held cell (a desync),
+lays its cells, its gas, airflow and guessed cells out for the new size, takes the new cells, and raises `MapGrown` with the events of the next
+Delta, before its spawns: the renderers grow their own tables and build the chunks of the new cells (`MapRenderer.Growth.cs`); the light
+layer takes the new levels (a wider map starts it again), the gas layers reload. Nothing else the client holds is resent or reset: the
+entities, the windows, the menus, the sound table, the predicted movement.
+
+A round's world is 255 by 255 once its levels load (MetaStation's size, and the multi-z debug map is widened to it too), the wire's largest
+(`Limits.MaxMapSize`, D23), so in practice only levels are added; a growth past that size or past `Limits.MaxMapLevels` is not sent as a
+growth (the server rebuilds its tables as it did before D384, which the joined clients do not follow). Width and length growth is covered by `MapGrowthTests`.

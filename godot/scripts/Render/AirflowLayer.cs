@@ -161,6 +161,7 @@ public partial class AirflowLayer : Node3D
         _replica = replica;
         _gas = gas;
         _replica.AirflowChanged += OnAirflowChanged;
+        _replica.MapGrown += OnMapGrown;
         _rng.Randomize();
         _mesh = new ArrayMesh();
         _ribbons = new MeshInstance3D
@@ -199,8 +200,15 @@ public partial class AirflowLayer : Node3D
 
     public override void _ExitTree()
     {
-        if (_replica != null)
-            _replica.AirflowChanged -= OnAirflowChanged;
+        if (_replica == null) return;
+        _replica.AirflowChanged -= OnAirflowChanged;
+        _replica.MapGrown -= OnMapGrown;
+    }
+
+    // Version 110: a wider map moved every cell's key; a map that only gained levels keeps them.
+    private void OnMapGrown(MapGrowth growth)
+    {
+        if (growth.Relaid) Reload();
     }
 
     /// <summary>Takes every cell from the replica again.</summary>

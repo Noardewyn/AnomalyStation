@@ -256,7 +256,7 @@ public static partial class Codec
     /// <summary>An upper bound of <see cref="Encode(MapGrid)"/>'s size (a buffer that always fits it).</summary>
     public static long MaxEncodedSize(MapGrid message)
     {
-        long size = 1 + 10 + 5 + 5 + 5 + 10 + 10 + 10 + 10;
+        long size = 1 + 10 + 5 + 5 + 5 + 5 + 5 + 5 + 10 + 10 + 10 + 10;
         foreach (string type in message.TurfTypes)
             size += 10 + MaxUtf8(type, Limits.MaxTypePathBytes);
         return size + (long)message.Runs.Count * MaxTurfRunBytes + (long)message.AppearanceRuns.Count * MaxTurfRunBytes
@@ -270,13 +270,18 @@ public static partial class Codec
         if (message.Levels < 1 || message.Levels > Limits.MaxMapLevels)
             throw Bad("a MapGrid level count outside 1.." + Limits.MaxMapLevels);
         CheckNonNegative(message.Tick, "a MapGrid tick");
-        int cells = message.Width * message.Height * message.Levels;
+        CheckGrownFrom(message);
+        int cells = message.SentCellCount;
         var w = new WireWriter(destination);
         w.WriteMessageId(MessageId.MapGrid);
         w.WriteVarUInt((ulong)message.Tick);
         w.WriteVarUInt((ulong)message.Width);
         w.WriteVarUInt((ulong)message.Height);
         w.WriteVarUInt((ulong)message.Levels);
+        // version 110: the size of the map a growth grows (MessagesV110.cs), zero for a whole map; the cell data below covers the cells outside it
+        w.WriteVarUInt((ulong)message.GrownFromWidth);
+        w.WriteVarUInt((ulong)message.GrownFromHeight);
+        w.WriteVarUInt((ulong)message.GrownFromLevels);
         w.WriteCount(message.TurfTypes.Count, Limits.MaxTypeTableEntries);
         foreach (string type in message.TurfTypes)
         {
@@ -340,6 +345,15 @@ public static partial class Codec
         return Finish(ref w, Limits.MaxOutboundMessageBytes);
     }
 
+    // Version 110: a whole map (no grown-from size), or a growth of a smaller map that fits inside it in every direction.
+    private static void CheckGrownFrom(MapGrid m)
+    {
+        if (m.GrownFromWidth == 0 && m.GrownFromHeight == 0 && m.GrownFromLevels == 0) return;
+        if (m.GrownFromWidth < 1 || m.GrownFromHeight < 1 || m.GrownFromLevels < 1
+            || m.GrownFromWidth > m.Width || m.GrownFromHeight > m.Height || m.GrownFromLevels > m.Levels || m.SentCellCount == 0)
+            throw Bad("a MapGrid grown from a size that is not smaller than its own");
+    }
+
     public static byte[] Encode(MapGrid message) =>
         EncodeToArray(MaxEncodedSize(message), (Span<byte> buffer) => Encode(message, buffer));
 
@@ -356,7 +370,11 @@ public static partial class Codec
             grid.Width = ReadRanged(ref r, 1, Limits.MaxMapSize, "a MapGrid width");
             grid.Height = ReadRanged(ref r, 1, Limits.MaxMapSize, "a MapGrid height");
             grid.Levels = ReadRanged(ref r, 1, Limits.MaxMapLevels, "a MapGrid level count");
-            int cells = grid.Width * grid.Height * grid.Levels;
+            grid.GrownFromWidth = ReadRanged(ref r, 0, grid.Width, "a MapGrid grown-from width");
+            grid.GrownFromHeight = ReadRanged(ref r, 0, grid.Height, "a MapGrid grown-from height");
+            grid.GrownFromLevels = ReadRanged(ref r, 0, grid.Levels, "a MapGrid grown-from level count");
+            CheckGrownFrom(grid);
+            int cells = grid.SentCellCount;
             int typeCount = r.ReadCount(Limits.MaxTypeTableEntries, MinStringBytes);
             grid.TurfTypes.Capacity = typeCount;
             for (int i = 0; i < typeCount; i++)

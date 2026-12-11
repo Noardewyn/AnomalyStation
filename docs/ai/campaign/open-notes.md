@@ -50,8 +50,9 @@ fixes one removes its line.
   where tg lays it on the floor. An admin's stat panel does not hide with the Toggle Stat Panel key (F6 pressed after the join,
   the panel stays open) and its Status tab still reads "Map: MetaStation" on the museum level (tg's is the station's name too:
   check). Spawning the plasma airlock and the museum toilet raised a `_SendSignal` runtime: a listener whose signal procs were
-  cleared (a deleted datum that did not unregister). Open (owner): the gateway console's picture of its destination, and a level
-  added after players joined (an admin's Load Away Mission) disconnects every client.
+  cleared (a deleted datum that did not unregister). Open (owner): the gateway console's picture of its destination (since done,
+  D383); a level added after players joined (an admin's Load Away Mission) disconnected every client: fixed (D384, protocol 110),
+  the joined clients get the grown map and keep playing.
 - The loadout (A7): checked in the real client: the Loadout page (the tabs, the Preview with Job Clothes, the Head catalog in
   tg's sprites), the search, selecting the beanie (listed, worn in the preview) and its modify panel with Recolor. The panel's
   close cross and Done sat on the left: the tgui renderer ignored a row's justify flex-end and center (fixed, every window).

@@ -112,7 +112,7 @@ public sealed partial class MapGrid
     /// <summary>The flags runs expanded, one byte per cell in the order of <see cref="Runs"/> (an empty list of runs is all zero). Throws <see cref="InvalidOperationException"/> when the runs do not fit.</summary>
     public byte[] ExpandFlags()
     {
-        var cells = new byte[CellCount];
+        var cells = new byte[SentCellCount];
         Expand(FlagRuns, cells.Length, byte.MaxValue, (start, count, value) => Array.Fill(cells, (byte)value, start, count), "flags");
         return cells;
     }
@@ -120,7 +120,7 @@ public sealed partial class MapGrid
     /// <summary>The base-light runs expanded, one index per cell in the order of <see cref="Runs"/> (an empty list of runs is all zero). Throws <see cref="InvalidOperationException"/> when the runs do not fit.</summary>
     public ushort[] ExpandBaseLights()
     {
-        var cells = new ushort[CellCount];
+        var cells = new ushort[SentCellCount];
         Expand(BaseLightRuns, cells.Length, ushort.MaxValue, (start, count, value) => Array.Fill(cells, (ushort)value, start, count), "base-light");
         return cells;
     }

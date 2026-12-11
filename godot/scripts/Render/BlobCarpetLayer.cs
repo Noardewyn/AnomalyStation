@@ -115,6 +115,7 @@ public partial class BlobCarpetLayer : Node3D
         _replica.SoundsReceived += HearHits;
         // a door opening or closing, a window breaking, a wall built or taken down beside the blob reshapes its shell and lining
         _replica.CellsChanged += WallsChanged;
+        _replica.MapGrown += Grown; // version 110: the cells texture takes the new levels
         // the living mobs, which the strands lean toward: kept as they come and go, so a tick looks at them and not at every entity
         foreach (ReplicaEntity e in _replica.Entities)
             Spawn(e);
@@ -255,6 +256,7 @@ public partial class BlobCarpetLayer : Node3D
     {
         _replica.SoundsReceived -= HearHits;
         _replica.CellsChanged -= WallsChanged;
+        _replica.MapGrown -= Grown;
         _replica.Spawned -= Spawn;
         _replica.Despawned -= Despawn;
     }
@@ -279,6 +281,8 @@ public partial class BlobCarpetLayer : Node3D
 
     // DV916: a cell's solidity or turf changed (a door opened or closed, a window broke, a wall came or went): the blocks of the blob tiles
     // beside it are built again (their shell rounds down or not at that side, their lining covers it or not), and the jelly's cells repainted
+    private void Grown(MapGrowth growth) => _cellsDirty = true;
+
     private void WallsChanged(IReadOnlyList<(int X, int Y, int Z)> cells)
     {
         // read at the next Flush, once the renderer has taken in the change (a window's prop, a door's state)

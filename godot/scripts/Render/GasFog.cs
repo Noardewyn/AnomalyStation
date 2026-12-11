@@ -58,6 +58,7 @@ void fog() {
         _camera = camera;
         _replica.GasChanged += OnGasChanged;
         _replica.CellsChanged += OnCellsChanged;
+        _replica.MapGrown += OnMapGrown;
         Reload();
     }
 
@@ -66,7 +67,11 @@ void fog() {
         if (_replica == null) return;
         _replica.GasChanged -= OnGasChanged;
         _replica.CellsChanged -= OnCellsChanged;
+        _replica.MapGrown -= OnMapGrown;
     }
+
+    // Version 110: the map grew in the round: its new levels and cells, their gases.
+    private void OnMapGrown(MapGrowth growth) => Reload();
 
     /// <summary>
     /// Starts without a replica (the dev light room): a <paramref name="width"/> by <paramref name="height"/> map whose space

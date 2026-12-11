@@ -253,7 +253,10 @@ public static class ProtocolVersion
     /// <c>GLOB.keybindings_by_name</c> pressed or released by its name, with the turf under the crosshair, for the datums the client has no action of its own for;
     /// the <see cref="ActionKind.KeyCombo"/> action, a key in tg's form for the action buttons bound through tg's key-combo window; and a tgui window's layout
     /// (<see cref="UiWindowMessage.Layout"/>).
-    public const ushort Current = 109;
+    /// Version 110 (D384; docs/ai/specs/protocol.md section 114; MessagesV110.cs): a MapGrid may grow the map a client holds (its header's grown-from
+    /// size): the world grew in the round (tg's add_new_zlevel for an admin's away mission, or a map wider than the world), and the joined clients
+    /// get the new cells before the Delta of that tick, keeping everything they hold.
+    public const ushort Current = 110;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

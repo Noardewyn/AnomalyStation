@@ -723,6 +723,9 @@ public sealed partial class ServerHost : IClientHost, IDisposable
 
         // 4. Replication: the tick's Delta once, then the joins of the tick.
         DeltaFrame frame = _replicator.BuildDelta(World.Tick);
+        if (frame.MapGrowth != null)
+            _out.WriteLine(string.Create(CultureInfo.InvariantCulture,
+                $"map grown to {MapView.Width(World)}x{MapView.Height(World)}x{MapView.Levels(World)} at tick {World.Tick}: {frame.MapGrowth.Length} bytes to each joined client"));
         _joins.Clear();
         foreach (Session s in _joinedThisTick)
             _joins.Add((s, _replicator.BuildJoin(World.Tick, PrivateInputsOf(s))));

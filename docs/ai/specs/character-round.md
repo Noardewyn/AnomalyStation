@@ -357,7 +357,8 @@ the s190, s240 (two) and s253 rows removed; s117 and s215 rewritten without the 
 own maps. The gateway control console's picture of its destination: done, D383 (the owner chose the renderer feature): the server
 sends the map's 3 by 3 tiles as its view area, and the client draws a map view's level wherever it is, another level than the own
 stack on a render layer only the map views' cameras hold (`LightLayer.MapViewLayer`, DV1193; the pod launcher's CentCom bay and a
-camera console's cameras on other levels with it). Open (owner): the mid-round level below. Tests: `AwayMissionMapTests` (seeds 18720-18732), `AwayMissionPropTests` (18733-18742), server
+camera console's cameras on other levels with it). Tests: `AwayMissionMapTests` (seeds 18720-18732), `AwayMissionPropTests` (18733-18742), server
 `AwayMissionGameplayTests` (18743: a player activates the gateway at its console, steps through to the round start's museum and
-back). Found (owner): a level added after the players joined disconnects every client (the replicator sends no grown map), so an
-admin's Load Away Mission mid-round kicks everyone; the round start's away mission works.
+back). Found (owner): a level added after the players joined disconnected every client (the replicator sent no grown map), so an
+admin's Load Away Mission mid-round kicked everyone. Fixed (D384, protocol 110): the joined clients get the new cells as a growth
+MapGrid before the Delta that names them and keep playing (`MidRoundLevelGameplayTests`, 18746; `AwayMissionGameplayTests`, 18745).

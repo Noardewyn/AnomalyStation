@@ -2617,6 +2617,18 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     (moved ??= new List<StaticRecord>()).Add(record);
                 continue;
             }
+            // DV533: a pulled thing follows its puller from the pull's start, before its own first step: drawn by its pose from then on
+            if (s.Mount != 0 && record.Placed.Kind != PlacedKind.Piece && !StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z))
+            {
+                if (record.Model == null)
+                {
+                    if (!_awaitingIcons.Contains(record))
+                        (moved ??= new List<StaticRecord>()).Add(record);
+                    continue;
+                }
+                if (!_carried.Contains(record))
+                    Carry(record, s);
+            }
             if (StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z))
             {
                 if (StaticPropRule.Replans(record.Placed.Kind == PlacedKind.Piece, record.Cell, s.X, s.Y, s.Z))
@@ -2936,7 +2948,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.Batch.SetModelTransform(instance, HingeTransform(record, pivot, axis, degrees, move, flick, flickMove, openScale));
             foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float speed) in record.Spinning)
                 record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed));
-            if (x == s.X && y == s.Y && z == s.Z && rise == 0f && s.Ride.IsNone && s.Flight.IsNone)
+            if (x == s.X && y == s.Y && z == s.Z && rise == 0f && s.Ride.IsNone && s.Flight.IsNone && s.Mount == 0) // (a pulled one moves again with its puller's next step)
                 (rested ??= new List<StaticRecord>()).Add(record);
         }
         if (rested == null)

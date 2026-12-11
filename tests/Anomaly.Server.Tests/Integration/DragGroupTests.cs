@@ -106,6 +106,7 @@ public class DragGroupTests
 
         // east along the hall, then north: a corner
         var seen = new List<((float X, float Y) Thing, (float X, float Y) Leader)>();
+        ((float X, float Y) Own, (float X, float Y) Seen) stopped = default; // where the crate is drawn half a second after he stops
         var own = Watch(w, p, crate.dm_id, me.dm_id, () =>
         {
             w.AfterFrame += () =>
@@ -115,7 +116,9 @@ public class DragGroupTests
             };
             Walk(w, p, (16, 13));
             Walk(w, p, (16, 17.4));
-            w.Run(30);
+            w.Run(10);
+            stopped = (Drawn(p, crate.dm_id).Value, Drawn(o, crate.dm_id).Value);
+            w.Run(60);
         });
         foreach ((string who, var frames) in new[] { ("the puller", own), ("the watcher", seen) })
         {
@@ -127,7 +130,10 @@ public class DragGroupTests
             Assert.InRange(nearest, 0.65f, 1.05f); // a quarter turn brings the two to 0.7
             Assert.InRange(farthest, 0.95f, 1.1f);
             Assert.True(off < 0.12f, $"{who} saw the crate {off:0.00} tiles off the puller's way: it cut the corner");
-            // he stands: the crate is on its own tile
+            // he stands: the crate stays where it stopped for a while, then settles onto its own tile
+            (float X, float Y) half = who == "the puller" ? stopped.Own : stopped.Seen;
+            (float X, float Y) atStop = frames[^(Fps / 20 * 65)].Thing; // a quarter second after he stops
+            Assert.True(Apart(half, atStop) < 0.02f, $"{who} saw the crate move {Apart(half, atStop):0.00} tiles within half a second of the stop: centred at once");
             (float X, float Y) rest = frames[^1].Thing;
             (int x, int y) = In(w, () => ((int)Dm.num(crate.x), (int)Dm.num(crate.y)));
             Assert.Equal(x, rest.X, 2);
@@ -218,5 +224,56 @@ public class DragGroupTests
             p.Session.Keybinding(KeybindingCode.StopPulling);
             w.Run(10);
         }
+    }
+
+    // A crate pushed along and then pulled was held by its old push: drawn creeping far behind its puller, or carried ahead of him.
+    [Fact]
+    public void A_crate_pushed_and_then_pulled_follows_its_puller_from_either_side()
+    {
+        using RealHeadlessWorld w = Hall();
+        RealHeadlessWorld.Player p = w.Join("Puller");
+        var me = w.MobOf(p);
+        w.Run(20);
+        int z = In(w, () => (int)Dm.num(me.z));
+        Place(w, me, 8, 15, z);
+        var crate = In(w, () => Dm.@new<obj_structure_closet_crate>(Builtins.locate(10, 15, z)));
+        w.Run(10);
+        w.AfterFrame = () => Drawn(p, crate.dm_id); // drawn every frame, as the client draws a moving thing
+        Walk(w, p, (11.2, 15)); // into it: pushed east
+        w.Run(10);
+        int pushedTo = In(w, () => (int)Dm.num(crate.x));
+        Assert.True(pushedTo > 10, "the crate was not pushed");
+
+        // pulled straight back from behind it
+        Assert.True(p.Session.Click(crate.dm_id, ClickButton.Left, ClickModifiers.Ctrl));
+        w.Run(5);
+        Assert.Same(crate, In(w, () => me.pulling));
+        var back = Steady(Watch(w, p, crate.dm_id, me.dm_id, () => Walk(w, p, (7, 15))));
+        float least = back.Min(f => Apart(f.Thing, f.Leader)), most = back.Max(f => Apart(f.Thing, f.Leader));
+        _output.WriteLine($"pulled back: {least:0.00} to {most:0.00} tiles from the puller");
+        Assert.InRange(least, 0.85f, 1.05f);
+        Assert.InRange(most, 0.85f, 1.05f);
+
+        // pushed east again, then pulled on east from its far side: it stays behind him, never ahead
+        p.Session.Keybinding(KeybindingCode.StopPulling);
+        w.AfterFrame = () => Drawn(p, crate.dm_id);
+        Walk(w, p, (In(w, () => (float)Dm.num(crate.x)) + 1.2, 15));
+        w.Run(10);
+        float cx = In(w, () => (float)Dm.num(crate.x));
+        Walk(w, p, (cx - 1, 16.6));
+        Walk(w, p, (cx + 1, 16.6));
+        Walk(w, p, (cx + 1, 15));
+        w.Run(10);
+        Assert.True(p.Session.Click(crate.dm_id, ClickButton.Left, ClickModifiers.Ctrl));
+        w.Run(5);
+        Assert.Same(crate, In(w, () => me.pulling));
+        var on = Steady(Watch(w, p, crate.dm_id, me.dm_id, () => Walk(w, p, (cx + 9, 15))));
+        least = on.Min(f => Apart(f.Thing, f.Leader));
+        most = on.Max(f => Apart(f.Thing, f.Leader));
+        float ahead = on.Max(f => f.Thing.X - f.Leader.X);
+        _output.WriteLine($"pulled on: {least:0.00} to {most:0.00} tiles from the puller, {ahead:0.00} east of him at most");
+        Assert.True(ahead < -0.8f, $"the crate was drawn {ahead:0.00} tiles east of its puller: carried before him");
+        Assert.InRange(least, 0.85f, 1.05f);
+        Assert.InRange(most, 0.85f, 1.05f);
     }
 }

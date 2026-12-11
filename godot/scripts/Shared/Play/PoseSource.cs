@@ -82,11 +82,20 @@ public sealed class PoseSource : IPoseSource
     /// <summary>DV533: a puller slower than this (tiles a second) stands, and what it pulls glides onto its own tile.</summary>
     public const float RestSpeed = 0.25f;
 
-    /// <summary>DV533: how long the puller stands before the pulled thing glides onto its tile (seconds).</summary>
-    public const double RestSeconds = 0.2;
+    /// <summary>DV533: how long the puller stands before the pulled thing starts to settle onto its tile's middle (seconds).</summary>
+    public const double SettleDelaySeconds = 1.0;
 
-    /// <summary>DV533: the time the drawing takes to stop following (seconds); it starts following where it is drawn, at once.</summary>
-    public const double FollowBlendSeconds = 0.25;
+    /// <summary>DV533: how the pulled thing settles onto its tile's middle (seconds: the time constant).</summary>
+    public const double SettleSeconds = 0.25;
+
+    /// <summary>
+    /// DV533: a step of the pulled thing this long after its puller stopped (seconds) is still the pull's own last step, on its way over the
+    /// network; a later one is tg moving it while he stands (a click that moves the pulled thing a tile), drawn as tg's glide at once.
+    /// </summary>
+    public const double LandSeconds = 0.35;
+
+    /// <summary>DV533: the time the drawing takes to stop following, eased (seconds); it starts following where it is drawn, at once.</summary>
+    public const double FollowBlendSeconds = 0.5;
 
     /// <summary>DV535: the nearest a pushed thing is drawn to the own body's centre along the push (tiles): the capsule's edge on the thing's side.</summary>
     public const float PushContact = 0.5f + MotionMath.DefaultRadius;
@@ -117,6 +126,12 @@ public sealed class PoseSource : IPoseSource
         {
             pose = track.Pose;
             return track.Has;
+        }
+        // not drawn last frame (a model at rest in the map's batch is drawn by its pose only while it moves): what it followed then is stale
+        if (track.Frame != _frame - 1)
+        {
+            track.FollowBlend = 0;
+            track.Way?.Clear();
         }
         track.Frame = _frame;
         track.Has = Evaluate(entity, track, out track.Pose);
@@ -197,6 +212,7 @@ public sealed class PoseSource : IPoseSource
         bool onTram = _replica.TryTramAt(state.HasPos ? MotionMath.TileOf(state.PosX) : state.X, state.HasPos ? MotionMath.TileOf(state.PosY) : state.Y, state.Z, _replica.Tick, out TramRide tram);
         if (entity.HasPos)
         {
+            track.HadFlight = false;
             int count = entity.SampleCount;
             (int ux, int uy) = tram.Unit;
             for (int age = 0; age < count; age++)
@@ -297,18 +313,37 @@ public sealed class PoseSource : IPoseSource
                         _pushedOff = entity.Id;
                 }
             }
+            // it stepped another way than the own body pushed it: that push is over (it is pulled back, or someone else moves it)
+            if (track.PushDir != (0, 0) && track.PushDir != (sx, sy))
+                track.PushDir = (0, 0);
         }
         // the drawn body walks on through its cell in the tick in progress: the push starts there, before the frame that makes it
         if (!entity.IsOwn && track.PushDir == (0, 0) && _own?.PushingAhead is var (px, py, pz, pdx, pdy) && (s.X, s.Y, s.Z) == (px, py, pz)
             && !entity.HasPos && (entity.ServerState.Flags & EntityFlags.Pushable) != 0)
             (track.PushDir, track.PushAlong, track.PushSpeed) = ((pdx, pdy), float.NaN, 0f);
         ReplicaEntity puller = PullerOf(entity);
+        // pulled with the own body no longer behind it: an old push must not hold it (it was drawn creeping after its puller, or ahead of him)
+        if (puller != null && track.PushDir != (0, 0) && !OwnBehind(s, track.PushDir))
+            track.PushDir = (0, 0);
         if (puller != null || track.FollowBlend > 0)
             pose = Follow(entity, track, pose, puller);
         if (track.PushDir != (0, 0))
             pose = PushedOut(track, s, pose);
         return pose;
     }
+
+    // Whether the own body stands where it pushes a thing on (s) along (ux, uy) from: the tile behind it, or the one before.
+    private bool OwnBehind(EntityState s, (int X, int Y) push)
+    {
+        if (!_ownDrawn)
+            return false;
+        MotionState me = _own.Predicted;
+        (int ux, int uy) = push;
+        return me.Z == s.Z && ((me.TileX, me.TileY) == (s.X - ux, s.Y - uy) || (me.TileX, me.TileY) == (s.X - 2 * ux, s.Y - 2 * uy));
+    }
+
+    // The share of a follow's drawing left at `blend` of its way out, eased at both ends.
+    private static float Eased(double blend) => (float)(blend * blend * (3 - 2 * blend));
 
     private static float Apart(float ax, float ay, float bx, float by) => MathF.Sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by));
 
@@ -323,19 +358,20 @@ public sealed class PoseSource : IPoseSource
         if (!follows)
         {
             track.FollowBlend = Math.Max(0, track.FollowBlend - _dt / FollowBlendSeconds);
-            float left = (float)track.FollowBlend;
+            float left = Eased(track.FollowBlend);
             return pose with { X = pose.X + (track.FollowX - pose.X) * left, Y = pose.Y + (track.FollowY - pose.Y) * left };
         }
         List<(float X, float Y)> way = track.Way ??= new();
         if (track.FollowBlend < 1 || track.FollowPuller != puller.Id || way.Count < 2)
         {
             // it starts where it is drawn, the rope as long as it is there
-            float w = (float)track.FollowBlend;
+            float w = Eased(track.FollowBlend);
             (float x0, float y0) = (pose.X + (track.FollowX - pose.X) * w, pose.Y + (track.FollowY - pose.Y) * w);
             way.Clear();
             way.Add((x0, y0));
             way.Add((p.X, p.Y));
             (track.FollowBlend, track.FollowPuller, track.Stood, track.RopeLength) = (1, puller.Id, 0, Math.Max(Rope, Apart(x0, y0, p.X, p.Y)));
+            track.LandTile = (s.X, s.Y);
         }
         float moved = Apart(way[^1].X, way[^1].Y, p.X, p.Y);
         bool walks = _dt > 0 && moved > RestSpeed * _dt;
@@ -343,15 +379,23 @@ public sealed class PoseSource : IPoseSource
         if (walks)
             way.Add((p.X, p.Y));
         (float hx, float hy) = way[0];
-        if (track.Stood > RestSeconds || Apart(hx, hy, p.X, p.Y) < RopeSlack)
+        if (track.Stood <= LandSeconds)
+            track.LandTile = (s.X, s.Y);
+        bool stepped = track.LandTile != (s.X, s.Y); // tg moved it while its puller stands
+        if (stepped || track.Stood > SettleDelaySeconds || Apart(hx, hy, p.X, p.Y) < RopeSlack)
         {
-            if (track.Stood > RestSeconds)
+            float gx = s.X - hx, gy = s.Y - hy, g = MathF.Sqrt(gx * gx + gy * gy);
+            if (stepped && g > 1e-4f)
             {
-                // the puller stands: onto its own tile, at tg's glide size
-                float gx = s.X - hx, gy = s.Y - hy, g = MathF.Sqrt(gx * gx + gy * gy);
+                // onto the tile tg moved it to, at tg's glide size
                 float step = MathF.Min(g, (s.GlideSize > 0 ? s.GlideSize : 8f) / 32f * MotionMath.TicksPerSecond * (float)_dt);
-                if (g > 1e-4f)
-                    (hx, hy) = (hx + gx / g * step, hy + gy / g * step);
+                (hx, hy) = (hx + gx / g * step, hy + gy / g * step);
+            }
+            else if (track.Stood > SettleDelaySeconds)
+            {
+                // the puller has stood a while: it settles onto its tile's middle
+                float share = g < 0.002f ? 1f : (float)(1 - Math.Exp(-_dt / SettleSeconds));
+                (hx, hy) = (hx + gx * share, hy + gy * share);
             }
             // the way between them is forgotten: a rope from here
             way.Clear();
@@ -415,15 +459,15 @@ public sealed class PoseSource : IPoseSource
         }
         else if (!starts && left < -0.001f && _dt > 0)
             track.PushAlong += dir * MathF.Max(left, -PushCreep * (float)_dt); // drawn past its tile for a push that did not come: back to it
-        if (_ownDrawn && (alongX ? MathF.Abs(pose.Y - _ownY) : MathF.Abs(pose.X - _ownX)) < PushContact)
+        // (only from behind it: a body ahead of it in its row does not push it, and it was drawn carried before that body)
+        if (_ownDrawn && (alongX ? MathF.Abs(pose.Y - _ownY) : MathF.Abs(pose.X - _ownX)) < PushContact && (tile - (alongX ? _ownX : _ownY)) * dir > 0)
         {
             float off = (alongX ? _ownX : _ownY) + dir * PushContact;
             track.PushAlong = dir > 0 ? MathF.Max(track.PushAlong, off) : MathF.Min(track.PushAlong, off);
         }
         if (_dt > 0)
             track.PushSpeed = Math.Clamp((track.PushAlong - before) * dir / (float)_dt, 0f, glideSpeed);
-        MotionState me = _own.Predicted;
-        bool behind = _ownDrawn && me.Z == s.Z && ((me.TileX, me.TileY) == (s.X - ux, s.Y - uy) || (me.TileX, me.TileY) == (s.X - 2 * ux, s.Y - 2 * uy));
+        bool behind = OwnBehind(s, track.PushDir);
         if (!behind && MathF.Abs(glide - tile) < 0.01f && MathF.Abs(track.PushAlong - tile) < 0.01f)
         {
             track.PushDir = (0, 0);
@@ -469,6 +513,7 @@ public sealed class PoseSource : IPoseSource
         public long FollowPuller; // DV533: whom it follows
         public float RopeLength; // DV533: how far behind along the way it is drawn now
         public double Stood; // DV533: how long its puller has stood (seconds)
+        public (int X, int Y) LandTile; // DV533: its server tile when its puller stopped
         public (int X, int Y) PushDir; // DV535: the own body's push of it, else (0, 0)
         public float PushAlong = float.NaN; // DV535: where it is drawn along the push
         public float PushSpeed; // DV535: its speed along the push, tiles a second

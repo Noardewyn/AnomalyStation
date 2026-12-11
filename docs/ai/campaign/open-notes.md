@@ -71,3 +71,8 @@ fixes one removes its line.
   bayonet overlay on the floor; FPS with binoculars (2.5x reach); the open sleeper's model; a not-translated runtime in the curse of
   polymorph.
 - The piggyback rider's own eye sits above the ceiling (LO26G): the owner fixes it.
+- The chat pictures (B7): runechat text is large at 1280x720; the language icon's line overlaps the name tag slightly;
+  logging out after the loot panel closed hits a null reference in `_lootpanel.cs:71` (tg's code would hit it too).
+- The client's presentation of the world (B9): the zipliner's turn is drawn in the screen plane, not seen from the side;
+  a bar stool's 7 px lift of its sitter needs a look; the crossbreeds', guns', arcade's, Orion's, slots' and roulette's looks
+  wait on their shots (`ONLY=xbreed ... roulette` in B9's shot script); the holodeck's and the summons' need MetaStation.

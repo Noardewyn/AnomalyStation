@@ -224,8 +224,8 @@ public partial class datum_component_plumbing : datum_component
     [SignalHandler]
     public virtual void create_overlays(atom_movable parent_movable = null, DmList overlays = null)
     {
-        if (Dm.truthy(tile_covered))
-            return;
+        // DEVIATION(DV1434): tg leaves the stubs off while a floor tile covers the machine; they are still sent, as the 3D client never
+        // draws them but reads the sides from them for its half ducts and arrows, which a machine on a tiled floor needs too.
 
         float offset = 0;
         switch (ducting_layer)

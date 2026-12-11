@@ -2353,9 +2353,9 @@ public partial class mob_living_basic_voidwalker_sunwalker : mob_living_basic_vo
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/wizard/wizard.dm:2
-[DmPath("/mob/living/basic/wizard"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_wizard : mob_living_basic
+// tg: code/modules/mob/living/basic/ruin_defender/wizard/wizard.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/wizard")]
+public partial class mob_living_basic_wizard
 {
     public Type selected_outfit; // tg: code/modules/mob/living/basic/ruin_defender/wizard/wizard.dm:35
     public Type targeted_spell_path; // tg: code/modules/mob/living/basic/ruin_defender/wizard/wizard.dm:38
@@ -2396,7 +2396,7 @@ public partial class mob_living_basic_wizard : mob_living_basic
 }
 
 // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:42
-[DmPath("/mob/living/basic/wizard/buffwiz"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/wizard/buffwiz"), DmGeneratedOnly]
 public partial class mob_living_basic_wizard_buffwiz : mob_living_basic_wizard
 {
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:42
@@ -2413,7 +2413,7 @@ public partial class mob_living_basic_wizard_buffwiz : mob_living_basic_wizard
 }
 
 // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:51
-[DmPath("/mob/living/basic/wizard/tired"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/wizard/tired"), DmGeneratedOnly]
 public partial class mob_living_basic_wizard_tired : mob_living_basic_wizard
 {
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:51
@@ -2437,7 +2437,7 @@ public partial class mob_living_basic_wizard_tired : mob_living_basic_wizard
 }
 
 // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:61
-[DmPath("/mob/living/basic/wizard/high_magus"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/wizard/high_magus"), DmGeneratedOnly]
 public partial class mob_living_basic_wizard_high_magus : mob_living_basic_wizard
 {
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:61
@@ -2454,7 +2454,7 @@ public partial class mob_living_basic_wizard_high_magus : mob_living_basic_wizar
 }
 
 // tg: code/modules/mob/living/basic/ruin_defender/wizard/wizard.dm:91
-[DmPath("/mob/living/basic/wizard/classic"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/wizard/classic"), DmGeneratedOnly]
 public partial class mob_living_basic_wizard_classic : mob_living_basic_wizard
 {
     // tg: code/modules/mob/living/basic/ruin_defender/wizard/wizard.dm:91
@@ -3472,9 +3472,9 @@ public partial class mob_living_basic_trooper_syndicate_ranged_shotgun_space_sto
     }
 }
 
-// tg: code/modules/mob/living/basic/trader/trader.dm:2
-[DmPath("/mob/living/basic/trader"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_trader : mob_living_basic
+// tg: code/modules/mob/living/basic/trader/trader.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/trader")]
+public partial class mob_living_basic_trader
 {
     public object sell_sound = Dm.resource("sound/effects/cashregister.ogg"); // tg: code/modules/mob/living/basic/trader/trader.dm:24
     public string currency_name = "credits"; // tg: code/modules/mob/living/basic/trader/trader.dm:26
@@ -3519,7 +3519,7 @@ public partial class mob_living_basic_trader : mob_living_basic
 }
 
 // tg: code/modules/awaymissions/mission_code/academy/academy_trader.dm:2
-[DmPath("/mob/living/basic/trader/mr_corporate"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/trader/mr_corporate"), DmGeneratedOnly]
 public partial class mob_living_basic_trader_mr_corporate : mob_living_basic_trader
 {
     // tg: code/modules/awaymissions/mission_code/academy/academy_trader.dm:2
@@ -3545,7 +3545,7 @@ public partial class mob_living_basic_trader_mr_corporate : mob_living_basic_tra
 }
 
 // tg: code/modules/mob/living/basic/trader/trader.dm:65
-[DmPath("/mob/living/basic/trader/mrbones"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/trader/mrbones"), DmGeneratedOnly]
 public partial class mob_living_basic_trader_mrbones : mob_living_basic_trader
 {
     // tg: code/modules/mob/living/basic/trader/trader.dm:65

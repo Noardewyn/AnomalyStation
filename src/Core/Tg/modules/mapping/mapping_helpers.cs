@@ -14,7 +14,8 @@ namespace Anomaly.Core.Tg;
 // (the locks, accesses, thresholds, sensor links and the surgery scrubbers); gaps G3 (D291): the APC helpers, the lights-off
 // helper, the dead body placer (its bodies deferred: the morgue is inert), Ian's birthday and new year helpers and the request
 // console helpers. The damaged window helper (a virtual domain's cracked windows). The element injector and the broken machine helper (the space ruins'). The other injectors and the file's other helpers stay inert (D112) until their milestones.
-// Gaps BR1 (D339): the baseturf helper (:6-46). The trapdoor placer (:1193). The var blocks are generated (D111).
+// Gaps BR1 (D339): the baseturf helper (:6-46). The trapdoor placer (:1193). The away missions' level trait injector (:1203), mob
+// buckler (:1476) and blessing (:1635). The var blocks are generated (D111).
 
 // Gaps BR1 (D339): the baseturf helper, the virtual domains lay their binary floor under every tile of their area
 // tg: code/modules/mapping/mapping_helpers.dm:6
@@ -1507,5 +1508,81 @@ public partial class obj_effect_mapping_helpers_broken_machine : obj_effect_mapp
             log_mapping(Dm.text("[] at [] [] tried to break [] but it's already broken!", this, AREACOORD(this), area_.type, target));
         }
         Waiting.NoSleep(target.set_machine_stat(Dm.bitor(target.machine_stat, BROKEN)));
+    }
+}
+
+// tg: code/modules/mapping/mapping_helpers.dm:1203
+public partial class obj_effect_mapping_helpers_ztrait_injector : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1210
+    public override void LateInitialize(params object[] __extra)
+    {
+        datum_space_level level = SSmapping.z_list[z] as datum_space_level;
+        if (level == null || !Dm.truthy(length(traits_to_add)))
+            return;
+        Dm.combine(ref level.traits, traits_to_add);
+        SSweather.update_z_level(level); //in case of someone adding a weather for the level, we want SSweather to update for that
+    }
+}
+
+/// this helper buckles all mobs on the tile to the first buckleable object
+// tg: code/modules/mapping/mapping_helpers.dm:1476
+public partial class obj_effect_mapping_helpers_mob_buckler : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1483
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        if (!Dm.truthy(mapload))
+        {
+            log_mapping(Dm.text("[] spawned outside of mapload!", this));
+            return INITIALIZE_HINT_QDEL;
+        }
+
+        return INITIALIZE_HINT_LATELOAD;
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1491
+    public override void LateInitialize(params object[] __extra)
+    {
+        atom_movable buckle_to = null;
+        DmList mobs = Dm.list();
+        foreach (atom_movable possible_buckle in Dm.each_cast<atom_movable>(loc))
+        {
+            if (buckle_to == null && Dm.truthy(possible_buckle.can_buckle))
+            {
+                buckle_to = possible_buckle;
+                continue;
+            }
+
+            if (isliving(possible_buckle))
+                Dm.append(ref mobs, possible_buckle);
+        }
+
+        if (buckle_to == null)
+        {
+            log_mapping(Dm.text("[] at [] [] [] did not find anything to buckle to", type, x, y, z));
+            qdel(this);
+            return;
+        }
+
+        foreach (mob_living mob in Dm.each_cast<mob_living>(mobs))
+            Waiting.Detach(buckle_to.buckle_mob(mob, force: force_buckle));
+
+        qdel(this);
+    }
+}
+
+/// Blesses turfs it is created on, then deletes itself
+// tg: code/modules/mapping/mapping_helpers.dm:1635
+public partial class obj_effect_mapping_helpers_blessing : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1643
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        if (isturf(loc))
+            Waiting.NoSleep(loc.AddElement(typeof(datum_element_blessed_turf), invisible));
+        return INITIALIZE_HINT_QDEL;
     }
 }

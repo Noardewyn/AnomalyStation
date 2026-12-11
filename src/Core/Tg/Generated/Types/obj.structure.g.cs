@@ -330,9 +330,9 @@ public partial class obj_structure_barricade_security : obj_structure_barricade
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/murderdome.dm:24
-[DmPath("/obj/structure/barricade/security/murderdome"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_barricade_security_murderdome : obj_structure_barricade_security
+// tg: code/modules/awaymissions/mission_code/murderdome.dm:24 (the var block of a hand-written class)
+[DmPath("/obj/structure/barricade/security/murderdome")]
+public partial class obj_structure_barricade_security_murderdome
 {
     // tg: code/modules/awaymissions/mission_code/murderdome.dm:24
     public obj_structure_barricade_security_murderdome()
@@ -6313,9 +6313,9 @@ public partial class obj_structure_ladder_unbreakable
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/Cabin.dm:106
-[DmPath("/obj/structure/ladder/unbreakable/rune"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_ladder_unbreakable_rune : obj_structure_ladder_unbreakable
+// tg: code/modules/awaymissions/mission_code/Cabin.dm:106 (the var block of a hand-written class)
+[DmPath("/obj/structure/ladder/unbreakable/rune")]
+public partial class obj_structure_ladder_unbreakable_rune
 {
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:106
     public obj_structure_ladder_unbreakable_rune()
@@ -9484,9 +9484,9 @@ public partial class obj_structure_secure_safe_caps_spare
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/stationCollision.dm:130
-[DmPath("/obj/structure/secure_safe/sc_ssafe"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_secure_safe_sc_ssafe : obj_structure_secure_safe
+// tg: code/modules/awaymissions/mission_code/stationCollision.dm:130 (the var block of a hand-written class)
+[DmPath("/obj/structure/secure_safe/sc_ssafe")]
+public partial class obj_structure_secure_safe_sc_ssafe
 {
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:130
     public obj_structure_secure_safe_sc_ssafe()
@@ -14170,9 +14170,9 @@ public partial class obj_structure_toilet_secret
     public object secret_type; // tg: code/game/objects/structures/water_structures/toilet.dm:405
 }
 
-// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:174
-[DmPath("/obj/structure/toilet/museum"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_toilet_museum : obj_structure_toilet { }
+// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:174 (the var block of a hand-written class)
+[DmPath("/obj/structure/toilet/museum")]
+public partial class obj_structure_toilet_museum { }
 
 // tg: code/game/objects/structures/water_structures/urinal.dm:2 (the var block of a hand-written class)
 [DmPath("/obj/structure/urinal")]
@@ -14795,9 +14795,9 @@ public partial class obj_structure_tank_frame
     }
 }
 
-// tg: code/modules/awaymissions/away_props.dm:56
-[DmPath("/obj/structure/pitgrate"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_pitgrate : obj_structure
+// tg: code/modules/awaymissions/away_props.dm:56 (the var block of a hand-written class)
+[DmPath("/obj/structure/pitgrate")]
+public partial class obj_structure_pitgrate
 {
     public Type id; // tg: code/modules/awaymissions/away_props.dm:63
     public float? open = 0; // tg: code/modules/awaymissions/away_props.dm:64
@@ -14817,7 +14817,7 @@ public partial class obj_structure_pitgrate : obj_structure
 }
 
 // tg: code/modules/awaymissions/away_props.dm:120
-[DmPath("/obj/structure/pitgrate/hidden"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/pitgrate/hidden"), DmGeneratedOnly]
 public partial class obj_structure_pitgrate_hidden : obj_structure_pitgrate
 {
     // tg: code/modules/awaymissions/away_props.dm:120
@@ -16616,9 +16616,9 @@ public partial class obj_structure_leaper_bubble
     }
 }
 
-// tg: code/modules/mob/living/basic/trader/trader_items.dm:3
-[DmPath("/obj/structure/trader_sign"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trader_sign : obj_structure
+// tg: code/modules/mob/living/basic/trader/trader_items.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/structure/trader_sign")]
+public partial class obj_structure_trader_sign
 {
     // tg: code/modules/mob/living/basic/trader/trader_items.dm:3
     public obj_structure_trader_sign()
@@ -16635,7 +16635,7 @@ public partial class obj_structure_trader_sign : obj_structure
 }
 
 // tg: code/modules/mob/living/basic/trader/trader_items.dm:26
-[DmPath("/obj/structure/trader_sign/mrbones"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/trader_sign/mrbones"), DmGeneratedOnly]
 public partial class obj_structure_trader_sign_mrbones : obj_structure_trader_sign
 {
     // tg: code/modules/mob/living/basic/trader/trader_items.dm:26

@@ -2629,6 +2629,23 @@ public partial class obj_machinery_door_airlock_uranium : obj_machinery_door_air
     }
 }
 
+// tg: code/game/machinery/doors/airlock.dm:2201
+public partial class obj_machinery_door_airlock_plasma : obj_machinery_door_airlock
+{
+    // tg: code/game/machinery/doors/airlock.dm:2209
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        custom_materials = Dm.truthy(custom_materials) ? custom_materials : Dm.list(Dm.kv(typeof(datum_material_plasma), SHEET_MATERIAL_AMOUNT * 10));
+        return base.Initialize(mapload, __extra);
+    }
+
+    // tg: code/game/machinery/doors/airlock.dm:2213
+    public override object block_superconductivity() //we don't stop the heat~
+    {
+        return 0;
+    }
+}
+
 // tg: code/game/machinery/doors/airlock.dm:2301
 public partial class obj_machinery_door_airlock_external : obj_machinery_door_airlock
 {

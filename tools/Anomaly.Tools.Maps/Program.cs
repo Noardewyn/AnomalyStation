@@ -253,6 +253,9 @@ public static class Program
         // The holodeck's programs (tg's /datum/map_template/holodeck mappaths) the holodeck console loads into its area, at
         // maps/templates/<name>.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(HolodeckPrograms);
+        // The away missions (tg's _maps/RandomZLevels, the maps config/awaymissionconfig.txt names), at maps/RandomZLevels/<name>.as3dmap,
+        // which createRandomZlevel and Load Away Mission load as a new level
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(RandomZLevels);
         foreach (string template in templates)
         {
             string relative = "_maps/" + template;
@@ -428,6 +431,14 @@ public static class Program
     /// <summary>
     /// The holodeck's programs: every mappath of code/modules/holodeck/holodeck_map_templates.dm.
     /// </summary>
+    /// <summary>
+    /// The away missions: every map of tg's _maps/RandomZLevels, the eight its config/awaymissionconfig.txt lists (all commented out
+    /// as tg ships it: a host enables them).
+    /// </summary>
+    internal static readonly string[] RandomZLevels = ["RandomZLevels/Academy.dmm", "RandomZLevels/TheBeach.dmm",
+        "RandomZLevels/moonoutpost19.dmm", "RandomZLevels/undergroundoutpost45.dmm", "RandomZLevels/research.dmm",
+        "RandomZLevels/SnowCabin.dmm", "RandomZLevels/heretic.dmm", "RandomZLevels/museum.dmm"];
+
     internal static readonly string[] HolodeckPrograms = ["templates/holodeck_animeschool.dmm", "templates/holodeck_anthophillia.dmm",
         "templates/holodeck_baseball.dmm", "templates/holodeck_basketball.dmm", "templates/holodeck_beach.dmm",
         "templates/holodeck_burntest.dmm", "templates/holodeck_card_battle.dmm", "templates/holodeck_chapelcourt.dmm",

@@ -2565,9 +2565,9 @@ public partial class datum_bt_node_ai_behavior_meteor_heart_deaggro
     public object timerid; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:12
 }
 
-// tg: code/modules/mob/living/basic/trader/trader_ai.dm:19
-[DmPath("/datum/bt_node/ai_behavior/setup_shop"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_setup_shop : datum_bt_node_ai_behavior { }
+// tg: code/modules/mob/living/basic/trader/trader_ai.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/setup_shop")]
+public partial class datum_bt_node_ai_behavior_setup_shop { }
 
 // tg: code/datums/ai/_ai_bt_composites.dm:6 (the var block of a hand-written class)
 [DmPath("/datum/bt_node/composite")]

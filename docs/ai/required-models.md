@@ -1454,3 +1454,14 @@ models exist:
   olive or cyan, and `seedling_can_overlay`): a walking flower whose petals open as it charges and fires, holding a watering can. Its
   **solar energy bolt** (`projectiles.dmi` `seedling`) and the **solar beam** (`icons/effects/beam.dmi` `solar_beam`: a column of
   light stretching down onto the target tile).
+
+## The away missions
+
+The away missions' own things (`modules/awaymissions/`, `mapfluff/ruins/objects_and_mobs/museum.dm`) mostly reuse models that
+exist: the lumbermill saw is the recycler's, the pit grate the lattice's, the museum's balloon nuke the nuclear bomb's, its toilets
+the toilet's, the plasma airlock the station airlocks'. Left:
+- **The teleportation rune** (`mission_code/Cabin.dm`, `/obj/structure/ladder/unbreakable/rune`, `icons/obj/antags/cult/rune.dmi`
+  `1`, tinted blue): the cabin's ladder between levels drawn as a glowing rune on the floor. Meanwhile its sprite lies flat on the floor.
+- **Mr Corporate and the academy's wizards** (`basic/trader/trader.dm`, `basic/ruin_defender/wizard/wizard.dm`): drawn from a
+  dressed human (tg's `apply_dynamic_human_appearance`: the trader's suit, the wizards' robes, hats and staff), as the other
+  human-shaped mobs; their models are the human model's.

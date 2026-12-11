@@ -1614,6 +1614,7 @@
 /datum/gas/antinoblium	base_value	override	code/modules/atmospherics/gasmixtures/gas_types.dm:314	{"K":"num","N":10}
 /datum/gas/antinoblium	desc	override	code/modules/atmospherics/gasmixtures/gas_types.dm:315	{"K":"str","N":0,"S":"A mysterious and highly reactive gas known to replicate itself. It is highly sought after due to its rarity, and will export for a high price."}
 /datum/gas/antinoblium	primary_color	override	code/modules/atmospherics/gasmixtures/gas_types.dm:317	{"K":"str","N":0,"S":"#800000"}
+/datum/gateway_destination/point	id	decl	code/modules/awaymissions/gateway.dm:125	{"K":"null","N":0}
 /datum/round_event/scrubber_overflow	forced_reagent_type	decl	code/modules/events/scrubber_overflow.dm:21	{"K":"null","N":0}
 /datum/round_event/scrubber_overflow	announce_when	override	code/modules/events/scrubber_overflow.dm:12	{"K":"num","N":1}
 /datum/round_event/scrubber_overflow	start_when	override	code/modules/events/scrubber_overflow.dm:13	{"K":"num","N":5}

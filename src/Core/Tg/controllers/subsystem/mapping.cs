@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (M3 P2): the station path (D108: Meta's station level only): PreInit, Initialize with loadWorld, LoadGroup, the
 // z-level management (manage_z_level, build_area_turfs, the linkages and gravities, zlevel_manager.cs, traits.cs) and
 // generate_station_area_list. Initialize loads the space ruin and empty levels and links them (space_transition.cs);
-// it leaves out the away missions (not ported) and the BYOND
+// the round start's away mission (createRandomZlevel, zlevel.cs); it leaves out the BYOND
 // plane cube (create_plane_offsets: client presentation; the plane macros keep their base case, max_plane_offset 0);
 // M10 slice G1 (D272) adds the first transit level, the turf reservations and fire.
 // A world without a selected map (MapSeam.Select: the host-built test and toy rooms, M2's server) keeps the M2 stub's
@@ -149,7 +149,7 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
 
         // Pick a random away mission.
         if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_roundstart_away))))
-            Dm.Deferred("code/controllers/subsystem/mapping.dm:155", "Initialize: createRandomZlevel (the away missions are not ported)");
+            await createRandomZlevel(prob(Dm.num(config.Get(typeof(datum_config_entry_number_config_gateway_chance)))));
         else if (Dm.truthy(SSmapping.current_map.load_all_away_missions)) // we're likely in a local testing environment, so punch it.
             await load_all_away_missions();
 
@@ -1271,16 +1271,99 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         return current_map?.planetary ?? FALSE;
     }
 
+    /// For debug purposes, will add every single away mission present in a given directory.
+    /// You can optionally pass in a string directory to load from instead of the default.
     // tg: code/controllers/subsystem/mapping.dm:901
     public virtual async DmTask load_all_away_missions(object map_directory = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/mapping.dm:901", "load_all_away_missions: M3 P2 (skeleton)");
+        if (!Dm.truthy(map_directory))
+            map_directory = "_maps/RandomZLevels/";
+        object start_time = null; // in case we're doing this at runtime, useful to know how much time we're spending loading all these away missions
+        object confirmation_alert_result = null;
+        object new_wait = 0; // default to always zeroing out the wait time for away missions to be unlocked due to the unit-testery nature of this map
+
+        if (Dm.truthy(IsAdminAdvancedProcCall()))
+        {
+            if (!Dm.truthy(check_rights(R_DEBUG)))
+                return;
+            object confirmation_string = Dm.text("This will load every single away mission in the [] directory. This might cause a bit of lag that can only be cleared on a world restart. Are you sure you want to do this?", map_directory);
+            confirmation_alert_result = await tgui_alert(usr, confirmation_string, "DEBUG ONLY!!!", Dm.list("Yes", "Cancel"));
+            if (!Dm.eq(confirmation_alert_result, "Yes"))
+                return;
+
+            object current_wait_time = config.Get(typeof(datum_config_entry_number_gateway_delay));
+            object answer = await tgui_alert(usr, Dm.text("Do you want to zero out the cooldown for access to these maps? Currently []", DisplayTimeText(current_wait_time)), "OH FUCK!!!", Dm.list("Yes", "No", "Cancel"));
+            if (Dm.eq(answer, "No"))
+                new_wait = current_wait_time;
+            else if (Dm.eq(answer, "Cancel"))
+                return;
+        }
+        else
+        {
+            start_time = REALTIMEOFDAY();
+            object beginning_message = "Loading all away missions...";
+            to_chat(world, span_boldannounce(Dm.str(beginning_message)), type: MESSAGE_TYPE_DEBUG);
+            log_world(Dm.str(beginning_message));
+            log_mapping(beginning_message);
+        }
+
+        DmList all_away_missions = generate_map_list_from_directory(map_directory);
+        float number_of_away_missions = length(all_away_missions);
+        foreach (object entry in Dm.each(all_away_missions))
+            await load_new_z_level(entry, entry, secret: FALSE); // entry in both fields so we know if something failed to load since it'll log the full file name of what was loaded.
+
+        foreach (object entry in Dm.each(GLOB.gateway_destinations))
+        {
+            if (entry is not datum_gateway_destination away_datum)
+                continue;
+            away_datum.wait = Dm.num(new_wait);
+            log_mapping(Dm.text("Now loading []...", away_datum.name));
+        }
+
+        validate_z_level_loading(all_away_missions);
+
+        if (start_time != null)
+        {
+            float tracked_time = (REALTIMEOFDAY() - Dm.num(start_time)) / 10;
+            object finished_message = Dm.text("Loaded [] away missions in [] second[]!", number_of_away_missions, tracked_time, tracked_time == 1 ? "" : "s");
+            to_chat(world, span_boldannounce(Dm.str(finished_message)), type: MESSAGE_TYPE_DEBUG);
+            log_world(Dm.str(finished_message));
+            log_mapping(finished_message);
+        }
+
+        if (confirmation_alert_result == null)
+        {
+            log_mapping("All away missions have been loaded. List of away missions paired to corresponding Z-Levels are as follows:");
+            log_mapping(gather_z_level_information());
+            return;
+        }
+
+        message_admins(Dm.text("[] has loaded every single away mission in the [] directory. []", key_name_admin(usr), map_directory, ADMIN_SEE_ZLEVEL_LAYOUT()));
+        log_game(Dm.text("[] has loaded every single away mission in the [] directory.", key_name(usr), map_directory));
     }
 
+    /// Lightweight proc that just checks to make sure that all of the expected z-levels were loaded. Split out for clarity from load_all_away_missions()
+    /// Argument "checkable_levels" is just a list of the names (typically the filepaths) of the z-levels we were expected to load, which should correspond to the name on the space level datum.
     // tg: code/controllers/subsystem/mapping.dm:958
     public virtual void validate_z_level_loading(DmList checkable_levels = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/mapping.dm:958", "validate_z_level_loading: M3 P2 (skeleton)");
+        for (float z = 1, z__end = max(world.maxz, length(z_list)); z <= z__end; z++)
+        {
+            datum_space_level level = z <= length(z_list) ? z_list[z] as datum_space_level : null;
+            if (level == null)
+                continue;
+
+            object level_name = level.name;
+            if (Dm.@in(level_name, checkable_levels))
+            {
+                checkable_levels.Remove(level_name);
+                continue;
+            }
+        }
+
+        float number_of_remaining_levels = length(checkable_levels);
+        if (number_of_remaining_levels > 0)
+            throw Dm.CRASH(Dm.text("The following [] away mission(s) were not loaded: []", number_of_remaining_levels, checkable_levels.Join("\n")), "code/controllers/subsystem/mapping.dm", 972);
     }
 }
 

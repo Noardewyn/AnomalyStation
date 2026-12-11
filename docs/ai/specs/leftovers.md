@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 89 | 221 | 0 | 0 | 5 | 315 |
+| `Dm.Deferred` sites | 0 | 88 | 221 | 0 | 0 | 5 | 314 |
 | `live-partial.txt` rows | 0 | 85 | 28 | 0 | 0 | 0 | 113 |
-| `not-translated.md` rows | 2 | 272 | 221 | 0 | 196 | 0 | 691 |
+| `not-translated.md` rows | 2 | 274 | 221 | 0 | 196 | 0 | 693 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 451 | 471 | 0 | 196 | 5 | 1125 |
+| All | 2 | 452 | 471 | 0 | 196 | 5 | 1126 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -569,7 +569,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (232 items)
+### Group 2: the interface and the admin tools (231 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -593,7 +593,7 @@ D359); the achievements (D332's, allowed by D359).
 | admin: the admin campaign's leftovers | 15 | code/modules/admin/known_alts.dm:78; code/modules/client/client_procs.dm:289; `code/modules/admin/topic.dm:75`; `code/modules/admin/topic.dm:1218` ... |
 | admin verbs | 15 | pai/debug.dm:1; robot/robot.dm make_scottish, claymore.d; code/modules/transport/admin.dm; events/market_crash.dm, admin_verbs new_ ... |
 | admin: map export | 14 | /obj/machinery/door/airlock get_save_var; /obj/machinery/door/poddoor get_save_var; /obj/machinery/atmospherics get_save_var; /obj/machinery/atmospherics/components g ... |
-| interface: chat icons | 12 | code/game/objects/items/tcg/tcg.dm:69; code/game/objects/items/storage/wallets.; code/game/objects/effects/decals/crayon.; code/modules/antagonists/changeling/powe ... |
+| interface: chat icons | 11 | code/game/objects/items/tcg/tcg.dm:69; code/game/objects/items/storage/wallets.; code/game/objects/effects/decals/crayon.; code/modules/antagonists/changeling/powe ... |
 | admin: the path debugger's path maps | 9 | /datum/can_pass_info compare_against; /datum/controller/subsystem/pathfinder s; /datum/controller/subsystem/pathfinder p; /datum/controller/subsystem/pathfinder b ... |
 | minimap | 9 | code/modules/mob/living/basic/space_faun; gygax.dm:78, honker.dm:61, marauder.dm:1; code/game/objects/structures/stairs.dm:1; portable_turret.dm:788, :789, :791 ... |
 | admin: view variables | 7 | code/modules/power/singularity/narsie.dm; code/modules/wiremod/core/admin_panel.dm; code/controllers/subsystem/dynamic/dynam; /datum/component/deadchat_control handle ... |
@@ -622,7 +622,7 @@ D359); the achievements (D332's, allowed by D359).
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
 | one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
-### Group 3: jobs and the character, the creatures, the round, off-station (14 items; planned in `character-round.md`)
+### Group 3: jobs and the character, the creatures, the round, off-station (8 items; planned in `character-round.md`)
 
 ### Group 3: jobs and the character, the creatures, the round, off-station (70 items; planned in `character-round.md`)
 
@@ -636,18 +636,17 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | System | Items | Examples |
 |---|---|---|
-| offstation: away missions | 4 | the other consoles that show a map view ; `mail.dm:365`, `stationCollision.dm:87-1; mission_code/Cabin.dm:89-140; awaymissions/mission_code/heretic/naval_ |
-| offstation: one item each | 6 | structures/toiletbong.dm, museum.dm:174,; datums/mapgen/Cavegens/IcemoonCaves.dm, ; step_triggers.dm:47-190, :238-; code/controllers/subsystem/mapping.dm:15 ... |
+| offstation: one item each | 4 | `mail.dm:365`, `forgottenship.dm:62`, `a; datums/mapgen/Cavegens/IcemoonCaves.dm, ; `datums/components/style/style.dm:177`, ; `mapfluff/ruins/spaceruin_code/hilbertsh |
 | one item each | 4 | `controllers/subsystem/persistence/*.dm`; `CharacterPreferences/QuirksPage.tsx` Qu; code/modules/client/client_procs.dm:953; `preferences/preferred_map.dm:3` |
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (203 items)
+### Group 4: everything else, the antagonists last (208 items)
 
 | System | Items | Examples |
 |---|---|---|
 | antag: ninja | 40 | /obj/machinery/door/airlock ninjadrain_a; /obj/machinery/door/window ninjadrain_ac; /obj/structure/cable ninjadrain_act; /obj/structure/cable ninjadrain_charge ... |
-| antag: heretic | 26 | code/game/objects/items/grenades/_grenad; code/game/objects/items/devices/transfer; code/modules/hallucination/station_messa; code/modules/surgery/organs/internal/cyb ... |
+| antag: heretic | 31 | code/game/objects/items/grenades/_grenad; code/game/objects/items/devices/transfer; code/modules/hallucination/station_messa; code/modules/surgery/organs/internal/cyb ... |
 | antag: cult | 25 | code/game/turfs/open/floor/reinforced_fl; code/modules/library/bibles.dm:325; code/datums/elements/nullrod_core.dm:14; code/datums/elements/nullrod_core.dm:32 ... |
 | antag: abductors | 7 | camera_advanced.dm:150; construction_con; projectile/beams.dm:430; implants/implant_abductor.dm; abductor/equipment/glands/heal.dm, viral ... |
 | blob plan B5 | 7 | code/modules/antagonists/blob/structures; /mob/eye/blob create_spore; /mob/eye/blob create_blobbernaut; /mob/eye/blob pick_blobbernaut_candidate ... |

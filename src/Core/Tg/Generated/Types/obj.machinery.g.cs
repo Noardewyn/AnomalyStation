@@ -3890,9 +3890,9 @@ public partial class obj_machinery_recycler_deathtrap
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/Cabin.dm:92
-[DmPath("/obj/machinery/recycler/lumbermill"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_recycler_lumbermill : obj_machinery_recycler
+// tg: code/modules/awaymissions/mission_code/Cabin.dm:92 (the var block of a hand-written class)
+[DmPath("/obj/machinery/recycler/lumbermill")]
+public partial class obj_machinery_recycler_lumbermill
 {
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:92
     public obj_machinery_recycler_lumbermill()

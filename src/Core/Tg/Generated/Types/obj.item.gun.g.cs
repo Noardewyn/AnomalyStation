@@ -390,9 +390,9 @@ public partial class obj_item_gun_ballistic_shotgun_riot
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/stationCollision.dm:60
-[DmPath("/obj/item/gun/ballistic/shotgun/sc_pump"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_shotgun_sc_pump : obj_item_gun_ballistic_shotgun { }
+// tg: code/modules/awaymissions/mission_code/stationCollision.dm:60 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/shotgun/sc_pump")]
+public partial class obj_item_gun_ballistic_shotgun_sc_pump { }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:62
 [DmPath("/obj/item/gun/ballistic/shotgun/ctf"), DmGeneratedOnly, DmInert]
@@ -1602,9 +1602,9 @@ public partial class obj_item_gun_ballistic_automatic_c20r
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/stationCollision.dm:51
-[DmPath("/obj/item/gun/ballistic/automatic/c20r/sc_c20r"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_automatic_c20r_sc_c20r : obj_item_gun_ballistic_automatic_c20r { }
+// tg: code/modules/awaymissions/mission_code/stationCollision.dm:51 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/automatic/c20r/sc_c20r")]
+public partial class obj_item_gun_ballistic_automatic_c20r_sc_c20r { }
 
 // tg: code/modules/projectiles/guns/ballistic/automatic.dm:60
 [DmPath("/obj/item/gun/ballistic/automatic/c20r/unrestricted"), DmGeneratedOnly]
@@ -3037,9 +3037,9 @@ public partial class obj_item_gun_energy_recharge_kinetic_accelerator_minebot : 
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:256
-[DmPath("/obj/item/gun/energy/recharge/shrink_ray"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_energy_recharge_shrink_ray : obj_item_gun_energy_recharge
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:256 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/energy/recharge/shrink_ray")]
+public partial class obj_item_gun_energy_recharge_shrink_ray
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:256
     public obj_item_gun_energy_recharge_shrink_ray()
@@ -3065,7 +3065,7 @@ public partial class obj_item_gun_energy_recharge_shrink_ray : obj_item_gun_ener
 }
 
 // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_guns.dm:2
-[DmPath("/obj/item/gun/energy/recharge/shrink_ray/one_shot"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/energy/recharge/shrink_ray/one_shot"), DmGeneratedOnly]
 public partial class obj_item_gun_energy_recharge_shrink_ray_one_shot : obj_item_gun_energy_recharge_shrink_ray
 {
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_guns.dm:2

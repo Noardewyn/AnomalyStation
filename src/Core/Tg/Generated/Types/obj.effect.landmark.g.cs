@@ -1691,9 +1691,9 @@ public partial class obj_effect_landmark_error : obj_effect_landmark
     }
 }
 
-// tg: code/modules/awaymissions/zlevel.dm:22
-[DmPath("/obj/effect/landmark/awaystart"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_awaystart : obj_effect_landmark
+// tg: code/modules/awaymissions/zlevel.dm:22 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/awaystart")]
+public partial class obj_effect_landmark_awaystart
 {
     public object id; // tg: code/modules/awaymissions/zlevel.dm:24
     public float delay = 1; // tg: code/modules/awaymissions/zlevel.dm:25
@@ -1707,7 +1707,7 @@ public partial class obj_effect_landmark_awaystart : obj_effect_landmark
 }
 
 // tg: code/modules/awaymissions/zlevel.dm:46
-[DmPath("/obj/effect/landmark/awaystart/nodelay"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/awaystart/nodelay"), DmGeneratedOnly]
 public partial class obj_effect_landmark_awaystart_nodelay : obj_effect_landmark_awaystart
 {
     // tg: code/modules/awaymissions/zlevel.dm:46
@@ -1718,7 +1718,7 @@ public partial class obj_effect_landmark_awaystart_nodelay : obj_effect_landmark
 }
 
 // tg: code/modules/awaymissions/zlevel.dm:49
-[DmPath("/obj/effect/landmark/awaystart/beach"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/awaystart/beach"), DmGeneratedOnly]
 public partial class obj_effect_landmark_awaystart_beach : obj_effect_landmark_awaystart
 {
     // tg: code/modules/awaymissions/zlevel.dm:49
@@ -1730,7 +1730,7 @@ public partial class obj_effect_landmark_awaystart_beach : obj_effect_landmark_a
 }
 
 // tg: code/modules/awaymissions/zlevel.dm:53
-[DmPath("/obj/effect/landmark/awaystart/museum"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/awaystart/museum"), DmGeneratedOnly]
 public partial class obj_effect_landmark_awaystart_museum : obj_effect_landmark_awaystart
 {
     // tg: code/modules/awaymissions/zlevel.dm:53
@@ -1742,7 +1742,7 @@ public partial class obj_effect_landmark_awaystart_museum : obj_effect_landmark_
 }
 
 // tg: code/modules/awaymissions/zlevel.dm:57
-[DmPath("/obj/effect/landmark/awaystart/research"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/awaystart/research"), DmGeneratedOnly]
 public partial class obj_effect_landmark_awaystart_research : obj_effect_landmark_awaystart
 {
     // tg: code/modules/awaymissions/zlevel.dm:57
@@ -1754,7 +1754,7 @@ public partial class obj_effect_landmark_awaystart_research : obj_effect_landmar
 }
 
 // tg: code/modules/awaymissions/zlevel.dm:61
-[DmPath("/obj/effect/landmark/awaystart/moonoutpost"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/awaystart/moonoutpost"), DmGeneratedOnly]
 public partial class obj_effect_landmark_awaystart_moonoutpost : obj_effect_landmark_awaystart
 {
     // tg: code/modules/awaymissions/zlevel.dm:61
@@ -1766,7 +1766,7 @@ public partial class obj_effect_landmark_awaystart_moonoutpost : obj_effect_land
 }
 
 // tg: code/modules/awaymissions/zlevel.dm:65
-[DmPath("/obj/effect/landmark/awaystart/snowcabin"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/awaystart/snowcabin"), DmGeneratedOnly]
 public partial class obj_effect_landmark_awaystart_snowcabin : obj_effect_landmark_awaystart
 {
     // tg: code/modules/awaymissions/zlevel.dm:65
@@ -1778,7 +1778,7 @@ public partial class obj_effect_landmark_awaystart_snowcabin : obj_effect_landma
 }
 
 // tg: code/modules/awaymissions/zlevel.dm:69
-[DmPath("/obj/effect/landmark/awaystart/underground"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/awaystart/underground"), DmGeneratedOnly]
 public partial class obj_effect_landmark_awaystart_underground : obj_effect_landmark_awaystart
 {
     // tg: code/modules/awaymissions/zlevel.dm:69
@@ -1790,7 +1790,7 @@ public partial class obj_effect_landmark_awaystart_underground : obj_effect_land
 }
 
 // tg: code/modules/awaymissions/mission_code/heretic/zlevel.dm:2
-[DmPath("/obj/effect/landmark/awaystart/heretic"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/awaystart/heretic"), DmGeneratedOnly]
 public partial class obj_effect_landmark_awaystart_heretic : obj_effect_landmark_awaystart
 {
     // tg: code/modules/awaymissions/mission_code/heretic/zlevel.dm:2
@@ -1801,9 +1801,9 @@ public partial class obj_effect_landmark_awaystart_heretic : obj_effect_landmark
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/stationCollision.dm:23
-[DmPath("/obj/effect/landmark/sc_bible_spawner"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_sc_bible_spawner : obj_effect_landmark
+// tg: code/modules/awaymissions/mission_code/stationCollision.dm:23 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/sc_bible_spawner")]
+public partial class obj_effect_landmark_sc_bible_spawner
 {
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:23
     public obj_effect_landmark_sc_bible_spawner()

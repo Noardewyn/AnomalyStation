@@ -25,9 +25,9 @@ public partial class obj_effect_mapping_helpers
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1204
-[DmPath("/obj/effect/mapping_helpers/ztrait_injector"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_ztrait_injector : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1204 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/ztrait_injector")]
+public partial class obj_effect_mapping_helpers_ztrait_injector
 {
     public DmList traits_to_add; // tg: code/modules/mapping/mapping_helpers.dm:1208
 
@@ -48,7 +48,7 @@ public partial class obj_effect_mapping_helpers_ztrait_injector : obj_effect_map
 }
 
 // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:114
-[DmPath("/obj/effect/mapping_helpers/ztrait_injector/museum"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mapping_helpers/ztrait_injector/museum"), DmGeneratedOnly]
 public partial class obj_effect_mapping_helpers_ztrait_injector_museum : obj_effect_mapping_helpers_ztrait_injector
 {
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:114
@@ -2293,9 +2293,9 @@ public partial class obj_effect_mapping_helpers_bombable_wall
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1477
-[DmPath("/obj/effect/mapping_helpers/mob_buckler"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_mob_buckler : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1477 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/mob_buckler")]
+public partial class obj_effect_mapping_helpers_mob_buckler
 {
     public float force_buckle = 0; // tg: code/modules/mapping/mapping_helpers.dm:1481
 
@@ -2445,9 +2445,9 @@ public partial class obj_effect_mapping_helpers_no_tele_turf : obj_effect_mappin
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1636
-[DmPath("/obj/effect/mapping_helpers/blessing"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_blessing : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1636 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/blessing")]
+public partial class obj_effect_mapping_helpers_blessing
 {
     public float invisible = 0; // tg: code/modules/mapping/mapping_helpers.dm:1641
 
@@ -2462,7 +2462,7 @@ public partial class obj_effect_mapping_helpers_blessing : obj_effect_mapping_he
 }
 
 // tg: code/modules/mapping/mapping_helpers.dm:1650
-[DmPath("/obj/effect/mapping_helpers/blessing/invisible"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mapping_helpers/blessing/invisible"), DmGeneratedOnly]
 public partial class obj_effect_mapping_helpers_blessing_invisible : obj_effect_mapping_helpers_blessing
 {
     // tg: code/modules/mapping/mapping_helpers.dm:1650

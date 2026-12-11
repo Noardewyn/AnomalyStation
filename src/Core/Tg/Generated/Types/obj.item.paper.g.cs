@@ -665,9 +665,9 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_goodbye_not
 [DmPath("/obj/item/paper/fluff/awaymissions/stationcollision"), DmGeneratedOnly]
 public partial class obj_item_paper_fluff_awaymissions_stationcollision : obj_item_paper_fluff_awaymissions { }
 
-// tg: code/modules/awaymissions/mission_code/stationCollision.dm:85
-[DmPath("/obj/item/paper/fluff/awaymissions/stationcollision/safehint_paper_prison"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_prison : obj_item_paper_fluff_awaymissions_stationcollision
+// tg: code/modules/awaymissions/mission_code/stationCollision.dm:85 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/fluff/awaymissions/stationcollision/safehint_paper_prison")]
+public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_prison
 {
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:85
     public obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_prison()
@@ -676,9 +676,9 @@ public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/stationCollision.dm:92
-[DmPath("/obj/item/paper/fluff/awaymissions/stationcollision/safehint_paper_hydro"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_hydro : obj_item_paper_fluff_awaymissions_stationcollision
+// tg: code/modules/awaymissions/mission_code/stationCollision.dm:92 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/fluff/awaymissions/stationcollision/safehint_paper_hydro")]
+public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_hydro
 {
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:92
     public obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_hydro()
@@ -699,9 +699,9 @@ public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/stationCollision.dm:104
-[DmPath("/obj/item/paper/fluff/awaymissions/stationcollision/safehint_paper_bible"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_bible : obj_item_paper_fluff_awaymissions_stationcollision
+// tg: code/modules/awaymissions/mission_code/stationCollision.dm:104 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/fluff/awaymissions/stationcollision/safehint_paper_bible")]
+public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_bible
 {
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:104
     public obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_bible()

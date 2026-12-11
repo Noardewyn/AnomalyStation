@@ -75,9 +75,9 @@ public partial class datum_element_ai_held_item { }
 [DmPath("/datum/element/ai_retaliate")]
 public partial class datum_element_ai_retaliate { }
 
-// tg: code/datums/elements/ai_swap_combat_mode.dm:5
-[DmPath("/datum/element/ai_swap_combat_mode"), DmGeneratedOnly, DmInert]
-public partial class datum_element_ai_swap_combat_mode : datum_element
+// tg: code/datums/elements/ai_swap_combat_mode.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/element/ai_swap_combat_mode")]
+public partial class datum_element_ai_swap_combat_mode
 {
     public DmList battle_start_barks; // tg: code/datums/elements/ai_swap_combat_mode.dm:8
     public DmList battle_end_barks; // tg: code/datums/elements/ai_swap_combat_mode.dm:10
@@ -1452,9 +1452,9 @@ public partial class datum_element_lube_walking
     }
 }
 
-// tg: code/datums/elements/mirage_border.dm:6
-[DmPath("/datum/element/mirage_border"), DmGeneratedOnly, DmInert]
-public partial class datum_element_mirage_border : datum_element { }
+// tg: code/datums/elements/mirage_border.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/element/mirage_border")]
+public partial class datum_element_mirage_border { }
 
 // tg: code/datums/elements/mob_grabber.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/mob_grabber")]

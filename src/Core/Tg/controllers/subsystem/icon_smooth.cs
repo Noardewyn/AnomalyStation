@@ -73,6 +73,15 @@ public partial class datum_controller_subsystem_icon_smooth : datum_controller_s
             smooth_queue_cache.len--;
             if (QDELETED(smoothing_atom) || !Dm.truthy(Dm.bitand(smoothing_atom.smoothing_flags, SMOOTH_QUEUED)))
                 continue;
+            // DEVIATION(DV1191): an atom off the map (inside another atom, so its z is 0, as BYOND's) is skipped as Initialize
+            // skips it, and unqueued as smooth_icon would unqueue it, so it can queue again once it is on a turf. tg's fire() has
+            // no such check: smooth_icon CRASHes on it, which every food cart made after the round start hits (its table and
+            // the rest of its parts initialize inside the cart).
+            if (!Dm.truthy(smoothing_atom.z))
+            {
+                Dm.mask(ref smoothing_atom.smoothing_flags, Dm.bitnot(SMOOTH_QUEUED));
+                continue;
+            }
             if (Dm.truthy(Dm.bitand(smoothing_atom.flags_1, INITIALIZED_1)))
                 smoothing_atom.smooth_icon__proc();
             else

@@ -34432,12 +34432,11 @@ public partial class datum_gateway_destination_gateway
 [DmPath("/datum/gateway_destination/gateway/home")]
 public partial class datum_gateway_destination_gateway_home { }
 
-// tg: code/modules/awaymissions/gateway.dm:123 (the var block of a hand-written class)
+// tg: code/modules/awaymissions/gateway.dm:123 (the vars the hand-written class does not declare)
 [DmPath("/datum/gateway_destination/point")]
 public partial class datum_gateway_destination_point
 {
     public DmList target_turfs; // tg: code/modules/awaymissions/gateway.dm:123
-    public Type id; // tg: code/modules/awaymissions/gateway.dm:125
 
     // tg: code/modules/awaymissions/gateway.dm:123
     protected internal override void dm_init_vars()
@@ -34468,12 +34467,12 @@ public partial class datum_map_generator_module
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/Cabin.dm:143
-[DmPath("/datum/map_generator_module/snow"), DmGeneratedOnly, DmInert]
-public partial class datum_map_generator_module_snow : datum_map_generator_module { }
+// tg: code/modules/awaymissions/mission_code/Cabin.dm:143 (the var block of a hand-written class)
+[DmPath("/datum/map_generator_module/snow")]
+public partial class datum_map_generator_module_snow { }
 
 // tg: code/modules/awaymissions/mission_code/Cabin.dm:152
-[DmPath("/datum/map_generator_module/snow/pine_trees"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator_module/snow/pine_trees"), DmGeneratedOnly]
 public partial class datum_map_generator_module_snow_pine_trees : datum_map_generator_module_snow
 {
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:152
@@ -34485,7 +34484,7 @@ public partial class datum_map_generator_module_snow_pine_trees : datum_map_gene
 }
 
 // tg: code/modules/awaymissions/mission_code/Cabin.dm:155
-[DmPath("/datum/map_generator_module/snow/dead_trees"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator_module/snow/dead_trees"), DmGeneratedOnly]
 public partial class datum_map_generator_module_snow_dead_trees : datum_map_generator_module_snow
 {
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:155
@@ -34497,7 +34496,7 @@ public partial class datum_map_generator_module_snow_dead_trees : datum_map_gene
 }
 
 // tg: code/modules/awaymissions/mission_code/Cabin.dm:158
-[DmPath("/datum/map_generator_module/snow/rand_bushes"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator_module/snow/rand_bushes"), DmGeneratedOnly]
 public partial class datum_map_generator_module_snow_rand_bushes : datum_map_generator_module_snow
 {
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:158
@@ -34509,7 +34508,7 @@ public partial class datum_map_generator_module_snow_rand_bushes : datum_map_gen
 }
 
 // tg: code/modules/awaymissions/mission_code/Cabin.dm:161
-[DmPath("/datum/map_generator_module/snow/bunnies"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator_module/snow/bunnies"), DmGeneratedOnly]
 public partial class datum_map_generator_module_snow_bunnies : datum_map_generator_module_snow
 {
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:161
@@ -34521,7 +34520,7 @@ public partial class datum_map_generator_module_snow_bunnies : datum_map_generat
 }
 
 // tg: code/modules/awaymissions/mission_code/Cabin.dm:164
-[DmPath("/datum/map_generator_module/snow/rand_ice_rocks"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator_module/snow/rand_ice_rocks"), DmGeneratedOnly]
 public partial class datum_map_generator_module_snow_rand_ice_rocks : datum_map_generator_module_snow
 {
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:164
@@ -35042,9 +35041,9 @@ public partial class datum_map_generator_module_syndie_furniture : datum_map_gen
     }
 }
 
-// tg: code/modules/mob/living/basic/trader/trader_data.dm:5
-[DmPath("/datum/trader_data"), DmGeneratedOnly, DmInert]
-public partial class datum_trader_data : datum
+// tg: code/modules/mob/living/basic/trader/trader_data.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/trader_data")]
+public partial class datum_trader_data
 {
     public Type shop_spot_type = typeof(obj_structure_chair_plastic); // tg: code/modules/mob/living/basic/trader/trader_data.dm:5
     public Type sign_type = typeof(obj_structure_trader_sign); // tg: code/modules/mob/living/basic/trader/trader_data.dm:7
@@ -35065,7 +35064,7 @@ public partial class datum_trader_data : datum
 }
 
 // tg: code/modules/awaymissions/mission_code/academy/academy_trader_data.dm:2
-[DmPath("/datum/trader_data/mr_corporate"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/trader_data/mr_corporate"), DmGeneratedOnly]
 public partial class datum_trader_data_mr_corporate : datum_trader_data
 {
     // tg: code/modules/awaymissions/mission_code/academy/academy_trader_data.dm:2
@@ -35087,7 +35086,7 @@ public partial class datum_trader_data_mr_corporate : datum_trader_data
 }
 
 // tg: code/modules/mob/living/basic/trader/trader_data.dm:86
-[DmPath("/datum/trader_data/mr_bones"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/trader_data/mr_bones"), DmGeneratedOnly]
 public partial class datum_trader_data_mr_bones : datum_trader_data
 {
     // tg: code/modules/mob/living/basic/trader/trader_data.dm:86

@@ -1138,7 +1138,7 @@ Not translated, each recorded at its site:
 | What | Milestone | Where |
 |---|---|---|
 | the map view's popup plane master groups and the map's parallax | 2D presentation, not drawn by the 3D client | `map_view.cs` (Dm.Deferred) |
-| the other consoles that show a map view (the gateway, NtOS camera app; the advanced camera console, which looks through a camera eye, since syndicate N1c, section 148; the telescreens since gaps TL1) | after M10 | their generated types |
+| the other consoles that show a map view (the gateway, NtOS camera app; the advanced camera console, which looks through a camera eye, since syndicate N1c, section 148; the telescreens since gaps TL1): all live but the gateway control console's picture. Its preview is live on the server (tg's `gateway_port`: the `TURF_NEIGHBORS` of the arrival turf are the client's second eye, so what stands there reaches it), but the 3D client draws no level outside its own stack and a gateway's destination is always another level, so the window's ByondUi box stays empty (an owner decision, section 320) | a renderer feature (section 320) | `modules/awaymissions/gateway.cs` |
 
 ## 79. The lobby, the preferences and the round start (M10 slice F, D267, D270)
 
@@ -1762,7 +1762,7 @@ NoticeBoard, Photocopier, Fax, NtosFaxBond. The deferred leaves and what stays i
 | `fax.dm:366` | `send_special`'s request manager entry and the admins' fax message (`Dm.Deferred`; the forced fax in a supply pod came with gaps P4d) | a fax to CentCom or the Syndicate | admin tooling | `paperwork/fax.cs` |
 | `ticketmachine.dm:171`, `:256` | the machine's and the tickets' numbers are BYOND maptext, which the world's appearances do not carry (protocol 18: the HUD's only); the number is in the examine and the machine says it (DV301 proposed) | the HoP's queue | the world's maptext | `paperwork/ticketmachine.cs` |
 | live-partial rows of section "Gaps S3" | the label's `vv_edit_var`, the cabinets' telekinesis, the notice board's and photocopier's map export, the stamps' and documents' stealing objectives (the screentips are translated, leftovers LO3) | as the rows say | M10+ | (generated stubs) |
-| `mail.dm:365`, `stationCollision.dm:87-106`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm:653`, `pamphlet.dm:58-77`, `vday.dm:132`, `special.dm:235-311` | the papers whose own procs are their systems' (the red pill junk mail, the away mission's safe hints and pamphlet, the forgotten ship's code, the abductors' guide, Hilbert's note, the valentine, the secret recipes; the scrambled password came with gaps OD1, the honorbound writ with gaps CH1, the human AI's lawset note with gaps JB1): 13 types stay inert (an inert Initialize stub would skip the paper's own) | their maps, events and systems | with those systems (P4, antagonists, ruins, away missions) | (inert) |
+| `mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm:653`, `pamphlet.dm:58-77`, `vday.dm:132`, `special.dm:235-311` | the papers whose own procs are their systems' (the red pill junk mail, the away mission's pamphlet, the forgotten ship's code, the abductors' guide, Hilbert's note, the valentine, the secret recipes; the scrambled password came with gaps OD1, the honorbound writ with gaps CH1, the human AI's lawset note with gaps JB1, Station Collision's safe hints with the away missions, section 320): 8 types stay inert (an inert Initialize stub would skip the paper's own) | their maps, events and systems | with those systems (P4, antagonists, ruins, away missions) | (inert) |
 | `paper.dm:516`, `stamps.dm:22` | the stamps' and logos' tgui assets: the client draws the stamps from tg's icons (DV44, DV300 proposed) | the PaperSheet window | DV300 | `paperwork/paper.cs` |
 
 ## 130. The antagonist core (syndicate A1, D316)
@@ -3023,7 +3023,6 @@ coupon, `coupon.dm:84`), the washing effect (`status_effects/neutral.dm:661-770`
 |---|---|---|---|---|
 | `mirror.dm:68` | a round-start mirror's revenant prison (`/datum/component/revenant_prison`, 0.2% of the mapped mirrors; `Dm.Deferred`; the others get tg's cozy revenant home trait) | a mapped mirror | the revenant (antagonists, D333) | `game/objects/structures/mirror.cs` |
 | `modules_ninja.dm:608` | the recycler's `ninjadrain_act` (a `live-partial.txt` stub) | a space ninja's gloves on a recycler | the ninja (antagonists, D333) | (generated stub) |
-| `structures/toiletbong.dm`, `museum.dm:174`, `Cabin.dm:97` | the toilet bong (crafted from a toilet, not mapped), the museum's toilet and the cabin's lumber mill (inert; the Lavaland ruin's oil well came with gaps OD3) | crafting a toilet bong; the ruins and away missions | with their crafting, ruins and away missions | (generated) |
 
 ## 191. The kitchen machines (gaps H2, D333)
 
@@ -3391,7 +3390,7 @@ Leaves:
 | `guns/special/hand_of_midas.dm` | the Hand of Midas and its gold-sucking round | the space pirates' outfit, the heretic gateway | the pirates and the heretics (D333) | (generated) |
 | `guns/ballistic/shotgun.dm:121-190` | the cycler shotgun (`automatic/dual_tube`, its bounty and deadly kinds) | the fugitive hunters, the spy's uplink | the antagonists (D333) | (generated) |
 | `projectile/beams.dm:430` | the abductors' alien shrink bolt (a var block under the inert magic bolts) | the abductors' shrink ray | the abductors (D333) | (generated) |
-| `capture_the_flag/ctf_equipment.dm`, `awaymissions/mission_code/stationCollision.dm:51-60`, `awaymissions/cold_stuff.dm:28-33`, `heretic/items/hunter_rifle.dm`, `heretic_gateway_guns.dm`, `cult/cult_items.dm`, `abductor_items.dm:237-250` | the guns defined outside `modules/projectiles` (22 CTF guns, the away missions' four, the heretics', the cult's and the abductors' guns with the abductor pin; the psyker chaplain's revolver is live with the chapel, section 244, the crossbreeds' blood chiller with section 243) | capture the flag, the away missions, the antagonists | with those packages (the antagonists: D333) | (generated) |
+| `capture_the_flag/ctf_equipment.dm`, `awaymissions/cold_stuff.dm:28-33`, `heretic/items/hunter_rifle.dm`, `cult/cult_items.dm`, `abductor_items.dm:237-250` | the guns defined outside `modules/projectiles` (22 CTF guns, the cold wands; Station Collision's guns, the heretic mission's shrink ray and napad, and the abductors' shrink ray base and alien pin came with the away missions, section 320; the heretics', the cult's and the abductors' guns with the abductor pin; the psyker chaplain's revolver is live with the chapel, section 244, the crossbreeds' blood chiller with section 243) | capture the flag, the away missions, the antagonists | with those packages (the antagonists: D333) | (generated) |
 
 ## 216. Devices, implants, the RCD family and the disks (gaps DV2, D333)
 
@@ -4185,8 +4184,6 @@ draw as an argument `update_use_power` ignores, the firepit's `Initialize` toggl
 | `abductor/machinery/`, `abductor/abductor_structures.dm`, `abductor/equipment/gear/abductor_items.dm:284` | the crashed UFO's experiment machine, gland dispenser, pad, operating table and guide are inert | the UFO crash ruin | the abductors (antagonist-only, D333) | (inert) |
 | `computer/arcade/battle.dm`, `orion.dm`, `slotmachine.dm:736`, `cards/deck/cas.dm`, `holodeck/items.dm:61` | the arcade cabinets, the syndicate slot machine, the Cards Against Spess decks and the dodgeball are inert | the syndicate base, the golem ship, the beach biodome | recreation (gaps RC1), the holodeck | (inert) |
 | `cursed_slot_machine.dm:55`, `surface.dm:20` | the slot machine's screen glow (DV12) and the dead god's see-through (DV499) | always | DV12, DV499 | `cursed_slot_machine.cs`, `surface.cs` |
-| `step_triggers.dm:47-190`, `:238-` | the thrower, the stopper and the teleporting step triggers (no Lavaland ruin places them) | away missions, the shuttles | with their maps | `game/objects/effects/step_triggers.cs` |
-| `mission_code/Cabin.dm:89-140` | the cabin's lumbermill, rune ladder and snowy map generator | the away mission | the away missions | `mission_code/Cabin.cs` |
 | the ruins' 3D models | the nest, the eggs, the pillars, the slot machine, the dead god, the ATV and the gas miners keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 246. The restaurant and the food left (gaps KT1, D339)
 Translated whole: `food_and_drinks/restaurant/` (`_venue.dm` but the portal's context tips: the venue's processing, customers,
@@ -4303,7 +4300,6 @@ admin spawns them, and the marine engineer's ERT outfit (inert, with the ERT) ca
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `awaymissions/mission_code/heretic/naval_cannon.dm:33` | the heretic away mission's naval cannon is live (a var-only deployable turret); its 40 mm shell's `on_hit` explosion (`/obj/projectile/bullet/mm40`, inert) waits with the mission | the away mission's cannon | the away missions | (generated) |
 ## 250. The fish (gaps FI1, D339)
 Live: `fishing/fish/` whole (`_fish.dm`: the fish item with its size and weight and their force, health, hunger, feeding and
 growth by food, life in and out of water with the flop, death with its message and dead sprite, revival, breeding with its
@@ -4725,7 +4721,7 @@ AD11b made tg's `mapping.dm` verbs live, with Map Template - Place, Load/Jump La
 | `code/modules/admin/verbs/mapping.dm:22` | Dirty Varedits (tg builds it only with `TESTING`) | none | none | `modules/admin/verbs/mapping.cs` |
 | `code/modules/admin/verbs/mapping.dm:198` | Generate job landmarks icons (writes a `.dmi` with BYOND's icon procs and `fcopy`) | the verb answers it cannot run | none | `modules/admin/verbs/mapping.cs` |
 | `code/modules/admin/verbs/map_template_loadverb.dm:41` | Map Template - Upload (a client's `.dmm` file), and `check_for_errors`' map reports | the verb answers it cannot run | none | `modules/admin/verbs/map_template_loadverb.cs` |
-| `code/controllers/subsystem/mapping.dm:614` | Load Away Mission's "Custom" (a client file), and the away-mission maps themselves | the verb's list | the away missions (group 3) | `controllers/subsystem/mapping.cs` |
+| `code/controllers/subsystem/mapping.dm:614` | Load Away Mission's "Custom" (a client file from the admin's computer; the eight away maps are listed and load since the away missions, section 320) | the verb's list | a seam (an admin's file upload) | `controllers/subsystem/mapping.cs` |
 
 ## 295. The debug windows (D362 AD12, D370)
 
@@ -5012,4 +5008,31 @@ and what is left:
 | `code/datums/keybinding/mob.dm:159` | the target keys' `log_manual_zone_selected_update` (the game log), as `set_selected_zone`'s (section 1) | a target key | M10 (the game logs) | `datums/keybinding/mob.cs` |
 | `code/datums/keybinding/client.dm:21` | the screenshot keys (BYOND's `.screenshot`): the client has no screenshot key, so they are not on its Controls page | never (the client's own feature) | none | `datums/keybinding/client.cs` |
 | `code/datums/keybinding/robot.dm`, `living.dm` (combat mode) | the robot's module keys and tg's combat mode keys have no key in Classic TG: tg shares 1 to 3 between them and a cyborg's modules, the client gives a key one action and keeps the number row the belt bar's (DV1321); a mob-aware share, as the blob overmind's keys have (DV918), would give them back | the Controls page | owner's choice | `godot/scripts/Shared/Play/TgKeybindings.cs` |
+
+## 320. The away missions (group 3's A11, D381)
+
+Translated so far: the eight away mission maps (tg's `_maps/RandomZLevels`, the Maps tool's `RandomZLevels` list) converted to
+`maps/RandomZLevels` and mounted at tg's paths; `zlevel.dm` whole (`createRandomZlevel`, `generateMapList` reading
+`config/awaymissionconfig.txt`, which ships as tg's with every map commented out, `generate_map_list_from_directory`, the away
+start landmarks that make the gateway's point destinations with tg's delays); SSmapping's round-start away mission
+(`ROUNDSTART_AWAY`, `GATEWAY_DELAY`, `CONFIG_GATEWAY_CHANCE` pass through the server's config), `load_all_away_missions` and
+`validate_z_level_loading`. Load Away Mission now lists the enabled maps. The away missions' own types are live: `away_props.dm`,
+`Cabin.dm`, `stationCollision.dm` (its five safe code digits, hint papers, bible, guns and safe), `murderdome.dm`, the heretic
+mission's 40 mm shell and shrink ray (with the abductors' shrink ray base and alien firing pin, `abductor_items.dm:236-281`), the
+academy's wizards (`basic/ruin_defender/wizard`) and Mr Corporate with the trader whole (`basic/trader`,
+`components/trader/trader.dm`, `elements/ai_swap_combat_mode.dm`), `museum.dm` (with `elements/mirage_border.dm` and
+`maxviewdist`, DV1192), the step triggers' thrower and teleporters, the maps' mapping helpers (the level trait injector, the mob
+buckler, the blessing), the plasma airlock and the EisT and fake bombable posters. The icon smoothing skips an atom off the map
+(DV1191). A player steps through the station's gateway to the round start's mission and back (`AwayMissionGameplayTests`). Left:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/mapping.dm` (Load Away Mission), `controllers/subsystem/mapping.dm` (`add_new_zlevel` mid-round) | a level added after the players joined: the replicator rebuilds its tables (`Replicator.MapSizeChanged`) but sends the joined clients no new MapGrid, so the first cell change on the new level closes every client ("out of sync with the server: a cell change at x,y,z is outside the map"). An admin's Load Away Mission mid-round disconnects everyone; the round start's away mission (`ROUNDSTART_AWAY`) is loaded before anyone joins and works. The same holds for any level tg adds mid-round (a reservation's new transit level) | an admin loading an away mission mid-round | the replication (an owner decision: send the grown map to the joined clients) | `src/Server/Replication/Replicator.cs` |
+| `code/modules/awaymissions/gateway.dm:405-460` | the gateway control console's picture of its destination (tg's `gateway_port` map view: a 3 by 3 top-down view of the arrival turf's neighbours under a blue scanline): the server side is live and its turfs are the client's second eye, but the 3D client hides every level outside its own stack (`MapRenderer.SetSight`, the entity layer's `InSight`, the lamps' `ViewLevel`, the gas layer), so a second 3D view on the away level has nothing to draw and the box stays empty. An owner decision: a renderer feature that draws another level's chunks, things and lamps for a map view's camera only (on a render layer the main camera culls; the same holds for the pod launcher's CentCom bay and a camera console's cameras on other levels), a 2D picture of the 3 by 3 tiles as tg draws it, or the empty box as a deviation | the gateway control console | an owner decision (D29) | `modules/awaymissions/gateway.cs`, `godot/scripts/Hud/Tgui/TguiMapView.cs` |
+| `code/modules/awaymissions/zlevel.dm:3` | the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mounts no such folder, so the list stays empty (DV1190) | a host's own away map | a seam (the port loads converted maps only) | `modules/awaymissions/zlevel.cs` |
+| `basic/cult/constructs/artificer.dm:74`, `harvester.dm:2`, `:134`, `juggernaut.dm:56`, `wraith.dm:2` | the constructs on the Academy and heretic maps (the non-cult artificer, the harvesters, the angelic juggernaut, the wraith) | the Academy and heretic away missions | the cult and the heretics (D333) | their generated types |
+| `basic/heretic/ash_spirit.dm:5`, `fire_shark.dm:2`, `:39`, `maid_in_the_mirror.dm:3`, `raw_prophet.dm:7`, `flesh_stalker.dm:3` | the heretic summons on the Academy and heretic maps | the Academy and heretic away missions | the heretics (D333) | their generated types |
+| `antagonists/heretic/transmutation_rune.dm:267`, `:280`, `heretic/items/corrupted_organs.dm:3`, `:271`, `heretic/items/eldritch_painting.dm:89` | the heretic mission's big rune and its drawing visual, its corrupt eyes and appendix, the museum's weeping painting | the heretic and museum away missions | the heretics (D333) | their generated types |
+| `antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:120`, `cult/cult_structure_archives.dm:9`, `wizard/equipment/soulstone.dm:277` | the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and heretic maps; the hardened cult robes the Station Collision safe holds | the Academy, cabin and heretic away missions | the cult (D333) | their generated types |
+| `antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_posters.dm:6-8` | the heretic mission's abductor gland and the abductors' posters | the heretic away mission | the abductors (D333) | their generated types |
 

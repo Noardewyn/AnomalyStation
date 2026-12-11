@@ -1032,9 +1032,9 @@ public partial class turf_open_water_hot_spring_cursed
     }
 }
 
-// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:93
-[DmPath("/turf/open/mirage"), DmGeneratedOnly, DmInert]
-public partial class turf_open_mirage : turf_open
+// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:93 (the var block of a hand-written class)
+[DmPath("/turf/open/mirage")]
+public partial class turf_open_mirage
 {
     public float? offset = 1; // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:97
     public object range; // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:99

@@ -9,7 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the indestructible grille (the ruins' fences and cult altar walls); the arena's other types are data. The var block is generated.
+// The whole file: the indestructible grille (the ruins' fences and cult altar walls) and the arena's barricade, which leaves a dead
+// barrier that puts it back three minutes later. The var blocks are generated.
 
 // tg: code/modules/awaymissions/mission_code/murderdome.dm:10
 public partial class obj_structure_grille_indestructible : obj_structure_grille
@@ -21,5 +22,37 @@ public partial class obj_structure_grille_indestructible : obj_structure_grille
         Waiting.NoSleep(AddElement(typeof(datum_element_tool_blocker), TOOL_SCREWDRIVER, TOOL_ACT_PRIMARY));
         Waiting.NoSleep(AddElement(typeof(datum_element_tool_blocker), TOOL_WIRECUTTER, TOOL_ACT_PRIMARY));
         return dot;
+    }
+}
+
+// tg: code/modules/awaymissions/mission_code/murderdome.dm:24
+public partial class obj_structure_barricade_security_murderdome : obj_structure_barricade_security
+{
+    // tg: code/modules/awaymissions/mission_code/murderdome.dm:28
+    public override void make_debris()
+    {
+        Dm.@new<obj_effect_murderdome_dead_barricade>(get_turf(this));
+    }
+}
+
+// tg: code/modules/awaymissions/mission_code/murderdome.dm:31
+public partial class obj_effect_murderdome_dead_barricade : obj_effect_murderdome
+{
+    // tg: code/modules/awaymissions/mission_code/murderdome.dm:38
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        _addtimer(Dm.@new<datum_callback>(this, nameof(respawn)), 3 * MINUTES, file: "code/modules/awaymissions/mission_code/murderdome.dm", line: 40);
+        return dot;
+    }
+
+    // tg: code/modules/awaymissions/mission_code/murderdome.dm:42
+    public virtual void respawn()
+    {
+        if (!QDELETED(this))
+        {
+            Dm.@new<obj_structure_barricade_security_murderdome>(get_turf(this));
+            qdel(this);
+        }
     }
 }

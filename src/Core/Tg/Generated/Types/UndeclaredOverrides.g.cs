@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 202 rows over 114 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 200 rows over 112 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -201,8 +201,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_effect_cosmic_rune), "attack_hand"), // /obj/effect/cosmic_rune (tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:84)
         (typeof(obj_effect_mob_spawn_ghost_role_human_space_bar_patron), "attack_hand"), // /obj/effect/mob_spawn/ghost_role/human/space_bar_patron (tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:127)
         (typeof(obj_structure_emergency_shield_cult_barrier), "attack_hand"), // /obj/structure/emergency_shield/cult/barrier (tg: code/game/machinery/shieldgen.dm:108)
-        (typeof(obj_structure_fluff_balloon_nuke), "atom_destruction"), // /obj/structure/fluff/balloon_nuke (tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:66)
-        (typeof(obj_structure_sign_poster_contraband_fake_bombable), "ex_act"), // /obj/structure/sign/poster/contraband/fake_bombable (tg: code/game/objects/effects/posters/contraband.dm:676)
         (typeof(obj_structure_destructible_cult_item_dispenser), "attack_hand"), // /obj/structure/destructible/cult/item_dispenser (tg: code/modules/antagonists/cult/cult_structures.dm:108)
         (typeof(obj_structure_destructible_eldritch_crucible), "atom_deconstruct"), // /obj/structure/destructible/eldritch_crucible (tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:37)
         (typeof(obj_structure_destructible_eldritch_crucible), "attack_hand"), // /obj/structure/destructible/eldritch_crucible (tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:131)

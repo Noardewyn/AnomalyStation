@@ -1748,9 +1748,9 @@ public partial class obj_projectile_bullet_strilka310_phasic : obj_projectile_bu
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/heretic/naval_cannon.dm:25
-[DmPath("/obj/projectile/bullet/mm40"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_bullet_mm40 : obj_projectile_bullet
+// tg: code/modules/awaymissions/mission_code/heretic/naval_cannon.dm:25 (the var block of a hand-written class)
+[DmPath("/obj/projectile/bullet/mm40")]
+public partial class obj_projectile_bullet_mm40
 {
     // tg: code/modules/awaymissions/mission_code/heretic/naval_cannon.dm:25
     public obj_projectile_bullet_mm40()

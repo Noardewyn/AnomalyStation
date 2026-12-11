@@ -7,8 +7,8 @@
 # writes build/server-<rid>/ and dist/AnomalyStation-server-<rid>.zip. The folder is laid out as the repository is, so the server finds what it looks for from its
 # working folder (ServerHost: the maps upward, config/server.txt, the sound index, the models' catalog for the "dir" rules): config/
 # (server.txt with REALTIME on, BIND_ADDRESS 0.0.0.0 and MAP metastation, a LAN or internet server: players' dev commands are then off unless DEV_COMMANDS 1
-# or an admin types them; tg's admins.txt and admin_ranks.txt, where the host names the admins; tg's dynamic.toml), maps/,
-# godot/assets/models/models.json, godot/assets/tg/sound/index.json, CHANGELOG.md (the changelog window), and tgstation/strings/ with tgstation/config/blanks.json, silicon_laws.txt, robot_voices.json and admin_nicknames.json
+# or an admin types them; tg's admins.txt and admin_ranks.txt, where the host names the admins; tg's dynamic.toml and awaymissionconfig.txt), maps/,
+# godot/assets/models/models.json, godot/assets/tg/sound/index.json, CHANGELOG.md (the changelog window), and tgstation/strings/ with tgstation/config/blanks.json, silicon_laws.txt, robot_voices.json, admin_nicknames.json and awaymissionconfig.txt
 # (tg's name lists and the two config files, TgStrings; tgstation.dme marks the folder) and tgstation/lua/ (the admin Lua editor's library).
 # The Luau library of the Lua editor (runtimes/<rid>/native/) comes with the publish for win-x64 and linux-x64; a server for another platform has no Lua editor.
 # run-server.cmd (Windows) and run-server.sh (macOS, Linux) start it from its folder; their arguments go to the server (--map metastation, --port 7778, ...).
@@ -53,7 +53,7 @@ mkdir -p "$out/config" "$out/godot/assets/models" "$out/godot/assets/tg/sound" "
 sed -e 's/^BIND_ADDRESS .*/BIND_ADDRESS 0.0.0.0/' -e 's/^#REALTIME$/REALTIME/' -e 's/^#MAP metastation$/MAP metastation/' "$repo/config/server.txt" > "$out/config/server.txt"
 grep -q '^REALTIME$' "$out/config/server.txt" && grep -q '^BIND_ADDRESS 0.0.0.0$' "$out/config/server.txt" && grep -q '^MAP metastation$' "$out/config/server.txt" \
     || { echo "build-server: config/server.txt has no REALTIME, BIND_ADDRESS or #MAP metastation line to set" >&2; exit 1; }
-cp "$repo/config/admins.txt" "$repo/config/admin_ranks.txt" "$repo/config/dynamic.toml" "$out/config/"
+cp "$repo/config/admins.txt" "$repo/config/admin_ranks.txt" "$repo/config/dynamic.toml" "$repo/config/awaymissionconfig.txt" "$out/config/"
 cp -R "$repo/maps" "$out/maps"
 cp "$repo/godot/assets/models/models.json" "$out/godot/assets/models/models.json"
 cp "$repo/godot/assets/tg/sound/index.json" "$out/godot/assets/tg/sound/index.json"
@@ -62,7 +62,7 @@ cp -R "$tg/strings" "$out/tgstation/strings"
 rm -f "$out/tgstation/strings/cas_black.txt" "$out/tgstation/strings/cas_white.txt" # D343: CC BY-NC-SA 2.0, never mounted
 # the two tg config files TgStrings mounts with the strings (the photocopier's forms, the custom AI law board's default laws)
 mkdir -p "$out/tgstation/config"
-cp "$tg/config/blanks.json" "$tg/config/silicon_laws.txt" "$tg/config/robot_voices.json" "$tg/config/admin_nicknames.json" "$out/tgstation/config/"
+cp "$tg/config/blanks.json" "$tg/config/silicon_laws.txt" "$tg/config/robot_voices.json" "$tg/config/admin_nicknames.json" "$tg/config/awaymissionconfig.txt" "$out/tgstation/config/"
 # the Lua modules a script requires (the world mounts them like the strings)
 mkdir -p "$out/tgstation/lua"
 cp "$tg/lua/SS13.lua" "$tg/lua/SS13_base.lua" "$tg/lua/handler_group.lua" "$tg/lua/state.lua" "$tg/lua/timer.lua" "$out/tgstation/lua/"

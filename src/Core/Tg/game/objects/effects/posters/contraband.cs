@@ -9,9 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the random contraband poster's Initialize, the pinup poster's pick (a loadout item) and the browse-more blurbs of the Blood
-// Geometer, DONK CO., Mothic ration chart and Tea Over Tizira posters; the other contraband posters are data (their var blocks are
-// generated).
+// PARTIAL: the random contraband poster's Initialize, the pinup poster's pick (a loadout item), the browse-more blurbs of the Blood
+// Geometer, DONK CO., EisT, Mothic ration chart and Tea Over Tizira posters, and the fake bombable wall poster of the away missions; the
+// other contraband posters are data (their var blocks are generated).
 
 // These icon_states may be overridden, but are for mapper's convinence
 // tg: code/game/objects/effects/posters/contraband.dm:2
@@ -124,5 +124,61 @@ public partial class obj_structure_sign_poster_contraband_tea_over_tizira : obj_
         Dm.append(ref dot, "\t" + span_info(I18n.T("Heartbreaking and thought-provoking- Tea Over Tizira asks questions that few have had the boldness to ask before: The London New Inquirer")));
         Dm.append(ref dot, "\t" + span_info(I18n.T("Rated PG13. A Pangalactic Studios Picture.")));
         return dot;
+    }
+}
+
+// tg: code/game/objects/effects/posters/contraband.dm:474
+public partial class obj_structure_sign_poster_contraband_eistee : obj_structure_sign_poster_contraband
+{
+    // tg: code/game/objects/effects/posters/contraband.dm:479
+    public override async DmTask<object> examine_more(mob user = null)
+    {
+        DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
+        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("Get a taste of the tropics with Amethyst Sunrise, one of the many new flavours of EisT Energy now available from EisT.")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("With pink grapefruit, yuzu, and yerba mate, Amethyst Sunrise gives you a great start in the morning, or a welcome boost throughout the day.")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("Get EisT Energy today at your nearest retailer, or online at eist.de.tg/store/.")));
+        return dot;
+    }
+}
+
+///a special poster meant to fool people into thinking this is a bombable wall at a glance.
+// tg: code/game/objects/effects/posters/contraband.dm:660
+public partial class obj_structure_sign_poster_contraband_fake_bombable : obj_structure_sign_poster_contraband
+{
+    // tg: code/game/objects/effects/posters/contraband.dm:666
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        turf our_wall = get_turf_pixel(this) as turf;
+        name = our_wall.name;
+        return dot;
+    }
+
+    // tg: code/game/objects/effects/posters/contraband.dm:671
+    public override async DmTask<object> examine(mob user = null, params object[] __extra)
+    {
+        turf our_wall = get_turf_pixel(this) as turf;
+        DmList dot = await our_wall.examine(user) as DmList ?? Dm.list();
+        Dm.append(ref dot, span_notice(I18n.T("It seems to be slightly cracked...")));
+        return dot;
+    }
+
+    // tg: code/game/objects/effects/posters/contraband.dm:676
+    public override object ex_act(object severity = null, object target = null, params object[] __extra)
+    {
+        _addtimer(Dm.@new<datum_callback>(this, nameof(fall_off_wall)), 2.5f * SECONDS, file: "code/game/objects/effects/posters/contraband.dm", line: 677);
+        return FALSE;
+    }
+
+    // tg: code/game/objects/effects/posters/contraband.dm:680
+    public virtual async DmTask fall_off_wall()
+    {
+        if (QDELETED(this) || !isturf(loc))
+            return;
+        turf our_wall = get_turf_pixel(this) as turf;
+        our_wall.balloon_alert_to_viewers("it was a ruse!");
+        await roll_and_drop(loc);
+        playsound(loc, Dm.resource("sound/items/handling/paper_drop.ogg"), 50, TRUE);
     }
 }

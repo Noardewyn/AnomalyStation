@@ -14125,9 +14125,9 @@ public partial class obj_item_keycard_roro : obj_item_keycard
     }
 }
 
-// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:180
-[DmPath("/obj/item/keycard/cafeteria"), DmGeneratedOnly, DmInert]
-public partial class obj_item_keycard_cafeteria : obj_item_keycard
+// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:180 (the var block of a hand-written class)
+[DmPath("/obj/item/keycard/cafeteria")]
+public partial class obj_item_keycard_cafeteria
 {
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:180
     public obj_item_keycard_cafeteria()
@@ -29772,9 +29772,9 @@ public partial class obj_item_firing_pin
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:238
-[DmPath("/obj/item/firing_pin/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_firing_pin_abductor : obj_item_firing_pin
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:238 (the var block of a hand-written class)
+[DmPath("/obj/item/firing_pin/abductor")]
+public partial class obj_item_firing_pin_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:238
     public obj_item_firing_pin_abductor()

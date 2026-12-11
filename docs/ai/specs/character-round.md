@@ -103,7 +103,7 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 | A8 | Persistence between rounds (done) | 30 | 1.5 d |
 | A9 | The map rotation and the map vote (done) | 4 | 0.5 d |
 | A10 | The creatures: the morph, the mega arachnid, the seedling (done) | 2 | 0.5 d |
-| A11 | The away missions (after Q3) | 7 | 1.5 d |
+| A11 | The away missions (done; the gateway console's picture waits for an owner decision) | 7 | 1.5 d |
 | A12 | IceBox and the ice moon (only if Q4 says now) | 1 | 2 d |
 
 About 8.5 days, 10.5 with A12. A4-A6 share the Quirks and Personality page and `status_procs`: in this order, not in parallel.
@@ -340,3 +340,24 @@ window (interface B5). not-translated.md 316: the savefile updater `quirk_loadou
 `reskinnable_atom.dm:150-158`, both never. No new deviation. Tests: `LoadoutTests` (seeds 18530-18541), and the gameplay test
 `LoadoutGameplayTests` (a player finds the beanie by the search, selects it on the page, opens its modify panel, and starts the
 round wearing it) (seed 18542).
+
+**A11 (done, 2026-12-11).** Ported: tg's eight away missions (`_maps/RandomZLevels`, converted to `maps/RandomZLevels` and mounted
+at tg's paths), `zlevel.dm` whole (`createRandomZlevel`, `generateMapList` over `config/awaymissionconfig.txt`, shipped as tg's
+with every map commented out, the away start landmarks and the gateway's point destinations with tg's delays), SSmapping's
+round-start away mission (`ROUNDSTART_AWAY`, `GATEWAY_DELAY`, `CONFIG_GATEWAY_CHANCE` in the server's config), Load Away Mission's
+list, `load_all_away_missions` and `validate_z_level_loading`; every type on the eight maps but the antagonists': `away_props.dm`,
+`Cabin.dm`, `stationCollision.dm` (the safe code, hint papers, bible, guns and safe), `murderdome.dm`, the step triggers' thrower
+and teleporters, the heretic mission's 40 mm shell and shrink ray (with the abductors' shrink ray base and alien pin), the
+academy's wizards (`basic/ruin_defender/wizard`), Mr Corporate with the trader whole (`basic/trader`, `components/trader`),
+`museum.dm` (with `elements/mirage_border.dm`), the mapping helpers, the plasma airlock and two posters. Deviations: DV1190 (the
+config folder's `away_missions/` is not mounted), DV1191 (the icon smoothing skips an atom off the map, a runtime in tg too),
+DV1192 (the museum's mirage strips are not drawn: the client draws no world `vis_contents`). Inventory: the `mapping.dm:155` row,
+the s190, s240 (two) and s253 rows removed; s117 and s215 rewritten without the away missions' papers and guns; s294's
+`mapping.dm:614` keeps only Custom. Left (not-translated.md 320): the antagonists' types on the maps (D333), the config folder's
+own maps, and the gateway control console's picture of its destination: the server side works (the arrival turf's neighbours
+are the client's second eye), but the 3D client draws no level outside its own stack, so the ByondUi box stays empty. Open
+(owner): a renderer feature for a map view of another level (also the pod launcher's CentCom bay), tg's 2D 3 by 3 picture, or
+the empty box as a deviation; and the mid-round level below. Tests: `AwayMissionMapTests` (seeds 18720-18732), `AwayMissionPropTests` (18733-18742), server
+`AwayMissionGameplayTests` (18743: a player activates the gateway at its console, steps through to the round start's museum and
+back). Found (owner): a level added after the players joined disconnects every client (the replicator sends no grown map), so an
+admin's Load Away Mission mid-round kicks everyone; the round start's away mission works.

@@ -658,7 +658,7 @@ public sealed class AdminMappingGameplayTests : IDisposable
             // tg's TESTING build alone has Dirty Varedits
             Assert.Null(In(w, () => ((datum_controller_subsystem_admin_verbs)SSadmin_verbs).admin_verbs_by_type[DmTypes.FromPath("/datum/admin_verb/see_dirty_varedits")]));
 
-            // Load Away Mission: tg's two questions, then the list that has only Custom here (the away missions' maps are not shipped), which says so
+            // Load Away Mission: tg's two questions, then the list that has only Custom (tg's awaymissionconfig.txt enables no map), which says so
             Verb(w, boss, "load_away_mission");
             Choose(w, boss, "Yes"); // no gateway on the station: continue
             Choose(w, boss, "No"); // not secret

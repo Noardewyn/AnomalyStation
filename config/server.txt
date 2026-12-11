@@ -210,6 +210,15 @@ BUG_REPORTS data/bug_reports
 #IPINTEL_CACHE_LENGTH 7
 #IPINTEL_EXEMPT_PLAYTIME_LIVING 5
 
+## tg's away missions: ROUNDSTART_AWAY loads one of the maps config/awaymissionconfig.txt enables at the round start (tg ships that file
+## with every map commented out, so none loads until you enable some), behind the station's gateway. GATEWAY_DELAY is how long the
+## gateway waits before it can reach it (deciseconds, tg's default 18000, half an hour; the beach and the museum wait 5 and 12 minutes).
+## CONFIG_GATEWAY_CHANCE is tg's chance (0 to 100) to pick from the config folder's away_missions/ folder instead, which this server does
+## not mount. Without ROUNDSTART_AWAY an admin still loads any enabled map with Load Away Mission.
+#ROUNDSTART_AWAY
+#GATEWAY_DELAY 18000
+#CONFIG_GATEWAY_CHANCE 0
+
 ## D335: the launcher. The name, the text and the mode its server list shows (with the map the server has loaded), and the status
 ## answer the list is made from: GET /status over TCP on the game's port number (open that TCP port too).
 #SERVER_NAME Anomaly Station

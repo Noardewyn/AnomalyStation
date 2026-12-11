@@ -3074,9 +3074,9 @@ public partial class obj_effect_step_trigger_message
     }
 }
 
-// tg: code/game/objects/effects/step_triggers.dm:52
-[DmPath("/obj/effect/step_trigger/thrower"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_step_trigger_thrower : obj_effect_step_trigger
+// tg: code/game/objects/effects/step_triggers.dm:52 (the var block of a hand-written class)
+[DmPath("/obj/effect/step_trigger/thrower")]
+public partial class obj_effect_step_trigger_thrower
 {
     public float? direction = 2; // tg: code/game/objects/effects/step_triggers.dm:52
     public float tiles = 3; // tg: code/game/objects/effects/step_triggers.dm:53
@@ -3098,35 +3098,35 @@ public partial class obj_effect_step_trigger_thrower : obj_effect_step_trigger
 [DmPath("/obj/effect/step_trigger/stopper"), DmGeneratedOnly]
 public partial class obj_effect_step_trigger_stopper : obj_effect_step_trigger { }
 
-// tg: code/game/objects/effects/step_triggers.dm:116
-[DmPath("/obj/effect/step_trigger/teleporter"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_step_trigger_teleporter : obj_effect_step_trigger
+// tg: code/game/objects/effects/step_triggers.dm:116 (the var block of a hand-written class)
+[DmPath("/obj/effect/step_trigger/teleporter")]
+public partial class obj_effect_step_trigger_teleporter
 {
     public float teleport_x = 0; // tg: code/game/objects/effects/step_triggers.dm:116
     public float teleport_y = 0; // tg: code/game/objects/effects/step_triggers.dm:117
     public float teleport_z = 0; // tg: code/game/objects/effects/step_triggers.dm:118
 }
 
-// tg: code/game/objects/effects/step_triggers.dm:129
-[DmPath("/obj/effect/step_trigger/teleporter/random"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_step_trigger_teleporter_random : obj_effect_step_trigger_teleporter
+// tg: code/game/objects/effects/step_triggers.dm:129 (the var block of a hand-written class)
+[DmPath("/obj/effect/step_trigger/teleporter/random")]
+public partial class obj_effect_step_trigger_teleporter_random
 {
     public float teleport_x_offset = 0; // tg: code/game/objects/effects/step_triggers.dm:129
     public float teleport_y_offset = 0; // tg: code/game/objects/effects/step_triggers.dm:130
     public float teleport_z_offset = 0; // tg: code/game/objects/effects/step_triggers.dm:131
 }
 
-// tg: code/game/objects/effects/step_triggers.dm:144
-[DmPath("/obj/effect/step_trigger/teleporter/offset"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_step_trigger_teleporter_offset : obj_effect_step_trigger_teleporter
+// tg: code/game/objects/effects/step_triggers.dm:144 (the var block of a hand-written class)
+[DmPath("/obj/effect/step_trigger/teleporter/offset")]
+public partial class obj_effect_step_trigger_teleporter_offset
 {
     public float teleport_x_offset = 0; // tg: code/game/objects/effects/step_triggers.dm:144
     public float teleport_y_offset = 0; // tg: code/game/objects/effects/step_triggers.dm:145
 }
 
-// tg: code/game/objects/effects/step_triggers.dm:164
-[DmPath("/obj/effect/step_trigger/teleport_fancy"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_step_trigger_teleport_fancy : obj_effect_step_trigger
+// tg: code/game/objects/effects/step_triggers.dm:164 (the var block of a hand-written class)
+[DmPath("/obj/effect/step_trigger/teleport_fancy")]
+public partial class obj_effect_step_trigger_teleport_fancy
 {
     public object locationx; // tg: code/game/objects/effects/step_triggers.dm:164
     public object locationy; // tg: code/game/objects/effects/step_triggers.dm:165
@@ -5238,9 +5238,9 @@ public partial class obj_effect_hotspot
     }
 }
 
-// tg: code/modules/awaymissions/away_props.dm:2
-[DmPath("/obj/effect/oneway"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_oneway : obj_effect
+// tg: code/modules/awaymissions/away_props.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/effect/oneway")]
+public partial class obj_effect_oneway
 {
     // tg: code/modules/awaymissions/away_props.dm:2
     public obj_effect_oneway()
@@ -5254,9 +5254,9 @@ public partial class obj_effect_oneway : obj_effect
     }
 }
 
-// tg: code/modules/awaymissions/away_props.dm:15
-[DmPath("/obj/effect/wind"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_wind : obj_effect
+// tg: code/modules/awaymissions/away_props.dm:15 (the var block of a hand-written class)
+[DmPath("/obj/effect/wind")]
+public partial class obj_effect_wind
 {
     public float? strength = 30; // tg: code/modules/awaymissions/away_props.dm:20
 
@@ -5271,9 +5271,9 @@ public partial class obj_effect_wind : obj_effect
     }
 }
 
-// tg: code/modules/awaymissions/away_props.dm:33
-[DmPath("/obj/effect/path_blocker"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_path_blocker : obj_effect
+// tg: code/modules/awaymissions/away_props.dm:33 (the var block of a hand-written class)
+[DmPath("/obj/effect/path_blocker")]
+public partial class obj_effect_path_blocker
 {
     public DmList blocked_types; // tg: code/modules/awaymissions/away_props.dm:38
     public float reverse = 0; // tg: code/modules/awaymissions/away_props.dm:39
@@ -5296,9 +5296,9 @@ public partial class obj_effect_path_blocker : obj_effect
     }
 }
 
-// tg: code/modules/awaymissions/away_props.dm:127
-[DmPath("/obj/effect/playeronly_barrier"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_playeronly_barrier : obj_effect
+// tg: code/modules/awaymissions/away_props.dm:127 (the var block of a hand-written class)
+[DmPath("/obj/effect/playeronly_barrier")]
+public partial class obj_effect_playeronly_barrier
 {
     public float reverse = 0; // tg: code/modules/awaymissions/away_props.dm:133
 
@@ -5314,9 +5314,9 @@ public partial class obj_effect_playeronly_barrier : obj_effect
     }
 }
 
-// tg: code/modules/awaymissions/away_props.dm:142
-[DmPath("/obj/effect/invisible_wall"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_invisible_wall : obj_effect
+// tg: code/modules/awaymissions/away_props.dm:142 (the var block of a hand-written class)
+[DmPath("/obj/effect/invisible_wall")]
+public partial class obj_effect_invisible_wall
 {
     // tg: code/modules/awaymissions/away_props.dm:142
     public obj_effect_invisible_wall()
@@ -5349,9 +5349,9 @@ public partial class obj_effect_gateway_portal_bumper
 [DmPath("/obj/effect/murderdome"), DmGeneratedOnly]
 public partial class obj_effect_murderdome : obj_effect { }
 
-// tg: code/modules/awaymissions/mission_code/murderdome.dm:31
-[DmPath("/obj/effect/murderdome/dead_barricade"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_murderdome_dead_barricade : obj_effect_murderdome
+// tg: code/modules/awaymissions/mission_code/murderdome.dm:31 (the var block of a hand-written class)
+[DmPath("/obj/effect/murderdome/dead_barricade")]
+public partial class obj_effect_murderdome_dead_barricade
 {
     // tg: code/modules/awaymissions/mission_code/murderdome.dm:31
     public obj_effect_murderdome_dead_barricade()
@@ -6077,9 +6077,9 @@ public partial class obj_effect_collapse
     }
 }
 
-// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:10
-[DmPath("/obj/effect/replica_spawner"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_replica_spawner : obj_effect
+// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:10 (the var block of a hand-written class)
+[DmPath("/obj/effect/replica_spawner")]
+public partial class obj_effect_replica_spawner
 {
     public Type replica_path = typeof(obj_structure_fluff); // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:18
     public object target_path; // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:19

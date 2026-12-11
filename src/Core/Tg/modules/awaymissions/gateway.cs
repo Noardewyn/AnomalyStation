@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The station's gateway, its destinations and its control console. The away missions behind it are not ported (PORT-CHECKLIST 12), so
-// the console lists only what a mapped gateway or landmark adds. The emissive copy of the portal's light overlays is the glow of
+// The station's gateway, its destinations and its control console: the console lists the away gateways and the away start landmarks
+// of the loaded away missions. The emissive copy of the portal's light overlays is the glow of
 // lighting planes (DEVIATION DV12): the plain overlay is drawn.
 
 public partial class datum_controller_global_vars
@@ -230,6 +230,9 @@ public partial class datum_gateway_destination_gateway_home : datum_gateway_dest
 // tg: code/modules/awaymissions/gateway.dm:123
 public partial class datum_gateway_destination_point : datum_gateway_destination
 {
+    /// Used by away landmarks (the away start landmark's text id; the generated block would type it as a path)
+    public object id; // tg: code/modules/awaymissions/gateway.dm:125
+
     // tg: code/modules/awaymissions/gateway.dm:127
     public override object get_target_turf()
     {

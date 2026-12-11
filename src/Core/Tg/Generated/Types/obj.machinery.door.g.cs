@@ -709,9 +709,9 @@ public partial class obj_machinery_door_airlock_uranium_safe : obj_machinery_doo
     }
 }
 
-// tg: code/game/machinery/doors/airlock.dm:2202
-[DmPath("/obj/machinery/door/airlock/plasma"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_door_airlock_plasma : obj_machinery_door_airlock
+// tg: code/game/machinery/doors/airlock.dm:2202 (the var block of a hand-written class)
+[DmPath("/obj/machinery/door/airlock/plasma")]
+public partial class obj_machinery_door_airlock_plasma
 {
     // tg: code/game/machinery/doors/airlock.dm:2202
     public obj_machinery_door_airlock_plasma()
@@ -726,7 +726,7 @@ public partial class obj_machinery_door_airlock_plasma : obj_machinery_door_airl
 }
 
 // tg: code/game/machinery/doors/airlock.dm:2217
-[DmPath("/obj/machinery/door/airlock/plasma/glass"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/door/airlock/plasma/glass"), DmGeneratedOnly]
 public partial class obj_machinery_door_airlock_plasma_glass : obj_machinery_door_airlock_plasma
 {
     // tg: code/game/machinery/doors/airlock.dm:2217

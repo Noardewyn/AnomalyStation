@@ -159,6 +159,15 @@ public static class MapSeam
             }
         }
 
+        // The away missions, <MapsFolder>/RandomZLevels/<name>.as3dmap, at tg's _maps/RandomZLevels/<name>.dmm, the paths
+        // config/awaymissionconfig.txt names and load_all_away_missions lists; a map editor's world shows its map alone
+        string awayMissions = Path.Combine(selection.MapsFolder, "RandomZLevels");
+        if (Directory.Exists(awayMissions) && !alone)
+        {
+            foreach (string converted in Directory.GetFiles(awayMissions, "*" + MapText.Extension).OrderBy(f => f, StringComparer.Ordinal))
+                seam.WriteText("_maps/RandomZLevels/" + Path.GetFileNameWithoutExtension(converted) + ".dmm", File.ReadAllText(converted));
+        }
+
         string shuttles = Path.Combine(selection.MapsFolder, "shuttles");
         if (Directory.Exists(shuttles))
         {

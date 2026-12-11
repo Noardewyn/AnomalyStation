@@ -82,7 +82,13 @@ public class WizardRandomLoadoutTests
             var purchased = catalog.Where(entry => entry.times > 0).ToArray();
             var learned = purchased.Where(entry => entry.spell_type != null).ToArray();
             var equipment = purchased.OfType<datum_spellbook_entry_item>().ToArray();
-            Assert.Equal(12f - book.uses, purchased.Sum(entry => entry.cost * entry.times));
+            // Spells Lottery (perks.dm:76) makes each later purchase a chance to be free, so a draw that holds it spends the budget
+            // and may get more than it paid for
+            float bought = purchased.Sum(entry => entry.cost * entry.times);
+            if (purchased.Any(entry => entry is datum_spellbook_entry_perks_spell_lottery))
+                Assert.True(bought >= 12f - book.uses, $"seed {seed}: {bought} bought for {12f - book.uses} spent");
+            else
+                Assert.Equal(12f - book.uses, bought);
             Assert.Equal(0f, book.refunds_allowed);
             Assert.Empty(room.Runtimes);
             if (learned.Length == 0 || equipment.Length == 0)

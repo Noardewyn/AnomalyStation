@@ -573,7 +573,7 @@ not-translated s77		tgui windows and inputs of machines and items (the tank's re
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				B9
 not-translated s77		the word filter (configuration's IC/OOC filters; tg's config has none)	C	config: tg's config ships no word filter (rules 13 config)				
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
-not-translated s78		the other consoles that show a map view (the gateway, NtOS camera app; the advan	B	3: offstation: away missions (gateway map view); NtOS camera app, advanced camera console live				
+not-translated s78		the other consoles that show a map view (the gateway, NtOS camera app; the advan	B	an owner decision (A11): the gateway's map view is live on the server, but the 3D client draws no level outside its own stack (section 320); NtOS camera app, advanced camera console live				
 not-translated s79		the antag roles of the manifest log (SSdynamic's rulesets and the forced and pre	C	logs: antag roles of the manifest log				
 not-translated s79		the game preferences window (every species feature preference is live: the hair,	B	2: the game preferences window (interface B5); the Loadout page and the height and PDA preferences are live (A7, not-translated 316); the Quirks and Personality page is live (A4, not-translated 313; A6, 315); every species feature preference is live (gaps SP1; A3, 2026-12-10)				
 not-translated s79		the title screens of the config (SStitle; the default title is drawn) and the lo	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			SStitle; lobby_menu.cs, the sound tool	B9
@@ -662,7 +662,7 @@ not-translated s118		`OperatingComputer.tsx` (the operations' search)	B	2: inter
 not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stamp)				
 not-translated s117		`ticketmachine.dm:171`, `:256`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			ticketmachine.dm:171,:256; paperwork/ticketmachine.cs, protocol	B9
 not-translated s117		live-partial rows of section "Gaps S3"	B	2: admin VV, map export; screentips D264; 4: traitor stealing objectives				B16
-not-translated s117		`mail.dm:365`, `stationCollision.dm:87-106`, `forgottenship.dm:62`, `abductor_it	B	3: offstation: away missions, ruins; 4: antag: abductors (their papers)				
+not-translated s117		`mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm	B	3: offstation: ruins; 4: antag: abductors (their papers); Station Collision's safe hints live (A11)				
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
 not-translated s130		antag_datum.dm:308	C	DV194: role bans are SQL bans, not ported				
 not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
@@ -725,7 +725,6 @@ not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballist
 not-translated s150		implant_tacmap.dm	B	2: minimap (tacmap implant; owner question vs D315)				B12
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
 not-translated s150		_sources.dm:43-209	B	4: antag: nightmare (its terrify)				
-not-translated s152		ion.dm:51	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				B7
 not-translated s152		ai_core/law.dm:198	B	2: admin VV (the rack's vv_edit_var; its screentips are translated, LO2)				B16
 not-translated s154		robot/robot_model.dm:935, :974, :1012, admin/verbs/highlander_datum.dm:99	B	2: minimap (syndicate models' blip), admin highlander				B12
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
@@ -791,7 +790,6 @@ not-translated s189		alien/adult/adult_update_icons.dm:68, :87, :97	SITE
 not-translated s189		_onclick/hud/alien.dm:15, :17, alien_larva.dm:7, :12	SITE					
 not-translated s190		mirror.dm:68	SITE					
 not-translated s190		modules_ninja.dm:608	B	4: antag: ninja				
-not-translated s190		structures/toiletbong.dm, museum.dm:174, Cabin.dm:97	B	3: offstation: ruins and away missions (museum, cabin); /obj/structure/toiletbong is live				
 not-translated s191		components/ingredients_holder.dm:143	SITE					
 not-translated s192		barsigns.dm:220	C	statistics: SSblackbox				
 not-translated s192		admin/verbs/jukebox_moderation.dm	B	2: admin verbs (jukebox moderation)				B21
@@ -825,7 +823,7 @@ not-translated s214		tiles/tile_types.dm:497, :507, :1335, :1339	C	DV12: emissiv
 not-translated s215		guns/special/hand_of_midas.dm	B	4: antags: pirates, heretics				
 not-translated s215		guns/ballistic/shotgun.dm:121-190	B	4: antag: spy (spy_unique uplink), fugitive hunters				
 not-translated s215		projectile/beams.dm:430	B	4: antag: abductors				
-not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/mission_code/stationCollision.dm	B	2: minigames: CTF; 3: offstation: away missions; 4: heretic, cult, abductor guns				B24
+not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/cold_stuff.dm:28-33, heretic/ite	B	2: minigames: CTF; 4: heretic, cult, abductor guns; the away missions' guns live (A11)				B24
 not-translated s216		implants/implant_tacmap.dm	B	2: minimap (tacmap implant; owner question vs D315)				B12
 not-translated s216		implants/implant_abductor.dm	B	4: antag: abductors (the abductors' recall implant; CRAB-17 is live: crab17.cs)	abductor implant		implants/implant_abductor.dm; (generated, inert)	
 not-translated s216		devices/battle_royale.dm, implants/implant_battle_royale.dm	B	2: admin tooling (battle royale)				B22
@@ -933,8 +931,6 @@ not-translated s240		cult/runes.dm, cult/cult_items.dm, cult/cult_structure_pylo
 not-translated s240		abductor/machinery/, abductor/abductor_structures.dm, abductor/equipment/gear/ab	B	4: antag: abductors				
 not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item	C	CAS decks (C, D343); the arcade, slots and dodgeball live, the hoverboard live since LO18	hoverboard		items/skateboards.dm:17; (inert)	
 not-translated s240		cursed_slot_machine.dm:55, surface.dm:20	C	DV12 and DV499				
-not-translated s240		step_triggers.dm:47-190, :238-	B	3: offstation: ruins' maps (step triggers)				
-not-translated s240		mission_code/Cabin.dm:89-140	B	3: offstation: away missions (cabin)				
 not-translated s240		the ruins' 3D models	C	models: required-models.md (ruins)				
 not-translated s246		the restaurant's 3D models	C	models: required-models.md (restaurant)				
 not-translated s247		tcgsetup.dm:154-185	C	rules 10.7: no vars list				
@@ -943,7 +939,6 @@ not-translated s247		the client	B	2: interface: the tgui kit and the client's pr
 not-translated s247		the 3D models	C	models: required-models.md (recreation)				
 not-translated s249		tgui/.../ExodroneConsole.tsx	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			ExodroneConsole.tsx; godot/scripts/Shared/Tgui/Interfaces/ExodroneConsole	B8
 not-translated s249		the 3D models	C	models: required-models.md (exploration drone)				
-not-translated s253		awaymissions/mission_code/heretic/naval_cannon.dm:33	B	3: offstation: away missions (heretic mission's naval cannon shell)				
 not-translated s250		types/rift.dm:545	C	DV675: deliberate deviation				
 not-translated s250		types/air_space.dm, types/rift.dm:71	C	DV12: emissives				
 not-translated s250		the fish's 3D models	C	models: required-models.md (fish)				
@@ -1007,7 +1002,6 @@ Dm.Deferred		code/modules/client/client_procs.dm:566	C	a seam or BYOND-only (rul
 Dm.Deferred		code/modules/client/client_procs.dm:587	C	a seam or BYOND-only (rules 13): client/New: convert_notes_sql (the import of BYOND's old player_notes.sav, which this serv		new since the plan: client/New: convert_notes_sql (the import of BYOND's old player_notes.sav, which this server never had)	src/Core/Tg/modules/client/client_procs.cs:483	
 Dm.Deferred		code/modules/client/client_procs.dm:1008	C	a seam or BYOND-only (rules 13): a VV edit of the client's view: view_size.setDefault (view.dm)		new since the plan: a VV edit of the client's view: view_size.setDefault (view.dm)	src/Core/Tg/modules/client/client_procs.cs:785	
 Dm.Deferred		code/controllers/subsystem/lua.dm:141	C	a seam or BYOND-only (rules 13): log_involved_runtime: BYOND's runtime handler hands the subsystem an exception and the DM 		new since the plan: log_involved_runtime: BYOND's runtime handler hands the subsystem an exception and the DM stack; a runtime in a called p	src/Core/Tg/controllers/subsystem/lua.cs:255	
-Dm.Deferred		code/controllers/subsystem/mapping.dm:155	B	3: offstation: the away missions		new since the plan: Initialize: createRandomZlevel (the away missions are not ported)	src/Core/Tg/controllers/subsystem/mapping.cs:154	
 Dm.Deferred		code/controllers/subsystem/mapping.dm:614	C	a seam or BYOND-only (rules 13): load_away_mission: the Custom option takes a .dmm file from the admin's computer; the port		new since the plan: load_away_mission: the Custom option takes a .dmm file from the admin's computer; the port loads only its own converted 	src/Core/Tg/controllers/subsystem/mapping.cs:860	
 Dm.Deferred		code/controllers/subsystem/lag_switch.dm:117	C	a seam or BYOND-only (rules 13): set_measure: DISABLE_PARALLAX's update_parallax_prefs (the 3D client has no parallax)		new since the plan: set_measure: DISABLE_PARALLAX's update_parallax_prefs (the 3D client has no parallax)	src/Core/Tg/controllers/subsystem/lag_switch.cs:179	
 Dm.Deferred		code/controllers/subsystem/blackbox.dm:44	C	a seam or BYOND-only (rules 13): CheckPlayerCount: the legacy_population record (the round statistics)		new since the plan: CheckPlayerCount: the legacy_population record (the round statistics)	src/Core/Tg/controllers/subsystem/blackbox.cs:56	
@@ -1071,7 +1065,7 @@ not-translated s293		`code/controllers/admin.dm:47`	C	a seam, BYOND-only or neve
 not-translated s294		`code/modules/admin/verbs/mapping.dm:22`	C	a seam, BYOND-only or never: none		new since the plan: Dirty Varedits (tg builds it only with `TESTING`)	`modules/admin/verbs/mapping.cs`	
 not-translated s294		`code/modules/admin/verbs/mapping.dm:198`	SITE	the register row of a current Dm.Deferred site		new since the plan: Generate job landmarks icons (writes a `.dmi` with BYOND's icon procs and `fcopy`)	`modules/admin/verbs/mapping.cs`	
 not-translated s294		`code/modules/admin/verbs/map_template_loadverb.dm:41`	SITE	the register row of a current Dm.Deferred site		new since the plan: Map Template - Upload (a client's `.dmm` file), and `check_for_errors`' map reports	`modules/admin/verbs/map_template_loadverb.cs`	
-not-translated s294		`code/controllers/subsystem/mapping.dm:614`	SITE	the register row of a current Dm.Deferred site		new since the plan: Load Away Mission's "Custom" (a client file), and the away-mission maps themselves	`controllers/subsystem/mapping.cs`	
+not-translated s294		`code/controllers/subsystem/mapping.dm:614`	SITE	the register row of a current Dm.Deferred site		new since the plan: Load Away Mission's "Custom" (a client file); the away-mission maps load since A11	`controllers/subsystem/mapping.cs`	
 not-translated s295		`code/modules/admin/verbs/light_debug.dm:53-58`, `:76-80`	C	a seam, BYOND-only or never: none (the 3D client lights the world itself)		new since the plan: the glow overlay of a debugged light and its render target	`modules/admin/verbs/light_debug.cs`	
 not-translated s295		`code/datums/ai/basic_mobs/basic_subtrees/bot_subtrees.dm:49`, `:67`, `:160-187`	B	2: admin: the admin campaign's leftovers		new since the plan: the Event Logger lines of these behaviours (the helpers exist)	the matching `datums/ai` files	B23
 not-translated s295		`code/modules/admin/verbs/color_blind_test.dm:56-61`	C	a seam, BYOND-only or never: none		new since the plan: the colourblind plane master and the parallax blend reset	`modules/admin/verbs/color_blind_test.cs`	
@@ -1127,3 +1121,10 @@ not-translated s318		`admin/verbs/maprotation.dm:24`	C	a seam, BYOND-only or nev
 not-translated s318		`game/world.dm:439`	C	a seam, BYOND-only or never: never		new since the plan: the hub status's Next map: BYOND's hub entry, which the port has not got	(none)	
 not-translated s316		`loadout/migrations/quirk_loadout_migration.dm`	C	a seam, BYOND-only or never: never (no older savefiles)		new since the plan: the savefile updater that moved the old quirks' items into the loadout: tg's savefile version updaters are not translate	`client/preferences_savefile.cs`	
 not-translated s316		`datums/components/reskinnable_atom.dm:150-158`	C	a seam, BYOND-only or never: never (tg's test build)		new since the plan: the `#ifdef UNIT_TESTS` check that a reskinnable greyscale item has its configs (tg's own test build only)	`datums/components/reskinnable_atom.cs`	
+not-translated s320		`code/modules/awaymissions/gateway.dm:405-460`	B	an owner decision (A11): the 3D client draws no level outside its own stack (a renderer map view, tg's 2D picture, or a deviation)		new since the plan: the gateway control console's picture of its destination (tg's `gateway_port` map view: a 3 by 3 top-down view of the ar	`modules/awaymissions/gateway.cs`, `godot/scripts/Hud/Tgui/TguiMapView.cs`	
+not-translated s320		`code/modules/awaymissions/zlevel.dm:3`	B	a seam, BYOND-only or never: DV1190 (the host's own away maps in the config folder)		new since the plan: the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mou	`modules/awaymissions/zlevel.cs`	
+not-translated s320		`basic/cult/constructs/artificer.dm:74`, `harvester.dm:2`, `:134`, `juggernaut.d	B	4: antag: heretic		new since the plan: the constructs on the Academy and heretic maps (the non-cult artificer, the harvesters, the angelic juggernaut, the wrai	their generated types	
+not-translated s320		`basic/heretic/ash_spirit.dm:5`, `fire_shark.dm:2`, `:39`, `maid_in_the_mirror.d	B	4: antag: heretic		new since the plan: the heretic summons on the Academy and heretic maps	their generated types	
+not-translated s320		`antagonists/heretic/transmutation_rune.dm:267`, `:280`, `heretic/items/corrupte	B	4: antag: heretic		new since the plan: the heretic mission's big rune and its drawing visual, its corrupt eyes and appendix, the museum's weeping painting	their generated types	
+not-translated s320		`antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:1	B	4: antag: heretic		new since the plan: the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and h	their generated types	
+not-translated s320		`antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_p	B	4: antag: heretic		new since the plan: the heretic mission's abductor gland and the abductors' posters	their generated types	

@@ -29,6 +29,9 @@ public static partial class GlobalProcs
     // no text, so a key's link carries the key itself (the admins' panels read no such link yet, D275)
     private static object AdminLinkRef(object user) => user is string key ? key : REF(user);
 
+    // tg: code/__DEFINES/admin.dm:81
+    public static string ADMIN_SEE_ZLEVEL_LAYOUT() => Dm.text("(<A href='byond://?_src_=holder;[];debug_z_levels=1'>SEE Z-LEVEL LAYOUT</a>)", HrefToken(forceGlobal: TRUE));
+
     // tg: code/__DEFINES/admin.dm:49
     public static string ADMIN_FLW(object user) => Dm.text("(<a href='byond://?_src_=holder;[];adminplayerobservefollow=[]'>FLW</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));
 

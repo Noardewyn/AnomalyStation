@@ -1395,9 +1395,9 @@ public partial class datum_action_mirror_talk : datum_action
     }
 }
 
-// tg: code/modules/mob/living/basic/trader/trader_actions.dm:2
-[DmPath("/datum/action/setup_shop"), DmGeneratedOnly, DmInert]
-public partial class datum_action_setup_shop : datum_action
+// tg: code/modules/mob/living/basic/trader/trader_actions.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/setup_shop")]
+public partial class datum_action_setup_shop
 {
     public datum_weakref shop_spot_ref; // tg: code/modules/mob/living/basic/trader/trader_actions.dm:7
     public datum_weakref sign_ref; // tg: code/modules/mob/living/basic/trader/trader_actions.dm:9

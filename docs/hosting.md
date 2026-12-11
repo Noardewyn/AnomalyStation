@@ -113,6 +113,11 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
   refuse logins that could not be checked. `IPINTEL_RATING_BAD` (0 to 1, default 1) is the probability from which an address is bad,
   `IPINTEL_RATE_MINUTE` (15) the lookups allowed a minute, `IPINTEL_CACHE_LENGTH` (7) the days an answer is kept and
   `IPINTEL_EXEMPT_PLAYTIME_LIVING` (5) the living minutes after which a player is no longer checked (needs `USE_EXP_TRACKING`). Admins are never checked.
+- `ROUNDSTART_AWAY`: tg's away missions, off by default. At the round start the server loads one of the maps `config/awaymissionconfig.txt`
+  enables (tg ships it with all eight commented out: uncomment the ones you want) as a new level behind the station's gateway;
+  `GATEWAY_DELAY` (deciseconds, default 18000) is how long the gateway waits before it reaches it, and `CONFIG_GATEWAY_CHANCE` is tg's
+  chance to pick from the config folder's `away_missions/` folder instead (not mounted by this server). An admin loads any enabled map
+  with Load Away Mission whether or not this is set.
 - Jukebox music: an admin with the Server right uploads an Ogg Vorbis file with Jukebox Upload Music (named `Title+beat.ogg`, as tg's jukebox
   reads it); the files are kept in `config/jukebox_music/sounds/` next to `server.txt`, where Jukebox Browse Music lists and deletes them. An
   update keeps it, and a backup should include it.

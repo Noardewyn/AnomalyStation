@@ -5613,9 +5613,9 @@ public partial class datum_component_style : datum_component
     }
 }
 
-// tg: code/datums/components/trader/trader.dm:40
-[DmPath("/datum/component/trader"), DmGeneratedOnly, DmInert]
-public partial class datum_component_trader : datum_component
+// tg: code/datums/components/trader/trader.dm:40 (the var block of a hand-written class)
+[DmPath("/datum/component/trader")]
+public partial class datum_component_trader
 {
     public DmList products; // tg: code/datums/components/trader/trader.dm:40
     public DmList wanted_items; // tg: code/datums/components/trader/trader.dm:59

@@ -909,9 +909,9 @@ public partial class obj_structure_fluff_preserved_borer : obj_structure_fluff
     }
 }
 
-// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:59
-[DmPath("/obj/structure/fluff/balloon_nuke"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_fluff_balloon_nuke : obj_structure_fluff
+// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:59 (the var block of a hand-written class)
+[DmPath("/obj/structure/fluff/balloon_nuke")]
+public partial class obj_structure_fluff_balloon_nuke
 {
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:59
     public obj_structure_fluff_balloon_nuke()

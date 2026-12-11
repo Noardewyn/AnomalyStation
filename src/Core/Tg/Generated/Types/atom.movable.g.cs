@@ -109,9 +109,9 @@ public partial class atom_movable_immerse_mask
     }
 }
 
-// tg: code/datums/elements/mirage_border.dm:41
-[DmPath("/atom/movable/mirage_holder"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_mirage_holder : atom_movable
+// tg: code/datums/elements/mirage_border.dm:41 (the var block of a hand-written class)
+[DmPath("/atom/movable/mirage_holder")]
+public partial class atom_movable_mirage_holder
 {
     // tg: code/datums/elements/mirage_border.dm:41
     public atom_movable_mirage_holder()

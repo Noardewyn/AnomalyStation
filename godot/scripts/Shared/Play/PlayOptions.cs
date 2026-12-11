@@ -551,7 +551,7 @@ public sealed class KeyBindings
         b.Claim(PlayAction.Scoreboard, "K");
         b.Claim(PlayAction.AdminHelp, "F1"); // tg's admin_help; the dev camera mode loses F1 here
         // D430, DEVIATION(DV1321): tg's datums the client has no action of its own for take tg's keys over the port's own (the target keys take the keypad
-        // from the belt bar, look up L from the flashlight, block movement Alt from push to talk, the admin keys F3 to F10), but the number row, Q and `
+        // from the belt bar, look up L from the flashlight, block movement Alt from push to talk; the admin keys go on Shift and tg's F key), but the number row, Q and `
         foreach (TgKeybinding kb in TgKeybindings.All)
         {
             if (kb.ClassicKeys.Length > 0)
@@ -1556,9 +1556,9 @@ public sealed class PlayOptions
     /// minimap size, 3 since D157, 2 since D137). A file without it (or older) that still has a default that was changed since gets the new one: the
     /// eye height of D120 (1.2 m) or D137 (1.5 m) becomes D157's 1.3 m, the dev menu on F8 moves to the | key, the minimap's first size (100 per cent)
     /// becomes 200, quick equip on E moves to R and the action buttons on the plain digits to Shift and the digits (<see cref="UpgradeTo6"/>), the
-    /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>).
+    /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>), and Classic TG's admin keys move from tg's plain F keys to Shift (<see cref="UpgradeTo11"/>).
     /// </summary>
-    public const int FileVersion = 10;
+    public const int FileVersion = 11;
 
     /// <summary>The version the file was read with (<see cref="FileVersion"/> when new).</summary>
     public int ReadVersion { get; private set; } = FileVersion;
@@ -1626,6 +1626,8 @@ public sealed class PlayOptions
             UpgradeTo9();
         if (ReadVersion < 10)
             UpgradeTo10();
+        if (ReadVersion < 11)
+            UpgradeTo11();
         ReadVersion = FileVersion;
     }
 
@@ -1657,6 +1659,30 @@ public sealed class PlayOptions
     {
         if (_classicKeys != null)
             RestoreNewKeys(_classicKeys, KeyBindings.ClassicTg(), action => TgKeybindings.Of(action) != null);
+    }
+
+    // DV1321: Classic TG's admin keys moved from tg's plain F keys to Shift and the F key: in Classic TG's layout an admin key still on its old
+    // F key moves, and each port action whose Classic TG key is one of those F keys gets it back where nothing holds it now
+    private void UpgradeTo11()
+    {
+        if (_classicKeys == null)
+            return;
+        var freed = new HashSet<string>();
+        foreach (TgKeybinding kb in TgKeybindings.All.Where(kb => kb.Category == "ADMIN" && kb.ClassicKeys.Length > 0))
+        {
+            string[] old = kb.ClassicKeys.Select(key => key.Replace("Shift_", "")).ToArray();
+            if (!_classicKeys.KeysOf(kb.Action).SequenceEqual(old))
+                continue;
+            _classicKeys.Set(kb.Action, kb.ClassicKeys.Where(key => _classicKeys.ActionOf(key) == null).ToArray());
+            freed.UnionWith(old);
+        }
+        KeyBindings stock = KeyBindings.ClassicTg();
+        foreach (PlayAction action in KeyBindings.AllActions)
+        {
+            string[] back = stock.KeysOf(action).Where(key => freed.Contains(key) && _classicKeys.ActionOf(key) == null).ToArray();
+            if (back.Length > 0)
+                _classicKeys.Set(action, _classicKeys.KeysOf(action).Concat(back).ToArray());
+        }
     }
 
     // ui-overhaul.md section 15: the scoreboard moves from K to Caps Lock when the file kept the old default and Caps Lock is free, and K then opens

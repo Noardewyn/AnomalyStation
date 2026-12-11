@@ -70,6 +70,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Rolling a rollie and adding ingredients to custom food (sandwiches, bowls, pizzas and the rest) did nothing.
 
 ### Changed
+- Classic TG keys: tg's admin keys are on Shift with their F key (Shift+F3 admin say and so on); the plain F keys are the game's own again.
 - The game keeps the logs of its last 30 runs instead of 5, so the launcher's Logs tab can show them by day.
 - Guidebook: the wiki's guides download with their text, so search finds any of them at once; pictures per guide; a button deletes the wiki.
 

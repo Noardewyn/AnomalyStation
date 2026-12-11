@@ -65,18 +65,18 @@ public static class TgKeybindings
         new("undeploy", "Disconnect from shell", "AI", "Equal"),
         // artificial_intelligence.dm
         new("reconnect", "Reconnect to shell", "AI", "Minus"),
-        // admin.dm: tg's ` stays the console's (DV1321)
-        new("Admin", "Admin say", "ADMIN", "F3"),
-        new("admin_ghost", "Aghost", "ADMIN", "F5"),
-        new("jump_to_ghost", "Jump to Aghost", "ADMIN", "F4"),
-        new("player_panel_new", "Player Panel New", "ADMIN", "F6"),
-        new("toggle_buildmode_self", "Toggle Buildmode Self", "ADMIN", "F7"),
-        new("stealth_mode", "Stealth mode", "ADMIN", "Ctrl_F8"),
-        new("invisimin", "Admin invisibility", "ADMIN", "F8"),
-        new("dsay", "deadsay", "ADMIN", "F10"),
+        // admin.dm: tg's ` stays the console's, and tg's F keys take Shift so the plain F keys stay the port's own (DV1321)
+        new("Admin", "Admin say", "ADMIN", "Shift_F3"),
+        new("admin_ghost", "Aghost", "ADMIN", "Shift_F5"),
+        new("jump_to_ghost", "Jump to Aghost", "ADMIN", "Shift_F4"),
+        new("player_panel_new", "Player Panel New", "ADMIN", "Shift_F6"),
+        new("toggle_buildmode_self", "Toggle Buildmode Self", "ADMIN", "Shift_F7"),
+        new("stealth_mode", "Stealth mode", "ADMIN", "Ctrl_Shift_F8"),
+        new("invisimin", "Admin invisibility", "ADMIN", "Shift_F8"),
+        new("dsay", "deadsay", "ADMIN", "Shift_F10"),
         new("deadmin", "Deadmin", "ADMIN"),
         new("readmin", "Readmin", "ADMIN"),
-        new("view_tags", "View Tags", "ADMIN", "F9"),
+        new("view_tags", "View Tags", "ADMIN", "Shift_F9"),
         new("admin_verb_panel", "Admin Verb Panel", "ADMIN"),
     };
 

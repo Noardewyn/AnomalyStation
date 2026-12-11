@@ -57,7 +57,7 @@ public static partial class ClientSeam
     /// that can be drunk from (<c>is_drainable</c>: a closed can or a lidded cup keeps tg's use in hand, which opens it) on oneself, but only where tg's
     /// own use in hand would do nothing for it now: no <c>attack_self</c> of its own below the item base, no other listener of it, no
     /// interface of its own that the base <c>attack_self</c> opens (a crayon's decal menu). An unlit cigarette's own <c>attack_self</c> does
-    /// nothing (it only puts a lit one out), so it is eaten. A cup (with no lid assembly) is drunk from only once drainable, and then a cup
+    /// nothing (it only puts a lit one out), so it is eaten; so is an apple's with no worm in it (it only pulls the worm out). A cup (with no lid assembly) is drunk from only once drainable, and then a cup
     /// type's own <c>attack_self</c> has nothing left: each one opens a sealed cup (a can, a corked bottle, an ampoule) and otherwise falls to
     /// the cup base, whose transfer-amount cycle counts as nothing; except where it still acts on an open one (<see cref="ActsOpen"/>).
     /// Else tg's use in hand.
@@ -131,7 +131,8 @@ public static partial class ClientSeam
     private static bool OwnUseInHand(obj_item item, datum_storage storage, Type floor)
     {
         if (floor != null && InertSeam.TgDefiningClass(item, "attack_self") is Type defining && defining != floor
-            && !(defining == typeof(obj_item_cigarette) && !Dm.truthy(((obj_item_cigarette)item).lit)))
+            && !(defining == typeof(obj_item_cigarette) && !Dm.truthy(((obj_item_cigarette)item).lit))
+            && !(defining == typeof(obj_item_food_grown_apple) && ((obj_item_food_grown_apple)item).appleworm == null))
             return true;
         object listeners = item._listen_lookup?[COMSIG_ITEM_ATTACK_SELF];
         bool Acts(object listener) => listener != storage && !(storage == null && listener is datum_material or datum_material_slot or datum_component_bloody_spreader);

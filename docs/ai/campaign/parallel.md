@@ -23,6 +23,7 @@ The owner tells each computer's lead which one it is.
    campaign's own leftovers. Its work in progress goes onto `campaign` first. Plan: `docs/ai/specs/interface.md`.
 2. Group 4's antagonists still to port (ninja, heretic, cult, abductors, revenant, pirates and the rest), one antagonist a
    package: porting one closes its leftover items.
+3. Since 2026-12-11 computer A carries on with items 1 and 2: `b-handoff.md`.
 
 An item that touches both sides (the overmind's stat panel, a wizard achievement) is done by whoever owns its system; the
 other leaves it. A new group plan of B's goes in its own file (as `admin.md` and `offstation.md` are).

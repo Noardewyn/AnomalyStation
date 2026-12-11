@@ -1,3 +1,4 @@
+using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Core.Tg;
@@ -57,14 +58,37 @@ public class ZoneMapsFileTests
     }
 
     [Fact]
-    public void An_empty_or_blank_file_is_no_maps_and_the_shipped_file_is_empty()
+    public void An_empty_or_blank_text_is_no_maps()
     {
         Assert.Empty(AuthoredZoneMaps.Parse(null).Maps);
         Assert.Empty(AuthoredZoneMaps.Parse("   ").Maps);
         Assert.Empty(AuthoredZoneMaps.Parse("{\"format\": 1, \"maps\": []}").Maps);
         Assert.Equal("{\n  \"format\": 1,\n  \"maps\": []\n}\n", new AuthoredZoneMaps().ToJson());
-        // the file the client reads and the server embeds ships with no entries (the first paint is a separate step)
-        Assert.Empty(AuthoredZoneMaps.LoadEmbedded().Maps);
+    }
+
+    // The embedded copy (what the server ships with) is the file on disk: same maps, same order, same pixels.
+    [Fact]
+    public void The_embedded_zone_maps_are_the_shipped_file_in_its_order()
+    {
+        AuthoredZoneMaps shipped = AuthoredZoneMaps.Parse(File.ReadAllText(Path.Combine(RepoRoot(), "godot", "assets", "zone_maps.json")));
+        AuthoredZoneMaps embedded = AuthoredZoneMaps.LoadEmbedded();
+        Assert.Equal(shipped.Maps.Count, embedded.Maps.Count);
+        for (int i = 0; i < shipped.Maps.Count; i++)
+        {
+            AuthoredZoneMap a = shipped.Maps[i], b = embedded.Maps[i];
+            Assert.Equal((a.Icon, a.State, a.Dir, a.Width, a.Height, a.Trim, a.Dirs), (b.Icon, b.State, b.Dir, b.Width, b.Height, b.Trim, b.Dirs));
+            Assert.Equal(a.TopDownCells(), b.TopDownCells());
+        }
+    }
+
+    // The repository root: the folder above the test binary that holds godot/assets/tg (as MechConstructionTests finds it).
+    private static string RepoRoot()
+    {
+        string dir = AppContext.BaseDirectory;
+        while (dir != null && !Directory.Exists(Path.Combine(dir, "godot", "assets", "tg")))
+            dir = Path.GetDirectoryName(dir);
+        Assert.NotNull(dir);
+        return dir;
     }
 
     [Theory]

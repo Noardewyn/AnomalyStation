@@ -30,6 +30,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - The wizard's MODsuit runs on its wearer's sanity through its soul shard core, and hosts can call a midround wizard from the ghosts.
 - Settings > Controls binds tg's other keys (targeting, emotes, robot and admin keys); alt-click an action button to bind it to a key.
 
+### Fixed
+
+- Window buttons that tg puts on the right or in the middle, such as a panel's close cross or its Done button, now sit there.
+
 ## [1.24.0-pre-alpha] - 2026-12-09
 
 ### Protocol

@@ -264,6 +264,10 @@ public static class TguiRender
         }
         if (node.Align == "center")
             box.Alignment = BoxContainer.AlignmentMode.Center;
+        // justify-content on a row: in a column the row already spans its container's width (the default Fill, as display: flex is
+        // block-level), and its items sit at its end or its middle (a panel's close cross on the right, a centred Done)
+        if (horizontal && node.Justify is "flex-end" or "end" or "center")
+            box.Alignment = node.Justify == "center" ? BoxContainer.AlignmentMode.Center : BoxContainer.AlignmentMode.End;
         return box;
     }
 

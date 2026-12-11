@@ -42,6 +42,11 @@ fixes one removes its line.
   clashing personalities (Compassionate and Misanthropic): tg's inverted `is_incompatible` test, kept on purpose.
 - Persistence (A8): the photo clicked into a picture frame draws as a black square in the frame, not the photographed scene.
   Needs a look: the picture's PNG, or the frame's overlay.
+- The loadout (A7): checked in the real client: the Loadout page (the tabs, the Preview with Job Clothes, the Head catalog in
+  tg's sprites), the search, selecting the beanie (listed, worn in the preview) and its modify panel with Recolor. The panel's
+  close cross and Done sat on the left: the tgui renderer ignored a row's justify flex-end and center (fixed, every window).
+  A character whose skin tone reads "Dark brown" was drawn deep maroon in the Character page's preview: check the skin tone
+  colours. A hover tooltip stays over the catalog after the page opens; the "Other" tab's icon is a plain "?".
 - The map vote (A9): checked in the real client: at the shuttle's departure the map vote starts ("Map vote started by Map
   Rotation"), Tramstation wins 6-5 over NorthStar, the stat panel shows "Next Map: Tramstation" and the reboot loads Tram. Not
   seen in a shot: the vote window itself (tg's "<3?" kindness question popped over it at the same moment) and Tram's look

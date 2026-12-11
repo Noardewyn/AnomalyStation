@@ -19,6 +19,12 @@ public static class LootPanel
     /// <summary>The height of the search row that stands where tg's title bar buttons are.</summary>
     private const double SearchRow = 34;
 
+    /// <summary>
+    /// What a row takes here beyond tg's 38 px: the host's column of buttons puts its spacing (6 px) between them where tg's touch, and a
+    /// button's frame. Without it two rows overflow the window and the second is cut off.
+    /// </summary>
+    private const double RowGap = 8;
+
     // tg: LootPanel/index.tsx:15
     public static UiNode Render(TguiContext c)
     {
@@ -45,10 +51,11 @@ public static class LootPanel
         // tg: index.tsx:51  the window is as high as its rows, between one and ten of them
         double minHeight = HeaderHeight + ItemHeight;
         double maxHeight = HeaderHeight + ItemHeight * 10;
-        double height = Math.Clamp(HeaderHeight + (!grouping ? contents.Count : groups.Count) * ItemHeight, minHeight, maxHeight);
+        int rows = !grouping ? contents.Count : groups.Count;
+        double height = Math.Clamp(HeaderHeight + rows * ItemHeight, minHeight, maxHeight);
 
         // tg: index.tsx:66  <Window width={300} height={height} buttons={...}>
-        return c.Window(300, height + SearchRow, null,
+        return c.Window(300, height + SearchRow + RowGap * Math.Clamp(rows, 1, 10), null,
             // tg: index.tsx:70  <Input onChange={setSearchText} placeholder="Search items..." value={searchText} />
             new UiNode(UiKind.Stack) { Key = "header" }.With(
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Input)
@@ -110,8 +117,9 @@ public static class LootPanel
                 ? new (string, object)[] { ("right", true), ("ref", reference) }
                 : new (string, object)[] { ("alt", click.Alt), ("ctrl", click.Ctrl), ("ref", reference), ("shift", click.Shift) }),
         }.With(
+            // tg: LootBox.tsx:52  <Stack.Item mb={-1} minWidth="36px" minHeight="42px">: the -6 px bottom margin leaves a 36 px row
             new UiNode(UiKind.Stack).With(
-                new UiNode(UiKind.StackItem) { MinWidth = "36px", Height = "42px" }.With(IconDisplay(item)),
+                new UiNode(UiKind.StackItem) { MinWidth = "36px", Height = "36px" }.With(IconDisplay(item)),
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Box) { Key = "name", Text = shown }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "amount", Text = amount > 1 ? "x" + amount : "" })));
     }

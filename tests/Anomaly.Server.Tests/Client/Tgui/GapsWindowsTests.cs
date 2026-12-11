@@ -192,7 +192,7 @@ public class GapsWindowsTests
         Assert.Equal(new[] { "", "x2", "" }, boxes.Select(b => ByKey(b, "amount").Text));
         Assert.Equal(300.0, context.WindowWidth);
         // 3 rows: the header (38) + 3 x 38, and the search row that stands where tg's title bar buttons are
-        Assert.Equal(38 + 3 * 38 + 34.0, context.WindowHeight);
+        Assert.Equal(38 + 3 * 38 + 34 + 3 * 8.0, context.WindowHeight);
     }
 
     [Fact]
@@ -205,7 +205,7 @@ public class GapsWindowsTests
 
         var (context, ungrouped, _, _) = Render(LootPanel.Render, "LootPanel", Loot(ThreeThings), local);
         Assert.Equal(4, ungrouped.Walk().Count(n => n.Key?.StartsWith("box:") == true));
-        Assert.Equal(38 + 4 * 38 + 34.0, context.WindowHeight);
+        Assert.Equal(38 + 4 * 38 + 34 + 4 * 8.0, context.WindowHeight);
         Assert.False(ByKey(ungrouped, "grouping").Selected);
         Assert.Equal("object-ungroup", ByKey(ungrouped, "grouping").Icon);
 
@@ -219,10 +219,13 @@ public class GapsWindowsTests
     public void TheWindowGrowsWithItsRowsBetweenOneAndTenAndScrollsBeyond()
     {
         var (one, _, _, _) = Render(LootPanel.Render, "LootPanel", Loot());
-        Assert.Equal(76 + 34.0, one.WindowHeight); // the minimum: the header and one row
+        Assert.Equal(76 + 34 + 8.0, one.WindowHeight); // the minimum: the header and one row (with the host's gap below a row)
+        // a floor and a mob: both rows fit, the second not cut off by the host's spacing between the rows
+        var (two, _, _, _) = Render(LootPanel.Render, "LootPanel", Loot(Item("floor", "/turf/open/floor", "[0x1]"), Item("Bob", "/mob/living/carbon/human", "[0x2]")));
+        Assert.Equal(38 + 2 * 38 + 34 + 2 * 8.0, two.WindowHeight);
         string[] many = Enumerable.Range(1, 25).Select(i => Item("thing " + i, "/obj/item/thing" + i, "[0x" + i + "]")).ToArray();
         var (twenty, tree, _, _) = Render(LootPanel.Render, "LootPanel", Loot(many));
-        Assert.Equal(38 + 10 * 38 + 34.0, twenty.WindowHeight);
+        Assert.Equal(38 + 10 * 38 + 34 + 10 * 8.0, twenty.WindowHeight);
         Assert.True(ByKey(tree, "contents").Scrollable);
     }
 

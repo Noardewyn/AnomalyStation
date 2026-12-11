@@ -63,9 +63,7 @@ public sealed partial class RunechatView : Control
     {
         if (_layouts.TryGetValue(maptext, out var cached))
             return cached;
-        MaptextDocument doc = MaptextMarkup.Parse(maptext);
-        MaptextLayoutResult layout = MaptextLayout.Place(doc, _renderer.Fonts, RunechatModel.Width, 4096);
-        var result = (layout.Items, Math.Max(1f, layout.Height));
+        var result = RunechatModel.Layout(maptext, _renderer.Fonts);
         if (_layouts.Count > 512)
         {
             _layouts.Clear();

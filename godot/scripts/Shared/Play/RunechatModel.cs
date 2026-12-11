@@ -245,6 +245,22 @@ public sealed class RunechatModel
     }
 
     /// <summary>
+    /// A line laid out in its <see cref="Width"/>-pixel box: its texts with their baselines from the box's top, and its height in map pixels
+    /// (tg's MeasureText). The text hangs from the top: the measuring box is far taller than any line, and the map's default bottom
+    /// alignment would put the text at that box's bottom, thousands of pixels under the speaker.
+    /// </summary>
+    public static (List<Maptext.PlacedText> Texts, float Height) Layout(string maptext, Maptext.IMaptextMetrics metrics)
+    {
+        Maptext.MaptextDocument doc = Maptext.MaptextMarkup.Parse(maptext);
+        doc.VAlign = Maptext.MaptextVAlign.Top;
+        Maptext.MaptextLayoutResult layout = Maptext.MaptextLayout.Place(doc, metrics, Width, MeasureHeight);
+        return (layout.Items, Math.Max(1f, layout.Height));
+    }
+
+    /// <summary>The measuring box's height, map pixels: taller than any line.</summary>
+    private const float MeasureHeight = 4096;
+
+    /// <summary>
     /// The sources of the pictures generate_image put in front of a line's text (its <c>&lt;img class='icon' src='...'&gt;</c> prefixes:
     /// the language icon of <c>chatmessage.dm:177</c>, an icon recipe), in their order; empty for none. They are drawn before the first line,
     /// after the radio or emote icon of <see cref="IconStateOf"/>.

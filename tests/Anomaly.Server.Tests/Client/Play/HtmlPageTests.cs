@@ -106,7 +106,12 @@ public class HtmlPageTests
 
         var (text, spans, _) = Page(pieces[0].Html);
         Assert.Equal("[\uFFFC(bob)]", text);
-        Assert.Equal(recipe, Assert.Single(spans, s => s.Style.Image != null).Style.Image);
+        ChatStyle picture = Assert.Single(spans, s => s.Style.Image != null).Style;
+        Assert.Equal(recipe, picture.Image);
+        Assert.False(picture.IconSized); // a page's picture keeps its own size (common.css does not size img.icon)
+        var chatSpans = new List<ChatSpan>();
+        HtmlText.ToPlain(pieces[0].Html, new List<ChatLink>(), chatSpans);
+        Assert.True(Assert.Single(chatSpans, s => s.Style.Image != null).Style.IconSized); // the chat's is the font's height (tgchat's .icon)
         Assert.False(HtmlImages.InLine("<img class='emojis' src='x'>"));
         Assert.True(HtmlImages.InLine("<IMG CLASS=\"emoji icon\" src='x'>"));
     }

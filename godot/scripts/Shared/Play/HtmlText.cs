@@ -424,8 +424,11 @@ public static class HtmlText
         {
             if (name == "img" && (!page || HtmlImages.InLine(raw)) && AttrOf(raw, "src") is string source && HtmlImages.Drawn(source))
             {
-                // a picture in the line (icon2html's chat icons): one object character in its own style, its source the style's
-                int picture = StyleIndex(styles, ElementStyle(styles[before], name, raw, page) with { Image = source });
+                // a picture in the line (icon2html's chat icons): one object character in its own style, its source the style's. The chat's
+                // sheet sizes an img.icon to the font (tgchat's .icon); a page has only common.css, which does not, so there a picture keeps
+                // its own size (the round-end report's 32 px purchases, as the browser shows icon2base64html's picture)
+                ChatStyle own = ElementStyle(styles[before], name, raw, page);
+                int picture = StyleIndex(styles, own with { Image = source, IconSized = own.IconSized && !page });
                 if (picture >= 0)
                     sb.Append((char)(StyleMark + picture)).Append('\uFFFC').Append((char)(StyleMark + before));
                 return;

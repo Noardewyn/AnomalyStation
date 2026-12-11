@@ -139,7 +139,7 @@ public sealed class AuthoredZoneMaps
     // The four directions a map is made for (the BYOND dirs North, South, East, West).
     private static ReadOnlySpan<byte> Dirs => [1, 2, 4, 8];
 
-    private static readonly AsyncLocal<AuthoredZoneMaps> Scoped = new();
+    private static readonly AsyncLocal<AuthoredZoneMaps> ScopedMaps = new();
     private static readonly Lazy<AuthoredZoneMaps> Embedded = new(LoadEmbedded);
 
     private readonly List<AuthoredZoneMap> _maps = new();
@@ -149,19 +149,22 @@ public sealed class AuthoredZoneMaps
     /// The maps the game reads: a scope's (<see cref="Scope"/>), else the copy embedded in this assembly. Read-only: a change is made to a copy of
     /// the maps (the client's painted copy), never to this one.
     /// </summary>
-    public static AuthoredZoneMaps Current => Scoped.Value ?? Embedded.Value;
+    public static AuthoredZoneMaps Current => ScopedMaps.Value ?? Embedded.Value;
+
+    /// <summary>The maps a scope set for this flow (<see cref="Scope"/>), null when none is set; <see cref="Current"/> is these, else the embedded copy.</summary>
+    public static AuthoredZoneMaps Scoped => ScopedMaps.Value;
 
     /// <summary>Makes <paramref name="maps"/> the <see cref="Current"/> maps of this flow until the returned scope is disposed (tests, a fixture).</summary>
     public static IDisposable Scope(AuthoredZoneMaps maps)
     {
-        AuthoredZoneMaps before = Scoped.Value;
-        Scoped.Value = maps;
+        AuthoredZoneMaps before = ScopedMaps.Value;
+        ScopedMaps.Value = maps;
         return new Restore(before);
     }
 
     private sealed class Restore(AuthoredZoneMaps before) : IDisposable
     {
-        public void Dispose() => Scoped.Value = before;
+        public void Dispose() => ScopedMaps.Value = before;
     }
 
     /// <summary>The maps in the order they were set (the file's order).</summary>

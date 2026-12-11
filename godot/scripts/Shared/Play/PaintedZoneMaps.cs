@@ -11,8 +11,11 @@ public static class PaintedZoneMaps
     private static AuthoredZoneMaps _painted;
     private static long _revision;
 
-    /// <summary>The maps the client draws and aims with: the painted copy when there is one, else the copy embedded at build time.</summary>
-    public static AuthoredZoneMaps Current => _painted ?? AuthoredZoneMaps.Current;
+    /// <summary>
+    /// The maps the client draws and aims with: a scope's maps when one is set (tests, a fixture), else the painted copy, else the copy embedded at
+    /// build time.
+    /// </summary>
+    public static AuthoredZoneMaps Current => AuthoredZoneMaps.Scoped ?? _painted ?? AuthoredZoneMaps.Current;
 
     /// <summary>Changes of the painted maps (a replaced copy, an edit made with <see cref="Changed"/>); a cache keeps the value it was made at.</summary>
     public static long Revision => Interlocked.Read(ref _revision);

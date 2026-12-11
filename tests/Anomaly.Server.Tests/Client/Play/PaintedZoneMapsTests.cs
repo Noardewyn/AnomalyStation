@@ -3,9 +3,14 @@ using Anomaly.Core.Tg;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
+// The painted copy is process-wide: the tests that replace it run while no other test does, so no other test reads it mid-replace.
+[CollectionDefinition(nameof(PaintedZoneMapsTests), DisableParallelization = true)]
+public sealed class PaintedZoneMapsCollection;
+
 // The client's painted copy of the authored zone maps (ui-overhaul.md section 21): a replaced copy is what the client draws with, a change made to it
 // bumps the revision its caches read, and the copy the server reads is never the painted one. Each test that replaces the painted copy puts the
 // embedded copy back.
+[Collection(nameof(PaintedZoneMapsTests))]
 public class PaintedZoneMapsTests
 {
     private const string Painted = "icons/mob/painted_zone_test.dmi";
@@ -25,6 +30,26 @@ public class PaintedZoneMapsTests
             Assert.Same(painted, PaintedZoneMaps.Current);
             Assert.NotNull(PaintedZoneMaps.Current.Find(Painted, "painted", 2));
             Assert.True(PaintedZoneMaps.Revision > before);
+        }
+        finally
+        {
+            PaintedZoneMaps.Replace(null);
+        }
+    }
+
+    [Fact]
+    public void A_scope_wins_over_the_painted_copy_and_the_painted_copy_is_back_after_it()
+    {
+        try
+        {
+            PaintedZoneMaps.Replace(OneMap());
+            var fixture = new AuthoredZoneMaps();
+            using (AuthoredZoneMaps.Scope(fixture))
+            {
+                Assert.Same(fixture, PaintedZoneMaps.Current);
+                Assert.Null(PaintedZoneMaps.Current.Find(Painted, "painted", 2));
+            }
+            Assert.NotNull(PaintedZoneMaps.Current.Find(Painted, "painted", 2));
         }
         finally
         {

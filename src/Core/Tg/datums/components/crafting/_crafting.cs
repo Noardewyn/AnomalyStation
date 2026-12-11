@@ -484,6 +484,10 @@ public partial class datum_component_personal_crafting : datum_component
 
         float considered_flags = Dm.bitand(recipe.crafting_flags, Dm.bitnot(ignored_flags));
 
+        // DEVIATION(DV65): a mob builds nothing that stays in the world on its own tile (items go to its hands)
+        if (crafter is mob && dest_turf == get_turf(crafter) && !ispath(recipe.result, typeof(obj_item)))
+            return ", not where you stand!";
+
         if (Dm.truthy(Dm.bitand(considered_flags, CRAFT_ONE_PER_TURF)) && Dm.truthy(Dm.locate_type(recipe.result, dest_turf)))
             return ", already one here!";
 

@@ -123,12 +123,15 @@ public class CraftingGameplayTests
         Assert.NotNull(content);
         UiNode make = content.Walk().First(n => n.Key == "make:" + reference);
         Assert.False(make.Disabled);
+        // a crafted structure goes where the player aims, never on their own tile: the floor the rods lay on
+        Assert.True(p.Session.Hover(new ClickTarget(TargetKind.Turf, 0, RodsX, RodsY, z, 16, 16), w.Now));
+        w.Run(2);
         make.OnClick();
         w.Run(Second);
         Assert.True(replica.UiWindows[window.Window].Merged.Truthy("busy"), "busy during the do_after");
         Assert.True(Shown(windows, replica, window.Window).Walk().First(n => n.Key == "make:" + reference).Disabled);
         w.Run(6 * Second);
-        var boards = On<obj_vehicle_ridden_scooter_skateboard_improvised>(w, TableX - 1, TableY - 1, z);
+        var boards = On<obj_vehicle_ridden_scooter_skateboard_improvised>(w, RodsX, RodsY, z);
         Assert.Single(boards);
         Assert.Equal(ironBefore - 5, In(w, () => Dm.num(iron.amount)));
         Assert.Equal(rodsBefore - 10, In(w, () => Dm.num(rods.amount)));

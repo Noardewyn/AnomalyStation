@@ -176,7 +176,8 @@ public class CraftingTests
         Assert.True(craftability.TryGetProperty(supportRef, out _), "the skateboard is craftable");
         Assert.False(craftability.TryGetProperty(anchor.GetProperty("ref").GetString(), out _), "the tether anchor lacks its tools");
 
-        // tg's "make" act: the skateboard is built on Bob's tile and its rods are used up
+        // tg's "make" act: the skateboard is built on the tile Bob aims at (DV65, never his own) and its rods are used up
+        r.In(() => ClientSeam.Hover(bob.client, locate(3, 4, 1)));
         float rodsBefore = r.In(() => On<obj_item_stack_rods>(r, 5, 4).Sum(s => Dm.num(s.amount)));
         datum_crafting_recipe recipe = RecipeOf(r, typeof(datum_crafting_recipe_skateboard));
         float rodsNeeded = r.In(() => Dm.num(recipe.reqs[typeof(obj_item_stack_rods)]));
@@ -185,7 +186,7 @@ public class CraftingTests
         Assert.Equal(TRUE, r.In(() => Dm.num(crafting.busy))); // busy during the do_after
         r.Step((int)(r.In(() => Dm.num(recipe.time)) / 10 * Second) + Second);
         Assert.Equal(FALSE, r.In(() => Dm.num(crafting.busy)));
-        Assert.Single(On<obj_vehicle_ridden_scooter_skateboard_improvised>(r, 4, 4));
+        Assert.Single(On<obj_vehicle_ridden_scooter_skateboard_improvised>(r, 3, 4));
         Assert.Equal(rodsBefore - rodsNeeded, r.In(() => On<obj_item_stack_rods>(r, 5, 4).Sum(s => Dm.num(s.amount))));
 
         // tg's "toggle_mode": the cooking recipes (update_static_data)
@@ -256,9 +257,10 @@ public class CraftingTests
         // the result's materials come from the parts used (set_custom_materials of total_materials)
         Assert.True(r.In(() => Dm.length(((atom)made).custom_materials)) > 0);
 
-        // CRAFT_CHECK_DENSITY: a dense object on the tile (a locker; tables and grilles have IGNORE_DENSITY) refuses the skateboard
+        // CRAFT_CHECK_DENSITY: a dense object on the aimed tile (a locker; tables and grilles have IGNORE_DENSITY) refuses the skateboard
         datum_crafting_recipe support = RecipeOf(r, typeof(datum_crafting_recipe_skateboard));
-        Spawn<obj_structure_closet>(r, 4, 4);
+        Spawn<obj_structure_closet>(r, 5, 5);
+        r.In(() => ClientSeam.Hover(bob.client, locate(5, 5, 1)));
         r.Step(2);
         fail = null;
         r.Command(() => Waiting.Detach(Support()));
@@ -268,9 +270,9 @@ public class CraftingTests
         r.AssertNoRuntimes();
     }
 
-    // DEVIATION(DV65): a crafted structure stands on the aimed tile, as a stack's recipe is built, not under the crafter
+    // DEVIATION(DV65): a crafted structure stands on the aimed tile, as a stack's recipe is built, never under the crafter
     [Fact]
-    public void ACraftedStructureStandsOnTheAimedTile()
+    public void ACraftedStructureStandsOnTheAimedTileNeverUnderTheCrafter()
     {
         var (r, bob) = Room(5806);
         datum_component_personal_crafting crafting = Crafting(r, bob);
@@ -278,9 +280,21 @@ public class CraftingTests
         Spawn<obj_item_stack_sheet_iron>(r, 4, 5, 10);
         Spawn<obj_item_stack_sheet_glass>(r, 4, 5, 10);
         Spawn<obj_item_aquarium_kit>(r, 3, 4);
-        r.In(() => ClientSeam.Hover(bob.client, locate(5, 4, 1)));
         r.Step(2);
 
+        // nothing aimed, or aimed at the own tile: refused, nothing is built under the crafter
+        object fail = null;
+        r.Command(() => Waiting.Detach(Refused()));
+        async DmTask Refused() => fail = await crafting.construct_item(bob, aquarium);
+        r.Step(2);
+        Assert.Equal(", not where you stand!", fail);
+        r.In(() => ClientSeam.Hover(bob.client, locate(4, 4, 1)));
+        fail = null;
+        r.Command(() => Waiting.Detach(Refused()));
+        r.Step(2);
+        Assert.Equal(", not where you stand!", fail);
+
+        r.In(() => ClientSeam.Hover(bob.client, locate(5, 4, 1)));
         object done = null;
         r.Command(() => Waiting.Detach(Make()));
         async DmTask Make() => done = await crafting.make_action(aquarium, bob);

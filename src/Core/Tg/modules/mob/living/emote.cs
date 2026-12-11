@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The procs of the file (M9 slice B, docs/ai/specs/social.md; its emotes' vars are generated), the kiss's (it puts a hand item in the hand)
-// since M9 slice F, with the hand items and the offering. The custom emote's word filters and the
-// emote ban read config/word_filter.toml and the ban database, which the port does not have (as mob_say.cs: they match nothing).
+// since M9 slice F, with the hand items and the offering. The custom emote's word filters read config/word_filter.toml
+// (chat_filter.cs); its emote ban asks is_banned_from, which bans nobody while the role bans are not ported.
 
 // tg: code/modules/mob/living/emote.dm:7
 public partial class datum_emote_living_taunt : datum_emote_living
@@ -480,7 +480,12 @@ public partial class datum_emote_living_custom : datum_emote_living
         object dot = await base.can_run_emote(user, status_check, intentional, @params);
         if (!Dm.truthy(dot) || !Dm.truthy(intentional))
             return FALSE;
-        // tg: :756-758  is_banned_from(user.ckey, "Emote"): the port has no ban database (as mob_say.cs), nobody is banned
+        if (user.ckey != null && Dm.truthy(is_banned_from(user.ckey, "Emote")))
+        {
+            to_chat(user, span_boldwarning(I18n.T("You cannot send custom emotes (banned).")));
+            return FALSE;
+        }
+
         if (QDELETED(user))
             return FALSE;
         // tg: :764
@@ -502,15 +507,44 @@ public partial class datum_emote_living_custom : datum_emote_living
         // If players ever get the ability to force clientless mobs to emote, we'd need to reconsider this.
         if (user.client == null)
             return TRUE;
-        // tg: :773  CAN_BYPASS_FILTER(user): the admins' bypass (M10); nobody bypasses
+        if (CAN_BYPASS_FILTER(user))
+            return TRUE;
+
         stop_bad_mime ??= Dm.regex("says|exclaims|yells|asks");
         if (Dm.truthy(stop_bad_mime.Find(input, 1, 1)))
         {
             to_chat(user, span_danger(I18n.T("Invalid emote.")));
             return FALSE;
         }
-        // tg: :780-801  the IC word filters (is_ic_filtered, is_soft_ic_filtered, their warnings, logs and soft alert): the port has
-        // no config/word_filter.toml, so tg's filters match nothing and these branches never run (as mob_say.cs)
+        DmList filter_result = is_ic_filtered(input);
+
+        if (filter_result != null)
+        {
+            to_chat(user, span_warning(I18n.T("That emote contained a word prohibited in IC emotes! Consider reviewing the server rules.")));
+            to_chat(user, span_warning(Dm.text("\"[]\"", input)));
+            REPORT_CHAT_FILTER_TO_USER(user, filter_result);
+            log_filter("IC Emote", input, filter_result);
+            SSblackbox.record_feedback("tally", "ic_blocked_words", 1, LOWER_TEXT(datum_controller_configuration.ic_filter_regex.match));
+            return FALSE;
+        }
+
+        filter_result = is_soft_ic_filtered(input);
+
+        if (filter_result != null)
+        {
+            if (!Dm.eq(await tgui_alert(user, I18n.T("Your emote contains \"[]\". \"[]\", Are you sure you want to emote it?", filter_result[CHAT_FILTER_INDEX_WORD], filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
+            {
+                SSblackbox.record_feedback("tally", "soft_ic_blocked_words", 1, LOWER_TEXT(datum_controller_configuration.soft_ic_filter_regex.match));
+                log_filter("Soft IC Emote", input, filter_result);
+                return FALSE;
+            }
+
+            message_admins(Dm.text("[] has passed the soft filter for emote \"[]\" they may be using a disallowed term. Emote: \"[]\"", ADMIN_LOOKUPFLW(user), filter_result[CHAT_FILTER_INDEX_WORD], html_encode(input)));
+            log_admin_private(Dm.text("[] has passed the soft filter for emote \"[]\" they may be using a disallowed term. Emote: \"[]\"", key_name(user), filter_result[CHAT_FILTER_INDEX_WORD], input));
+            SSblackbox.record_feedback("tally", "passed_soft_ic_blocked_words", 1, LOWER_TEXT(datum_controller_configuration.soft_ic_filter_regex.match));
+            log_filter("Soft IC Emote (Passed)", input, filter_result);
+        }
+
         return TRUE;
     }
 

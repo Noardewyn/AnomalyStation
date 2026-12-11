@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M8 slice G (D187), the languages and runechat M9 slice A. The fake line goes to the hallucinator's chat alone; runechat reads the
-// enable_runechat default (DV161).
+// hallucinator's enable_runechat preference.
 // The radio branch needs the crew manifest (get_crewmember_minds, a marked leaf). The var block is generated (D111).
 
 /// Sends a fake chat message to the hallucinator.
@@ -149,7 +149,7 @@ public partial class datum_hallucination_chat : datum_hallucination
         // Log the message
         feedback_details += Dm.text("Type: [], Source: [], Message: []", is_radio ? "Radio" : "Talk", speaker.real_name, chosen);
 
-        object plus_runechat = safe_read_pref(hallucinator.client, typeof(datum_preference_toggle_enable_runechat)); // hallucinator.client?.prefs: DV161
+        object plus_runechat = safe_read_pref(hallucinator.client, typeof(datum_preference_toggle_enable_runechat));
 
         // Display the message
         if (!is_radio && !Dm.truthy(plus_runechat))

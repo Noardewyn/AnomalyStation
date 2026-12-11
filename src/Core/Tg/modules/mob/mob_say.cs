@@ -14,8 +14,8 @@ namespace Anomaly.Core.Tg;
 // M9 slice A (docs/ai/specs/social.md). The verbs are called by tg's say window (tgui_say's delegate_speech, protocol version 38) as
 // /client/verb calls of the mob; QUEUE_OR_CALL_VERB_FOR(VERB_CALLBACK(...), SSspeech_controller) queues the speech for the next tick
 // when a verb runs during BYOND's map send, else calls it: the port's verbs run in the host's command phase, so it is a detached
-// call (as ClientSeam.Topic's). The IC word filters (is_ic_filtered, is_soft_ic_filtered) read config/word_filter.toml, which the
-// port has none of: tg's filters then match nothing, so their branches are left out with a comment. The lag switch's slowmode is
+// call (as ClientSeam.Topic's). The IC word filters (is_ic_filtered, is_soft_ic_filtered) read config/word_filter.toml (chat_filter.cs).
+// The lag switch's slowmode is
 // read from SSlag_switch, here and in say_dead.
 
 public partial class datum_controller_global_vars
@@ -133,8 +133,40 @@ public partial class mob : atom_movable
     {
         ignore_spam ??= FALSE;
         filterproof ??= FALSE;
-        // tg: :51-77  the IC word filters (is_ic_filtered, is_soft_ic_filtered and their warnings, logs and soft alert): the port has no
-        // config/word_filter.toml, so tg's filters match nothing and these branches never run (see the file comment).
+        DmList filter_result = null;
+        DmList soft_filter_result = null;
+        if (client != null && !Dm.truthy(forced) && !Dm.truthy(filterproof))
+        {
+            //The filter doesn't act on the sanitized message, but the raw message.
+            filter_result = CAN_BYPASS_FILTER(this) ? null : is_ic_filtered(message);
+            if (filter_result == null)
+                soft_filter_result = CAN_BYPASS_FILTER(this) ? null : is_soft_ic_filtered(message);
+        }
+
+        if (filter_result != null && !Dm.truthy(filterproof))
+        {
+            //The filter warning message shows the sanitized message though.
+            to_chat(this, span_warning(I18n.T("That message contained a word prohibited in IC chat! Consider reviewing the server rules.")));
+            to_chat(this, span_warning(Dm.text("\"[]\"", message)));
+            REPORT_CHAT_FILTER_TO_USER(this, filter_result);
+            log_filter("IC", message, filter_result);
+            SSblackbox.record_feedback("tally", "ic_blocked_words", 1, LOWER_TEXT(datum_controller_configuration.ic_filter_regex.match));
+            return FALSE;
+        }
+
+        if (soft_filter_result != null && !Dm.truthy(filterproof))
+        {
+            if (!Dm.eq(await tgui_alert(usr, I18n.T("Your message contains \"[]\". \"[]\", Are you sure you want to say it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
+            {
+                SSblackbox.record_feedback("tally", "soft_ic_blocked_words", 1, LOWER_TEXT(datum_controller_configuration.soft_ic_filter_regex.match));
+                log_filter("Soft IC", message, soft_filter_result); // DEVIATION(DV1326): tg passes filter_result, null here, and its log line runtimes
+                return FALSE;
+            }
+            message_admins(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", ADMIN_LOOKUPFLW(usr), soft_filter_result[CHAT_FILTER_INDEX_WORD], html_encode(message)));
+            log_admin_private(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", key_name(usr), soft_filter_result[CHAT_FILTER_INDEX_WORD], message));
+            SSblackbox.record_feedback("tally", "passed_soft_ic_blocked_words", 1, LOWER_TEXT(datum_controller_configuration.soft_ic_filter_regex.match));
+            log_filter("Soft IC (Passed)", message, soft_filter_result); // as above: tg's null filter_result would cut the speech off
+        }
 
         if (client != null && !(Dm.truthy(ignore_spam) || Dm.truthy(forced)))
         {

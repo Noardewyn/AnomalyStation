@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M9 slice A (docs/ai/specs/social.md): a ghost hears the living (Hear) and speaks in dead chat (say ends in say_dead, the ghosts beyond
 // D151's scope, not-translated.md section 16). The admin radio keys of a ghost's say are the admin tools (M10): holder is never set.
-// The OOC word filters match nothing (the port has no word filter config, see ooc.cs). FOLLOW_LINK, the "(F)" link in front of
+// FOLLOW_LINK, the "(F)" link in front of
 // what a ghost hears, orbits the speaker: orbiting is outside D151's scope (not-translated.md section 16), so the line has no link.
 
 public partial class mob_dead_observer : mob_dead
@@ -41,7 +41,22 @@ public partial class mob_dead_observer : mob_dead
         message_mods ??= Dm.list();
         message = trim(message); //trim now and sanitize after checking for special admin radio keys
 
-        // tg: :27-38  is_ooc_filtered and is_soft_ooc_filtered: the port has no word filter config (see the file comment)
+        DmList filter_result = CAN_BYPASS_FILTER(this) ? null : is_ooc_filtered(message);
+        if (filter_result != null)
+        {
+            REPORT_CHAT_FILTER_TO_USER(usr, filter_result);
+            log_filter("OOC", message, filter_result);
+            return null;
+        }
+
+        DmList soft_filter_result = CAN_BYPASS_FILTER(this) ? null : is_soft_ooc_filtered(message);
+        if (soft_filter_result != null)
+        {
+            if (!Dm.eq(await tgui_alert(usr, I18n.T("Your message contains \"[]\". \"[]\", Are you sure you want to say it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
+                return null;
+            message_admins(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", ADMIN_LOOKUPFLW(usr), soft_filter_result[CHAT_FILTER_INDEX_WORD], html_encode(message)));
+            log_admin_private(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", key_name(usr), soft_filter_result[CHAT_FILTER_INDEX_WORD], message));
+        }
 
         if (!Dm.truthy(message))
             return null;

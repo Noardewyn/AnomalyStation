@@ -10,7 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice F): the layout preferences (the window's grid or list, read by every tgui window and written by its layout toggle) and
-// the tgui input switch (the input procs read it, DV1323). The other tgui preferences keep DV161 (their defaults).
+// the tgui input switch (the input procs read it, DV1323). The other tgui preferences
+// are stored and read as tg's.
 
 // Determines if input boxes are in tgui or old fashioned
 // tg: code/modules/client/preferences/tgui.dm:3

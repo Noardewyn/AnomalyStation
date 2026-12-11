@@ -9,29 +9,101 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M9 slice E: a PDA message's filter): check_pda_message_against_filter, is_ic_filtered_for_pdas,
-// is_soft_ic_filtered_for_pdas and censor_ic_filter_for_pdas (a circuit's PDA message). The word filter's regexes are built from config/word_filter.toml by the configuration's
-// LoadChatFilter, which the port does not load (the regex is a shim gap, configuration.cs): they stay null, so no word is
-// filtered, as with no word filter configured. The IC, OOC and censor filters come with their callers.
+// The whole file, with the macros of code/__DEFINES/chat_filter.dm. The regexes are built from config/word_filter.toml (or the legacy
+// in_character_filter.txt) by the configuration's LoadChatFilter; without either file they stay null and nothing is filtered.
 
 public static partial class GlobalProcs
 {
+    // tg: code/__HELPERS/chat_filter.dm:3  #define GET_MATCHED_GROUP(regex) (LOWER_TEXT(regex.group[2] || regex.match))
+    // [2] is the group index of the blocked term when it is not using word bounds.
+    private static string GET_MATCHED_GROUP(regex filter) => LOWER_TEXT(Dm.truthy(filter.group?[2]) ? filter.group[2] : filter.match);
+
+    // tg: code/__DEFINES/chat_filter.dm:8  #define REPORT_CHAT_FILTER_TO_USER(user, filter_result)
+    /// Given a chat filter result, will send a to_chat to the user telling them about why their message was blocked
+    public static void REPORT_CHAT_FILTER_TO_USER(object user, DmList filter_result)
+        => to_chat(user, span_warning(I18n.T("The word <b>[]</b> is prohibited: []", html_encode(filter_result[CHAT_FILTER_INDEX_WORD]), html_encode(filter_result[CHAT_FILTER_INDEX_REASON]))));
+
+    // tg: code/__DEFINES/chat_filter.dm:12  #define CAN_BYPASS_FILTER(user) (!isnull(user?.client?.holder))
+    /// Given a user, returns TRUE if they are allowed to bypass the filter.
+    public static bool CAN_BYPASS_FILTER(mob user) => user?.client?.holder != null;
+
+    /// Given a text, will return what word is on the IC filter, with the reason.
+    /// Returns null if the message is OK.
+    // tg: code/__HELPERS/chat_filter.dm:7
+    public static DmList is_ic_filtered(object message = null)
+    {
+        regex filter = datum_controller_configuration.ic_filter_regex;
+        if (Dm.truthy(filter?.Find(message)))
+        {
+            string matched_group = GET_MATCHED_GROUP(filter);
+            return Dm.list(
+                matched_group,
+                FirstReason(matched_group, datum_controller_configuration.ic_filter_reasons, datum_controller_configuration.ic_outside_pda_filter_reasons, datum_controller_configuration.shared_filter_reasons));
+        }
+
+        return null;
+    }
+
+    /// Given a text, will return what word is on the soft IC filter, with the reason.
+    /// Returns null if the message is OK.
+    // tg: code/__HELPERS/chat_filter.dm:19
+    public static DmList is_soft_ic_filtered(object message = null)
+    {
+        regex filter = datum_controller_configuration.soft_ic_filter_regex;
+        if (Dm.truthy(filter?.Find(message)))
+        {
+            string matched_group = GET_MATCHED_GROUP(filter);
+            return Dm.list(
+                matched_group,
+                FirstReason(matched_group, datum_controller_configuration.soft_ic_filter_reasons, datum_controller_configuration.soft_ic_outside_pda_filter_reasons, datum_controller_configuration.soft_shared_filter_reasons));
+        }
+
+        return null;
+    }
+
+    /// Given a text, will return what word is on the OOC filter, with the reason.
+    /// Returns null if the message is OK.
+    // tg: code/__HELPERS/chat_filter.dm:31
+    public static DmList is_ooc_filtered(object message = null)
+    {
+        regex filter = datum_controller_configuration.ooc_filter_regex;
+        if (Dm.truthy(filter?.Find(message)))
+        {
+            string matched_group = GET_MATCHED_GROUP(filter);
+            return Dm.list(matched_group, datum_controller_configuration.shared_filter_reasons[matched_group]);
+        }
+
+        return null;
+    }
+
+    /// Given a text, will return that word is on the soft OOC filter, with the reason.
+    /// Returns null if the message is OK.
+    // tg: code/__HELPERS/chat_filter.dm:40
+    public static DmList is_soft_ooc_filtered(object message = null)
+    {
+        regex filter = datum_controller_configuration.soft_ooc_filter_regex;
+        if (Dm.truthy(filter?.Find(message)))
+        {
+            string matched_group = GET_MATCHED_GROUP(filter);
+            return Dm.list(matched_group, datum_controller_configuration.soft_shared_filter_reasons[matched_group]);
+        }
+
+        return null;
+    }
+
     /// Checks a PDA message against the IC/Soft IC filter. Returns TRUE if the message should be sent.
     /// Notifies the user passed in arguments if the message matched either filter.
     // tg: code/__HELPERS/chat_filter.dm:49
     public static async DmTask<object> check_pda_message_against_filter(object message = null, mob user = null)
     {
-        // CAN_BYPASS_FILTER(user) (__DEFINES/chat_filter.dm:12): (!isnull(user?.client?.holder))
-        bool can_bypass = user?.client?.holder != null;
-        DmList filter_result = can_bypass ? null : is_ic_filtered_for_pdas(message);
+        DmList filter_result = CAN_BYPASS_FILTER(user) ? null : is_ic_filtered_for_pdas(message);
         if (filter_result != null)
         {
-            // REPORT_CHAT_FILTER_TO_USER(user, filter_result) (__DEFINES/chat_filter.dm:8)
-            to_chat(user, span_warning(I18n.T("The word <b>[]</b> is prohibited: []", html_encode(filter_result[CHAT_FILTER_INDEX_WORD]), html_encode(filter_result[CHAT_FILTER_INDEX_REASON]))));
+            REPORT_CHAT_FILTER_TO_USER(user, filter_result);
             return FALSE;
         }
 
-        DmList soft_filter_result = can_bypass ? null : is_soft_ic_filtered_for_pdas(message);
+        DmList soft_filter_result = CAN_BYPASS_FILTER(user) ? null : is_soft_ic_filtered_for_pdas(message);
         if (soft_filter_result != null)
         {
             if (!Dm.eq(await tgui_alert(user, I18n.T("Your message contains \"[]\". \"[]\", Are you sure you want to send it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
@@ -48,8 +120,15 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/chat_filter.dm:66
     public static DmList is_ic_filtered_for_pdas(object message = null)
     {
-        if (datum_controller_configuration.ic_outside_pda_filter_regex != null)
-            Dm.NotTranslated("code/__HELPERS/chat_filter.dm:67", "is_ic_filtered_for_pdas: the word filter's regex (/regex, a shim gap; the filter config is not loaded)");
+        regex filter = datum_controller_configuration.ic_outside_pda_filter_regex;
+        if (Dm.truthy(filter?.Find(message)))
+        {
+            string matched_group = GET_MATCHED_GROUP(filter);
+            return Dm.list(
+                matched_group,
+                FirstReason(matched_group, datum_controller_configuration.ic_filter_reasons, datum_controller_configuration.shared_filter_reasons));
+        }
+
         return null;
     }
 
@@ -58,8 +137,15 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/chat_filter.dm:78
     public static DmList is_soft_ic_filtered_for_pdas(object message = null)
     {
-        if (datum_controller_configuration.soft_ic_outside_pda_filter_regex != null)
-            Dm.NotTranslated("code/__HELPERS/chat_filter.dm:79", "is_soft_ic_filtered_for_pdas: the word filter's regex (/regex, a shim gap; the filter config is not loaded)");
+        regex filter = datum_controller_configuration.soft_ic_outside_pda_filter_regex;
+        if (Dm.truthy(filter?.Find(message)))
+        {
+            string matched_group = GET_MATCHED_GROUP(filter);
+            return Dm.list(
+                matched_group,
+                FirstReason(matched_group, datum_controller_configuration.soft_ic_filter_reasons, datum_controller_configuration.soft_shared_filter_reasons));
+        }
+
         return null;
     }
 
@@ -68,46 +154,29 @@ public static partial class GlobalProcs
     public static object censor_ic_filter_for_pdas(object message = null)
     {
         if (datum_controller_configuration.ic_outside_pda_filter_regex != null)
-            Dm.NotTranslated("code/__HELPERS/chat_filter.dm:91", "censor_ic_filter_for_pdas: the word filter's regex (/regex, a shim gap; the filter config is not loaded)");
+            message = datum_controller_configuration.ic_outside_pda_filter_regex.Replace(message, "/proc/" + nameof(grawlix));
         if (datum_controller_configuration.soft_ic_outside_pda_filter_regex != null)
-            Dm.NotTranslated("code/__HELPERS/chat_filter.dm:93", "censor_ic_filter_for_pdas: the word filter's regex (/regex, a shim gap; the filter config is not loaded)");
+            message = datum_controller_configuration.soft_ic_outside_pda_filter_regex.Replace(message, "/proc/" + nameof(grawlix));
         return message;
     }
-}
 
-// tg: code/__HELPERS/chat_filter.dm:5 (M10 slice F: the name filter of reject_bad_name, filter_name_ic)
-public static partial class GlobalProcs
-{
-    /// Given a text, will return what word is on the IC filter, with the reason.
-    /// Returns null if the message is OK.
-    // tg: code/__HELPERS/chat_filter.dm:7
-    public static DmList is_ic_filtered(object message = null)
+    /// Logs to the filter log with the given message, match, and scope
+    // tg: code/__HELPERS/chat_filter.dm:97
+    public static void log_filter(object scope = null, object message = null, DmList filter_result = null)
     {
-        if (datum_controller_configuration.ic_filter_regex != null)
-            Dm.NotTranslated("code/__HELPERS/chat_filter.dm:8", "is_ic_filtered: the word filter's regex (/regex, a shim gap; the filter config is not loaded)");
-        return null;
+        log_filter_raw(Dm.text("[] filter:\n\tMessage: []\n\tFilter match: []", scope, message, filter_result[CHAT_FILTER_INDEX_WORD]));
     }
 
-    /// Given a text, will return what word is on the soft IC filter, with the reason.
-    /// Returns null if the message is OK.
-    // tg: code/__HELPERS/chat_filter.dm:19
-    public static DmList is_soft_ic_filtered(object message = null)
+    // tg's `a[word] || b[word] || c[word]`: the first list with a reason for the word
+    private static object FirstReason(string word, params DmList[] reasons)
     {
-        if (datum_controller_configuration.soft_ic_filter_regex != null)
-            Dm.NotTranslated("code/__HELPERS/chat_filter.dm:20", "is_soft_ic_filtered: the word filter's regex (/regex, a shim gap; the filter config is not loaded)");
-        return null;
-    }
-}
-
-public static partial class GlobalProcs
-{
-    /// Given a text, will return that word is on the soft OOC filter, with the reason.
-    /// Returns null if the message is OK.
-    // tg: code/__HELPERS/chat_filter.dm:40
-    public static DmList is_soft_ooc_filtered(object message = null)
-    {
-        if (datum_controller_configuration.soft_ooc_filter_regex != null)
-            Dm.NotTranslated("code/__HELPERS/chat_filter.dm:41", "is_soft_ooc_filtered: the word filter's regex (/regex, a shim gap; the filter config is not loaded)");
-        return null;
+        object reason = null;
+        foreach (DmList list in reasons)
+        {
+            reason = list?[word];
+            if (Dm.truthy(reason))
+                break;
+        }
+        return reason;
     }
 }

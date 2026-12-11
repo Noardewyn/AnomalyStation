@@ -48,7 +48,7 @@ public partial class GameScene
         };
         _chatWindow.EmotesRequested += () => _session?.Keybinding(KeybindingCode.VerbEmotePanel); // tg's emote panel (slice B)
         _chatWindow.MessengerRequested += () => _session?.Keybinding(KeybindingCode.OpenMessenger); // the PDA's messenger (slice E, D251)
-        _chatWindow.LinkClicked += href => _session?.Topic(href);
+        _chatWindow.LinkClicked += OpenChatLink;
         _chatWindow.CloseRequested += () => _chatWindow.Close();
         _chatWindow.MicHeld += MicButton; // D309
         _miniChat = new MiniChat();
@@ -190,5 +190,14 @@ public partial class GameScene
             return false;
         _chatWindow.Close();
         return true;
+    }
+
+    // a chat link: a web address tg's linkify made opens in the browser, as BYOND's chat opens it; a BYOND link is its Topic
+    private void OpenChatLink(string href)
+    {
+        if (HtmlText.IsWebLink(href))
+            OS.ShellOpen(href);
+        else
+            _session?.Topic(href);
     }
 }

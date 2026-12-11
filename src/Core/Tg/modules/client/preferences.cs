@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice F, D267): GLOB.preferences_datums, New, the job preference level, safe_transfer_prefs_to, apply_prefs_to,
 // should_be_random_hardcore, the quirk balance and validate_quirks, get_default_randomization, and the tgui menu's data and acts for the translated preferences (the
-// character's name, gender and age, D267; the looks and set_color_preference's colour picker, M10x slice D3). safe_read_pref and get_chat_toggles keep DV161: the player preferences (the toggles,
-// the chat settings) are not translated, so they read their defaults. M10x slice E: the character preview (char_preview,
+// character's name, gender and age, D267; the looks and set_color_preference's colour picker, M10x slice D3). safe_read_pref and get_chat_toggles read the player's own
+// preferences (the toggles, the chat settings). M10x slice E: the character preview (char_preview,
 // create_character_preview_view, rotate, DV210) and the randomization middleware's data and acts. The loadout's middleware is a datum
 // of its own (loadout/loadout_menu.cs), held in `middleware` and called where tg loops over it.
 // The default keybindings (key_bindings from GLOB.default_hotkeys, get_key_bindings_by_key). The quirks middleware
@@ -736,17 +736,16 @@ public static partial class GlobalProcs
     {
         if (prefs_holder == null)
             return FALSE;
-        // DEVIATION(DV161): the preferences are not translated (client.prefs is null), so a preference reads its default value, which a
-        // new player's savefile holds (tg: create_default_value): a toggle's default_value, max_chat_length's CHAT_MESSAGE_MAX_LENGTH,
-        // and any other game preference's create_default_value (a volume's maximum, silicons SI4).
-        if (Dm.ispath(pref_to_read, typeof(datum_preference_toggle)))
+        if (prefs_holder.prefs == null)
+        {
+            stack_trace(Dm.text("[] ([]) had null prefs, which shouldn't be possible!", prefs_holder.mob, prefs_holder.ckey), "code/modules/client/preferences.dm", 480);
+            return FALSE;
+        }
+
+        // DEVIATION(DV161): a preference type the port keeps inert has no entry, so it reads as its default: a toggle's default_value
+        if (GLOB.preference_entries[pref_to_read] == null && Dm.ispath(pref_to_read, typeof(datum_preference_toggle)))
             return Dm.initial(pref_to_read, (datum_preference_toggle p) => p.default_value);
-        if (pref_to_read == typeof(datum_preference_numeric_max_chat_length))
-            return CHAT_MESSAGE_MAX_LENGTH;
-        // read_preference's CRASH on a type with no entry (preferences/_preference.dm:270)
-        if (GLOB.preference_entries[pref_to_read] is not datum_preference preference_entry)
-            throw Dm.CRASH($"Preference type `{Dm.str(pref_to_read)}` is invalid!", "code/modules/client/preferences/_preference.dm", 270);
-        return preference_entry.create_default_value();
+        return prefs_holder.prefs.read_preference(pref_to_read);
     }
 
     /**
@@ -773,8 +772,14 @@ public static partial class GlobalProcs
         if (target == null)
             return NONE;
 
-        // DEVIATION(DV161): the preferences are not translated: a new player's chat toggles, TOGGLES_DEFAULT_CHAT
-        return TOGGLES_DEFAULT_CHAT;
+        datum_preferences preferences = ((client)target).prefs;
+        if (preferences == null)
+        {
+            stack_trace(Dm.text("[] preference datum was null", key_name(target)), "code/modules/client/preferences.dm", 508);
+            return NONE;
+        }
+
+        return preferences.chat_toggles;
     }
 }
 

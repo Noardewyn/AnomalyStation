@@ -186,13 +186,9 @@ public partial class client : datum
 
         // Instantiate tgui panel
         // tg: :279  tgui_panel = new(src, "browseroutput"): the tgui chat panel (the port's chat window, D366)
-        Dm.Deferred("code/modules/client/client_procs.dm:274", "client/New: the tgui chat panel (the port's chat window, D366)");
+        // tg: :274  tgui_panel = new(src, "browseroutput"): the port's client draws its own chat window (D148), so the panel datum is not declared
         tgui_say = Dm.@new<datum_tgui_say>(this, "tgui_say");
         // tg: :284  initialize_commandbar_spy(): the BYOND command bar's spy (the port has no command bar)
-
-        // DEVIATION(DV161): tg's typing_indicator preference sets this in apply_to_client (say_modal/typing.dm:36) when the
-        // preferences load; the preferences are not ported (prefs is null), so the toggle's default (on) is applied here.
-        typing_indicators = TRUE;
 
         set_right_click_menu_mode(TRUE);
 
@@ -331,7 +327,7 @@ public partial class client : datum
 
         // Initialize tgui panel
         // tg: :434  tgui_panel.initialize(): the tgui chat panel (the port's chat window, D366)
-        Dm.Deferred("code/modules/client/client_procs.dm:423", "client/New: the tgui chat panel's initialization (the port's chat window, D366)");
+        // tg: :423  tgui_panel.initialize(): the port's chat window starts with the client (D148)
         Waiting.Detach(tgui_say.initialize());
         // tg: :437
         Waiting.Detach(initialize_escape_menu());

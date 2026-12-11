@@ -67,7 +67,7 @@ public partial class datum_hallucination_your_mother : datum_hallucination
     // tg: code/modules/hallucination/mother.dm:48
     public virtual async DmTask talk(object text = null)
     {
-        object plus_runechat = safe_read_pref(hallucinator.client, typeof(datum_preference_toggle_enable_runechat)); // hallucinator.client?.prefs: DV161
+        object plus_runechat = safe_read_pref(hallucinator.client, typeof(datum_preference_toggle_enable_runechat));
         object understood_language = hallucinator.get_random_understood_language();
         DmList spans = Dm.list(mother.speech_span);
 

@@ -9,7 +9,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice F): the double-click toggle (examine and the sleep button read it), the stair indicator toggle (D325: the stairs
 // read it), the darkened flash (a flash and a heart attack read it) and the recoil multiplier (a gun's recoil reads it); the screen-shake
-// darkening keeps DV161.
+// preference is read where its callers are.
 
 /// When toggled, being flashed will show a dark screen rather than a light one.
 // tg: code/modules/client/preferences/accessibility.dm:3

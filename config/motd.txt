@@ -1,0 +1,5 @@
+<!-- Most valid html will work in here, but you have to use URL links for images. -->
+
+<h1>Welcome to Anomaly Station!</h1>
+
+<i>This server is running an Anomaly Station build, a first-person port of /tg/station 13.</i>

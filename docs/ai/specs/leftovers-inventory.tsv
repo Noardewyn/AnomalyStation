@@ -199,8 +199,6 @@ Dm.Deferred	523	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents
 Dm.Deferred	531	code/modules/client/client_procs.dm:937	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:122	
 Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:125	
 Dm.Deferred	535	code/modules/reagents/reagent_containers/cups/glassbottle.dm:243	C	no icon operations on the server (D104): the broken bottle outline		mimic_broken: the torn outline blended on the bottle's sprite (an icon operation the client has no replica of): the broken bottle draws the whole bottle	src/Core/Tg/modules/reagents/reagent_containers/cups/glassbottle.cs:255	
-Dm.Deferred	538	code/modules/client/client_procs.dm:274	B	2: interface: the tgui chat panel at login		client/New: the tgui chat panel (the stat panel is done with B3)	src/Core/Tg/modules/client/client_procs.cs:166	B6
-Dm.Deferred	543	code/modules/client/client_procs.dm:423	B	2: interface: the tgui chat panel at login		client/New: the tgui chat panel's initialization (the stat panel's is done with B3)	src/Core/Tg/modules/client/client_procs.cs:303	B6
 Dm.Deferred	544	code/modules/client/client_procs.dm:462	C	the BYOND skin and hub (rules 13)		client/New: winset .configure graphics-hwmode on (the BYOND skin, not ported)	src/Core/Tg/modules/client/client_procs.cs:344	
 Dm.Deferred	548	code/modules/client/client_procs.dm:538	C	the database (rules 13, D76)		client/New: set_client_age_from_db(tdata), the player's age and related accounts from the database (never, rules 13; null without a database, as in tg)	src/Core/Tg/modules/client/client_procs.cs:431	
 Dm.Deferred	550	code/modules/client/client_procs.dm:569	B	2: admin: SSban_cache		client/New: the ban cache build request (SSban_cache; bans, M10+)	src/Core/Tg/modules/client/client_procs.cs:457	B14
@@ -217,8 +215,6 @@ Dm.Deferred	562	code/modules/client/client_procs.dm:1024	C	2D render planes, par
 Dm.Deferred	564	code/modules/client/client_procs.dm:1181	C	the BYOND skin and hub (rules 13)		set_right_click_menu_mode: winset of the map's right-click mode and the Shift macros (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.cs:701	
 Dm.Deferred	571	code/modules/paperwork/paperwork.dm:65	B	4: antag: chameleon kit		item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)	src/Core/Tg/modules/paperwork/paperwork.cs:63	
 Dm.Deferred	574	code/modules/uplink/uplink_purchase_log.dm:88	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		set_item: icon2base64html, the purchase's picture in the round-end report (the chat icons)	src/Core/Tg/modules/uplink/uplink_purchase_log.cs:153	B7
-Dm.Deferred	576	code/controllers/configuration/configuration.dm:327	B	2: interface: the MOTD		LoadMOTD: the message of the day (client login, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:470	B6
-Dm.Deferred	579	code/controllers/configuration/configuration.dm:443	B	2: interface: the chat filter		LoadChatFilter: the IC/OOC word filter (chat, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:507	B6
 Dm.Deferred	585	code/controllers/subsystem/polling.dm:98	C	the BYOND skin and hub (rules 13)		poll_candidates: window_flash(client), the game window's taskbar flash (the client window)	src/Core/Tg/controllers/subsystem/polling.cs:123	
 Dm.Deferred	587	code/controllers/subsystem/air.dm:217	B	2: admin: the atmos control panel		fire: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10+)	src/Core/Tg/controllers/subsystem/air.cs:266	B23
 Dm.Deferred	588	code/controllers/subsystem/air.dm:456	C	logs, statistics and profiling (rules 13)		expand_pipeline: the mapping log of pipes stacked into one pipenet (AREACOORD, M10+)	src/Core/Tg/controllers/subsystem/air.cs:613	
@@ -376,8 +372,6 @@ live-partial	388	/datum/fish_source/surgery generate_wiki_contents	C	the wiki ge
 live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 not-translated s1	line 27	code/controllers/subsystem/blackbox.dm:231	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 29	code/__HELPERS/guid.dm:6	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 31	code/controllers/configuration/configuration.dm:327	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 34	code/controllers/configuration/configuration.dm:443	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 36	code/game/world.dm:263	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 37	code/controllers/subsystem/air.dm:217	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 42	code/controllers/subsystem/air.dm:456	SITE	the register row of a current Dm.Deferred site				
@@ -396,8 +390,6 @@ not-translated s1	line 58	code/game/atoms_movable.dm:183	SITE	the register row o
 not-translated s1	line 59	code/game/atoms_movable.dm:284	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 60	code/game/atoms_movable.dm:293	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 61	code/game/atoms_movable.dm:302	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 62	code/modules/client/client_procs.dm:274	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 66	code/modules/client/client_procs.dm:423	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 67	code/modules/client/client_procs.dm:462	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 70	code/modules/client/client_procs.dm:538	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 72	code/modules/client/client_procs.dm:569	SITE	the register row of a current Dm.Deferred site				
@@ -557,21 +549,13 @@ not-translated s70		`code/modules/emoji/emoji_parse.dm`	B	2: interface: chat ico
 not-translated s70		`code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/adm	B	2: admin speech tools (asay, dsay, mutes, bans, prayers); its sites listed separately				B14
 not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	B6
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
-not-translated s71		`code/modules/mob/living/emote.dm:756-763`, `:773-801`	B	2: admin mutes and bans; chat word filter config				B6
-not-translated s72		`tgui-panel/chat/ChatPageSettings.tsx`, `use-chat-pages.ts` (add, remove, rename	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel ChatPageSettings.tsx; godot/scripts/Shared/Play/ChatLog.cs	B6
-not-translated s72		`tgui-panel/settings` (font, font size, line height, light theme, highlights and	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel settings, renderer.tsx; godot/scripts/Hud/ChatWindow.cs	B6
-not-translated s72		`tgui-panel/chat/use-chat-persistence.ts`, `helpers.ts` `saveChatToStorage`, `re	B	2: interface: the chat window's leftovers (was LO21; D359)			use-chat-persistence.ts; godot/scripts/Shared/Play/ChatLog.cs	B6
-not-translated s72		`tgui-panel/chat/renderer.tsx` (`data-component` Tooltip, `linkify`, image retri	B	2: interface: the chat window's leftovers (was LO21; D359)			renderer.tsx; godot/scripts/Hud/ChatWindow.cs	B6
-not-translated s72		`tgui-panel/verbs/CommandBar.tsx`, `ping`, `audio` (Now Playing), `Notifications	B	2: command bar, ping, music widget (admin verbs, verb layer)				B6
 not-translated s72		tgui-core `Icon` (outline names, `-o`: Font Awesome's regular face; tg's `tg-` i	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui-core Icon; godot/scripts/Hud/Tgui/TguiTheme.cs	B8
 not-translated s73		the blackbox's broadcast count	C	blackbox statistics (LogBroadcast)				
 not-translated s73		`controllers/subsystem/processing/station.dm:29`	SITE	station.dm:29 site (parallax)				
 not-translated s74		`pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, 	B	4: antag: detomatix virus disks, rigged PDA; silicon camera picture				
-not-translated s74		`__HELPERS/chat_filter.dm:67`, `:79`	B	2: chat word filter config (LoadChatFilter, /regex)				B6
 not-translated s77		sprite accessories (hair, facial hair, underwear, socks), species worn offsets, 	C	models: 3D character pass (sprite accessories, worn offsets, bodypart textures; required-models.md)				
 not-translated s77		tgui windows and inputs of machines and items (the tank's release valve, the gen	B	2: tgui windows not drawn (machines' and items' windows and inputs)				B8
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				B9
-not-translated s77		the word filter (configuration's IC/OOC filters; tg's config has none)	C	config: tg's config ships no word filter (rules 13 config)				
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
 not-translated s79		the antag roles of the manifest log (SSdynamic's rulesets and the forced and pre	C	logs: antag roles of the manifest log				
 not-translated s79		the game preferences window (every species feature preference is live: the hair,	B	2: the game preferences window (interface B5); the Loadout page and the height and PDA preferences are live (A7, not-translated 316); the Quirks and Personality page is live (A4, not-translated 313; A6, 315); every species feature preference is live (gaps SP1; A3, 2026-12-10)				

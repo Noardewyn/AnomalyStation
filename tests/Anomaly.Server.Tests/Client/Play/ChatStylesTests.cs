@@ -32,6 +32,14 @@ public class ChatStylesTests
     }
 
     [Fact]
+    public void TheMotdHidesItsCommentsAndKeepsItsColour()
+    {
+        (string text, List<ChatSpan> spans) = Read("<div class=\"motd\"><!-- a note > for the host --><h1>Welcome</h1><i>Have fun</i><!-- unclosed");
+        Assert.Equal("Welcome\nHave fun", text);
+        Assert.Equal(ChatStyles.Hsl(213.6, 37.9, 74.1), At(spans, text.IndexOf("Have", StringComparison.Ordinal)).Rgba); // chat-dark.scss .motd
+    }
+
+    [Fact]
     public void ASaidLineIsTheChatColourWithTheNameBold()
     {
         (string text, List<ChatSpan> spans) = Read("<span class='game say'><span class='name'>Bob</span> <span class='message'>says, \"hi\"</span></span>");
@@ -144,5 +152,22 @@ public class ChatStylesTests
         Assert.Equal(ChatStyles.Hsl(191.9, 83.4, 71.6), ChatStyles.AnimatedColor(ChatStyles.Hypnocolor, 1.5)); // the end, then back
         Assert.Equal(ChatStyles.Hsl(0, 0, 12.5), ChatStyles.AnimatedColor(ChatStyles.Hypnocolor, 3.0));
         Assert.Equal("¡ᴉɥ", ChatStyles.TurnUpsideDown("hi!"));
+    }
+
+    [Fact]
+    public void A_tooltip_span_carries_its_text_and_a_linkify_element_links_its_web_addresses()
+    {
+        var links = new List<ChatLink>();
+        var spans = new List<ChatSpan>();
+        // tg's span_tooltip (the voice's hint) and an OOC message's linkify
+        string plain = HtmlText.ToPlain("<span data-component=\"Tooltip\" data-content=\"His voice sounds masculine.\" class=\"tooltip\">Bob</span> says "
+            + "<span class='message linkify'>see https://tgstation13.org/wiki and www.example.com too</span> not http://outside.org", links, spans);
+        ChatSpan bob = spans.Single(s => s.Style.Tip != null);
+        Assert.Equal("His voice sounds masculine.", bob.Style.Tip);
+        Assert.Equal("Bob", plain.Substring(bob.Start, bob.Length));
+        Assert.Equal(new[] { "https://tgstation13.org/wiki", "http://www.example.com" }, links.Select(l => l.Href)); // the text outside .linkify stays plain
+        Assert.Equal("www.example.com", plain.Substring(links[1].Start, links[1].Length));
+        Assert.True(HtmlText.IsWebLink(links[0].Href));
+        Assert.False(HtmlText.IsWebLink("byond://?src=1"));
     }
 }

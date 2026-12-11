@@ -215,4 +215,74 @@ public class ChatLogTests
         input.OnServer(new SayModalMessage(SayModalCommand.Props, 300, false));
         Assert.Equal(300, input.MaxLength);
     }
+
+    [Fact]
+    public void A_page_is_added_renamed_filtered_moved_and_removed_as_tgs_page_settings_do()
+    {
+        var log = new ChatLog();
+        log.Add(null, Say, 0);
+        log.Add(null, Ooc, 1);
+        int before = log.Pages.Count;
+
+        ChatPage page = log.AddPage(); // tg's addChatPage: "New Tab", the important types on, current
+        Assert.Same(page, log.Current);
+        Assert.Equal("New Tab", page.Name);
+        Assert.Equal(before + 1, log.Pages.Count);
+        Assert.False(page.Accepts(ChatLog.TypeOoc));
+
+        log.RenamePage("Talk");
+        Assert.Equal("Talk", page.Name);
+        log.ToggleAcceptedType(ChatLog.TypeOoc); // the kept OOC line shows on it now
+        Assert.True(page.Accepts(ChatLog.TypeOoc));
+        Assert.Single(log.Visible, e => e.Type == ChatLog.TypeOoc);
+        log.ToggleAcceptedType(ChatLog.TypeOoc);
+        Assert.DoesNotContain(log.Visible, e => e.Type == ChatLog.TypeOoc);
+
+        log.MovePage(-1); // it swaps with its left neighbour
+        Assert.Equal(before - 1, log.Pages.IndexOf(page));
+        log.ChangePage(log.Pages[0]);
+        log.MovePage(1); // the main page never moves
+        Assert.True(log.Pages[0].IsMain);
+        log.ChangePage(log.Pages[1]);
+        log.MovePage(-1); // nor does a page take its place
+        Assert.True(log.Pages[0].IsMain);
+
+        log.ChangePage(page);
+        log.RemovePage();
+        Assert.DoesNotContain(page, log.Pages);
+        Assert.Same(log.Pages[0], log.Current);
+        while (log.Pages.Count > 0 && !(log.Pages.Count == 1 && log.Pages[0].IsMain))
+        {
+            log.ChangePage(log.Pages[^1]);
+            log.RemovePage();
+        }
+        log.RemovePage(); // the last page removed: a main page again
+        Assert.True(Assert.Single(log.Pages).IsMain);
+    }
+
+    [Fact]
+    public void The_pages_and_lines_are_kept_between_sessions_and_a_page_saves_as_html()
+    {
+        var log = new ChatLog();
+        log.Add(null, Say, 0);
+        log.Add(null, Ooc, 1);
+        ChatPage talk = log.AddPage();
+        log.RenamePage("Talk");
+        log.ToggleAcceptedType(ChatLog.TypeOoc);
+        string saved = log.Save();
+
+        var next = new ChatLog(); // tg's loadChatFromStorage in the next session
+        Assert.True(next.Load(saved, 100));
+        Assert.Equal(log.Pages.Select(p => p.Name), next.Pages.Select(p => p.Name));
+        Assert.Equal("Talk", next.Current.Name); // the page that was current
+        Assert.True(next.Current.Accepts(ChatLog.TypeOoc));
+        Assert.Single(next.Visible, e => e.Type == ChatLog.TypeOoc); // the kept line, on the page that takes it
+        Assert.Equal(ChatLog.TypeReconnected, next.Visible[^1].Type); // tg's marker after them
+        Assert.False(new ChatLog().Load("not json", 0));
+
+        string html = next.SaveHtml(); // tg's saveToDisk: the current page's lines
+        Assert.StartsWith("<!doctype html>", html);
+        Assert.Contains("brb", html);
+        Assert.DoesNotContain("says,", html);
+    }
 }

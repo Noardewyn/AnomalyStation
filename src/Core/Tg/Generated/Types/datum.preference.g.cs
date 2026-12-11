@@ -2383,9 +2383,9 @@ public partial class datum_preference_toggle_cerulean_frills
     }
 }
 
-// tg: code/modules/tgui_input/say_modal/typing.dm:32
-[DmPath("/datum/preference/toggle/typing_indicator"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_toggle_typing_indicator : datum_preference_toggle
+// tg: code/modules/tgui_input/say_modal/typing.dm:32 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/typing_indicator")]
+public partial class datum_preference_toggle_typing_indicator
 {
     // tg: code/modules/tgui_input/say_modal/typing.dm:32
     public datum_preference_toggle_typing_indicator()

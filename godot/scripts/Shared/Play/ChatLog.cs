@@ -157,9 +157,7 @@ public sealed class ChatLog
     /// </summary>
     public static List<ChatPage> DefaultPages()
     {
-        var main = CreatePage("main", "All", true);
-        foreach (ChatMessageType type in MessageTypes)
-            main.AcceptedTypes[type.Type] = true;
+        ChatPage main = MainPage();
         ChatPage With(string id, string name, string type)
         {
             ChatPage page = CreatePage(id, name, false);
@@ -167,6 +165,15 @@ public sealed class ChatLog
             return page;
         }
         return new List<ChatPage> { main, With("local", "Local", TypeLocalChat), With("radio", "Radio", TypeRadio), With("combat", "Combat", TypeCombat), With("ooc", "OOC", TypeOoc), With("messages", "Messages", TypePda), With("dead", "Dead", TypeDeadChat) }; // M10x slice B: dead chat
+    }
+
+    // tg: chat/model.ts createMainPage
+    private static ChatPage MainPage()
+    {
+        ChatPage main = CreatePage("main", "All", true);
+        foreach (ChatMessageType type in MessageTypes)
+            main.AcceptedTypes[type.Type] = true;
+        return main;
     }
 
     // tg: chat/model.ts createPage
@@ -290,6 +297,118 @@ public sealed class ChatLog
                 _visible.Add(message);
         }
         Changed();
+    }
+
+    // tg's page settings (chat/use-chat-pages.ts): a new page, its name and types, its place among the tabs and its removal
+
+    /// <summary>tg's addChatPage: a "New Tab" page with the important types on, made current.</summary>
+    public ChatPage AddPage()
+    {
+        ChatPage page = CreatePage(Guid.NewGuid().ToString("N"), "New Tab", false);
+        Pages.Add(page);
+        ChangePage(page);
+        return page;
+    }
+
+    /// <summary>tg's updateChatPage of the name.</summary>
+    public void RenamePage(string name)
+    {
+        Current.Name = name;
+        Changed();
+    }
+
+    /// <summary>tg's updateChatPage of hideUnreadCount.</summary>
+    public void SetHideUnreadCount(bool hide)
+    {
+        Current.HideUnreadCount = hide;
+        Changed();
+    }
+
+    /// <summary>tg's toggleAcceptedType: the current page takes the type or stops taking it, and shows the kept lines it takes now.</summary>
+    public void ToggleAcceptedType(string type)
+    {
+        Current.AcceptedTypes[type] = !Current.AcceptedTypes.GetValueOrDefault(type);
+        ChangePage(Current);
+    }
+
+    /// <summary>tg's moveChatLeft and moveChatRight: the current page swaps with its neighbour; the main (leftmost) page never moves and none takes its place.</summary>
+    public void MovePage(int step)
+    {
+        int from = Pages.IndexOf(Current);
+        int to = from + step;
+        if (from <= 0 || to <= 0 || to >= Pages.Count)
+            return;
+        (Pages[from], Pages[to]) = (Pages[to], Pages[from]);
+        Changed();
+    }
+
+    /// <summary>tg's removeChatPage: the current page goes (the main page stays when it is the last), and the first page becomes current.</summary>
+    public void RemovePage()
+    {
+        Pages.Remove(Current);
+        if (Pages.Count == 0)
+            Pages.Add(MainPage());
+        ChangePage(Pages[0]);
+    }
+
+    // tg's chat persistence (chat/use-chat-persistence.ts, helpers.ts saveChatToStorage): the pages and the last lines, kept between sessions
+
+    /// <summary>tg's MESSAGE_SAVE_INTERVAL, seconds.</summary>
+    public const double SaveInterval = 10;
+
+    private sealed record SavedPage(string Id, string Name, bool IsMain, bool HideUnreadCount, Dictionary<string, bool> AcceptedTypes);
+
+    private sealed record SavedMessage(string Type, string Html);
+
+    private sealed record SavedChat(List<SavedPage> Pages, string Current, List<SavedMessage> Messages);
+
+    /// <summary>tg's saveChatToStorage: the pages, the current one and the last <see cref="MaxPersistedMessages"/> lines (the internal ones left out), as JSON.</summary>
+    public string Save()
+    {
+        var saved = new SavedChat(
+            Pages.Select(p => new SavedPage(p.Id, p.Name, p.IsMain, p.HideUnreadCount, new Dictionary<string, bool>(p.AcceptedTypes))).ToList(),
+            Current.Id,
+            _messages.Where(m => !m.Type.StartsWith(TypeInternal, StringComparison.Ordinal) && m.Html != null)
+                .TakeLast(MaxPersistedMessages).Select(m => new SavedMessage(m.Type, m.Html)).ToList());
+        return System.Text.Json.JsonSerializer.Serialize(saved);
+    }
+
+    /// <summary>
+    /// tg's loadChatFromStorage: the saved pages replace the default ones and the saved lines come back, followed by tg's "reconnected"
+    /// marker; a save that does not read leaves the log as it is. Returns whether it was read.
+    /// </summary>
+    public bool Load(string json, double now)
+    {
+        SavedChat saved;
+        try { saved = System.Text.Json.JsonSerializer.Deserialize<SavedChat>(json); }
+        catch (System.Text.Json.JsonException) { return false; }
+        if (saved?.Pages == null || saved.Pages.Count == 0)
+            return false;
+        Pages.Clear();
+        foreach (SavedPage p in saved.Pages)
+        {
+            var page = new ChatPage { Id = p.Id, Name = p.Name, IsMain = p.IsMain, HideUnreadCount = p.HideUnreadCount };
+            foreach (ChatMessageType type in MessageTypes)
+                page.AcceptedTypes[type.Type] = p.AcceptedTypes?.GetValueOrDefault(type.Type) ?? type.Important;
+            Pages.Add(page);
+        }
+        ChangePage(Pages.FirstOrDefault(p => p.Id == saved.Current) ?? Pages[0]);
+        foreach (SavedMessage message in saved.Messages ?? new List<SavedMessage>())
+            Add(message.Type, message.Html, now);
+        Add(TypeReconnected, "<span class='internal'>Reconnected</span>", now);
+        return true;
+    }
+
+    /// <summary>tg's internal/reconnected line, after the lines a saved log brings back.</summary>
+    public const string TypeReconnected = TypeInternal + "/reconnected";
+
+    /// <summary>tg's saveChatToDisk: the current page's lines as an HTML document.</summary>
+    public string SaveHtml()
+    {
+        var html = new System.Text.StringBuilder("<!doctype html>\n<html>\n<head>\n<title>SS13 Chat Log</title>\n<style>\nbody, html { background-color: #141414 }\n</style>\n</head>\n<body>\n<div class=\"Chat\">\n");
+        foreach (ChatEntry message in _visible)
+            html.Append("<div class=\"ChatMessage\">").Append(message.Html ?? System.Net.WebUtility.HtmlEncode(message.Plain ?? "")).Append("</div>\n");
+        return html.Append("</div>\n</body>\n</html>\n").ToString();
     }
 
     /// <summary>The view's scroll state (tg's handleScroll); back at the end, the current page's unread count is cleared (ChatPanel).</summary>

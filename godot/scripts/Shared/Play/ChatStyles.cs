@@ -14,7 +14,8 @@ namespace Anomaly.Client.Shared;
 /// text-shadow, 0: none), whether it is hidden, flanked by a separator's lines, and the picture it is (an <c>&lt;img&gt;</c>'s source; its
 /// height the font's size when <paramref name="IconSized"/>, tg's <c>.icon</c>).</summary>
 public readonly record struct ChatStyle(uint Rgba, bool Bold, bool Italic, float Scale = 1f, uint Bg = 0, string Alert = null, bool Underline = false, bool Strike = false, bool Mono = false,
-    string Font = null, string Effect = null, uint Glow = 0, bool Hidden = false, bool Separator = false, string Image = null, bool IconSized = false);
+    string Font = null, string Effect = null, uint Glow = 0, bool Hidden = false, bool Separator = false, string Image = null, bool IconSized = false,
+    string Tip = null, bool Linkify = false);
 
 /// <summary>tg's dark chat style sheet: the classes of its spans (<c>notice</c>, <c>warning</c>, <c>radio</c>, ...) as text styles.</summary>
 public static class ChatStyles

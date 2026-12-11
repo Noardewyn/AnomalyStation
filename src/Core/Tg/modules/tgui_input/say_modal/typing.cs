@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M9 slice A (docs/ai/specs/social.md). The typing preference is read through DV161 (client New sets typing_indicators from its default).
+// M9 slice A (docs/ai/specs/social.md). The typing preference sets the client's typing_indicators when the preferences load.
 // play_fov_effect (the talk icon a viewer with a limited field of view sees at the edge of it) is presentation not ported
 // (do_attack_animation's call is deferred the same way).
 
@@ -163,5 +163,16 @@ public partial class mob_living : mob
         remove_thinking_indicator();
         remove_typing_indicator();
         return null;
+    }
+}
+
+// tg: code/modules/tgui_input/say_modal/typing.dm:31
+public partial class datum_preference_toggle_typing_indicator : datum_preference_toggle
+{
+    // tg: code/modules/tgui_input/say_modal/typing.dm:36
+    public override void apply_to_client(client client = null, object value = null)
+    {
+        if (client != null)
+            client.typing_indicators = Dm.num(value);
     }
 }

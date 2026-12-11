@@ -77,6 +77,18 @@ public sealed class TgConfigFilesTests : IDisposable
     }
 
     [Fact]
+    public void TheServerBuildShipsTheConfigFilesTheHostCopiesIntoTheWorld()
+    {
+        // the host reads them from its config folder (ServerHost.TgConfigFiles); a deployed server has only those the build copies
+        string script = File.ReadAllText(Path.Combine(RepoRoot(), "tools", "build-server.sh"));
+        string[] inRepo = ServerHost.TgConfigFiles.Where(f => File.Exists(Path.Combine(RepoRoot(), "config", f))).ToArray();
+        Assert.Contains("motd.txt", inRepo);
+        Assert.Contains("word_filter.toml", inRepo);
+        foreach (string file in inRepo)
+            Assert.Contains("\"$repo/config/" + file + "\"", script, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void TheServerBuildShipsTheChangelog()
     {
         // the server finds CHANGELOG.md up from its folder (ServerHost.MountChangelog); a deployed one has only what the build copies

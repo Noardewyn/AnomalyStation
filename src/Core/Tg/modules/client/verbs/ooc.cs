@@ -11,10 +11,10 @@ namespace Anomaly.Core.Tg;
 
 // M9 slice A (docs/ai/specs/social.md): the OOC verb, called by the say window's OOC channel (tgui_say's delegate_speech) as the speech
 // verbs are (mob_say.cs). The admin side (holder, fakekeys, admin OOC colours, mutes, bans, the admin and access logs) is the admin
-// tools (M10, D73): the admin mutes are read; nobody is banned yet. The OOC word filters read config/word_filter.toml, which the
-// port has none of, so they match nothing. Chat emojis (emoji_parse) need tg's chat spritesheet (not-translated.md section 70).
-// DEVIATION(DV161): the preferences are not ported (prefs is null), so a sender's and a receiver's preferences read as tg's defaults:
-// no hearts, no BYOND member badge, nobody ignored, OOC shown (get_chat_toggles).
+// tools (M10, D73): the admin mutes are read; nobody is banned yet. The OOC word filters read config/word_filter.toml (chat_filter.cs).
+// Chat emojis (emoji_parse) need tg's chat spritesheet (not-translated.md section 70).
+// The sender's and the receivers' preferences are their own (the heart, the ignore list, the OOC chat toggle); no player of the
+// port has a BYOND membership, so the member badge and the member's OOC colour never show.
 
 public partial class datum_controller_global_vars
 {
@@ -88,8 +88,25 @@ public partial class client : datum
         msg = trim(copytext_char(sanitize(msg), 1, MAX_MESSAGE_LEN));
         object raw_msg = msg;
 
-        // tg: :38-50  is_ooc_filtered and is_soft_ooc_filtered with their report, log and soft alert: the port has no word filter
-        // config, so the filters match nothing (see the file comment)
+        DmList filter_result = is_ooc_filtered(msg);
+        if (!CAN_BYPASS_FILTER(usr) && filter_result != null)
+        {
+            REPORT_CHAT_FILTER_TO_USER(usr, filter_result);
+            log_filter("OOC", msg, filter_result);
+            return;
+        }
+
+        // Protect filter bypassers from themselves.
+        // Demote hard filter results to soft filter results if necessary due to the danger of accidentally speaking in OOC.
+        DmList soft_filter_result = filter_result ?? is_soft_ooc_filtered(msg);
+
+        if (soft_filter_result != null)
+        {
+            if (!Dm.eq(await tgui_alert(usr, I18n.T("Your message contains \"[]\". \"[]\", Are you sure you want to say it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
+                return;
+            message_admins(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", ADMIN_LOOKUPFLW(usr), soft_filter_result[CHAT_FILTER_INDEX_WORD], html_encode(msg)));
+            log_admin_private(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", key_name(usr), soft_filter_result[CHAT_FILTER_INDEX_WORD], msg));
+        }
 
         if (!Dm.truthy(msg))
             return;
@@ -137,13 +154,12 @@ public partial class client : datum
         //The linkify span classes and linkify=TRUE below make ooc text get clickable chat href links if you pass in something resembling a url
         foreach (client receiver in Dm.each<client>(GLOB.clients))
         {
-            // tg: :97  if(!receiver.prefs) continue // Client being created or deleted: no client has prefs (DV161), so a client being
-            // deleted is what is skipped
-            if (QDELETED(receiver))
+            if (receiver.prefs == null) // Client being created or deleted
                 continue;
             if (!Dm.truthy(Dm.bitand(get_chat_toggles(receiver), CHAT_OOC)))
                 continue;
-            // tg: :101  if(holder?.fakekey in receiver.prefs.ignoring): nobody is ignored (DV161)
+            if (holder != null && Dm.truthy(holder.fakekey) && Dm.@in(holder.fakekey, receiver.prefs.ignoring))
+                continue;
             float avoid_highlight = receiver == this ? TRUE : FALSE;
             if (holder != null)
             {
@@ -165,8 +181,7 @@ public partial class client : datum
                         to_chat(receiver, span_ooc(span_prefix(I18n.T("OOC:</span> <EM>[]:</EM> <span class='message linkify'>[]", Dm.truthy(holder.fakekey) ? holder.fakekey : key, msg))), avoid_highlighting: avoid_highlight);
                 }
             }
-            // tg: :118  else if(!(key in receiver.prefs.ignoring)): nobody is ignored (DV161)
-            else
+            else if (!Dm.@in(key, receiver.prefs.ignoring))
             {
                 if (Dm.truthy(ooc_colour))
                     to_chat(receiver, Dm.text("<span class='oocplain'><font color='[]'><b>[] <EM>[]:</EM> <span class='message linkify'>[]</span></b></font></span>", ooc_colour, span_prefix(I18n.T("OOC:")), keyname, msg), avoid_highlighting: avoid_highlight);
@@ -183,6 +198,144 @@ public partial class client : datum
     public virtual void ooc(object msg = null, params object[] __extra)
     {
         Waiting.Detach(__gvb_ooc(Dm.list(Dm.kv("msg", msg))));
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:173  GAME_VERB_DESC(/client, motd, "MOTD", "Check the Message of the Day", "OOC"): the body
+    public virtual async DmTask __gvb_motd(DmList structured_args = null)
+    {
+        object motd = config.motd;
+        if (Dm.truthy(motd))
+            to_chat(this, Dm.text("<span class='infoplain'><div class=\"motd\">[]</div></span>", motd), handle_whitespace: FALSE);
+        else
+            to_chat(this, span_notice(I18n.T("The Message of the Day has not been set.")));
+        await DmTask.CompletedTask;
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:173  the verb proc
+    public virtual void motd(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_motd(Dm.list()));
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:197  GAME_VERB_DESC(/client, select_ignore, "Ignore", "Ignore a player's messages on the OOC channel", "OOC"): the body
+    public virtual async DmTask __gvb_select_ignore(DmList structured_args = null)
+    {
+        // Make a list to choose players from
+        DmList players = Dm.list();
+
+        // Use keys and fakekeys for the same purpose
+        object displayed_key = "";
+
+        // Try to add every player who's online to the list
+        foreach (client C in Dm.each<client>(GLOB.clients))
+        {
+            // Don't add ourself
+            if (C == this)
+                continue;
+
+            // Don't add players we've already ignored if they're not using a fakekey
+            if (Dm.@in(C.key, prefs.ignoring) && !Dm.truthy(C.holder?.fakekey))
+                continue;
+
+            // Don't add players using a fakekey we've already ignored
+            if (C.holder != null && Dm.truthy(C.holder.fakekey) && Dm.@in(C.holder.fakekey, prefs.ignoring))
+                continue;
+
+            // Use the player's fakekey if they're using one
+            if (Dm.truthy(C.holder?.fakekey))
+                displayed_key = C.holder.fakekey;
+            // Use the player's key if they're not using a fakekey
+            else
+                displayed_key = C.key;
+
+            // Check if both we and the player are ghosts and they're not using a fakekey
+            if (isobserver(mob) && isobserver(C.mob) && !Dm.truthy(C.holder?.fakekey))
+                players[Dm.text("[](ghost)", displayed_key)] = displayed_key; // Show us if the player is a ghost or not after their displayed key
+            // Add the player's displayed key to the list if we or the player aren't a ghost or they're using a fakekey
+            else
+                players[displayed_key] = displayed_key;
+        }
+
+        // Check if the list is empty
+        if (Dm.length(players) == 0)
+        {
+            // Express that there are no players we can ignore in chat
+            to_chat(this, span_infoplain(I18n.T("There are no other players you can ignore!")));
+            return;
+        }
+
+        // Sort the list
+        players = sort_list(players) as DmList;
+
+        // Request the player to ignore
+        object selection = await tgui_input_list(this, "Select a player", "Ignore", players);
+
+        // Stop running if we didn't receieve a valid selection
+        if (selection == null || !Dm.@in(selection, players))
+            return;
+
+        // Store the selected player
+        selection = players[selection];
+
+        // Check if the selected player is on our ignore list
+        if (Dm.@in(selection, prefs.ignoring))
+        {
+            to_chat(this, span_infoplain(I18n.T("You are already ignoring []!", selection)));
+            return;
+        }
+
+        // Add the selected player to our ignore list
+        prefs.ignoring.Add(selection);
+
+        // Save our preferences
+        prefs.save_preferences();
+
+        to_chat(this, span_infoplain(I18n.T("You are now ignoring [] on the OOC channel.", selection)));
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:197  the verb proc
+    public virtual void select_ignore(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_select_ignore(Dm.list()));
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:262  GAME_VERB_DESC(/client, select_unignore, "Unignore", "Stop ignoring a player's messages on the OOC channel", "OOC"): the body
+    public virtual async DmTask __gvb_select_unignore(DmList structured_args = null)
+    {
+        // Check if we've ignored any players
+        if (Dm.length(prefs.ignoring) == 0)
+        {
+            to_chat(this, span_infoplain(I18n.T("You haven't ignored any players!")));
+            return;
+        }
+
+        // Request the player to unignore
+        object selection = await tgui_input_list(this, "Select a player", "Unignore", prefs.ignoring);
+
+        // Stop running if we didn't receive a selection
+        if (selection == null)
+            return;
+
+        // Check if the selected player is not on our ignore list
+        if (!Dm.@in(selection, prefs.ignoring))
+        {
+            to_chat(this, span_infoplain(I18n.T("You are not ignoring []!", selection)));
+            return;
+        }
+
+        // Remove the selected player from our ignore list
+        prefs.ignoring.Remove(selection);
+
+        // Save our preferences
+        prefs.save_preferences();
+
+        to_chat(this, span_infoplain(I18n.T("You are no longer ignoring [] on the OOC channel.", selection)));
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:262  the verb proc
+    public virtual void select_unignore(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_select_unignore(Dm.list()));
     }
 
     // tg: code/modules/client/verbs/ooc.dm:180  GAME_VERB_PROC_DESC(/client, self_notes, "View Admin Remarks", ...): the body

@@ -10,11 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Translated: the vars, Load (over the host file seam, DmWorldState.Files), full_wipe, admin_reload, Destroy, the error procs, InitEntries,
-// RemoveEntry, LoadEntries, Get, Set and DelayedMessageAdmins. Deferred leaves (rules 1.4; nothing in M0 reads what they
-// set): LoadMOTD, LoadPolicy, LoadChatFilter (M9, client login and chat) and
-// validate_job_config (M10, jobs). Not translated: the
-// chat filter internals (they compile /regex, which the shim does not have yet, M9) and the
-// VV procs can_vv_get and vv_edit_var (VV, rules 13; their /datum roots do not exist in the port).
+// RemoveEntry, LoadEntries, Get, Set, DelayedMessageAdmins, LoadMOTD, LoadPolicy, the word filter (LoadChatFilter and its procs) and
+// validate_job_config. Not translated: the VV proc can_vv_get (VV, rules 13).
 
 // tg: code/controllers/configuration/configuration.dm:1
 [DmPath("/datum/controller/configuration")]
@@ -69,32 +66,30 @@ public partial class datum_controller_configuration : datum_controller
     public float reload_in_progress = FALSE;
 
     // The var/statics of :31-67 are TgState fields (rules 10.6, the TgState part below).
-    // SHIM-GAP: the six /regex statics are typed object: /regex is not in the shim yet (translation-rules.md Appendix C,
-    // planned); only the chat filter (M9) sets and reads them.
 
     /// A regex that matches words blocked IC
     // tg: code/controllers/configuration/configuration.dm:31
-    public static ref object ic_filter_regex => ref TgState.Current.datum_controller_configuration__ic_filter_regex;
+    public static ref regex ic_filter_regex => ref TgState.Current.datum_controller_configuration__ic_filter_regex;
 
     /// A regex that matches words blocked OOC
     // tg: code/controllers/configuration/configuration.dm:34
-    public static ref object ooc_filter_regex => ref TgState.Current.datum_controller_configuration__ooc_filter_regex;
+    public static ref regex ooc_filter_regex => ref TgState.Current.datum_controller_configuration__ooc_filter_regex;
 
     /// A regex that matches words blocked IC, but not in PDAs
     // tg: code/controllers/configuration/configuration.dm:37
-    public static ref object ic_outside_pda_filter_regex => ref TgState.Current.datum_controller_configuration__ic_outside_pda_filter_regex;
+    public static ref regex ic_outside_pda_filter_regex => ref TgState.Current.datum_controller_configuration__ic_outside_pda_filter_regex;
 
     /// A regex that matches words soft blocked IC
     // tg: code/controllers/configuration/configuration.dm:40
-    public static ref object soft_ic_filter_regex => ref TgState.Current.datum_controller_configuration__soft_ic_filter_regex;
+    public static ref regex soft_ic_filter_regex => ref TgState.Current.datum_controller_configuration__soft_ic_filter_regex;
 
     /// A regex that matches words soft blocked OOC
     // tg: code/controllers/configuration/configuration.dm:43
-    public static ref object soft_ooc_filter_regex => ref TgState.Current.datum_controller_configuration__soft_ooc_filter_regex;
+    public static ref regex soft_ooc_filter_regex => ref TgState.Current.datum_controller_configuration__soft_ooc_filter_regex;
 
     /// A regex that matches words soft blocked IC, but not in PDAs
     // tg: code/controllers/configuration/configuration.dm:46
-    public static ref object soft_ic_outside_pda_filter_regex => ref TgState.Current.datum_controller_configuration__soft_ic_outside_pda_filter_regex;
+    public static ref regex soft_ic_outside_pda_filter_regex => ref TgState.Current.datum_controller_configuration__soft_ic_outside_pda_filter_regex;
 
     /// An assoc list of blocked IC words to their reasons
     // tg: code/controllers/configuration/configuration.dm:49
@@ -479,7 +474,29 @@ public partial class datum_controller_configuration : datum_controller
     // tg: code/controllers/configuration/configuration.dm:327
     public virtual void LoadMOTD()
     {
-        Dm.Deferred("code/controllers/configuration/configuration.dm:327", "LoadMOTD: the message of the day (client login, M10+)");
+        DmList motd_contents = Dm.list();
+
+        DmList motd_list = Get(typeof(datum_config_entry_str_list_motd)) as DmList; // CONFIG_GET, on this configuration
+        if (motd_list.len == 0 && Dm.truthy(fexists(Dm.text("[]/motd.txt", directory))))
+            motd_list = Dm.list("motd.txt");
+
+        foreach (object motd_file in Dm.each(motd_list))
+        {
+            if (Dm.truthy(fexists(Dm.text("[]/[]", directory, motd_file))))
+                Dm.append(ref motd_contents, Dm.file2text(Dm.text("[]/[]", directory, motd_file)));
+            else
+            {
+                log_config(Dm.text("MOTD file [] didn't exist", motd_file));
+                DelayedMessageAdmins(Dm.text("MOTD file [] didn't exist", motd_file));
+            }
+        }
+
+        motd = motd_contents.Join("\n");
+
+        // GLOB.revdata.GetTestMergeInfo(): the test merges are TGS's (not ported, translation-rules.md 13), so there are none
+        string tm_info = "";
+        if (Dm.truthy(motd) || Dm.truthy(tm_info))
+            motd = Dm.truthy(motd) ? Dm.text("[]<br>[]", motd, tm_info) : tm_info;
     }
 
     /*
@@ -617,34 +634,126 @@ public partial class datum_controller_configuration : datum_controller
     // tg: code/controllers/configuration/configuration.dm:443
     public virtual void LoadChatFilter()
     {
-        Dm.Deferred("code/controllers/configuration/configuration.dm:443", "LoadChatFilter: the IC/OOC word filter (chat, M10+)");
+        if (!Dm.truthy(fexists(Dm.text("[]/word_filter.toml", directory))))
+        {
+            load_legacy_chat_filter();
+            return;
+        }
+
+        log_config("Loading config file word_filter.toml...");
+        DmList result = rustg_raw_read_toml_file(Dm.text("[]/word_filter.toml", directory));
+        if (!Dm.truthy(result["success"]))
+        {
+            string message = Dm.text("The word filter is not configured correctly! []", result["content"]);
+            log_config(message);
+            DelayedMessageAdmins(message);
+            return;
+        }
+        DmList word_filter = Dm.json_decode(result["content"]) as DmList;
+
+        ic_filter_reasons = try_extract_from_word_filter(word_filter, "ic");
+        ic_outside_pda_filter_reasons = try_extract_from_word_filter(word_filter, "ic_outside_pda");
+        shared_filter_reasons = try_extract_from_word_filter(word_filter, "shared");
+        soft_ic_filter_reasons = try_extract_from_word_filter(word_filter, "soft_ic");
+        soft_ic_outside_pda_filter_reasons = try_extract_from_word_filter(word_filter, "soft_ic_outside_pda");
+        soft_shared_filter_reasons = try_extract_from_word_filter(word_filter, "soft_shared");
+
+        update_chat_filter_regexes();
     }
 
     // tg: code/controllers/configuration/configuration.dm:466
     public virtual void load_legacy_chat_filter()
     {
-        Dm.NotTranslated("code/controllers/configuration/configuration.dm:466", "load_legacy_chat_filter: the word filter (chat, M10+; /regex is not in the shim yet)");
+        if (!Dm.truthy(fexists(Dm.text("[]/in_character_filter.txt", directory))))
+            return;
+
+        log_config("Loading config file in_character_filter.txt...");
+
+        ic_filter_reasons = Dm.list();
+        ic_outside_pda_filter_reasons = Dm.list();
+        shared_filter_reasons = Dm.list();
+        soft_ic_filter_reasons = Dm.list();
+        soft_ic_outside_pda_filter_reasons = Dm.list();
+        soft_shared_filter_reasons = Dm.list();
+
+        foreach (object line in Dm.each(world.file2list(Dm.text("[]/in_character_filter.txt", directory)) as DmList))
+        {
+            if (!Dm.truthy(line))
+                continue;
+            if (Dm.truthy(Dm.findtextEx(line, "#", 1, 2)))
+                continue;
+            // The older filter didn't apply to PDA
+            ic_outside_pda_filter_reasons[line] = "No reason available";
+        }
+
+        update_chat_filter_regexes();
     }
 
     /// Will update the internal regexes of the chat filter based on the filter reasons
     // tg: code/controllers/configuration/configuration.dm:490
     public virtual void update_chat_filter_regexes()
     {
-        Dm.NotTranslated("code/controllers/configuration/configuration.dm:490", "update_chat_filter_regexes: the word filter (chat, M10+; /regex is not in the shim yet)");
+        ic_filter_regex = compile_filter_regex(Dm.add(Dm.add(ic_filter_reasons, ic_outside_pda_filter_reasons), shared_filter_reasons) as DmList);
+        ic_outside_pda_filter_regex = compile_filter_regex(Dm.add(ic_filter_reasons, shared_filter_reasons) as DmList);
+        ooc_filter_regex = compile_filter_regex(shared_filter_reasons);
+        soft_ic_filter_regex = compile_filter_regex(Dm.add(Dm.add(soft_ic_filter_reasons, soft_ic_outside_pda_filter_reasons), soft_shared_filter_reasons) as DmList);
+        soft_ic_outside_pda_filter_regex = compile_filter_regex(Dm.add(soft_ic_filter_reasons, soft_shared_filter_reasons) as DmList);
+        soft_ooc_filter_regex = compile_filter_regex(soft_shared_filter_reasons);
     }
 
     // tg: code/controllers/configuration/configuration.dm:498
-    public virtual object try_extract_from_word_filter(DmList word_filter = null, object key = null)
+    public virtual DmList try_extract_from_word_filter(DmList word_filter = null, object key = null)
     {
-        Dm.NotTranslated("code/controllers/configuration/configuration.dm:498", "try_extract_from_word_filter: the word filter (chat, M10+)");
-        return null;
+        object banned_words = word_filter[key];
+
+        if (banned_words == null)
+            return Dm.list();
+        if (banned_words is not DmList banned_list)
+        {
+            string message = Dm.text("The word filter configuration's '[]' key was invalid, contact someone with configuration access to make sure it's setup properly.", key);
+            log_config(message);
+            DelayedMessageAdmins(message);
+            return Dm.list();
+        }
+
+        DmList formatted_banned_words = Dm.list();
+
+        foreach (object banned_word in Dm.each(banned_list))
+            formatted_banned_words[LOWER_TEXT(banned_word)] = banned_list[banned_word];
+        return formatted_banned_words;
     }
 
+    // tg: code/controllers/configuration/configuration.dm:515  var/static/regex/should_join_on_word_bounds
+    private static ref regex compile_filter_regex__should_join_on_word_bounds => ref TgState.Current.datum_controller_configuration__compile_filter_regex__should_join_on_word_bounds;
+
     // tg: code/controllers/configuration/configuration.dm:515
-    public virtual object compile_filter_regex(DmList banned_words = null)
+    public virtual regex compile_filter_regex(DmList banned_words = null)
     {
-        Dm.NotTranslated("code/controllers/configuration/configuration.dm:515", "compile_filter_regex: the word filter (chat, M10+; /regex is not in the shim yet)");
-        return null;
+        if (banned_words == null || banned_words.len == 0)
+            return null;
+
+        compile_filter_regex__should_join_on_word_bounds ??= Dm.regex(@"^\w+$");
+
+        // Stuff like emoticons needs another split, since there's no way to get ":)" on a word bound.
+        // Furthermore, normal words need to be on word bounds, so "(adminhelp)" gets filtered.
+        DmList to_join_on_whitespace_splits = Dm.list();
+        DmList to_join_on_word_bounds = Dm.list();
+
+        foreach (object banned_word in Dm.each(banned_words))
+        {
+            if (Dm.truthy(Dm.findtext(banned_word, compile_filter_regex__should_join_on_word_bounds)))
+                Dm.append(ref to_join_on_word_bounds, Dm.REGEX_QUOTE(banned_word));
+            else
+                Dm.append(ref to_join_on_whitespace_splits, Dm.REGEX_QUOTE(banned_word));
+        }
+
+        // We don't want a whitespace_split part if there's no stuff that requires it
+        string whitespace_split = to_join_on_whitespace_splits.len > 0 ? @"(?:(?:^|\s+)(" + Dm.jointext(to_join_on_whitespace_splits, "|") + @")(?:$|\s+))" : "";
+        // tg joins the word bounds part even when no word needs it: its empty "(\b()\b)" then matches at any word bound, so a filter
+        // of emoticons only would block every message; here an empty part never matches and tg's groups stay (DEVIATION(DV1325))
+        string word_bounds = @"(\b(" + (to_join_on_word_bounds.len == 0 ? "(?!)" : Dm.jointext(to_join_on_word_bounds, "|")) + @")\b)";
+        string regex_filter = whitespace_split != "" ? Dm.text("([]|[])", whitespace_split, word_bounds) : word_bounds;
+        return Dm.regex(regex_filter, "i");
     }
 
     /// Check to ensure that the jobconfig is valid/in-date.
@@ -685,12 +794,12 @@ public partial class datum_controller_configuration : datum_controller
 public sealed partial class TgState
 {
     // tg: code/controllers/configuration/configuration.dm:31-67  the var/statics of /datum/controller/configuration (rules 10.6)
-    internal object datum_controller_configuration__ic_filter_regex;
-    internal object datum_controller_configuration__ooc_filter_regex;
-    internal object datum_controller_configuration__ic_outside_pda_filter_regex;
-    internal object datum_controller_configuration__soft_ic_filter_regex;
-    internal object datum_controller_configuration__soft_ooc_filter_regex;
-    internal object datum_controller_configuration__soft_ic_outside_pda_filter_regex;
+    internal regex datum_controller_configuration__ic_filter_regex;
+    internal regex datum_controller_configuration__ooc_filter_regex;
+    internal regex datum_controller_configuration__ic_outside_pda_filter_regex;
+    internal regex datum_controller_configuration__soft_ic_filter_regex;
+    internal regex datum_controller_configuration__soft_ooc_filter_regex;
+    internal regex datum_controller_configuration__soft_ic_outside_pda_filter_regex;
     internal DmList datum_controller_configuration__ic_filter_reasons;
     internal DmList datum_controller_configuration__ic_outside_pda_filter_reasons;
     internal DmList datum_controller_configuration__shared_filter_reasons;
@@ -698,6 +807,7 @@ public sealed partial class TgState
     internal DmList datum_controller_configuration__soft_ic_outside_pda_filter_reasons;
     internal DmList datum_controller_configuration__soft_shared_filter_reasons;
     internal DmList datum_controller_configuration__configuration_errors;
+    internal regex datum_controller_configuration__compile_filter_regex__should_join_on_word_bounds;
 }
 
 public partial class datum_controller_configuration

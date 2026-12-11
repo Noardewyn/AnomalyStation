@@ -35,6 +35,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Window buttons that tg puts on the right or in the middle, such as a panel's close cross or its Done button, now sit there.
 - The dev console's teleport no longer reports a jump to a secret level, such as the museum, that only an admin may make: it says why.
+- The message of the day shows in the lobby and with the MOTD verb, and tg's word filter (config/word_filter.toml) blocks filtered words in chat.
+- The Ignore and Unignore verbs hide a player's OOC, and the chat, runechat and typing indicator follow each player's own preferences.
+- Chat tabs can be added, renamed, reordered, muted and filtered (the cog), the chat log is kept between sessions and can be saved as HTML.
+- Chat lines show tg's hover tooltips (a voice's hint), and web addresses in OOC and similar messages are links that open in the browser.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

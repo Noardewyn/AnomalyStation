@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M4a P1: the whole file (D128: the player sees why an action failed). balloon_alert_perform ends at the message sink's
 // Balloon (presentation-seam.md 3: tg's client image, its measured maptext and its animate are the client's). M9 slice A: the
-// to_viewers and to_hearers forms, and the runechat preference check (the preferences' defaults, DV161).
+// to_viewers and to_hearers forms, and the runechat preference check (the player's preferences).
 
 // tg: code/modules/balloon_alert/balloon_alert.dm:18
 public partial class atom : datum

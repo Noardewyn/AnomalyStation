@@ -834,6 +834,19 @@ public static partial class GlobalProcs
     }
 }
 
+// tg: code/__HELPERS/text.dm:1246 (interleaved types, rules 1.9; the word filter's PDA censor, censor_ic_filter_for_pdas)
+public static partial class GlobalProcs
+{
+    // tg: code/__HELPERS/text.dm:1246
+    public static object grawlix(object text = null, params object[] __extra)
+    {
+        string grawlix = "";
+        for (int iteration = 1; iteration <= Dm.length_char(text); iteration++)
+            grawlix += Dm.str(Dm.pick("@", "$", "?", "!", "#", "§", "*", "£", "%", "☠", "★", "☆", "¿", "⚡"));
+        return grawlix;
+    }
+}
+
 // tg: code/__HELPERS/text.dm:1258 (gaps package C5: the languages' scrambling)
 public static partial class GlobalProcs
 {

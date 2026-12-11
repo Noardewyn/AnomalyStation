@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // incapacitation, nutrition, stat and HUD-trait procs, spin and the small defaults are translated; every leaf that
 // /mob/Initialize reaches is translated or deferred, so a mob without a client initializes without a runtime. Procs of
 // later milestones are Dm.NotTranslated with the milestone named (the messages and runechat are M9's: audible_message and the
-// runechat preference checks, DV161), examine and eye contact (M2), hands and inventory (M2), magic resistance effects (M9), respawn
+// runechat preference checks), examine and eye contact (M2), hands and inventory (M2), magic resistance effects (M9), respawn
 // (M10), names (fully_replace_character_name: M2 F1) and records (M9), writing and reading tools (M9), VV and Topic (rules
 // 13). The client parts (reset_perspective, become_uncliented, update_mouse_pointer, clear_from_recent_examines, the
 // persistent client in Destroy) are translated with the client layer (M1 P1). Verbs (GAME_VERB*) are not declared: verbs are translated with the player command layer (rules
@@ -597,7 +597,7 @@ public partial class atom : datum
 {
     ///Returns the client runechat visible messages preference according to the message type.
     // tg: code/modules/mob/mob.dm:422
-    // DEVIATION(DV161): the preferences read as their defaults (safe_read_pref); tg's target.client?.prefs is FALSE without a client.
+    // safe_read_pref is FALSE without a client, as tg's target.client?.prefs is.
     public virtual object runechat_prefs_check(mob target = null, float? visible_message_flags = null)
     {
         visible_message_flags ??= NONE;

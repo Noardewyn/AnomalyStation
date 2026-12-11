@@ -168,6 +168,15 @@ public sealed partial class ChatWindow : Control
         title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         title.MouseFilter = MouseFilterEnum.Ignore;
         titleRow.AddChild(title);
+        // tg's ChatPanel settings button: the current page's settings (ChatPageSettings) under the tabs
+        var gear = new Button { Text = "⚙", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Chat settings" };
+        gear.AddThemeColorOverride("font_color", TguiTheme.TitleText);
+        gear.Pressed += () =>
+        {
+            _settings.Visible = !_settings.Visible;
+            _settingsKey = null;
+        };
+        titleRow.AddChild(gear);
         var close = _close = new Button { Text = "✕", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Close" };
         close.AddThemeColorOverride("font_color", TguiTheme.TitleText);
         close.AddThemeColorOverride("font_hover_color", TguiTheme.Hex("#ff6060"));
@@ -184,6 +193,8 @@ public sealed partial class ChatWindow : Control
         _tabsRow = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, VerticalScrollMode = ScrollContainer.ScrollMode.Disabled };
         _tabsRow.AddChild(_tabs);
         column.AddChild(_tabsRow);
+        _settings = new VBoxContainer { Visible = false };
+        column.AddChild(_settings);
 
         // tg's ChatPanel: the log, and "Scroll to bottom" while it is scrolled up
         var logBox = new Panel { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
@@ -365,6 +376,32 @@ public sealed partial class ChatWindow : Control
     {
         _log = log;
         _input = input;
+        // tg's loadChatFromStorage: the pages and lines of the last session
+        if (FileAccess.FileExists(SavedChatPath))
+            _log.Load(FileAccess.GetFileAsString(SavedChatPath), Time.GetTicksMsec() / 1000.0);
+    }
+
+    private const string SavedChatPath = "user://chat.json";
+    private double _savedAt;
+
+    // tg's saveChatToStorage, every MESSAGE_SAVE_INTERVAL
+    private void SaveChat()
+    {
+        double now = Time.GetTicksMsec() / 1000.0;
+        if (now < _savedAt + ChatLog.SaveInterval)
+            return;
+        _savedAt = now;
+        using FileAccess file = FileAccess.Open(SavedChatPath, FileAccess.ModeFlags.Write);
+        file?.StoreString(_log.Save());
+    }
+
+    // tg's saveToDisk: the current page's lines as an HTML file in the user folder, named as tg names it
+    private void SaveChatLog()
+    {
+        string name = "ss13-chatlog-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture) + ".html";
+        using (FileAccess file = FileAccess.Open("user://" + name, FileAccess.ModeFlags.Write))
+            file?.StoreString(_log.SaveHtml());
+        _log.Add(ChatLog.TypeInternal, "<span class='notice'>Chat log saved: " + System.Net.WebUtility.HtmlEncode(ProjectSettings.GlobalizePath("user://" + name)) + "</span>", Time.GetTicksMsec() / 1000.0);
     }
 
     /// <summary>Puts the window at its saved place (the top left's share of the screen) and size (at scale 1); null: <see cref="DefaultShare"/>'s.</summary>
@@ -561,6 +598,8 @@ public sealed partial class ChatWindow : Control
         }
         Place();
         SyncTabs();
+        SyncSettings();
+        SaveChat();
         SyncLog();
         bool tracking = IsAtBottom();
         _log.SetScrollTracking(tracking);
@@ -615,6 +654,87 @@ public sealed partial class ChatWindow : Control
             };
             _tabs.AddChild(tab);
         }
+        // tg's ChatTabs: the button that adds a page (addChatPage), whose settings then open
+        Button add = MakeButton("+", false, transparent: true);
+        add.TooltipText = "New tab";
+        add.Pressed += () =>
+        {
+            _log.AddPage();
+            _settings.Visible = true;
+            _tabsKey = _settingsKey = null;
+        };
+        _tabs.AddChild(add);
+    }
+
+    private VBoxContainer _settings;
+    private string _settingsKey;
+
+    // tg's ChatPageSettings: the current page's place, name, mute and removal, and the message types it shows (the admin ones apart)
+    private void SyncSettings()
+    {
+        if (!_settings.Visible)
+            return;
+        ChatPage page = _log.Current;
+        string key = page.Id + ":" + _log.Pages.IndexOf(page) + ":" + page.HideUnreadCount + ":" + string.Join(",", page.AcceptedTypes.Where(t => t.Value).Select(t => t.Key));
+        if (key == _settingsKey)
+            return;
+        _settingsKey = key;
+        foreach (Node child in _settings.GetChildren())
+            child.QueueFree();
+
+        var row = new HBoxContainer();
+        if (!page.IsMain)
+            row.AddChild(SettingsButton("«", "Reorder tab to the left", () => _log.MovePage(-1)));
+        var name = new LineEdit { Text = page.Name, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        name.FocusExited += () => Rename(name.Text);
+        name.TextSubmitted += Rename;
+        row.AddChild(name);
+        if (!page.IsMain)
+            row.AddChild(SettingsButton("»", "Reorder tab to the right", () => _log.MovePage(1)));
+        var mute = new CheckBox { Text = "Mute", ButtonPressed = page.HideUnreadCount, FocusMode = FocusModeEnum.None, TooltipText = "Disables unread counter" };
+        mute.Toggled += on => Changed(() => _log.SetHideUnreadCount(on));
+        row.AddChild(mute);
+        if (!page.IsMain)
+            row.AddChild(SettingsButton("Remove", null, () => _log.RemovePage()));
+        row.AddChild(SettingsButton("Save chat log", "Export current tab history into HTML file", SaveChatLog));
+        _settings.AddChild(row);
+
+        void Types(string heading, bool admin)
+        {
+            _settings.AddChild(TguiRender.Text(heading, null, true, 13, null));
+            var flow = new HFlowContainer();
+            foreach (ChatMessageType type in ChatLog.MessageTypes.Where(t => !t.Important && t.Admin == admin))
+            {
+                var box = new CheckBox { Text = type.Name, ButtonPressed = page.AcceptedTypes.GetValueOrDefault(type.Type), FocusMode = FocusModeEnum.None, TooltipText = type.Description };
+                string picked = type.Type;
+                box.Toggled += _ => Changed(() => _log.ToggleAcceptedType(picked));
+                flow.AddChild(box);
+            }
+            _settings.AddChild(flow);
+        }
+        Types("Messages to display", admin: false);
+        Types("Admin stuff", admin: true);
+    }
+
+    private void Rename(string name)
+    {
+        if (name != _log.Current.Name)
+            Changed(() => _log.RenamePage(name));
+    }
+
+    // a settings change: the tabs and the panel are drawn again from the log
+    private void Changed(Action change)
+    {
+        change();
+        _tabsKey = _settingsKey = null;
+    }
+
+    private Button SettingsButton(string text, string tooltip, Action pressed)
+    {
+        Button button = MakeButton(text, false);
+        button.TooltipText = tooltip;
+        button.Pressed += () => Changed(pressed);
+        return button;
     }
 
     // The log's new and re-counted lines (tg's processBatch), or all of it after a page change, a prune or a clear.

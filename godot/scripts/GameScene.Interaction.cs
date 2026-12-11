@@ -1023,7 +1023,7 @@ public partial class GameScene
         {
             case PlayAction.PrimaryClick when _mouse.CursorMode && button.ButtonIndex == MouseButton.Left && _chatLines.LinkAt(button.Position) is string href:
                 // Version 24 (D154): a link of tg's chat (the self-check's embedded object): BYOND's Topic of that link
-                _session.Topic(href);
+                OpenChatLink(href);
                 GetViewport().SetInputAsHandled();
                 break;
             case PlayAction.PrimaryClick when _mouse.CursorMode && button.ButtonIndex == MouseButton.Left:

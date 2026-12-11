@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (M10 slice F): the ghost HUD toggle (the ghost's HUD reads it), the accessories and the others (the observer reads them);
 // the engineering package E2 (D287): the inquisitive ghost toggle (a ghost's click examines, _onclick/observer.dm:58); syndicate X2: the
 // ghost roles toggle (the ghosts' polls read it). The ghost's
-// form, orbit and the lighting keep DV161 (their defaults).
+// form, orbit and the lighting are stored and read as tg's, with nothing of the port drawing them yet.
 
 /// Determines what accessories your ghost will look like they have.
 // tg: code/modules/client/preferences/ghost.dm:2

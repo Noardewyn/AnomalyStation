@@ -281,6 +281,8 @@ public static class ChatText
                 text.PushMeta(l2.Href);
                 text.PushUnderline();
             }
+            if (style.Tip != null)
+                text.PushHint(style.Tip); // tg's span_tooltip
             (Font face, int size) = FontFor(style, fontSize);
             if (face != null)
                 text.PushFont(face, size);
@@ -326,6 +328,8 @@ public static class ChatText
             if (style.Bg != 0)
                 text.Pop();
             if (face != null || style.Scale != 1f)
+                text.Pop();
+            if (style.Tip != null)
                 text.Pop();
             if (link != null)
             {

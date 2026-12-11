@@ -58,7 +58,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B6 | The chat window's leftovers, the MOTD and the word filter | 10 | 7 || **done**, section 7 |
 | B7 | The chat icons: flattened pictures, emoji, the language icon | 12 | 5 | done (3 parts), section 7 |
 | B8 | The tgui kit's leftovers and the pet customization window | 11 | 5 || **done**, section 7 |
-| B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | |
+| B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | done (4 parts; `title1.mod` waits for the owner, the client checks for the lead's look at the shots), section 7 |
 | B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | |
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | |
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | |
@@ -237,6 +237,16 @@ section 359+n; each package's section repeats them.
   the holodeck, arcade, slots, roulette and summons visuals): each checked in shots, fixed where wrong.
 - **Tests.** Client tests where the logic is the client's; shots for the rest.
 - **Numbers.** DV1340-DV1344, seeds 19160-19179, not-translated section 368.
+- **Parts** (one helper each; `.claude/campaign/logs/b9/handoff.md`):
+  1. The world's texts and held things: the ticket machine's and the tickets' numbers, the signboards' hover text, the pie cannon's
+     autoclick, a held aquarium's fish. **Done.**
+  2. Bodies: the stools' sitter offsets, the zipline's tilted body, the ghost's lighting cutoff, the drag gestures' limits and the
+     radial's grab upgrade. **Done.**
+  3. The HUD, the pointer and the lobby: the action buttons' and the screentip's view bounds, the mouse pointer icons (question 7), the
+     title screens and the lobby's tracker music (question 5). **Done** (`title1.mod` waits for the owner).
+  4. The held item's `flick` in the hand slot and the view model (moved from part 2: a protocol bump, the vis child's flick), and the
+     real-client checks: the chameleon EMP flash of nothing (reproduce first), the slime crossbreeds' and the rainbow, prism and blood gun
+     visuals, the holodeck, arcade, slots, roulette and summons visuals; each in shots, fixed where wrong. **Done.**
 
 ### B10. Navigate
 
@@ -576,6 +586,39 @@ pictures before its first line, after the radio or emote icon, and the over-the-
 (seed 19125); client `RunechatModelTests`, `ChatTranslationTests`; server `ChatIconsGameplayTests` (seed 19126: an OOC emoji reaches
 the hearer's chat as the set's picture, a Draconic line's runechat carries the 9-pixel lizard icon). Section 366 closed.
 
+**B9, the client's presentation of the world (done, 4 parts).** Part 1, the world's texts and held things: the client draws
+a moving thing's own maptext on its picture card, turned, tilted and ordered with it (a ticket's number lying in the world; the machine's
+and the hand slot's were drawn already, so DV301 is withdrawn), and a private image's maptext over the thing it hangs on (a written
+signboard's text for the player hovering it, _signboard.dm:173-200). A held visual (a fish tank's fish, aquarium_content.dm:87) is part of
+its holder's picture while the holder is not on a turf (a hand, a pocket, a bag), and an entity of its own on the floor as before. The pie
+cannon's autoclick was live since protocol 34 (the client's MouseDown): a gameplay test now pins it. Tests: server
+`PieCannonGameplayTests`, `WorldMaptextGameplayTests`, `AquariumGameplayTests` (seeds 19160-19164). Part 2, bodies: a standing mob's own
+pixel_z (tg's `add_offsets` z: a stool's sitter 4, a bar stool's 7, chair.dm:336, :376) was lost in the picture's drop to the floor; the client
+gives it back as height (`RiderPose.SeatLiftPixels`), with the mob's data HUD images and the own eye. The zipliner's turn (grapple_gun.dm:121-123)
+is drawn as tg turns the picture (the compositor applies the root's transform); its far-side view is a question for the owner (section 368).
+The radial's Grip, Choke or Strangle tightens the grip on a pulled body outside combat mode, where the ctrl-click lets go (DV66, DV1340), and
+tg's own ctrl entry, which would let go there, is left out. Found done: the ghost's lighting cutoff (the vision of protocol 31 and the
+ported `default_lighting_cutoff`) and the drag gestures' limits (tg's grabs landed; tg has no drag of a body onto a hand). Tests: client
+`RiderPoseTests`; server `BodyPresentationGameplayTests` (seeds 19165, 19166); core `MiningGearTests` (the zipliner's transform). Part 3,
+the HUD, the pointer and the lobby: tg's `client.mouse_pointer_icon` (the full-auto weapon pointer, the press and release icons of
+drag_drop.dm:128/:141, an ability's or admin tool's target, `update_mouse_pointer`'s) reaches the client in protocol 111's PointerIcon, and
+the crosshair shows that icon in its place, its BYOND state (`all`, `over`, the plain one) animated, the hotspot on the aim (question 7,
+DV1341). SStitle is translated whole: the round's title is one of the server's `config/title_screens/images/` as tg picks it (not `exclude`
+or `blank.png`, a map's own on its map, `rare+` at 1 %) or tg's default; a PNG one reaches the clients as a runtime image; the lobby draws it
+as its background, the splash screens of the round's start and the splash turf show it, and the port's own lobby picture stands in for tg's
+default title (question 5, DV1342). The action buttons' view bounds and the screentip's width are never (the view has no tile size, D361;
+the screentip is the client's, DV28). `title1.mod` waits on the owner: D344 removed it for having no licence, and no tracker tool is
+installed to render it (section 368). Tests: protocol `ProtocolV111PointerIconTests`; client `PointerIconsTests`, `TitleScreensTests`;
+server `PointerIconGameplayTests` (seeds 19167, 19168); core `TitleScreenTests` (seeds 19169-19172). Part 4, the held flick and the
+real-client checks: a held or worn item's `flick` (the analyzer's `health-scan` when it scans, health_analyzer.dm:73) rides its hand box's
+vis_contents child in protocol 111 (the look's bit 6) and plays once over the item's picture in the hand slot and on the first-person view
+model. The chameleon EMP's "flash of nothing" was reproduced in the code: a new look whose icon sheet still loaded in the background drew
+nothing, until the next look on a floor item (the static builder kept no wait for a thing with nothing drawn) and for a few frames on a
+moving one; both now keep the old picture until the new one is in. The crossbreeds' and the recreation machines' looks were checked in
+the code (the HSL colour filter and its looping chain, the override image, the animated states, the tgui windows) and are shot by the B9
+script; their rows wait for the lead's look at the shots, the holodeck and the summons for a real client on MetaStation (sections 243, 247).
+Tests: protocol `ScreenChildFlickCodecTests`; server `HeldFlickGameplayTests` (seed 19173).
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B7, B8.
+Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B7, B8, B9.

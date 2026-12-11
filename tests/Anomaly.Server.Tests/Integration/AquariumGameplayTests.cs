@@ -158,4 +158,42 @@ public class AquariumGameplayTests(ITestOutputHelper output)
         Assert.False(In(w, () => Dm.truthy(Dm.bitand(goldfish.fish_flags, FISH_FLAG_SAFE_FLUID))), "a goldfish does not live in salt water");
         Assert.Equal(0, w.World.RuntimeErrorCount);
     }
+
+    /// <summary>
+    /// A fish tank's fish is drawn wherever the tank is (aquarium_content.dm:87: its visual keeps VIS_INHERIT_PLANE "so it shows properly
+    /// in containers on inventory ui"): a visual entity of its own while the tank is on the floor, and part of the tank's picture in the hand.
+    /// </summary>
+    [Fact]
+    public void A_held_fish_tank_shows_its_fish_in_the_hand()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19160, TimeoutSteps = 9000 });
+        RealHeadlessWorld.Player p = w.Join("Tanker");
+        var me = (mob_living_carbon_human)w.MobOf(p);
+        ReplicaWorld replica = p.Session.Replica;
+        w.Run(10);
+        var tank = In(w, () => Dm.@new<obj_item_fish_tank>(Beside(me)));
+        w.Run(Second);
+        HoldNew<obj_item_fish_goldfish>(w, me);
+        var goldfish = In(w, () => (obj_item_fish_goldfish)me.get_active_held_item());
+        Assert.True(p.Session.Click(On(tank), ClickButton.Left, ClickModifiers.None));
+        w.Run(Second);
+        Assert.Same(tank, In(w, () => goldfish.loc));
+
+        // on the floor: the fish swims as a visual entity of the tank, not in the tank's own picture
+        Assert.Contains(replica.Entities, e => e.IsVisual && e.VisHost == tank.dm_id && e.TypePath == "/obj/effect/aquarium");
+        Assert.True(replica.TryGet(tank.dm_id, out ReplicaEntity seenTank));
+        Assert.DoesNotContain("fish_greyscale", States(replica, seenTank.State.Appearance));
+
+        // in the hand: the hand slot's picture of the tank holds the fish
+        Do(w, () => Assert.True(Dm.truthy(Waiting.NoSleep(me.put_in_active_hand(tank)))));
+        w.Run(Second);
+        HeldHandsView hands = HeldHands.Find(replica);
+        TableRef held = hands.Left.IsNone ? hands.Right : hands.Left;
+        Assert.False(held.IsNone, "the tank in the hand slot");
+        List<string> heldStates = States(replica, held);
+        output.WriteLine("the held tank: " + string.Join(", ", heldStates));
+        Assert.Contains("fish_greyscale", heldStates);
+        Assert.DoesNotContain(replica.Entities, e => e.IsVisual && e.VisHost == tank.dm_id);
+        Assert.Equal(0, w.World.RuntimeErrorCount);
+    }
 }

@@ -282,7 +282,9 @@ public class CodecTests
 
         byte[] Craft(int w, int h, int l, string[] types, params (int count, int type)[] runs) => Msg.Raw(MessageId.MapGrid, r =>
         {
-            r.VarUInt(0).VarUInt((ulong)w).VarUInt((ulong)h).VarUInt((ulong)l).VarUInt((ulong)types.Length);
+            r.VarUInt(0).VarUInt((ulong)w).VarUInt((ulong)h).VarUInt((ulong)l);
+            r.VarUInt(0).VarUInt(0).VarUInt(0); // version 110: a whole map, grown from nothing
+            r.VarUInt((ulong)types.Length);
             foreach (string t in types) r.String(t);
             r.VarUInt((ulong)runs.Length);
             foreach (var (count, type) in runs) r.VarUInt((ulong)count).VarUInt((ulong)type);
@@ -788,7 +790,9 @@ public class CodecTests
         Assert.Equal(MessageId.FilePrompt, filePrompt);
         Assert.True(Codec.TryPeekId(new byte[] { 41 }, out MessageId filePart));
         Assert.Equal(MessageId.FilePart, filePart);
-        Assert.False(Codec.TryPeekId(new byte[] { 42 }, out _));
+        Assert.True(Codec.TryPeekId(new byte[] { 42 }, out MessageId pointerIcon)); // version 111
+        Assert.Equal(MessageId.PointerIcon, pointerIcon);
+        Assert.False(Codec.TryPeekId(new byte[] { 43 }, out _));
         Assert.False(Codec.TryPeekId(new byte[] { 255 }, out _));
 
         // Each decoder refuses every other message as WrongMessage, an unknown id as UnknownMessage, and nothing as Truncated.

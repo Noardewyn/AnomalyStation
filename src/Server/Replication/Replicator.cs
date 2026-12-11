@@ -2228,7 +2228,7 @@ public sealed partial class Replicator : IReplicator
                 if (!known)
                 {
                     TableRef appearance = Intern(m);
-                    ScreenChildren added = VisChildrenOf(m, null);
+                    ScreenChildren added = VisChildrenOf(owner, m, null, tick);
                     _shadow[id] = new ScreenShadow { Appearance = appearance, Loc = loc, Group = group, Seen = tick, Flick = flick, FlickTick = flickTick, Animation = animation, Children = added, ChildAnimations = childAnimations, Shown = shown, ActionTarget = actionTarget, Inventory = inventory };
                     block.ScreenAdded.Add(WithInventory(new ScreenEntry(id, appearance, WireLoc(loc)) { Group = group, FlickAppearance = flick, FlickTick = flickTick, Animation = shown, VisChildren = added, ActionTarget = actionTarget }, inventory));
                     continue;
@@ -2236,7 +2236,7 @@ public sealed partial class Replicator : IReplicator
                 bool look = owner._appearanceHinted.Contains(id) || VisChildHinted(owner, m) || (_sweepPeriod > 0 && (tick + id) % _sweepPeriod == 0)
                     || !SameChildIds(shadow.Children);
                 TableRef current = look ? Intern(m) : shadow.Appearance;
-                ScreenChildren children = look ? VisChildrenOf(m, shadow.Children) : shadow.Children;
+                ScreenChildren children = look ? VisChildrenOf(owner, m, shadow.Children, tick) : shadow.Children;
                 // a child's chain names the child's row of the holder's appearance, which the child's new look changes (the doll's limb)
                 if (!Equals(shown, shadow.Shown))
                     animated = true;
@@ -2404,12 +2404,12 @@ public sealed partial class Replicator : IReplicator
 
         // A screen object's appearance in the session's private tables; its own dir stays (nothing else carries it).
         // A screen object draws its vis_contents (AppearanceTables flattens them): a change of one of them is a change of it
-        // (tg's health doll sets its limbs' icon states, screen_objects.dm:986-1012).
+        // (tg's health doll sets its limbs' icon states, screen_objects.dm:986-1012), and so is a flick of one (version 111: a held analyzer's scan).
         private static bool VisChildHinted(Replicator owner, atom_movable m)
         {
             DmList vis = m.vis_contents;
             for (int i = 1; i <= vis.Count; i++)
-                if (vis[(float)i] is atom_movable child && owner._appearanceHinted.Contains(child.dm_id)) return true;
+                if (vis[(float)i] is atom_movable child && (owner._appearanceHinted.Contains(child.dm_id) || owner._flicks.ContainsKey(child.dm_id) && ClientSeam.IsClickableVisChild(child))) return true;
             return false;
         }
 
@@ -2459,8 +2459,9 @@ public sealed partial class Replicator : IReplicator
         }
 
         // The collected children with their own appearances (each drawn alone, as it is flattened into the holder); the previous list
-        // when nothing changed, so that the shadow compares by reference first; null for none.
-        private ScreenChildren VisChildrenOf(atom_movable m, ScreenChildren previous)
+        // when nothing changed, so that the shadow compares by reference first; null for none. Version 111: a child's flick since the
+        // last read (the first session whose screen lists its holder takes it, as a screen object's own flick), else the last one sent.
+        private ScreenChildren VisChildrenOf(Replicator owner, atom_movable m, ScreenChildren previous, long tick)
         {
             if (_children.Count == 0)
                 return null;
@@ -2470,7 +2471,14 @@ public sealed partial class Replicator : IReplicator
                 uint look = Tables.InternVisChild(c.Child);
                 if (look == 0)
                     continue; // a child that shows nothing has no pixel to click
-                items.Add(WithItem(new ScreenChild(c.Child.dm_id, new TableRef(look, true), c.Child.mouse_opacity == Defines.MOUSE_OPACITY_OPAQUE), c.Child));
+                ScreenChild child = WithItem(new ScreenChild(c.Child.dm_id, new TableRef(look, true), c.Child.mouse_opacity == Defines.MOUSE_OPACITY_OPAQUE), c.Child);
+                if (owner._flicks.Remove(c.Child.dm_id, out object flicked) && Tables.InternVisChildFlick(c.Child, flicked) is var flickLook and not 0)
+                    child = child with { Flick = new TableRef(flickLook, true), FlickTick = tick };
+                else if (previous != null)
+                    foreach (ScreenChild sent in previous.Items)
+                        if (sent.Id == child.Id && !sent.Flick.IsNone)
+                            child = child with { Flick = sent.Flick, FlickTick = sent.FlickTick };
+                items.Add(child);
             }
             if (items.Count == 0)
                 return null;

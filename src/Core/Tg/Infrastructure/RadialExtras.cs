@@ -86,6 +86,13 @@ public enum RadialExtra : byte
     /// (<c>mouse_buckle_handling</c>, which starts <c>piggyback</c>).
     /// </summary>
     Piggyback = 16,
+
+    /// <summary>
+    /// DV1340: the grip on the mob the user pulls tightened outside combat mode, where his ctrl-click on it lets go (DV66): tg's ctrl-click on the
+    /// pulled mob (<c>grab</c>, <c>grabbedby</c>, <c>grippedby</c>, living_defense.dm:359-392), labelled with tg's own words for that click
+    /// (human_context.dm:12-17: Grip, Choke, Strangle).
+    /// </summary>
+    Grip = 18,
 }
 
 public static class RadialExtras
@@ -142,7 +149,11 @@ public static class RadialExtras
         if (thing is obj_structure_table table && Dm.truthy(table.can_flip))
             entries.Add((RadialExtra.Flip, Dm.truthy(table.is_flipped) ? I18n.T("Flip upright") : I18n.T("Flip")));
         if (living.pulling == thing)
+        {
             entries.Add((RadialExtra.StopPulling, I18n.T("Stop pulling")));
+            if (thing is mob_living gripped && GripLabel(living, gripped) is string grip) // DEVIATION(DV1340)
+                entries.Add((RadialExtra.Grip, grip));
+        }
         else if (Dm.truthy(Dm.bitand(living.mobility_flags, MOBILITY_PULL)) && Dm.truthy(thing.can_be_pulled(user, living.pull_force)))
             entries.Add((RadialExtra.Pull, I18n.T("Pull")));
         // DEVIATION(DV703): tg's 2D sprite shows a body's front from any side; in 3D its back hides it until it is turned to face the user (a lying
@@ -164,6 +175,27 @@ public static class RadialExtras
         if (thing is mob_living_carbon_human carrier && living is mob_living_carbon rider && CanPiggyback(rider, carrier))
             entries.Add((RadialExtra.Piggyback, PiggybackLabel));
         return entries;
+    }
+
+    /// <summary>
+    /// DV1340: the label of <see cref="RadialExtra.Grip"/> for <paramref name="puller"/> and the mob he pulls, or null when it is not offered: only
+    /// outside combat mode (in it his ctrl-click tightens the grip itself, with tg's own entry for it), while the grip can tighten (tg's
+    /// <c>max_grab</c>, grippedby) and tg's grabbedby would go on to tighten it (the mob pushable and not push immune, no pacifist past the
+    /// aggressive grab). The words are tg's screentip's for the next grip (human_context.dm:12-17).
+    /// </summary>
+    public static string GripLabel(mob_living puller, mob_living pulled)
+    {
+        if (puller == pulled || puller.pulling != pulled || Dm.truthy(puller.combat_mode) || puller.grab_state >= puller.max_grab
+            || !Dm.truthy(Dm.bitand(pulled.status_flags, CANPUSH)) || HAS_TRAIT(pulled, TRAIT_PUSHIMMUNE)
+            || puller.grab_state >= GRAB_AGGRESSIVE && HAS_TRAIT(puller, TRAIT_PACIFISM))
+            return null;
+        return puller.grab_state switch
+        {
+            GRAB_PASSIVE => I18n.T("Grip"),
+            GRAB_AGGRESSIVE => I18n.T("Choke"),
+            GRAB_NECK => I18n.T("Strangle"),
+            _ => null,
+        };
     }
 
     /// <summary>The label of <see cref="RadialExtra.Carry"/>.</summary>
@@ -242,7 +274,7 @@ public static class RadialExtras
         }
         foreach ((RadialExtra kind, string offered) in Of(user, target))
         {
-            if (offered != label || !(kind == RadialExtra.Flip && target is obj_structure_table || kind == RadialExtra.StepIn && target is obj_structure_closet && user is mob_living
+            if (offered != label || !(kind == RadialExtra.Grip && target is mob_living && user is mob_living || kind == RadialExtra.Flip && target is obj_structure_table || kind == RadialExtra.StepIn && target is obj_structure_closet && user is mob_living
                 || kind is RadialExtra.TurnOver or RadialExtra.Offer && target is mob_living || kind == RadialExtra.TurnAround && target is mob_living && user is mob_living))
                 continue;
             World world = World.Current;
@@ -250,7 +282,9 @@ public static class RadialExtras
             try
             {
                 world.usr = user;
-                if (kind == RadialExtra.TurnAround)
+                if (kind == RadialExtra.Grip)
+                    Waiting.Detach(Grip((mob_living)user, (mob_living)target));
+                else if (kind == RadialExtra.TurnAround)
                     Waiting.Detach(LocomotionSeam.TurnAround(world, (mob_living)user, (mob_living)target));
                 else if (target is obj_structure_table table)
                     Waiting.Detach(table.radial_flip(user));
@@ -267,6 +301,14 @@ public static class RadialExtras
             }
             return;
         }
+    }
+
+    // DEVIATION(DV1340): what tg's ctrl-click on the pulled mob does (mob_living.base_click_ctrl in combat mode, click_ctrl.dm:50): tg's grab and
+    // its click delay
+    private static async DmTask Grip(mob_living puller, mob_living pulled)
+    {
+        if (!Dm.eq(await puller.grab(pulled), GRAB_SKIP))
+            puller.changeNext_move(CLICK_CD_MELEE);
     }
 
     // DEVIATION(DV139): slice E's Offer item: exactly when tg's give(offered) would go through to the offer (living_item_handling.dm:130-166): the

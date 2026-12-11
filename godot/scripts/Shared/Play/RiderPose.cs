@@ -50,6 +50,14 @@ public static class RiderPose
         return length == 0f ? (0f, 0f) : (east / length * back, north / length * back);
     }
 
+    /// <summary>
+    /// How many pixels a standing mob's picture is raised by its own <paramref name="pixelZ"/> (tg's <c>add_offsets</c> z: a stool's sitter 4,
+    /// a bar stool's 7, a plastic chair's 2, chair.dm:336, :376, :649). The picture is composed with that offset in it, then dropped to the
+    /// floor by its <paramref name="trimRows"/> clear rows, which took the offset away again: it is given back, never more than the rows
+    /// dropped (a picture drawn at the tile scale is not dropped and keeps its offset), and never below the floor.
+    /// </summary>
+    public static int SeatLiftPixels(int pixelZ, int trimRows) => Math.Clamp(pixelZ, 0, Math.Max(0, trimRows));
+
     /// <summary>The mob <paramref name="rider"/>'s state names as its mount (version 103), when the posture says it is buckled; 0 for none.</summary>
     public static long MountId(in EntityState rider) => PostureBits.IsBuckled(rider.Posture) && rider.Mount != rider.Id ? rider.Mount : 0;
 }

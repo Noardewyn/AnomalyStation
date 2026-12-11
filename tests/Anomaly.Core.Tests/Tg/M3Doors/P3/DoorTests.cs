@@ -234,7 +234,7 @@ public class DoorTests
     {
         obj_machinery_light lamp = null;
         // loaded with the map: only a mapload lamp mounts itself (light.dm:118-119)
-        var room = Room(mapExtras: w => lamp = Dm.@new<obj_machinery_light_directional_west>(locate(2, 4, 1))); // against the west wall (x 1)
+        var room = Room(mapExtras: w => lamp = Dm.@new<obj_machinery_light_directional_west>(locate(2, 4, 1)), seed: 19176); // against the west wall (x 1); a seed whose 2% break misses
         room.In(() =>
         {
             Assert.True(Dm.eq(lamp.status, LIGHT_OK), "the 2% break on init (light.dm:134) hit this seed: pick another");

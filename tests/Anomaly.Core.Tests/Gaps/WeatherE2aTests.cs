@@ -74,7 +74,7 @@ public class WeatherE2aTests
     [Fact]
     public void TheRadiationStormRunsItsStagesAndMutatesTheUnprotected()
     {
-        var (r, feed, bob, room) = Room(4302);
+        var (r, feed, bob, room) = Room(19177);
         object identity = r.In(() => bob.dna.unique_identity);
         datum_weather storm = Run(r, typeof(datum_weather_rad_storm), Timing(2, 10, 2));
         Assert.Equal(STARTUP_STAGE, (int)r.In(() => storm.stage));

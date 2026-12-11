@@ -774,8 +774,24 @@ public partial class Crosshair : Control
     private double _pulseUntil = -1, _now;
     private float _scale = 1f;
 
+    // protocol version 111: tg's mouse pointer icon shown in place of the drawing (GameScene.Pointer.cs), its hotspot in its pixels
+    private Texture2D _pointer;
+    private Vector2 _pointerHotspot;
+
     /// <summary>How far right of the middle the crosshair or the gun sight reaches on the screen, a shot's bloom and the shadow included (KeyChips.SightReach): the prompts start past it.</summary>
-    public float Extent => KeyChips.SightReach(_gun, _cone, _fov, GetViewportRect().Size.Y, _scale);
+    public float Extent => _pointer != null
+        ? (_pointer.GetWidth() - _pointerHotspot.X) * PointerIcons.PixelScale(GetViewportRect().Size.Y, _scale)
+        : KeyChips.SightReach(_gun, _cone, _fov, GetViewportRect().Size.Y, _scale);
+
+    /// <summary>Version 111: tg's pointer icon (one frame of it) to show in place of the crosshair's drawing, its hotspot on the aim; null for none.</summary>
+    public void SetPointer(Texture2D texture, Vector2 hotspot)
+    {
+        if (texture == _pointer && hotspot == _pointerHotspot)
+            return;
+        _pointer = texture;
+        _pointerHotspot = hotspot;
+        QueueRedraw();
+    }
 
     /// <summary>The crosshair's size as a multiple of its default (the options' crosshair size).</summary>
     public void SetScale(float scale)
@@ -837,6 +853,7 @@ public partial class Crosshair : Control
     {
         Name = "Crosshair";
         MouseFilter = MouseFilterEnum.Ignore;
+        TextureFilter = TextureFilterEnum.Nearest; // a pointer icon's pixels
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         GetViewport().SizeChanged += QueueRedraw;
     }
@@ -845,6 +862,14 @@ public partial class Crosshair : Control
     {
         // The middle of the window, whatever the size of this control is at the moment.
         Vector2 c = GetViewportRect().Size / 2f;
+        if (_pointer != null)
+        {
+            // tg's pointer icon, sharp pixels at a whole multiple of the screen's height, the hotspot on the middle
+            float k = PointerIcons.PixelScale(GetViewportRect().Size.Y, _scale);
+            DrawSetTransform(c, 0f, new Vector2(k, k));
+            DrawTexture(_pointer, -_pointerHotspot);
+            return;
+        }
         DrawSetTransform(c, 0f, new Vector2(_scale, _scale));
         c = Vector2.Zero;
         Color color = !_target ? new Color(1, 1, 1, 0.7f) : _reach ? new Color(0.45f, 1f, 0.5f, 0.95f) : new Color(1f, 0.8f, 0.35f, 0.95f);

@@ -13,8 +13,7 @@ namespace Anomaly.Core.Tg;
 // its text through tg's text input, up to 106 characters, past the IC and soft filters; an alt right click with a pen wipes it; a
 // wrench (un)secures it, and an unsecured wooden sign shows no text. Its sprite is "sign" written on, "sign_blank" when empty; the
 // text is read in its examine. tg also draws the text over the board in a maptext image that a hovering player's client is given
-// (MouseEntered, client.images): the server keeps that image and gives it, but the 3D client draws no private image's maptext yet,
-// so the text over the board waits for a client change (not-translated.md 213; the brief's stop point, reported to the lead).
+// (MouseEntered, client.images): the client draws that private image's maptext over the board (EntityLayer.Maptext.cs).
 // The var block is generated (D111).
 
 // tg: code/game/objects/structures/signboards/_signboard.dm:1-4 (file-local, #undef at :211-213; INVESTIGATE_SIGNBOARD is used by holosign.dm too)

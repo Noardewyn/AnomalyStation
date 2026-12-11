@@ -169,6 +169,9 @@ public interface IWorldFeed
     /// <summary>Protocol version 92 (DV96): how many times the own shots' hit count changed since the join (each change is a hit marker).</summary>
     int GunSightHits => 0;
 
+    /// <summary>Protocol version 111: tg's <c>client.mouse_pointer_icon</c> the server last sent (an icon file's path), empty for none.</summary>
+    string PointerIcon => string.Empty;
+
     /// <summary>Protocol version 100 also (DV693): the own hotbar the server last sent (its refusal field cleared), <see cref="HotbarMessage.None"/> before the first.</summary>
     HotbarMessage Hotbar => HotbarMessage.None;
 

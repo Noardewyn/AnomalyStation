@@ -288,6 +288,12 @@ public class MiningGearTests
             r.Step();
             zipping = r.In(() => miner.x > 4);
         }
+        // the zipliner turned along the line, toward the east (grapple_gun.dm:121-123): the transform the clients draw his picture turned by
+        r.In(() =>
+        {
+            var turned = (matrix)miner.transform;
+            Assert.True(Math.Abs(turned.a) < 0.01f && Math.Abs(Math.Abs(turned.b) - 1f) < 0.01f, $"turned {turned.a} {turned.b} {turned.d} {turned.e}");
+        });
         // until it lands (the landing's dust lasts a second)
         for (int i = 0; i < 2 * Second && r.In(() => gun.zipline != null); i++)
             r.Step();
@@ -298,6 +304,8 @@ public class MiningGearTests
             Assert.Equal(1f, gun.hooked);
             Assert.Null(gun.zipline);
             Assert.False(HAS_TRAIT(miner, TRAIT_IMMOBILIZED));
+            var upright = (matrix)miner.transform; // set back on landing (post_land)
+            Assert.True(Math.Abs(upright.a - 1f) < 0.01f && Math.Abs(upright.b) < 0.01f);
             Assert.NotEmpty(Dm.each<obj_effect_temp_visual_mook_dust>(Dm.world));
         });
         Assert.Contains(r.Sounds.Heard, s => (s.File ?? "").EndsWith("zipline_hit.ogg", StringComparison.Ordinal));

@@ -12,6 +12,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - Chat pictures of ID cards, wallets and trading cards show the whole thing, the card's job icon and colours included, as in tg.
 - The round-end report shows each uplink purchase's picture, the loot panel draws a mob's whole look, and a chalk outline is only an outline.
 - A line spoken in a language you don't know shows that language's icon in front of the text over the speaker's head.
+- A dropped ticket shows its number, a written signboard its text over it when you look at it, and a held fish tank its fish.
+- Someone on a stool or bar stool is drawn sitting raised on it, and the radial menu can grip a body you pull tighter.
+- The crosshair shows tg's pointer icons (a full-auto gun's, an ability's target); the lobby and round-start splash show the server's title screen.
+- A held analyzer plays its scan animation in the hand slot and in first person; a chameleon item's new look no longer blinks out under an EMP.
 - The gateway control console's window shows its destination: the tiles round the far gateway, seen from above, even on another level.
 - tgui windows: number fields drag up and down by their steps, loading icons spin, and outline and tg's own icons draw as in tg.
 - tgui windows take tg's fonts: the forbidden lore's cult font, the Spectre-Meter's Comic Sans, the Exodrone's monospace and its Nanotrasen logo.

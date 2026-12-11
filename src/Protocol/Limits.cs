@@ -699,6 +699,12 @@ public static class Limits
     /// <summary>Version 84: the most UTF-8 bytes of a weather's overlay state or particle set name.</summary>
     public const int MaxWeatherStateBytes = 64;
 
+    /// <summary>Version 111: the longest icon path a <see cref="PointerIconMessage"/> carries, in UTF-8 bytes.</summary>
+    public const int MaxPointerIconPathBytes = 256;
+
+    /// <summary>Version 111: a <see cref="PointerIconMessage"/>: the id and the path with its length.</summary>
+    public const int MaxPointerIconBytes = 1 + 2 + MaxPointerIconPathBytes;
+
     /// <summary>Version 92: a <see cref="GunSightMessage"/>: the id, the gun flag, the cone and the hits.</summary>
     public const int MaxGunSightBytes = 1 + 1 + 4 + 1;
 

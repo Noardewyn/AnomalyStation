@@ -8,7 +8,9 @@ public static partial class Codec
     // { [varuint id >= 1] [varuint (appearance index << 2) | (mouse opaque << 1) | private] } (the appearance never none).
     private const int MinScreenChildBytes = 2;
 
-    private static void WriteScreenChildren(ref WireWriter w, ScreenChildren children, bool items)
+    // Version 111: with the look's bit 6 (ScreenLookChildFlicks) each child then carries its flick, [varuint (appearance index << 1) | private, 0 none]
+    // and, when it has one, [varuint the tick it started in].
+    private static void WriteScreenChildren(ref WireWriter w, ScreenChildren children, bool items, bool flicks)
     {
         ScreenChild[] list = children.Items ?? Array.Empty<ScreenChild>();
         if (list.Length == 0)
@@ -26,10 +28,30 @@ public static partial class Codec
                 throw Bad("a screen entry's vis child that is no item has an item's slots");
             if (items) // version 43: [varuint slot_flags << 3 | storage << 2 | delay << 1 | item]
                 w.WriteVarUInt(((ulong)c.ItemSlots << 3) | (c.HasStorage ? 4UL : 0UL) | (c.EquipDelay ? 2UL : 0UL) | (c.IsItem ? 1UL : 0UL));
+            if (!flicks)
+            {
+                if (!c.Flick.IsNone)
+                    throw Bad("a screen entry's vis child has a flick its look does not flag");
+                continue;
+            }
+            if (c.Flick.IsNone)
+            {
+                if (c.FlickTick != 0)
+                    throw Bad("a screen entry's vis child has a flick tick and no flick");
+                w.WriteVarUInt(0);
+                continue;
+            }
+            if (c.Flick.Index > (uint)Limits.MaxAppearanceTableEntries || c.FlickTick < 0)
+                throw Bad("a screen entry's vis child's flick is outside its table or starts before tick 0");
+            w.WriteVarUInt(((ulong)c.Flick.Index << 1) | (c.Flick.Private ? 1UL : 0UL));
+            w.WriteVarUInt((ulong)c.FlickTick);
         }
     }
 
-    private static ScreenChildren ReadScreenChildren(ref WireReader r, bool items)
+    private static bool AnyChildFlick(ScreenChildren children)
+        => children?.Items != null && Array.Exists(children.Items, c => !c.Flick.IsNone);
+
+    private static ScreenChildren ReadScreenChildren(ref WireReader r, bool items, bool flicks)
     {
         int count = r.ReadCount(Limits.MaxScreenChildren, MinScreenChildBytes);
         if (count == 0)
@@ -52,12 +74,20 @@ public static partial class Codec
                     throw Bad("a screen entry's vis child has an item's slots and is no item, or slots over 32 bits");
                 child = child with { IsItem = (item & 1) != 0, EquipDelay = (item & 2) != 0, HasStorage = (item & 4) != 0, ItemSlots = (uint)(item >> 3) };
             }
+            if (flicks)
+            {
+                TableRef flick = ReadPlainRef(ref r, true, Limits.MaxAppearanceTableEntries, "a screen entry's vis child's flick");
+                if (!flick.IsNone)
+                    child = child with { Flick = flick, FlickTick = ReadNonNegativeLong(ref r, "a screen entry's vis child's flick tick") };
+            }
             children[i] = child;
         }
+        if (flicks && !Array.Exists(children, c => !c.Flick.IsNone))
+            throw Bad("a screen entry's look flags its children's flicks and none has one");
         return new ScreenChildren { Items = children };
     }
 
     // The most bytes an entry's children take (the encoder's size estimate).
     private static long MaxScreenChildrenBytes(ScreenChildren children)
-        => children == null ? 0 : 5 + (children.Items?.Length ?? 0) * (10L + 10 + 7);
+        => children == null ? 0 : 5 + (children.Items?.Length ?? 0) * (10L + 10 + 7 + 5 + 10);
 }

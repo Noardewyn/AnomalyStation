@@ -40,8 +40,11 @@ public sealed partial class WorldMaptext : Node
     /// <summary>The pages alive (in use or idle).</summary>
     public int PageCount => _pages.Count;
 
-    /// <summary>The quads of <paramref name="items"/> that can show, each with its page; the caller places each quad's node and frees it with <see cref="Release"/>.</summary>
-    public List<WorldTextQuad> Make(MaptextItem[] items, bool billboard)
+    /// <summary>
+    /// The quads of <paramref name="items"/> that can show, each with its page; the caller places each quad's node and frees it with <see cref="Release"/>.
+    /// <paramref name="card"/>: drawn on a moving thing's picture card (<see cref="Billboard.AddText"/>), which turns them with it.
+    /// </summary>
+    public List<WorldTextQuad> Make(MaptextItem[] items, bool billboard, bool card = false)
     {
         var made = new List<WorldTextQuad>();
         foreach (MaptextItem item in items)
@@ -58,6 +61,7 @@ public sealed partial class WorldMaptext : Node
             material.SetShaderParameter("region", new Vector4(region.BoxLeft, region.BoxTop, region.Width, region.Height));
             material.SetShaderParameter("box", new Vector2(region.BoxWidth, region.BoxHeight));
             material.SetShaderParameter("billboard", billboard);
+            material.SetShaderParameter("card", card);
             var quad = new QuadMesh();
             var node = new MeshInstance3D { Mesh = quad, MaterialOverride = material, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
             made.Add(new WorldTextQuad(node, quad, material, item, region, key));

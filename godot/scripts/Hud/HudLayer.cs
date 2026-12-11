@@ -403,7 +403,7 @@ void fragment() {
         {
             foreach (Item item in _order)
             {
-                if (item.Splash && item.Whole != null && item.Whole.Visible && item.Whole.Texture != null)
+                if (item.Splash && !item.Title && item.Whole != null && item.Whole.Visible && item.Whole.Texture != null)
                     return true;
             }
             return false;
@@ -630,6 +630,9 @@ void fragment() {
         // DV900: the echo fullscreen is the black behind the echolocation's view, which the 3D view draws itself (Render/EcholocationPass.cs)
         item.Hidden = InWindow(entry) || appearance != null && Shared.Play.EchoView.IsBackdrop(_replica.ResolveResource(appearance.Icon), _replica.ResolveString(appearance.IconState));
         item.Splash = appearance != null && appearance.Plane == SplashscreenPlane;
+        // a splash screen (screen_objects.dm:1050) shows the round's title over the whole screen as it fades; the cinematic is the rest of the plane
+        item.TitleIcon = item.Splash ? _replica.ResolveResource(appearance.Icon) : null;
+        item.Title = item.Splash && TitleScreens.IsTitle(item.TitleIcon);
         // tg's FULLSCREEN_PLANE is under the HUD planes: a text-only object there (the round-start spawn text) goes on the fullscreens' layer, under the panels
         item.UnderHud = appearance != null && appearance.Plane == FullscreenPlane;
         if (item.UnderHud && item.Container.GetParent() == _root)
@@ -1519,7 +1522,8 @@ void fragment() {
         }
     }
 
-    // The pictures of the items a hand box holds (its vis_contents children, as HudPicker hits them), placed for an icon square at `square`.
+    // The pictures of the items a hand box holds (its vis_contents children, as HudPicker hits them), placed for an icon square at `square`;
+    // version 111: an item's flick while it plays (tg's analyzer's health-scan in the hand, health_analyzer.dm:73).
     private void Pictures(Item hand, HudRect square, List<LiveHudView.Picture> into)
     {
         into.Clear();
@@ -1527,15 +1531,22 @@ void fragment() {
         if (children == null)
             return;
         (int shiftX, int shiftY) = _replica.TryGetAppearance(hand.Entry.Appearance, out AppearanceEntry holder) ? (holder.PixelX, holder.PixelY) : (0, 0);
+        double tick = double.IsNaN(RenderTick) ? _replica.Tick : RenderTick;
         foreach (ScreenChild child in children)
         {
-            if (!_textures.TryCompose(_replica, child.Appearance, 2, _lastNow, out ComposedAppearance composed))
+            TableRef shown = child.Appearance;
+            double seconds = _lastNow;
+            if (!child.Flick.IsNone && _textures is AppearanceTextures real)
+                shown = _childFlicks.Shown(real.Compositor, real.TablesOf(_replica), child.Appearance, child.Flick, child.FlickTick, tick,
+                    Anomaly.Core.Motion.MotionMath.TicksPerSecond, _lastNow, out seconds);
+            if (!_textures.TryCompose(_replica, shown, 2, seconds, out ComposedAppearance composed))
                 continue;
             HudRect at = LiveHud.ChildPicture(square, composed.PixelWidth, composed.PixelHeight, composed.OriginX, composed.OriginY, shiftX, shiftY);
             into.Add(new LiveHudView.Picture(composed.Texture, new Rect2(at.Left, at.Top, at.Width, at.Height)));
         }
     }
 
+    private readonly ChildFlicks _childFlicks = new(); // version 111: the held and worn items' flicks
     private int _alertSlots;
     private float _alertFloor;
 
@@ -1830,6 +1841,14 @@ void fragment() {
             rect = new HudRect((metrics.Width - side) / 2f, (metrics.Height - side) / 2f, side, side);
         }
         Texture2D displayedTexture = _keyPlaces.TryGetValue(item.Entry.Id, out var key) && key.Picture != null ? key.Picture : composed.Texture;
+        if (item.Title)
+        {
+            // the title splash covers the screen as the lobby's title does, the port's own picture standing in for tg's default title
+            Texture2D own = TitleScreens.UsesOwnPicture(item.TitleIcon) ? LobbyScreen.OwnTitle() : null;
+            displayedTexture = own ?? displayedTexture;
+            rect = own != null ? TitleScreens.Cover(metrics.Width, metrics.Height, own.GetWidth(), own.GetHeight())
+                : TitleScreens.Cover(metrics.Width, metrics.Height, composed.PixelWidth, composed.PixelHeight);
+        }
         Apply(item.Whole, displayedTexture, rect);
         HudLook moved = playing ? LiveHud.ChipLook(RoleNow(item), HudLook.Of(look, pixelScale), item.Role) : HudLook.None; // slice D: a chip's picture stays in it
         if (playing)
@@ -1850,7 +1869,7 @@ void fragment() {
             item.Whole.Rotation += turn.Rotation;
         }
         // D70: a limit on the strength of fullscreen effects (flashes, the damage and crit overlays).
-        item.Whole.Modulate = new Color(moved.Red, moved.Green, moved.Blue, moved.Alpha * (fullscreen ? _options.FullscreenStrength : 1f));
+        item.Whole.Modulate = new Color(moved.Red, moved.Green, moved.Blue, moved.Alpha * (fullscreen && !item.Title ? _options.FullscreenStrength : 1f)); // a title is no effect to dim
         item.Whole.Visible = !fullscreen || _options.FullscreenStrength > 0.001f;
         UpdateFitted(item, fitted, rect, composed);
         item.LastRect = rect;
@@ -2143,6 +2162,8 @@ void fragment() {
         public bool HasSpec;
         public float Layer;
         public bool Splash; // tg's SPLASHSCREEN_PLANE (syndicate N1a: the cinematic)
+        public bool Title; // a splash screen of the round's title on that plane (TitleScreens), not a cinematic
+        public string TitleIcon; // the splash plane picture's icon file
         public bool UnderHud; // tg's FULLSCREEN_PLANE: drawn on the fullscreens' layer, under every HUD panel
         public bool Analyze = true;
         public int Indicator = -1;

@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
+using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Protocol;
 
@@ -27,6 +28,11 @@ public partial class LobbyScreen : Control
 
     private const string Png = "icons/hud/lobby/png/";
     private const string TitlePicture = "res://assets/ui/lobby_title.webp";
+
+    /// <summary>The port's own title picture, which stands in for tg's default title (<see cref="TitleScreens"/>); null when it is not imported.</summary>
+    internal static Texture2D OwnTitle() => ResourceLoader.Exists(TitlePicture) ? GD.Load<Texture2D>(TitlePicture) : null;
+
+    private string _titleIcon; // the title the server's lobby data named last
 
     /// <summary>The z index the other windows draw at: above the lobby's own layers (its buttons' z up to 6, their flicks 2 more),
     /// since a z index outranks the order of the siblings.</summary>
@@ -201,13 +207,15 @@ public partial class LobbyScreen : Control
     {
         if (_data == null)
             return;
-        if (_title.Texture == null)
+        string titleIcon = _data.Get("titleImageUrl")?.Text;
+        if (_title.Texture == null || titleIcon != _titleIcon)
         {
-            // this port's own title picture (a painted image, so smooth, not the pixel filter); tg's default title icon when the file is not imported
-            Texture2D own = ResourceLoader.Exists(TitlePicture) ? GD.Load<Texture2D>(TitlePicture) : null;
-            if (own != null)
-                _title.TextureFilter = TextureFilterEnum.Linear;
-            _title.Texture = own ?? _icon(_data.Get("titleImageUrl")?.Text);
+            // SStitle's title of the round: a server's config title, or, for tg's default title, this port's own title picture (a painted image,
+            // so smooth, not the pixel filter; tg's default title icon when the file is not imported)
+            _titleIcon = titleIcon;
+            Texture2D own = TitleScreens.UsesOwnPicture(titleIcon) ? OwnTitle() : null;
+            _title.TextureFilter = own != null ? TextureFilterEnum.Linear : TextureFilterEnum.Nearest;
+            _title.Texture = own ?? _icon(titleIcon);
         }
         bool transparent = _data.Truthy("transparent");
         _title.Visible = !transparent;

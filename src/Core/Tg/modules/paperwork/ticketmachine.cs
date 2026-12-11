@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps S3, D298). The machine's and the tickets' numbers are BYOND maptext, which the world's appearances do not carry
-// to the client yet (protocol version 18 sends only the HUD's maptext): the number is read in the examine and the machine says it.
+// The whole file (gaps S3, D298). The machine's and the tickets' numbers are BYOND maptext, drawn on the machine, on a ticket in the
+// world and in the hand slot as tg draws them; the examine reads the number too and the machine says it.
 // The var blocks are generated.
 
 //Bureaucracy machine!

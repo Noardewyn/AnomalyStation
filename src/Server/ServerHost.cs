@@ -327,6 +327,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
                 state.Files = new DmMountedFiles(state.Files, "data/player_saves/", new DmDirectoryFiles(_config.PlayerSavesFolder));
             // the admin-uploaded jukebox tracks (config/jukebox_music/sounds/) are the config folder's files, not the world's memory
             state.Files = new DmMountedFiles(state.Files, "config/jukebox_music/", JukeboxFolder());
+            // the round's title screens (SStitle reads config/title_screens/images/) are the config folder's files too
+            state.Files = new DmMountedFiles(state.Files, "config/title_screens/", TitleScreensFolder());
             if (_config.NpcSavesFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/npc_saves/", new DmDirectoryFiles(_config.NpcSavesFolder));
             // what a round keeps for the next ones (D381): tg's persistence files under data/ are the persistence folder's

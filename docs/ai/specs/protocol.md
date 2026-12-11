@@ -3789,3 +3789,36 @@ entities, the windows, the menus, the sound table, the predicted movement.
 A round's world is 255 by 255 once its levels load (MetaStation's size, and the multi-z debug map is widened to it too), the wire's largest
 (`Limits.MaxMapSize`, D23), so in practice only levels are added; a growth past that size or past `Limits.MaxMapLevels` is not sent as a
 growth (the server rebuilds its tables as it did before D384, which the joined clients do not follow). Width and length growth is covered by `MapGrowthTests`.
+
+## 115. Version 111 (D430 question 7: tg's mouse pointer icons on the crosshair; a held item's flick)
+
+tg sets `client.mouse_pointer_icon`, the icon file BYOND draws as the mouse pointer: `mob/update_mouse_pointer` (mob.dm:1242: the
+examine pointer while Shift is held, a vehicle's pointer, the client's `mouse_override_icon` that a ranged ability, an admin tool or a
+pet command sets), a full-auto gun while its trigger is held (fullauto.dm:162, the weapon pointer), and the press and release icons of
+`/client/MouseDown` and `MouseUp` (drag_drop.dm:128, :141; the pod launcher's targets). The first-person client has no pointer, so while
+one is set its crosshair shows that icon instead (D430 question 7).
+
+**PointerIcon** (id 42, server to client, State channel, after the tick's Delta when it changed): `[string icon]`, the icon file's
+resource path (a tg `.dmi` or a runtime image's `rsc/` path, at most `Limits.MaxPointerIconPathBytes`), the null string for none; an
+explicit empty string does not decode. The server (`ServerHost.PointerIcon.cs`) reads the value as a resource, an icon made of one or a
+path; anything else, or a path too long, is none. A join's client starts with none and is sent the current one after its join.
+
+The client (`GameScene.Pointer.cs`, `PointerIcons`) draws the icon's state as BYOND picks a pointer state: `all` when the file has it,
+else `over` while the crosshair is on a thing, else the plain state (`drag` while dragging is not reached: the crosshair hides during a
+drag); a file with none of them leaves the crosshair as it is. The state animates as the dmi does, from its first frame when the pointer
+changes; its hotspot (the dmi's `hotspot`, from the top left, or the frame's middle) sits on the screen's middle, at a whole multiple of
+the screen's height over 540 times the options' crosshair size, with sharp pixels. Covered by `ProtocolV111PointerIconTests`,
+`PointerIconsTests` and `PointerIconGameplayTests`.
+
+**A held item's flick.** tg plays `flick(state, item)` on an item in a hand or a slot (the analyzer's `"[icon_state]-scan"` when it scans,
+health_analyzer.dm:73; the wound analyzer's `_pinprick`, :716, :743; the scanner wand's `_active`, scanner_wand.dm:16), and BYOND draws it on
+the hand box that holds the item in its `vis_contents`. A screen entry's look byte gets bit 6 (`ScreenLookChildFlicks`), set when one of its
+children has a flick; each child then carries, after its version 43 item bits, `[varuint (flick appearance index << 1) | private, 0 none]`
+and, for a flick, `[varuint the tick it started in]` (`ScreenChild.Flick`, `FlickTick`). The bit without children, or with no child that
+flicks, and a private "none" do not decode; the replica refuses a child's flick its tables lack. The server (`Replicator` `VisChildrenOf`)
+takes a child's flick the first time a session's screen lists its holder (as a screen object's own flick), interned as the child drawn
+alone with the flicked state or icon (`AppearanceTables.InternVisChildFlick`), and carries the child's last flick on while it stays a child
+of that holder; a pending flick marks the holder's look changed. The client plays it once from its tick over the item's own picture: in the
+hand slot and the bar's cells (`HudLayer.Pictures`) and on the first-person view model (`HeldHands` reads the hand's child's flick,
+`ViewModel.Refresh` draws it every frame and the own picture after it), its length found as a screen object's flick's (`ChildFlicks`).
+Covered by `ScreenChildFlickCodecTests` and `HeldFlickGameplayTests`.

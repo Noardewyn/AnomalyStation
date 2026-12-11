@@ -59,6 +59,7 @@ public partial class ViewModel : Node3D
     private double _letGoAt = -10, _firedAt = -10, _reloadAt = -10, _rackAt = -10, _lungeAt = -10;
     private bool _lungeSeen, _wasThrowing, _leftActive, _mechRight, _dirty = true;
     private HeldHandsView _hands;
+    private readonly ChildFlicks _flicks = new();
     private (float Left, float Right) _hurt;
 
     private static ShaderMaterial _baseMaterial, _glowMaterial;
@@ -245,6 +246,8 @@ public partial class ViewModel : Node3D
                 StartSwing(now);
             _lungeSeen = me.LungeDir != 0;
         }
+        _left.Flick = hands.LeftFlick;
+        _right.Flick = hands.RightFlick;
         Track(_left, hands.LeftOffhand ? TableRef.None : hands.Left, now);
         Track(_right, hands.RightOffhand ? TableRef.None : hands.Right, now);
         Pose(_left, now, hands.LeftActive, Wielded(_left), _hurt.Left, holder);
@@ -321,11 +324,17 @@ public partial class ViewModel : Node3D
         Refresh(hand, now);
     }
 
-    // The hand's mesh for its thing's picture now (an animated icon, a filter's change: a new picture, a new solid)
+    // The hand's mesh for its thing's picture now (an animated icon, a filter's change: a new picture, a new solid); version 111: its flick
+    // while that plays (tg's analyzer's health-scan, health_analyzer.dm:73), redrawn every frame so the own picture comes back at its end
     private void Refresh(Hand hand, double now)
     {
+        TableRef shown = hand.Appearance;
+        double seconds = now;
+        if (!hand.Appearance.IsNone && _textures != null)
+            shown = _flicks.Shown(_textures.Compositor, _textures.TablesOf(_replica), hand.Appearance, hand.Flick.Look, hand.Flick.Tick, _replica.Tick,
+                Anomaly.Core.Motion.MotionMath.TicksPerSecond, now, out seconds);
         if (hand.Appearance.IsNone || _textures == null
-            || !_textures.TryGet(_textures.TablesOf(_replica), hand.Appearance, ByondDir.South, now, out ComposedRaster raster, out _))
+            || !_textures.TryGet(_textures.TablesOf(_replica), shown, ByondDir.South, seconds, out ComposedRaster raster, out _))
         {
             if (hand.Appearance.IsNone && hand.Node != null)
             {
@@ -597,5 +606,6 @@ public partial class ViewModel : Node3D
         public double TakenAt = -10, LeftAt;
         public float ActiveBlend, WieldBlend;
         public HeldOffset Rest;
+        public (TableRef Look, long Tick) Flick; // version 111: the thing's last flick
     }
 }

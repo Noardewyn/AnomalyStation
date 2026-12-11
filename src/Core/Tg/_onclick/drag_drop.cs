@@ -13,9 +13,9 @@ namespace Anomaly.Core.Tg;
 // part's: /client/MouseDrop's and /client/MouseDrag's `..()` (MouseDrop__d0, MouseDrag__d0 in Builtin/client.builtin.cs) and
 // /atom/MouseDrag's root (Builtin/atom.builtin.cs). The host calls them from the client's Drop action (ClientSeam.Drop): BYOND
 // calls MouseDrag on every move of a drag and MouseDrop on the release; the client sends only the drop, so the seam runs tg's
-// MouseDrag once before the MouseDrop (ClientSeam.Drop says how the drag's start time is kept). The host sends no MouseDown or
-// MouseUp (the press and the release of a click travel as one Click action): the autoclick they start (full-auto weapons,
-// CanItemAutoclick) arrives with those weapons (docs/ai/specs/not-translated.md). The interaction guard of D132 is at the top of
+// MouseDrag once before the MouseDrop (ClientSeam.Drop says how the drag's start time is kept). The client sends BYOND's MouseDown
+// and MouseUp too (protocol version 34, ClientSeam.Mouse.cs), so tg's autoclick runs while the button is held (an item's
+// CanItemAutoclick: the self-charging pie cannon). The interaction guard of D132 is at the top of
 // mouse_drop_dragged and mouse_drop_receive (interaction.md 7, DV27): an inert type's own handler is refused, never run as its
 // parent's.
 

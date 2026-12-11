@@ -287,6 +287,9 @@ public partial class EntityLayer : Node3D
         return true;
     }
 
+    /// <summary>How far the picture of the entity <paramref name="id"/> is raised by its own pixel_z (metres, as last drawn: a stool's sitter), so the own eye rises with it.</summary>
+    public float SeatLiftOf(long id) => _entries.TryGetValue(id, out Entry e) ? e.SeatLift : 0f;
+
     /// <summary>Places every entity at <paramref name="renderTick"/>.</summary>
     public void Update(double renderTick, double nowSeconds, long ownId, bool hideOwn, bool showNames)
     {
@@ -478,6 +481,7 @@ public partial class EntityLayer : Node3D
             }
         }
         UpdateVisuals(nowSeconds, camera);
+        UpdateImageTexts();
         PublishSelfReflection(hasOwn && hideOwn ? ownEntry : null);
         PictureCount = pictures;
         if (!_placeholdersLogged && pictures > 0 && nowSeconds - _firstPictureAt > 4.0)
@@ -841,8 +845,13 @@ public partial class EntityLayer : Node3D
         Dictionary<AppearanceEntry, IReadOnlyList<FilterEntry>> filterLooks = null;
         if (e.Entity.Animation != null)
             FilterPlayback.TryEvaluate(tables, appearance, e.Entity.Animation, _renderTick, Anomaly.Core.Motion.MotionMath.TicksPerSecond, out filterLooks);
+        int loadingBefore = Textures.Library.PendingMisses;
         if (!Textures.TryGet(tables, appearance, dir, seconds, out ComposedRaster raster, out GodotPicture picture, rootOpaque: e.IsVisual, filterLooks: filterLooks))
         {
+            // a new look whose icon sheet still loads in the background (IconLibrary.Background) keeps the picture drawn before until it is in,
+            // rather than nothing for those frames (a chameleon item scrambled by an EMP every second blinked out at each new look)
+            if (e.Billboard.Visible && Textures.Library.PendingMisses != loadingBefore)
+                return true;
             e.Billboard.Visible = false;
             // BYOND draws nothing for an icon state its icon lacks (with no default state): tg's trail particles blank themselves so after their
             // flick (effects_trail.dm:72). Such an entity has no placeholder either; only a missing icon file keeps it.
@@ -914,6 +923,7 @@ public partial class EntityLayer : Node3D
         e.Billboard.FacesEye = looseItem || lying && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
         e.DrawnDir = dir;
         e.Billboard.Visible = true;
+        SyncTexts(e, raster, !lying && !e.IsVisual && !e.Entity.IsMob() && !e.Billboard.OnTop);
         // The root appearance's own pixel_x and pixel_y are not in the picture (M3 R2): they are the ground offset of the node's picture, east = +x,
         // north = -z, 32 pixels a tile (the same reading as the planner's for a static prop), so a held or dropped thing with a small offset sits
         // where tg draws it and is moved once.
@@ -962,6 +972,13 @@ public partial class EntityLayer : Node3D
             e.RiderLift = lift * m;
             ground = new Vector3(east * m, e.RiderLift, -north * m);
             across = 0f;
+        }
+        // a standing mob's own pixel_z (a stool's sitter, chair.dm:336) is height: the picture's drop to the floor would take it away
+        e.SeatLift = 0f;
+        if (hasRoot && e.Mount == null && !e.IsVisual && !lying && e.Entity.IsMob() && root.PixelZ > 0)
+        {
+            e.SeatLift = RiderPose.SeatLiftPixels(root.PixelZ, e.Billboard.BottomTrim) * (TileSpace.TileSize / 32f) * scale;
+            ground.Y += e.SeatLift;
         }
         e.Billboard.ShiftAcross(across);
         if (liesFlat)
@@ -1314,7 +1331,8 @@ public partial class EntityLayer : Node3D
                     float m = TileSpace.TileSize / 32f * spot.Scale;
                     // the image's own pixel_w and pixel_z are already in its picture (AppearanceCompositor gives the root its post offsets)
                     e.Billboard.ShiftAcross(right * m);
-                    e.Billboard.Position += new Vector3(0f, up * m, 0f);
+                    // (it drops its host's clear rows, its sitter's lift among them: it is raised with the host)
+                    e.Billboard.Position += new Vector3(0f, up * m + hostEntry.SeatLift, 0f);
                     // DEVIATION(DV659): an image tg lifts a whole tile over its mob (a robot customer's thought bubble, _venue.dm:93) would stand in
                     // the ceiling in 3D: it is lowered to stay under the level's ceiling, never below its own place in the mob's cell
                     float over = e.Billboard.ToGlobal(new Vector3(0f, (float)e.Billboard.Rect.Top, 0f)).Y - (TileSpace.WorldY(at.Z) + WorldScale.WallHeight - CeilingClearance);
@@ -2464,6 +2482,7 @@ public partial class EntityLayer : Node3D
             MobCount--;
         if (PropKinds.IsBedsheet(entity.TypePath))
             MapHost?.TakeSheet(entity.Id);
+        ReleaseTexts(entry);
         entry.Node.QueueFree();
     }
 
@@ -2580,11 +2599,15 @@ public partial class EntityLayer : Node3D
     private sealed class Entry
     {
         public int ListIndex; // where it is in _list
+        public List<WorldTextQuad> Texts; // its maptext on its card (EntityLayer.Maptext.cs) and what they were made for
+        public TableRef TextLook;
+        public SpriteRect TextRect;
         /// <summary>Drawn on a resting slot (a closet's shelf): its own pixel offset is not used.</summary>
         public bool OnSlot;
         public bool LiesOnTop; // lying on a bed's or a table's top (DV127): tg's lying pixel_y is not its ground offset
         public Entry Mount; // DV890: the mob it rides this frame (version 103), null for none
         public float RiderLift; // DV890: how far its picture is raised on its mount (metres), 0 for none
+        public float SeatLift; // how far a standing mob's picture is raised by its own pixel_z (metres; a stool's sitter), 0 for none
 
         public ReplicaEntity Entity;
         public Node3D Node;

@@ -566,6 +566,7 @@ public partial class GameScene
             _gunSightHits = _feed.GunSightHits;
             _crosshair.Hit(now);
         }
+        UpdatePointerIcon(now, _hit.Kind == TargetKind.Entity); // version 111: tg's pointer icon in place of the crosshair's drawing
         _crosshair.Animate(now);
         // A tile and a thing are outlined only with their options on (the owner, 2026-10-09 and 2026-10-13).
         // Version 17: while dragging in cursor mode, the world thing under the pointer (where the drag would land) is outlined.

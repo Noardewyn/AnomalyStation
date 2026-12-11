@@ -822,6 +822,7 @@ public sealed partial class ServerHost
             SendMinimapMobs(s, frame.Tick); // version 68
             SendBuildPreview(s); // version 70
             SendGunSight(s); // version 92
+            SendPointerIcon(s); // version 111
             SendPhotoRequests(s); // version 99
             SendHotbar(s); // version 100 (DV693)
             SendStorages(s); // version 100 also (DV696)
@@ -1035,6 +1036,7 @@ public sealed partial class ServerHost
         s.MinimapLevels.Clear(); // version 67: a join's client has no minimap yet
         s.BuildPreview = BuildPreviewMessage.None; // version 70: nor a build preview
         s.GunSight = GunSightMessage.None; // version 92: nor a gun sight
+        s.PointerIcon = PointerIconMessage.None; // version 111: nor a pointer icon
         s.WeatherKey = null; // version 84: nor the weather
         s.Sounds.Restart(); // version 13: the client's MapGrid cleared its sound path table; the join tick's sounds follow (SendSounds)
         _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"welcome #{s.Ordinal} {s.Key} mob #{s.OwnEntity} at tick {s.JoinedTick}"));

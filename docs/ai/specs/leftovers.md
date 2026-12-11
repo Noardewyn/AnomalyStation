@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 74 | 221 | 0 | 0 | 5 | 300 |
+| `Dm.Deferred` sites | 0 | 73 | 222 | 0 | 0 | 5 | 300 |
 | `live-partial.txt` rows | 0 | 85 | 28 | 0 | 0 | 0 | 113 |
-| `not-translated.md` rows | 2 | 255 | 220 | 2 | 185 | 0 | 664 |
+| `not-translated.md` rows | 2 | 243 | 221 | 2 | 185 | 0 | 653 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 419 | 470 | 2 | 185 | 5 | 1083 |
+| All | 2 | 406 | 472 | 2 | 185 | 5 | 1072 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -569,7 +569,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (200 items)
+### Group 2: the interface and the admin tools (185 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -589,7 +589,6 @@ D359); the achievements (D332's, allowed by D359).
 | System | Items | Examples |
 |---|---|---|
 | admin VV | 23 | `code/modules/mob/living/carbon/carbon.d; `code/game/objects/effects/anomalies/_an; `code/modules/projectiles/guns/energy.dm; `code/modules/projectiles/guns/ballistic ... |
-| interface: the tgui kit and the client's presentation | 15 | `code/modules/mob/dead/observer/observer; `code/_onclick/item_attack.dm` (`flick` ; `code/game/objects/structures/beds_chair; (port) `DragGestures.Applies` ... |
 | admin: the admin campaign's leftovers | 15 | code/modules/admin/known_alts.dm:78; code/modules/client/client_procs.dm:289; `code/modules/admin/topic.dm:75`; `code/modules/admin/topic.dm:1218` ... |
 | admin verbs | 15 | pai/debug.dm:1; robot/robot.dm make_scottish, claymore.d; code/modules/transport/admin.dm; events/market_crash.dm, admin_verbs new_ ... |
 | admin: map export | 14 | /obj/machinery/door/airlock get_save_var; /obj/machinery/door/poddoor get_save_var; /obj/machinery/atmospherics get_save_var; /obj/machinery/atmospherics/components g ... |
@@ -602,6 +601,7 @@ D359); the achievements (D332's, allowed by D359).
 | admin: asay | 4 | code/modules/tgui_input/say_modal/speech; code/modules/mob/dead/observer/observer_; code/modules/mob/living/living_say.dm:12; code/datums/brain_damage/imaginary_frien |
 | interface: the navigate HUD button | 4 | code/_onclick/hud/robot.dm:9; code/_onclick/hud/pai.dm:9; code/_onclick/hud/alien_larva.dm:12; code/_onclick/hud/alien.dm:17 |
 | interface: other mobs' HUDs | 3 | code/_onclick/hud/living.dm:4; code/_onclick/hud/living.dm:6; _onclick/hud/soulscythe.dm |
+| interface: the tgui kit and the client's presentation | 2 | `tgui/packages/tgui/interfaces/Hypertoru; `OperatingComputer.tsx` (the operations' |
 | admin tools | 2 | brain_damage/imaginary_friend.dm:274, :3; clothing/outfits/ (standard.dm, ert.dm,  |
 | admin: datum serialization | 2 | code/datums/martial/_martial.dm:46; /datum/memory serialize_list |
 | admin: dsay | 2 | code/modules/mob/living/living_say.dm:12; code/datums/brain_damage/imaginary_frien |
@@ -609,10 +609,11 @@ D359); the achievements (D332's, allowed by D359).
 | minigames: deathmatch | 2 | code/datums/minigames_menu.dm:64; deathmatch_modifier.dm:600 |
 | admin tooling | 2 | `__HELPERS/hallucinations.dm:172`, `:225; devices/battle_royale.dm, implants/impla |
 | admin: the interviews | 2 | code/controllers/subsystem/statpanel.dm:; `code/controllers/subsystem/statpanel.dm |
+| interface: the client checks | 2 | the client |
 | admin: one item each | 27 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
-| interface: one item each | 7 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
+| interface: one item each | 5 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; `code/modules/client/verbs/ooc.dm:77-93` ... |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
-| one item each | 11 | the game preferences window (every speci; the inert types' own `attack_ghost`: the; `modules/mob/living/basic/slime/`; code/datums/minigames_menu.dm:52 ... |
+| one item each | 9 | the game preferences window (every speci; the inert types' own `attack_ghost`: the; `modules/mob/living/basic/slime/`; code/datums/minigames_menu.dm:52 ... |
 
 | admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | interface: one item each | 14 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |

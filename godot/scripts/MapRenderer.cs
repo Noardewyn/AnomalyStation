@@ -1030,6 +1030,17 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private bool _retryUnfinished;
     private bool _iconsCanWait; // the build in hand comes back to a thing with nothing drawn while its icon loads (Claim, RetryAwaitingIcons)
 
+    // Whether a drawn thing's new look waits for an icon sheet still loading in the background (IconLibrary.Background): rebuilt now, it would
+    // draw nothing until the next change of its look, as a chameleon item scrambled by an EMP every second showed a just-picked look as nothing.
+    private bool NewLookLoading(StaticRecord record)
+    {
+        if (record.Instances.Count == 0 || record.Model != null || _tables == null)
+            return false;
+        int misses = _textures.Library.PendingMisses;
+        _textures.Compositor.TryCompose(_tables, record.Entity.State.Appearance, ByondDir.South, 0, out _);
+        return _textures.Library.PendingMisses != misses;
+    }
+
     private void RetryAwaitingIcons()
     {
         int loads = _textures.Library.CompletedLoads, decodes = _models?.DecodesDone ?? 0;
@@ -2759,6 +2770,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         BuildInstances(record);
                     record.Door.Moving = true;
                 }
+                else if (NewLookLoading(record))
+                    _awaitingIcons.Add(record); // drawn as it was until the new look's icon is in (RetryAwaitingIcons builds it then)
                 else
                     BuildInstances(record);
             }

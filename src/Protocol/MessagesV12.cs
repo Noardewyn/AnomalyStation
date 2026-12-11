@@ -26,6 +26,18 @@ public readonly record struct ScreenChild(long Id, TableRef Appearance, bool Mou
 
     /// <summary>Version 43: an item with a storage (<c>atom_storage</c>: a hand on it worn or held opens it rather than taking it).</summary>
     public bool HasStorage { get; init; }
+
+    // ---- protocol version 111 (docs/ai/specs/protocol.md section 115) ----
+
+    /// <summary>
+    /// Version 111: the child's last <c>flick(state, item)</c> while it is held or worn (tg's analyzer's <c>health-scan</c>, health_analyzer.dm:73):
+    /// the child drawn alone with the flicked icon state (or icon) in its place, private as <see cref="Appearance"/>; none for no flick.
+    /// The client draws it over the hand's picture once from <see cref="FlickTick"/>, as a world entity's flick plays.
+    /// </summary>
+    public TableRef Flick { get; init; }
+
+    /// <summary>Version 111: the tick <see cref="Flick"/> started in (0 for none).</summary>
+    public long FlickTick { get; init; }
 }
 
 /// <summary>

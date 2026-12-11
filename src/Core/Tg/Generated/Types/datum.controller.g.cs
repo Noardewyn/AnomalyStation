@@ -2393,9 +2393,9 @@ public partial class datum_controller_subsystem_time_track : datum_controller_su
     }
 }
 
-// tg: code/controllers/subsystem/title.dm:2
-[DmPath("/datum/controller/subsystem/title"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_title : datum_controller_subsystem
+// tg: code/controllers/subsystem/title.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/title")]
+public partial class datum_controller_subsystem_title
 {
     public object file_path; // tg: code/controllers/subsystem/title.dm:5
     public icon icon; // tg: code/controllers/subsystem/title.dm:6

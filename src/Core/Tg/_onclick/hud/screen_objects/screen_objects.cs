@@ -1402,10 +1402,17 @@ public partial class atom_movable_screen_splash : atom_movable_screen
         if (!Dm.truthy(visible))
             alpha = 0;
 
-        // if(!use_previous_title) icon = SStitle.icon, else SStitle.previous_icon or INITIALIZE_HINT_QDEL: DEVIATION(DV44), SStitle
-        // is not run (the client draws the title screen itself), so the splash keeps its blank title icon; a previous title never exists
-        if (Dm.truthy(use_previous_title))
-            return INITIALIZE_HINT_QDEL;
+        if (!Dm.truthy(use_previous_title))
+        {
+            if (Dm.truthy(SStitle?.icon))
+                icon = SStitle.icon;
+        }
+        else
+        {
+            if (!Dm.truthy(SStitle?.previous_icon))
+                return INITIALIZE_HINT_QDEL;
+            icon = SStitle.previous_icon;
+        }
 
         Dm.append(holder.screen, this);
         return dot;

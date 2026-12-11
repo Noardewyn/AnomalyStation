@@ -73,6 +73,9 @@ public sealed class IconState
     /// <summary>A movement state.</summary>
     public bool Movement { get; init; }
 
+    /// <summary>The pointer's hotspot of a mouse pointer icon (BYOND's <c>"x,y,frame"</c>, from the top left), null when the state has none.</summary>
+    public string Hotspot { get; init; }
+
     /// <summary>The frames' rectangles in the sheet (x, y, width, height), <see cref="Dirs"/> times <see cref="Frames"/> of them, direction-major.</summary>
     public (int X, int Y, int W, int H)[] Rects { get; init; } = Array.Empty<(int, int, int, int)>();
 
@@ -233,6 +236,7 @@ public sealed class IconSheet : IIcon
                     Loop = s.TryGetProperty("loop", out JsonElement loop) ? loop.GetInt32() : 0,
                     Rewind = s.TryGetProperty("rewind", out JsonElement rewind) && rewind.ValueKind == JsonValueKind.True,
                     Movement = s.TryGetProperty("movement", out JsonElement movement) && movement.ValueKind == JsonValueKind.True,
+                    Hotspot = s.TryGetProperty("hotspot", out JsonElement hotspot) && hotspot.ValueKind == JsonValueKind.String ? hotspot.GetString() : null,
                     Rects = rects,
                 });
             }

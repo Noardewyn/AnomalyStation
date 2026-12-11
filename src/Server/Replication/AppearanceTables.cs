@@ -123,8 +123,17 @@ internal sealed class AppearanceTables
     /// </summary>
     public uint InternVisChild(Anomaly.Core.Tg.atom child) => child == null ? 0 : InternItem(child, 1, visChild: true);
 
+    /// <summary>
+    /// Protocol version 111: the row of <see cref="InternVisChild"/> with <paramref name="flicked"/> in place of the child's icon state (a string)
+    /// or icon (an icon file): BYOND's <c>flick(state, item)</c> of an item held in a hand or worn in a slot (tg's analyzer's <c>health-scan</c>,
+    /// health_analyzer.dm:73); 0 when that shows nothing.
+    /// </summary>
+    public uint InternVisChildFlick(Anomaly.Core.Tg.atom child, object flicked)
+        => child == null || flicked is not (string or DmResource) ? 0 : InternItem(child, 1, visChild: true, flicked: flicked);
+
     // The overlay or underlay item as an id, 0 when the item shows nothing and is skipped.
-    private uint InternItem(object item, int depth, object inheritedIcon = null, bool visChild = false, string inheritedState = null, bool plainColour = false)
+    private uint InternItem(object item, int depth, object inheritedIcon = null, bool visChild = false, string inheritedState = null, bool plainColour = false,
+        object flicked = null)
     {
         AppearanceEntry e = _scratch[depth];
         Reset(e);
@@ -156,6 +165,13 @@ internal sealed class AppearanceTables
                     if ((flags & (int)Dm.VIS_INHERIT_PLANE) != 0)
                         e.Plane = ToShort(Dm.FLOAT_PLANE);
                 }
+                // a flick shows the flicked icon state or icon file in place of the atom's own (InternFlick)
+                if (flicked is string flickState)
+                    e.IconState = flickState.Length == 0 ? TableRef.None : StringRef(flickState);
+                else if (flicked is DmResource flickIcon)
+                    e.Icon = ResourceRef(flickIcon.Path);
+                if (flicked != null && e.Icon.IsNone && e.Maptext.IsNone && e.OverlayCount == 0 && e.UnderlayCount == 0)
+                    return 0;
                 break;
             case string state when state.Length > 0:
                 e.IconState = StringRef(state);
@@ -261,6 +277,9 @@ internal sealed class AppearanceTables
     // when its vis_flags has VIS_UNDERLAY (BYOND ref /atom/var/vis_contents, /atom/var/vis_flags). The wire has no
     // vis_contents, so they are flattened into the atom's overlays (or underlays) as drawn, after its own (M2 integration:
     // tg's health doll keeps its limbs there, screen_objects.dm:968-979).
+    // A turf, or a movable on one: the holders whose held visuals travel as entities of their own.
+    private static bool InTheWorld(object holder) => holder is not Anomaly.Core.Tg.atom_movable movable || movable.loc is Anomaly.Core.Tg.turf;
+
     private void AddVisContents(AppearanceEntry e, object holder, object holderIcon, DmList list, int depth)
     {
         if (list == null || list.Count == 0) return;
@@ -273,7 +292,9 @@ internal sealed class AppearanceTables
             // M7x: a gun's firing effect on its shooter is one too.
             // M8x (D210): so is a visual helper (/atom/movable/visual: the cryo cell's occupant, which the clients draw into the cell's picture).
             // M8y: so is a unique vis overlay (the stasis bed's mattress, whose 5 s fade the clients play).
-            if ((child is Anomaly.Core.Tg.atom_movable m && (ReplicatedFields.IsInsideVisual(m) || ReplicatedFields.IsHeldVisual(m) || ReplicatedFields.IsInnerVisual(m))) && holder is not Anomaly.Core.Tg.atom_movable_screen) continue;
+            // A held visual is an entity only while its holder stands in the world (ReplicatedFields.IsVisualOf): a holder in a hand, a pocket
+            // or a bag draws it in its own picture, as BYOND does (a fish tank's fish in the inventory, aquarium_content.dm:87).
+            if ((child is Anomaly.Core.Tg.atom_movable m && (ReplicatedFields.IsInsideVisual(m) || ReplicatedFields.IsHeldVisual(m) && InTheWorld(holder) || ReplicatedFields.IsInnerVisual(m))) && holder is not Anomaly.Core.Tg.atom_movable_screen) continue;
             // DV32: a turf's gas overlays (tg's update_visuals puts GAS_OVERLAYS in its vis_contents) travel as the cell's gas levels
             // (protocol version 5) and the client draws them as a haze; in the turf's picture they were drawn twice, and every level
             // a spreading gas passed through was a new turf picture the client rebuilt its chunk for.

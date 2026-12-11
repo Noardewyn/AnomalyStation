@@ -808,6 +808,9 @@ public partial class GameScene : Node3D
             // DV127: lying on a bed or a table the eye rises with the body drawn on its top (EntityLayer's LieOn)
             else if (PostureBits.IsLying(pose.Posture) && _map.TryLieOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float lie))
                 standHeight = lie;
+            // a stool's sitter (chair.dm:336): the eye rises with the body its pixel_z raises
+            if (_entities != null)
+                standHeight += _entities.SeatLiftOf(own);
         }
         else if (own != 0 && _session.Predicting)
         {

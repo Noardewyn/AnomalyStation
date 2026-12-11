@@ -266,6 +266,9 @@ public sealed class Session
     /// <summary>Version 70 (D320): the build preview this join's client has (none until one is sent).</summary>
     public BuildPreviewMessage BuildPreview { get; set; } = BuildPreviewMessage.None;
 
+    /// <summary>Version 111: the mouse pointer icon the client was last sent (<see cref="PointerIconMessage.None"/> after a join).</summary>
+    public PointerIconMessage PointerIcon { get; set; } = PointerIconMessage.None;
+
     /// <summary>Version 92: the gun sight the client was last sent (<see cref="GunSightMessage.None"/> after a join).</summary>
     public GunSightMessage GunSight { get; set; } = GunSightMessage.None;
 

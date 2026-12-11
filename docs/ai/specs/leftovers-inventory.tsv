@@ -85,7 +85,7 @@ Dm.Deferred	224	code/_onclick/hud/hud.dm:113	C	2D render planes, parallax and st
 Dm.Deferred	225	code/_onclick/hud/hud.dm:261	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		get_true_plane_masters: the plane masters of a true plane (2D render planes, never as such: rules 13)	src/Core/Tg/_onclick/hud/hud.cs:423	
 Dm.Deferred	226	code/_onclick/hud/hud.dm:307	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		show_hud: apply_clickcatcher (the 2D map's click catcher; the 3D client clicks by ray)	src/Core/Tg/_onclick/hud/hud.cs:465	
 Dm.Deferred	227	code/_onclick/hud/hud.dm:308	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		show_hud: apply_parallax (the 2D parallax background; the 3D client draws space)	src/Core/Tg/_onclick/hud/hud.cs:467	
-Dm.Deferred	228	code/_onclick/hud/hud.dm:620	B	2: interface: the action buttons' view bounds		view_audit_buttons: the action groups' and floating buttons' view bounds (the view, M10+)	src/Core/Tg/_onclick/hud/hud.cs:897	B9
+Dm.Deferred	228	code/_onclick/hud/hud.dm:620	C	DV349, D361: a first-person client has no tile view size (client_procs.dm:591's view_data is never made), so the view the buttons are fitted into never changes; the HUD lays them on tg's 15 x 15 grid (D107)		view_audit_buttons: the action groups' and floating buttons' view bounds (the view, M10+)	src/Core/Tg/_onclick/hud/hud.cs:897	B9
 Dm.Deferred	229	code/_onclick/hud/screen_objects/screen_objects.dm:829	C	logs, statistics and profiling (rules 13)		set_selected_zone: log_manual_zone_selected_update (logging)	src/Core/Tg/_onclick/hud/screen_objects/screen_objects.cs:1316	
 Dm.Deferred	230	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg " + proc + " is not translated (D132, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:174	
 Dm.Deferred	231	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg code is not translated, so its Initialize, which " + proc + " needs, did not run (D112, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:192	
@@ -469,7 +469,6 @@ not-translated s16		`_onclick/hud/ghost.dm:15`, `:17`	SITE	_onclick/hud/ghost.dm
 not-translated s16		`code/modules/mob/dead/observer/observer.dm:848`	B	2: admin ghost (isAdminGhostAI)				B13
 not-translated s16		`code/modules/mob/dead/dead.dm:24`, `:36-77`	C	cross-server Server Hop: one server, no cross-server config (rules 13)				
 not-translated s16		`code/datums/mind/_mind.dm`, `antag.dm` (the rest)	B	2: admin antag panel; 4: antagonists (sites _mind.dm:256, :561 separate)				B17
-not-translated s16		`code/modules/mob/dead/observer/observer.dm:984`, `observer/login.dm:18`, `code/	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			mob.dm:1235-1239; modules/mob/mob.cs, godot GameScene light layer	B9
 not-translated s17		`code/datums/elements/decals/blood.dm:40`	SITE	decals/blood.dm:40 site (emissive, DV12)				
 not-translated s17		`code/game/objects/effects/decals/cleanable/blood.dm:122`, `:743`, `:758`	SITE	cleanable/blood.dm:122, :743, :758 sites (emissive)				
 not-translated s17		`code/modules/clothing/clothing.dm:669`	SITE	clothing.dm:669 site (emissive)				
@@ -506,7 +505,6 @@ not-translated s42		`code/modules/lighting/lighting_object.dm:1-123`, `code/cont
 not-translated s43		`code/game/gamemodes/objective_items.dm:703`	B	4: antag: traitor stealing objectives (stub's caller)				
 not-translated s44		`code/game/machinery/computer/_computer.dm:84`	SITE	_computer.dm:84 site (emissive DV12)				
 not-translated s45		`code/modules/projectiles/projectile.dm:623` (`can_hit_target`)	C	models: non-carbon mob hit boxes wait for their 3D models (required-models.md)				
-not-translated s45		`code/_onclick/drag_drop.dm:128`, `:141`	B	2: HUD cursor work (mouse_pointer_icon of press/release)				B9
 not-translated s45		(BYOND's mouse)	C	3D client input: right/middle MouseDown not sent; no mechanic needs it				
 not-translated s45		`code/modules/projectiles/projectile.dm:934` (`process_movement`)	C	unreachable: no floor type has flags_ricochet (DV97)				
 not-translated s46		`code/game/objects/items/weaponry/melee/baton.dm`	B	4: antag: traitor stealing objectives (baton fantasy bonuses translated)				
@@ -518,7 +516,6 @@ not-translated s48		`code/modules/projectiles/guns/ballistic.dm:256`, `objective
 not-translated s49		`code/datums/components/fullauto.dm:128`, `:218`	C	first-person client sends the thing under the crosshair: no click catcher (2D only)				
 not-translated s49		`code/game/gamemodes/objective_items.dm:143`, `:386`, `:823`	B	4: antag: traitor stealing objectives				
 not-translated s49		`code/datums/components/scope.dm:59`, `:253`, `cursor_catcher.dm:41-66`, `scope.	C	2D scope view (pixel offset panning, cursor catcher): first-person client				
-not-translated s51		`code/_onclick/item_attack.dm` (`flick` of a held item)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			_onclick/item_attack.dm (flick); src/Protocol, godot view model	B9
 not-translated s52		`code/datums/status_effects/debuffs/dizziness.dm:68-81`	C	DV106: dizziness wobble sent as a view turn				
 not-translated s53		`code/modules/mob/dead/observer/observer.dm:417`	SITE	observer.dm:417 site (window_flash)				
 not-translated s53		`code/game/gamemodes/objective_items.dm:922`	B	4: antag: traitor stealing objectives (CMO's defibrillator)				
@@ -526,10 +523,7 @@ not-translated s55		the tests	B	4: antagonists' and event outfits in outfit_sani
 not-translated s56		`__HELPERS/hallucinations.dm:172`, `:225`, `:238`	B	2: admin tooling (hallucination debug pickers, tgui)				B23
 not-translated s56		`modules/hallucination/eyes_in_dark.dm:75-76`	C	DV12: emissive eyes in the dark				
 not-translated s61		`code/game/objects/structures/beds_chairs/bed.dm:208`, `:211`, `tables_racks.dm:	C	DV12: medical bed brakes and operating table emissives				
-not-translated s61		`code/game/objects/structures/beds_chairs/chair.dm:335`, `:374`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			beds_chairs/chair.dm:335,:374; godot/scripts/EntityLayer.cs	B9
 not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client composition limit (one held visual per holder); no ported holder keeps two				
-not-translated s64		(port) `DragGestures.Applies`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/DragGestures.cs	B9
-not-translated s64		(port) `RadialExtras.Of`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/RadialExtras.cs	B9
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
 not-translated s70		`code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/adm	B	2: admin speech tools (asay, dsay, mutes, bans, prayers); its sites listed separately				B14
@@ -539,11 +533,10 @@ not-translated s73		the blackbox's broadcast count	C	blackbox statistics (LogBro
 not-translated s73		`controllers/subsystem/processing/station.dm:29`	SITE	station.dm:29 site (parallax)				
 not-translated s74		`pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, 	B	4: antag: detomatix virus disks, rigged PDA; silicon camera picture				
 not-translated s77		sprite accessories (hair, facial hair, underwear, socks), species worn offsets, 	C	models: 3D character pass (sprite accessories, worn offsets, bodypart textures; required-models.md)				
-not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				B9
+not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	C	DV28, DV349, D361: the screentip's text is drawn by the client from ContextHints, not as a screen object's maptext of a view's width; the view has no tile size, so it never changes				B9
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
 not-translated s79		the antag roles of the manifest log (SSdynamic's rulesets and the forced and pre	C	logs: antag roles of the manifest log				
 not-translated s79		the game preferences window (every species feature preference is live: the hair,	B	2: the game preferences window (interface B5); the Loadout page and the height and PDA preferences are live (A7, not-translated 316); the Quirks and Personality page is live (A4, not-translated 313; A6, 315); every species feature preference is live (gaps SP1; A3, 2026-12-10)				
-not-translated s79		the title screens of the config (SStitle; the default title is drawn) and the lo	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			SStitle; lobby_menu.cs, the sound tool	B9
 not-translated s80		the console's ninja drain and battlecruiser card, the cross-server messages (the	B	4: antag: ninja drain, nukies' battlecruiser card; cross-server messages (C)				
 not-translated s80		the talk logs, the admins' links and the requests manager of the console and the	B	2: admin logs, links and requests manager				B15
 not-translated s80		the round's shuttle name in the database, the admins' fly-shuttle verb and var e	B	2: admin fly-shuttle verb and VV; round shuttle name in the database (C)				B15
@@ -625,7 +618,6 @@ not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)
 not-translated s118		`cyberimp/augments_internal.dm:73`, `:431`, `:439`	SITE	augments_internal.dm:73, :439 sites				
 not-translated s118		`OperatingComputer.tsx` (the operations' search)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			OperatingComputer.tsx; godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs	B8
 not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stamp)				
-not-translated s117		`ticketmachine.dm:171`, `:256`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			ticketmachine.dm:171,:256; paperwork/ticketmachine.cs, protocol	B9
 not-translated s117		live-partial rows of section "Gaps S3"	B	2: admin VV, map export; screentips D264; 4: traitor stealing objectives				B16
 not-translated s117		`mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm	B	3: offstation: ruins; 4: antag: abductors (their papers); Station Collision's safe hints live (A11)				
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
@@ -672,13 +664,11 @@ not-translated s145		code/modules/mod/modules/modules_ninja.dm:623	B	4: antag: n
 not-translated s145		code/modules/transport/elevator/elev_indicator.dm:156, 164, elev_panel.dm:392	SITE					
 not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syndicate MMI MISSING				
 not-translated s137		live-partial rows of section "Syndicate G4a"	B	2: admin VV (the DNA injector's vv_edit_var); the baguette's screentip is A-able				B16
-not-translated s137		pneumatic_cannon.dm:86	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			pneumatic_cannon.dm:86; pneumatic_cannon.cs	B9
 not-translated s137		transfer_valve.dm:276	SITE					
 not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)				B21
 not-translated s137		portable_turret.dm:788, :789, :791	B	2: minimap (blip); the nav icon is done (portable_turret.cs:940 adds nav_computer_icon)				B12
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
-not-translated s134		(client)	B	2: interface: the client's icon compositing (an open client bug, not a tg leftover: a just-picked chameleon look drawn as nothing for a moment under an EMP; needs a real-client repro)	chameleon client		godot/scripts/Shared/Icons/	B9
 not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props: no animate chain on 3D models (DV377)				
 not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (abductor ships, heretic room, voidwalker; the nukie base and the wizard den are converted)				
 not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion belt)	C	D80: Goon-derived (wrestling)				
@@ -773,7 +763,6 @@ not-translated s208		datums/storage/subtypes/others/ (carpskin_bag.dm, fish_case
 not-translated s209		clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm)	B	2: admin tools (admin and VV outfits); 3: offstation: CentCom ERT				B22
 not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass				
 not-translated s210		guillotine.dm:249-252	C	models: required-models.md (guillotine)				
-not-translated s213		signboards/_signboard.dm:173-200 (MouseEntered, MouseExited, update_text)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			signboards/_signboard.dm:173-200; client	B9
 not-translated s213		traps.dm:99-181	B	4: antag: fugitives				
 not-translated s213		antagonists/fugitive/hunters/hunter_gear.dm (all but the bouncy castle); antagon	B	4: antags: fugitive hunters, cult				
 not-translated s213		billboard.dm:16, containers.dm:17	SITE					
@@ -842,7 +831,6 @@ not-translated s232		the shells' 3D models	C	models: required-models.md (circuit
 not-translated s233		messenger_program.dm:633-636	C	logs (talk log)				
 not-translated s233		the BCI's and the circuit implant's 3D model	C	models: required-models.md (BCI chip)				
 not-translated s234		kheiral_cuffs.dm:103-110	C	DV12: emissives				
-not-translated s234		grapple_gun.dm:114-123	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			grapple_gun.dm:114-123; equipment/grapple_gun.cs	B9
 not-translated s234		laborshuttle.dm:25	C	tg's bug kept				
 not-translated s234		the gear's 3D models	C	models: required-models.md (mining gear)				
 not-translated s235		goliath.dm:186, tentacle.dm:102, watcher.dm:72, legion.dm:95, legion_brood.dm:13	SITE					
@@ -880,7 +868,7 @@ not-translated s238		the tendrils', elites' and loot's 3D models	C	models: requi
 not-translated s243		stabilized.dm:130	B	4: the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders (A3, 2026-12-10)				
 not-translated s243		heretic/magic/ascended_shapeshift.dm, flesh_ascension.dm	B	4: antag: heretic				
 not-translated s243		shapeshift/shapechange.dm	B	4: antags: cult (juggernaut), spiders				
-not-translated s243		the client	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			crossbreeding/*; client	B9
+not-translated s243		the client	B	2: interface: the client checks (B9 part 4: checked in the code, shot by the B9 shot script; waiting for the lead's look at the shots and the hand checks section 243's row names)			crossbreeding/*; client	B9
 not-translated s243		the 3D models	C	models: required-models.md (crossbreeds)				
 not-translated s245		controllers/subsystem/dbcore.dm:266-301, :363, :371	C	rust-g / SQL (rules 13)				
 not-translated s245		lib_machines.dm:584	B	4: antag: cult				
@@ -894,7 +882,7 @@ not-translated s240		the ruins' 3D models	C	models: required-models.md (ruins)
 not-translated s246		the restaurant's 3D models	C	models: required-models.md (restaurant)				
 not-translated s247		tcgsetup.dm:154-185	C	rules 10.7: no vars list				
 not-translated s247		holodeck/items.dm:135, slotmachine.dm, roulette_machine.dm	C	DV12: emissives				
-not-translated s247		the client	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			holodeck, arcade, slots, roulette; client	B9
+not-translated s247		the client	B	2: interface: the client checks (B9 part 4: checked in the code, shot by the B9 shot script; waiting for the lead's look at the shots and the hand checks section 247's row names)			holodeck, arcade, slots, roulette; client	B9
 not-translated s247		the 3D models	C	models: required-models.md (recreation)				
 not-translated s249		the 3D models	C	models: required-models.md (exploration drone)				
 not-translated s250		types/rift.dm:545	C	DV675: deliberate deviation				
@@ -905,7 +893,6 @@ not-translated s254		the 3D models	C	models: required-models.md (anomaly cores, 
 not-translated s251		sources/_fish_source.dm:603, structures.dm:55, :106, :242, :265, surgery.dm:43	C	tg's wiki generator (autowiki) not ported				
 not-translated s251		sources/subtypes/rifts.dm:155, :158, :162	B	4: antag: heretic				
 not-translated s251		the fishing models	C	models: required-models.md (fishing)				
-not-translated s252		components/aquarium_content.dm:87	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			components/aquarium_content.dm:87; client ReplicatedFields	B9
 not-translated s252		fish_analyzer.dm:63	C	DV12: emissives				
 not-translated s252		the aquariums' 3D models	C	models: required-models.md (aquariums)				
 not-translated s255		effects/landmarks.dm:621-635	B	2: navigate verb and HUD button				B10
@@ -1085,3 +1072,5 @@ not-translated s320		`basic/heretic/ash_spirit.dm:5`, `fire_shark.dm:2`, `:39`, 
 not-translated s320		`antagonists/heretic/transmutation_rune.dm:267`, `:280`, `heretic/items/corrupte	B	4: antag: heretic		new since the plan: the heretic mission's big rune and its drawing visual, its corrupt eyes and appendix, the museum's weeping painting	their generated types	
 not-translated s320		`antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:1	B	4: antag: heretic		new since the plan: the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and h	their generated types	
 not-translated s320		`antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_p	B	4: antag: heretic		new since the plan: the heretic mission's abductor gland and the abductors' posters	their generated types	
+not-translated s368		`grapple_gun.dm:121-123`	B	a seam, BYOND-only or never: the 3D client has no rule yet for which mob transforms are directions (B9)		new since the plan: the zipliner's turn is tg's turn of the picture in the screen's plane (east turns the head to the right): seen from the 	`godot/scripts/Shared/Icons/AppearanceCompositor.cs`	
+not-translated s368		`sound/music/lobby_music/title1.mod`	B	an owner decision (B9): D344 removed the unlicensed track, D430 question 5 asked for its render		new since the plan: the lobby's tracker track (Flip-Flap by AceMan) is not played: D430 question 5 asks for an Ogg render made once at conve	`tools/Anomaly.Tools.Sounds`, `SoundLicences.cs`	

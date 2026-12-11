@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: only the base type /turf/closed/indestructible (the toy wall) translated: its var overrides (W4.0 contracts,
 // rules 10.2) and its procs (:11-23, package B, wave 4); the subtypes of indestructible.dm (:25-409) come with the map
 // (M3). Gaps BR1 (D339): the dense rock's Initialize (:268); the domains' plastitanium windows (:225). CentCom's title screen
-// turf (:61, its procs guarded for the missing SStitle) and the fake window (:200).
+// turf (:61, showing SStitle's title) and the fake window (:200).
 
 // tg: code/game/turfs/closed/indestructible.dm:1
 [DmPath("/turf/closed/indestructible")]
@@ -158,15 +158,12 @@ public partial class turf_closed_indestructible_splashscreen : turf_closed_indes
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // GAP(lead): SStitle (controllers/subsystem/title.dm) is not declared: the port's lobby draws its own title screen
-        // (modules/lobby_menu), so it reads as null (a stand-in local, rules 2.5) and the splash keeps its blank icon.
-        datum_controller_subsystem_title SStitle__gap = null;
-        if (SStitle__gap == null)
+        if (SStitle == null) // a world without the title subsystem (a test harness's)
             return dot;
-        SStitle__gap.splash_turf = this;
-        if (Dm.truthy(SStitle__gap.icon))
+        SStitle.splash_turf = this;
+        if (Dm.truthy(SStitle.icon))
         {
-            icon = SStitle__gap.icon;
+            icon = SStitle.icon;
             handle_generic_titlescreen_sizes();
         }
         return dot;
@@ -176,11 +173,12 @@ public partial class turf_closed_indestructible_splashscreen : turf_closed_indes
     // tg: code/game/turfs/closed/indestructible.dm:80
     public virtual void handle_generic_titlescreen_sizes()
     {
-        datum_controller_subsystem_title SStitle__gap = null; // GAP(lead): SStitle is not declared (Initialize, above)
-        if (SStitle__gap == null)
+        if (SStitle == null)
             return;
-        var size_check = Dm.icon(SStitle__gap.icon, icon_state);
-        float width = size_check.Width();
+        var size_check = Dm.icon(SStitle.icon, icon_state);
+        // DEVIATION(DV1342): the server reads the size of no tg icon (D104): tg's default title is 608 pixels wide (icons/runtime/default_title.dmi)
+        float width = size_check.dm_file is DmResource { Path: var path } && path.StartsWith(Anomaly.Core.DmShim.icon.RuntimePrefix, System.StringComparison.Ordinal)
+            ? size_check.Width() : 608;
         if (width == 480) // 480x480 is nonwidescreen
             pixel_x = 0;
         else if (width == 608) // 608x480 is widescreen
@@ -191,12 +189,11 @@ public partial class turf_closed_indestructible_splashscreen : turf_closed_indes
     public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
     {
         object dot = await base.vv_edit_var(var_name, var_value);
-        datum_controller_subsystem_title SStitle__gap = null; // GAP(lead): SStitle is not declared (Initialize, above)
-        if (Dm.truthy(dot) && SStitle__gap != null)
+        if (Dm.truthy(dot) && SStitle != null)
         {
             if (Dm.eq(var_name, nameof(icon)))
             {
-                SStitle__gap.icon = icon as Anomaly.Core.DmShim.icon;
+                SStitle.icon = icon as Anomaly.Core.DmShim.icon;
                 handle_generic_titlescreen_sizes();
             }
         }

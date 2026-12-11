@@ -69,6 +69,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
         BuildPreview = BuildPreviewMessage.None; // version 70: the next join sends its own
         GunSight = GunSightMessage.None; // version 92: and its own gun sight, whose hits are not new ones
         _gunSightSeen = false;
+        PointerIcon = string.Empty; // version 111: and its own pointer icon
         _photoRequests.Clear(); // version 99: an old round's pictures are not rendered
         _replica.Spawned += e => Spawned?.Invoke(e);
         _replica.Despawned += e => Despawned?.Invoke(e);
@@ -175,6 +176,9 @@ public sealed class GameClient : IWorldFeed, IDisposable
 
     /// <inheritdoc/>
     public int GunSightHits { get; private set; }
+
+    /// <inheritdoc/>
+    public string PointerIcon { get; private set; } = string.Empty;
 
     private bool _gunSightSeen;
 
@@ -584,6 +588,13 @@ public sealed class GameClient : IWorldFeed, IDisposable
                 }
                 else
                     Fail($"protocol error: bad GunSight ({error})");
+                break;
+
+            case MessageId.PointerIcon: // version 111: tg's mouse pointer icon, which the crosshair shows
+                if (Codec.TryDecode(message, out PointerIconMessage pointer, out error))
+                    PointerIcon = pointer.Icon;
+                else
+                    Fail($"protocol error: bad PointerIcon ({error})");
                 break;
 
             case MessageId.BuildPreview: // version 70 (D320): what the held tool would build, for the ghost on the aimed tile

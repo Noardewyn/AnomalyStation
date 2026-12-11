@@ -4034,12 +4034,12 @@ type	/datum/controller/subsystem/time_track	/datum/controller/subsystem	code/con
 proc	/datum/controller/subsystem/time_track	New	code/controllers/subsystem/time_track.dm:1		no	-	proc
 proc	/datum/controller/subsystem/time_track	Initialize	code/controllers/subsystem/time_track.dm:43		no	-	proc
 proc	/datum/controller/subsystem/time_track	fire	code/controllers/subsystem/time_track.dm:81		no	-	proc
-type	/datum/controller/subsystem/title	/datum/controller/subsystem	code/controllers/subsystem/title.dm:2	inert	datum_controller_subsystem_title	0	0
-proc	/datum/controller/subsystem/title	New	code/controllers/subsystem/title.dm:1		no	-	proc
-proc	/datum/controller/subsystem/title	Initialize	code/controllers/subsystem/title.dm:10		no	-	proc
-proc	/datum/controller/subsystem/title	vv_edit_var	code/controllers/subsystem/title.dm:45	var_name,var_value	no	-	proc
-proc	/datum/controller/subsystem/title	Shutdown	code/controllers/subsystem/title.dm:53		no	-	proc
-proc	/datum/controller/subsystem/title	Recover	code/controllers/subsystem/title.dm:64		no	-	proc
+type	/datum/controller/subsystem/title	/datum/controller/subsystem	code/controllers/subsystem/title.dm:2	live	datum_controller_subsystem_title	1	0
+proc	/datum/controller/subsystem/title	New	code/controllers/subsystem/title.dm:1		yes	full	proc
+proc	/datum/controller/subsystem/title	Initialize	code/controllers/subsystem/title.dm:10		yes	full	proc
+proc	/datum/controller/subsystem/title	vv_edit_var	code/controllers/subsystem/title.dm:45	var_name,var_value	yes	full	proc
+proc	/datum/controller/subsystem/title	Shutdown	code/controllers/subsystem/title.dm:53		yes	full	proc
+proc	/datum/controller/subsystem/title	Recover	code/controllers/subsystem/title.dm:64		yes	full	proc
 type	/datum/controller/subsystem/traitor	/datum/controller/subsystem	code/controllers/subsystem/traitor.dm:2	live	datum_controller_subsystem_traitor	1	0
 proc	/datum/controller/subsystem/traitor	New	code/controllers/subsystem/traitor.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/traitor	Initialize	code/controllers/subsystem/traitor.dm:23		yes	full	proc

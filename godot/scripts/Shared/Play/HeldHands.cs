@@ -12,6 +12,12 @@ public readonly record struct HeldHandsView(TableRef Left, TableRef Right, bool 
 {
     /// <summary>The thing held in both hands (the hand that is not the offhand), or none.</summary>
     public TableRef Wielded => LeftOffhand && !RightOffhand ? Right : RightOffhand && !LeftOffhand ? Left : TableRef.None;
+
+    /// <summary>Protocol version 111: the left hand's thing's last flick (its hand box's child's, <see cref="ScreenChild.Flick"/>) and its tick; none for none.</summary>
+    public (TableRef Look, long Tick) LeftFlick { get; init; }
+
+    /// <summary>Protocol version 111: the right hand's thing's last flick and its tick; none for none.</summary>
+    public (TableRef Look, long Tick) RightFlick { get; init; }
 }
 
 /// <summary>Reads <see cref="HeldHandsView"/> off the replica's screen.</summary>
@@ -23,6 +29,7 @@ public static class HeldHands
         bool leftActive = false, leftOff = false, rightOff = false, throwing = false;
         bool mech = false, combat = false;
         TableRef mechLeft = TableRef.None, mechRight = TableRef.None;
+        (TableRef, long) leftFlick = (TableRef.None, 0), rightFlick = (TableRef.None, 0);
         foreach (ScreenEntry entry in replica.Screen.Values)
         {
             if (!replica.TryGetAppearance(entry.Appearance, out AppearanceEntry app))
@@ -61,21 +68,35 @@ public static class HeldHands
             if (item.IsNone)
                 item = ItemShownAt(replica, entry);
             bool offhand = !item.IsNone && replica.TryGetAppearance(item, out AppearanceEntry it) && replica.ResolveString(it.IconState) == "offhand";
+            (TableRef, long) flick = FlickOf(entry, item);
             if (state == "hand_l")
             {
+                leftFlick = flick;
                 left = item;
                 leftOff = offhand;
                 leftActive |= active;
             }
             else
             {
+                rightFlick = flick;
                 right = item;
                 rightOff = offhand;
             }
         }
         if (mech) // the pilot has no hands out: the mech's two arms are drawn in their place, both ready
             return new HeldHandsView(mechLeft, mechRight, true, false, false, false, true, combat);
-        return new HeldHandsView(left, right, leftActive, leftOff, rightOff, throwing, Combat: combat);
+        return new HeldHandsView(left, right, leftActive, leftOff, rightOff, throwing, Combat: combat) { LeftFlick = leftFlick, RightFlick = rightFlick };
+    }
+
+    // Version 111: the flick of the hand box's child drawn as `item` (the same row the box's picture is flattened from), none for none.
+    private static (TableRef, long) FlickOf(ScreenEntry hand, TableRef item)
+    {
+        if (item.IsNone || hand.VisChildren == null)
+            return (TableRef.None, 0);
+        foreach (ScreenChild child in hand.VisChildren.Items)
+            if (child.Appearance.Equals(item) && !child.Flick.IsNone)
+                return (child.Flick, child.FlickTick);
+        return (TableRef.None, 0);
     }
 
     private static TableRef ItemShownAt(ReplicaWorld replica, ScreenEntry hand)

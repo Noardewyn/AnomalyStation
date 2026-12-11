@@ -256,7 +256,10 @@ public static class ProtocolVersion
     /// Version 110 (D384; docs/ai/specs/protocol.md section 114; MessagesV110.cs): a MapGrid may grow the map a client holds (its header's grown-from
     /// size): the world grew in the round (tg's add_new_zlevel for an admin's away mission, or a map wider than the world), and the joined clients
     /// get the new cells before the Delta of that tick, keeping everything they hold.
-    public const ushort Current = 110;
+    /// Version 111 (docs/ai/specs/protocol.md section 115; MessagesV111.cs): the PointerIcon message (id 42), tg's <c>client.mouse_pointer_icon</c>,
+    /// which the first-person crosshair shows while one is set; and a screen entry's vis_contents child carries its last <c>flick</c> (the look's
+    /// bit 6, <see cref="ScreenChild.Flick"/>: a held analyzer's scan in the hand slot and on the view model).
+    public const ushort Current = 111;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

@@ -26,6 +26,18 @@ public class RiderPoseTests
     }
 
     [Fact]
+    public void AStoolSittersPixelZIsGivenBackAfterThePicturesDropToTheFloor()
+    {
+        // the bar stool's 7 (chair.dm:376): the picture composed 7 pixels up was dropped by its clear rows, 7 of them the offset's
+        Assert.Equal(7, RiderPose.SeatLiftPixels(pixelZ: 7, trimRows: 9));
+        // never more than the rows dropped: a picture drawn at the tile scale is not dropped and keeps its offset in it
+        Assert.Equal(0, RiderPose.SeatLiftPixels(pixelZ: 4, trimRows: 0));
+        Assert.Equal(2, RiderPose.SeatLiftPixels(pixelZ: 4, trimRows: 2));
+        // nor below the floor
+        Assert.Equal(0, RiderPose.SeatLiftPixels(pixelZ: -4, trimRows: 6));
+    }
+
+    [Fact]
     public void ARiderOnAHumanIsBehindHimWhicheverWayHeFaces()
     {
         // tg's piggyback offsets: x -6 on an east facing carrier, 6 on a west facing one; in 3D behind him the other two ways too

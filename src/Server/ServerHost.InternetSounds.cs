@@ -65,7 +65,14 @@ public sealed partial class ServerHost
     private IDmFileSystem JukeboxFolder()
         => new RecordedFiles(this, _replay ? _replayJukebox ??= new DmMemoryFiles() : new DmDirectoryFiles(Path.Combine(_config.ConfigFolder, "jukebox_music")));
 
-    private sealed class RecordedFiles(ServerHost host, IDmFileSystem inner) : IDmFileSystem
+    // SStitle's title screens (config/title_screens/images/), recorded as the jukebox folder is: a replay is given back the listing and the picture
+    private IDmFileSystem _replayTitleScreens;
+
+    private IDmFileSystem TitleScreensFolder()
+        => new RecordedFiles(this, _replay ? _replayTitleScreens ??= new DmMemoryFiles() : new DmDirectoryFiles(Path.Combine(_config.ConfigFolder, "title_screens")), recordBytes: true);
+
+    // recordBytes: a file's bytes are recorded too (a title screen's picture, read once a round; never the jukebox's tracks)
+    private sealed class RecordedFiles(ServerHost host, IDmFileSystem inner, bool recordBytes = false) : IDmFileSystem
     {
         public bool Exists(string path) => host.Recorded(() => inner.Exists(path));
 
@@ -81,7 +88,7 @@ public sealed partial class ServerHost
 
         public IReadOnlyList<string> List(string path) => host.Recorded<string[]>(() => [.. inner.List(path)]) ?? [];
 
-        public byte[] ReadBytes(string path) => inner.ReadBytes(path);
+        public byte[] ReadBytes(string path) => recordBytes ? host.Recorded(() => inner.ReadBytes(path)) : inner.ReadBytes(path);
 
         public void WriteBytes(string path, byte[] bytes) => inner.WriteBytes(path, bytes);
 

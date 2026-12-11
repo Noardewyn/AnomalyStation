@@ -144,4 +144,7 @@ public enum MessageId : byte
 
     /// <summary>Version 107: <see cref="Anomaly.Protocol.FilePart"/>: client to server, State channel (a part of the picked file, or the refusal to pick one).</summary>
     FilePart = 41,
+
+    /// <summary>Version 111: <see cref="Anomaly.Protocol.PointerIconMessage"/>: server to client, State channel (the own client's mouse pointer icon, after the tick's Delta, when it changes).</summary>
+    PointerIcon = 42,
 }

@@ -10,7 +10,7 @@ namespace Anomaly.Server.Tests.Client.Guidebook;
 
 /// <summary>
 /// The guidebook's download (docs/ai/specs/guidebook.md, "Downloading") against the made-up wiki of <see cref="WikiFixture"/>: the contents
-/// first, then each page when asked, downloaded, converted and written as the window reads them; everything downloaded is treated as untrusted (the host pinned, redirects off
+/// and every guide's text first, then a page's pictures when asked, downloaded, converted and written as the window reads them; everything downloaded is treated as untrusted (the host pinned, redirects off
 /// it refused, size caps, links only to the guidebook's pages, file names inside the cache folder, bad pages and pictures skipped); the
 /// wiki is asked politely (the API, thumbnails, a generic User-Agent, two requests at a time, spaced); a failed or cancelled download leaves
 /// the earlier files as they were.
@@ -27,30 +27,49 @@ public class WikiDownloaderTests
     }
 
     [Fact]
-    public async Task The_contents_come_first_without_any_page_and_a_page_is_downloaded_only_when_asked()
+    public async Task The_contents_come_with_every_guides_text_and_a_pages_pictures_only_when_asked()
     {
         string root = NewRoot();
+        string folder = WikiDownloader.WikiFolder(root);
         var wiki = new WikiFixture();
         using (var client = new WikiClient(wiki, TimeSpan.Zero))
         {
-            GuidebookIndex index = await new WikiDownloader(client, WikiFixture.Picture, WikiFixture.Titles).RunIndexAsync(root, "2026-12-05", CancellationToken.None);
-            Assert.Equal(6, index.Pages.Count);
-            // the contents ask the API's page list only: no page text, no picture
-            Assert.All(wiki.Requests, r => Assert.Contains("action=query", r.Uri.Query));
-            Assert.DoesNotContain(wiki.Requests, r => r.Uri.Query.Contains("imageinfo", StringComparison.Ordinal));
-            GuidebookData listed = GuidebookData.Load(WikiDownloader.WikiFolder(root));
-            Assert.All(listed.Pages, p => Assert.True(p.NotDownloaded));
-            Assert.Equal("Space Law", listed.Pages[new GuidebookSearch(listed).Search("space law")[0].Page].Title); // a listed page is found by its title
+            WikiIndexResult first = await new WikiDownloader(client, WikiFixture.Picture, WikiFixture.Titles).RunIndexAsync(root, "2026-12-05", CancellationToken.None);
+            Assert.Equal((6, 4, 0, 2), (first.Index.Pages.Count, first.Downloaded, first.Kept, first.Failed));
+            Assert.DoesNotContain(wiki.Requests, r => r.Uri.Query.Contains("imageinfo", StringComparison.Ordinal)); // no picture yet
+            Assert.Contains(first.Index.Skipped, s => s.StartsWith("Broken page: ", StringComparison.Ordinal)); // the panel names the pages that failed
+            GuidebookData listed = GuidebookData.Load(folder);
+            Assert.Equal(new[] { "Broken page", "Huge page" }, listed.Pages.Where(p => p.NotDownloaded).Select(p => p.Title));
+            GuidebookPage law = listed.Pages.Single(p => p.Title == "Space Law");
+            Assert.Equal(3, law.MissingPictures);
+            Assert.DoesNotContain("[img", string.Concat(law.Sections.Select(x => x.Text)));
+            Assert.Equal("Space Law", listed.Pages[new GuidebookSearch(listed).Search("abductors")[0].Page].Title); // its text is searched at once
+            Assert.Equal(new[] { "Sec" }, law.Sections[2].Aliases); // the redirects kept with the contents
             Assert.Equal("Guides", listed.Index.Pages.Single(p => p.Title == "Space Law").Group); // its group from its categories
 
             int before = wiki.Requests.Count;
             WikiPageResult page = await new WikiDownloader(client, WikiFixture.Picture, WikiFixture.Titles).RunPageAsync(root, "Space Law", CancellationToken.None);
             Assert.Equal((2, 1), (page.Pictures, page.SkippedPictures));
             var asked = wiki.Requests.Skip(before).Select(r => Uri.UnescapeDataString(r.Uri.Query)).Where(q => q.Contains("action=parse", StringComparison.Ordinal)).ToList();
-            Assert.Equal(new[] { "Space Law" }, asked.Select(q => System.Text.RegularExpressions.Regex.Match(q, "page=([^&]*)").Groups[1].Value));
-            GuidebookData read = GuidebookData.Load(WikiDownloader.WikiFolder(root));
-            Assert.Equal(new[] { "Space Law" }, read.Pages.Where(p => !p.NotDownloaded).Select(p => p.Title));
-            Assert.Equal(new[] { "Sec" }, read.Pages.Single(p => p.Title == "Space Law").Sections[2].Aliases); // the redirects kept with the contents
+            Assert.Equal(new[] { "Space Law" }, asked.Select(q => Regex.Match(q, "page=([^&]*)").Groups[1].Value));
+            law = GuidebookData.Load(folder).Pages.Single(p => p.Title == "Space Law");
+            Assert.Equal(0, law.MissingPictures);
+            Assert.Equal(2, Regex.Matches(string.Concat(law.Sections.Select(x => x.Text)), @"\[img ").Count);
+
+            // updating: a page unchanged on the wiki is not asked for again and keeps its pictures
+            before = wiki.Requests.Count;
+            WikiIndexResult again = await new WikiDownloader(client, WikiFixture.Picture, WikiFixture.Titles).RunIndexAsync(root, "2026-12-06", CancellationToken.None);
+            Assert.Equal((0, 4, 2), (again.Downloaded, again.Kept, again.Failed));
+            Assert.DoesNotContain(wiki.Requests.Skip(before), r => Uri.UnescapeDataString(r.Uri.Query).Contains("page=Space Law", StringComparison.Ordinal));
+            Assert.Equal(0, GuidebookData.Load(folder).Pages.Single(p => p.Title == "Space Law").MissingPictures);
+
+            // a page downloaded again (here: its file gone) takes the pictures already on disk
+            File.Delete(GuidebookData.PageFile(folder, listed.Index.Pages.Single(p => p.Title == "Space Law").File));
+            WikiIndexResult third = await new WikiDownloader(client, WikiFixture.Picture, WikiFixture.Titles).RunIndexAsync(root, "2026-12-07", CancellationToken.None);
+            Assert.Equal(1, third.Downloaded);
+            law = GuidebookData.Load(folder).Pages.Single(p => p.Title == "Space Law");
+            Assert.Equal(1, law.MissingPictures); // the one the page's download left out
+            Assert.Equal(2, Regex.Matches(string.Concat(law.Sections.Select(x => x.Text)), @"\[img ").Count);
         }
         Directory.Delete(root, true);
     }
@@ -78,7 +97,7 @@ public class WikiDownloaderTests
     {
         IReadOnlyList<string> skipped = D.Result.SkippedPages;
         Assert.Equal(3, skipped.Count);
-        Assert.Equal(new[] { "Gone page: not on the wiki" }, D.Data.Index.Skipped); // the panel names the listed titles the wiki has not
+        Assert.Equal(skipped, D.Data.Index.Skipped); // the panel names the listed titles the wiki has not, and the pages that failed
         Assert.Contains("Gone page: not on the wiki", skipped);
         Assert.Contains(skipped, s => s.StartsWith("Huge page: too large", StringComparison.Ordinal));
         Assert.Contains(skipped, s => s.StartsWith("Broken page: ", StringComparison.Ordinal));
@@ -176,7 +195,7 @@ public class WikiDownloaderTests
         var api = requests.Where(r => r.Uri.AbsolutePath == "/api.php").Select(r => Uri.UnescapeDataString(r.Uri.Query)).ToList();
         Assert.Single(api, q => q.Contains("action=query", StringComparison.Ordinal) && q.Contains("prop=revisions|redirects", StringComparison.Ordinal));
         Assert.Equal(4, api.Count(q => q.Contains("prop=imageinfo", StringComparison.Ordinal) && q.Contains("iiurlwidth=1024", StringComparison.Ordinal) && q.Contains("iiurlheight=1024", StringComparison.Ordinal))); // one a page with pictures
-        Assert.Equal(6, api.Count(q => q.Contains("action=parse", StringComparison.Ordinal))); // each listed page the wiki has once (Sec is Space Law)
+        Assert.Equal(10, api.Count(q => q.Contains("action=parse", StringComparison.Ordinal))); // each listed page the wiki has once for its text (Sec is Space Law), the 4 read again for their pictures
         Assert.All(api, q => Assert.Contains("format=json", q));
     }
 
@@ -361,16 +380,19 @@ public class WikiDownloaderTests
     }
 
     [Fact]
-    public async Task Updating_the_list_replaces_the_contents_and_keeps_the_pages_downloaded_before()
+    public async Task Updating_the_guides_replaces_the_contents_downloads_the_new_ones_and_keeps_the_unchanged_ones()
     {
         string root = WithEarlierDownload();
         string chemist = Path.Combine(WikiDownloader.WikiFolder(root), "pages", "Chemist.json");
+        string chemistBefore = File.ReadAllText(chemist);
+        WikiIndexResult result;
         using (var client = new WikiClient(new WikiFixture(), TimeSpan.Zero))
-            await new WikiDownloader(client, WikiFixture.Picture, new[] { "Space Law", "Chemist" }).RunIndexAsync(root, "2026-12-05", CancellationToken.None);
+            result = await new WikiDownloader(client, WikiFixture.Picture, new[] { "Space Law", "Chemist" }).RunIndexAsync(root, "2026-12-05", CancellationToken.None);
         GuidebookData data = GuidebookData.Load(WikiDownloader.WikiFolder(root));
         Assert.Equal(new[] { "Chemist", "Space Law" }, data.Index.Pages.Select(p => p.Title));
-        Assert.Equal(new[] { false, true }, data.Pages.Select(p => p.NotDownloaded)); // Chemist stays as it was downloaded
-        Assert.True(File.Exists(chemist));
+        Assert.Equal((1, 1), (result.Downloaded, result.Kept));
+        Assert.Equal(new[] { false, false }, data.Pages.Select(p => p.NotDownloaded));
+        Assert.Equal(chemistBefore, File.ReadAllText(chemist)); // unchanged on the wiki: kept as it was downloaded, its pictures included
         Assert.Equal("2026-12-05", data.Index.Scraped);
         Assert.Equal(new[] { WikiDownloader.WikiFolderName }, Directory.GetDirectories(root).Select(Path.GetFileName));
         Directory.Delete(root, true);

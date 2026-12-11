@@ -52,6 +52,8 @@ public sealed class GuidebookPage
     /// <summary>The attribution: the wiki page, its address and the licence.</summary>
     public string Foot { get; set; }
     public List<GuidebookSection> Sections { get; set; } = new();
+    /// <summary>How many pictures the page shows that are not downloaded yet: its text is downloaded first, its pictures when the player asks on it.</summary>
+    public int MissingPictures { get; set; }
     /// <summary>A page the contents list whose text is not downloaded yet (one empty section, so its title is still searched).</summary>
     [JsonIgnore]
     public bool NotDownloaded { get; set; }

@@ -339,14 +339,16 @@ public sealed class WikiFixture : HttpMessageHandler
     /// <summary>What <see cref="Download"/> did: the pages and pictures written, and the pages not written (each "Title: why").</summary>
     public sealed record Result(int Pages, int Pictures, IReadOnlyList<string> SkippedPages, int SkippedPictures);
 
-    /// <summary>The contents, then every page they list, as a player pressing each page's Download would; the pages that fail are named.</summary>
+    /// <summary>The contents and the text, then every page's pictures, as a player pressing each page's Download would; the pages that fail are named.</summary>
     public static async Task<Result> DownloadAllAsync(WikiClient client, string root, IReadOnlyList<string> titles, string today = "2026-12-04", CancellationToken cancel = default)
     {
-        GuidebookIndex index = await new WikiDownloader(client, Picture, titles).RunIndexAsync(root, today, cancel);
+        GuidebookIndex index = (await new WikiDownloader(client, Picture, titles).RunIndexAsync(root, today, cancel)).Index;
         var skipped = new List<string>(index.Skipped);
         int pages = 0, pictures = 0, skippedPictures = 0;
         foreach (GuidebookPageInfo page in index.Pages)
         {
+            if (skipped.Any(s => s.StartsWith(page.Title + ": ", StringComparison.Ordinal)))
+                continue; // its text failed: the page offers to download it whole, which fails the same way
             try
             {
                 WikiPageResult r = await new WikiDownloader(client, Picture, titles).RunPageAsync(root, page.Title, cancel);

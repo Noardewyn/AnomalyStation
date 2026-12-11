@@ -44,22 +44,30 @@ search palette).
 
 ## Downloading (opt-in)
 
-- **Never at startup, and only what is read.** The game contacts the wiki only when the player asks, in two steps.
-  "Get guides from the wiki" (drawn in the theme's accent so it is seen) downloads the list of guides only: their
-  titles, groups, last edits and redirects. The pages then appear in the contents and the search (by title), each
-  marked as not downloaded. A page opened shows a line and "Download this guide" above its text; pressed, that page
-  and its pictures are downloaded, with a progress bar and Cancel on the page, and the guidebook loads again with its
-  text. Downloaded pages stay on disk and are used from then on. One download at a time. Until the list is fetched,
-  the guidebook has only the game's own pages. The Esc menu's Guidebook button stays as it is. (The owner,
-  2026-12-05: the earlier one-button download of every page and picture took about 26 minutes; the panel's
-  IP-address notice is gone.)
-- **The panel** (in the guidebook's style, under the contents): before the list, "/tg/station wiki" and "Get guides
-  from the wiki"; while listing, a progress bar and Cancel; errors in the panel itself ("The download failed: ...");
-  once listed, how many guides, the day, how many are downloaded, "Update the list" (a new list keeps the pages
-  downloaded before), and the listed titles the wiki does not have, if any. A page's own errors show on the page.
+- **Never at startup; the text at once, the pictures when read.** The game contacts the wiki only when the player
+  asks, in two steps. "Get guides from the wiki" (drawn in the theme's accent so it is seen) downloads the list of
+  guides (titles, groups, last edits, redirects) and then the text of every guide, with a progress bar ("Downloading
+  12 of 324 guides") and Cancel; the guidebook loads again with every guide's text, so the search finds words in any
+  guide at once. Pictures are not downloaded then: a guide with pictures not on disk shows a line ("3 pictures of this
+  guide are not downloaded yet") and "Download pictures" above its text; pressed, that page is read again and its
+  pictures are downloaded, with a progress bar and Cancel on the page, and the guidebook loads again with them. A
+  guide whose text failed shows "Download this guide", which does the same. Everything downloaded stays on disk and
+  is used from then on. One download at a time. Until the guides are fetched, the guidebook has only the game's own
+  pages. The Esc menu's Guidebook button stays as it is. (The owner, 2026-12-05: the earlier one-button download of
+  every page and picture took about 26 minutes, so pictures come per page; 2026-12-11: the text of every guide comes
+  with the list, for the search.)
+- **The panel** (in the guidebook's style, under the contents): before the download, "/tg/station wiki" and "Get
+  guides from the wiki"; while downloading, a progress bar and Cancel; errors in the panel itself ("The download
+  failed: ..."); once downloaded, how many guides and the day, "Update the guides", the guides left out (titles the
+  wiki does not have, guides that failed) and "Delete the wiki". Update downloads again only the guides that are new
+  or whose last edit on the wiki changed; the others keep their file, pictures included (a guide downloaded again
+  takes its pictures already on disk). "Delete the wiki" asks first ("Press again to delete": it deletes every guide
+  and picture downloaded from the wiki) and then deletes the whole `wiki/` folder; the guidebook loads again with the
+  game's own pages. A page's own errors show on the page.
 - **Polite to the wiki.** The MediaWiki API only (`api.php`): the list is `action=query` with
-  `prop=revisions|redirects|categories` (50 titles a request, about 7 requests for 324 titles); a page is
-  `action=parse` (`prop=text|categories`), then `action=query&prop=imageinfo` with `iiurlwidth=1024&iiurlheight=1024`
+  `prop=revisions|redirects|categories` (50 titles a request, about 7 requests for 324 titles); a guide's text is
+  `action=parse` (`prop=text|categories`, one request a guide, about 3 minutes for all of them at this pace); a
+  page's pictures are its `action=parse` again, then `action=query&prop=imageinfo` with `iiurlwidth=1024&iiurlheight=1024`
   for its pictures' thumbnails (50 a request), then the thumbnails themselves. A generic User-Agent,
   `AnomalyStation-Guidebook/1.0`, with nothing about the player or the project's people. At most 2 requests in flight
   and their starts at least 250 ms apart (at most 4 a second). An HTTP 429 or 503 stops the download ("the wiki asked
@@ -67,11 +75,12 @@ search palette).
 - **Off the main thread.** The download, the conversion and the picture encoding run on the thread pool; the window
   only reads the progress each frame. Leaving the game cancels a download.
 - **The cache** is `user://guidebook/wiki/` (the client's user data folder): `index.json` (the list, with the
-  redirects, so a page downloaded later resolves its links and aliases), `pages/*.json` (the pages downloaded so far;
-  a listed page with no file is not downloaded) and `images/`, the same files the window reads. Each file is written
+  redirects, so a page downloaded later resolves its links and aliases), `pages/*.json` (the pages downloaded so far, each
+  with how many of its pictures are not downloaded yet; a listed page with no file is not downloaded) and `images/`, the same files the window reads. Each file is written
   beside its place (`.part`) and moved there whole, and Cancel is checked once more before that move, so a failed or
   cancelled download leaves the earlier file as it was. Pictures of all pages share `images/`; each file's name ends
-  in a short hash of the picture's exact wiki name, so two pictures never share a file (not even names that differ only in case). A link's
+  in a short hash of the picture's exact wiki name, so two pictures never share a file (not even names that differ only in case),
+  and a picture shown on two pages is downloaded once. A link's
   anchor is matched when it is followed (as written, its legacy decoding, or another case), since the page it names
   may be downloaded later.
 - **Downloaded content is untrusted.**

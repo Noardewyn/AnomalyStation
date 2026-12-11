@@ -59,6 +59,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Rolling a rollie and adding ingredients to custom food (sandwiches, bowls, pizzas and the rest) did nothing.
 
 ### Changed
+- Guidebook: the wiki's guides download with their text, so search finds any of them at once; pictures per guide; a button deletes the wiki.
 
 - Names no longer float over other characters' heads, as in tg; admins can turn them on in the dev menu.
 - The stat panel starts closed; open it with F7 and it stays as you left it.

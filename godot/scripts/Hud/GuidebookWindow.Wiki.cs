@@ -7,9 +7,9 @@ namespace Anomaly.Client.Hud;
 /// <summary>
 /// The guidebook's "/tg/station wiki" panel and a page's own Download (docs/ai/specs/guidebook.md, "Downloading"), drawn from
 /// <see cref="GuidebookWiki.Panel"/> and <see cref="GuidebookWiki.PageView"/>: under the contents, "Get guides from the wiki" in the accent
-/// colour downloads the list of guides only; while it runs, a progress bar and Cancel; an error in the panel itself; once listed, how many
-/// guides and how many are downloaded, and "Update the list". A listed page not downloaded yet shows a line and "Download this guide" above its
-/// text, then its progress ("Downloading 12 of 30 pictures") and Cancel. The downloads run on the thread pool (<see cref="GuidebookWiki"/>)
+/// colour downloads the list of guides and every guide's text; while it runs, a progress bar and Cancel; an error in the panel itself; once
+/// downloaded, how many guides, "Update the guides" and "Delete the wiki" (pressed twice). A page whose pictures are not downloaded yet shows a
+/// line and "Download pictures" above its text, then its progress ("Downloading 12 of 30 pictures") and Cancel. The downloads run on the thread pool (<see cref="GuidebookWiki"/>)
 /// and are only polled here.
 /// </summary>
 public partial class GuidebookWindow
@@ -18,7 +18,7 @@ public partial class GuidebookWindow
     private PanelContainer _wikiPanel;
     private Label _wikiTitle, _wikiText, _wikiNote;
     private ProgressBar _wikiBar;
-    private Button _wikiButton;
+    private Button _wikiButton, _wikiDelete;
     private PanelContainer _pagePanel;
     private Label _pageText, _pageNote;
     private ProgressBar _pageBar;
@@ -54,10 +54,25 @@ public partial class GuidebookWindow
             UpdateWikiPanel();
         };
         column.AddChild(_wikiButton);
+        _wikiDelete = new Button { FocusMode = FocusModeEnum.None, Flat = true, Visible = false };
+        _wikiDelete.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _wikiDelete.AddThemeFontSizeOverride("font_size", 12);
+        _wikiDelete.Pressed += () =>
+        {
+            if (_wiki.PressDelete())
+            {
+                GD.Print($"[anomaly] guidebook: deleted the downloaded wiki at {_wiki.Folder}");
+                StartLoading(); // the game's own pages only
+            }
+            else if (_wiki.Note != null && _wiki.NoteIsError)
+                GD.PrintErr($"[anomaly] guidebook: {_wiki.Note}");
+            UpdateWikiPanel();
+        };
+        column.AddChild(_wikiDelete);
         return _wikiPanel;
     }
 
-    /// <summary>The box above a page that is not downloaded yet: a line, its progress bar, a note and Download.</summary>
+    /// <summary>The box above a page whose text or pictures are not downloaded yet: a line, its progress bar, a note and Download.</summary>
     private Control BuildPagePanel()
     {
         _pagePanel = new PanelContainer { Visible = false };
@@ -148,18 +163,21 @@ public partial class GuidebookWindow
         _wikiNote.Visible = view.Note != null;
         _wikiNote.Text = view.Note ?? "";
         _wikiNote.AddThemeColorOverride("font_color", view.NoteIsError ? _look.Accent : _look.Dim);
+        _wikiDelete.Visible = view.Delete != null;
+        _wikiDelete.Text = view.Delete ?? "";
+        _wikiDelete.AddThemeColorOverride("font_color", _wiki.ConfirmingDelete ? _look.Accent : _look.Dim);
     }
 
-    /// <summary>The box above the shown page as <see cref="GuidebookWiki.PageView"/> says; hidden for a page that is downloaded.</summary>
+    /// <summary>The box above the shown page as <see cref="GuidebookWiki.PageView"/> says; hidden for a page downloaded with its pictures.</summary>
     private void UpdatePagePanel()
     {
         if (_pagePanel == null)
             return;
-        bool missing = _shown?.NotDownloaded == true && _shownTitle != null;
+        bool missing = _shownTitle != null && _shown != null && (_shown.NotDownloaded || _shown.MissingPictures > 0);
         _pagePanel.Visible = missing;
         if (!missing)
             return;
-        WikiPanelView view = _wiki.PageView(_shownTitle);
+        WikiPanelView view = _wiki.PageView(_shownTitle, _shown);
         if (_pageText.Text != view.Text)
             _pageText.Text = view.Text;
         _pageBar.Visible = view.ShowBar;

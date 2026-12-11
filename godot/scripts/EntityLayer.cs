@@ -1415,6 +1415,7 @@ public partial class EntityLayer : Node3D
         }
         bool tRay = root.Alpha == TRayPulse.ImageAlpha;
         TRayShown |= tRay;
+        bool line = !tRay && IsNavigationLine(root); // DV1345: the Navigate path line shines
         if (e.Flat == null)
         {
             e.Flat = new MeshInstance3D { Name = "Flat", CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
@@ -1430,6 +1431,7 @@ public partial class EntityLayer : Node3D
             // D289: a T-ray copy shows through the wall over its tile (the cables and pipes under the walls), but not over the things in the hands
             e.Flat.MaterialOverride = tRay
                 ? Render.MesonLayer.SeeThrough(new Color(1f, 1f, 1f, root.Alpha / 255f), picture.Texture)
+                : line ? NavigationLineMaterial(picture.Texture)
                 : new StandardMaterial3D
                 {
                     AlbedoTexture = picture.Texture,
@@ -1442,6 +1444,8 @@ public partial class EntityLayer : Node3D
         }
         if (tRay)
             ((ShaderMaterial)e.Flat.MaterialOverride).SetShaderParameter("tint", new Color(1f, 1f, 1f, root.Alpha / 255f * TRayPulse.Opacity(now)));
+        else if (line && e.Flat.MaterialOverride is ShaderMaterial lineMaterial)
+            ShineNavigationLine(e.Entity.Id, lineMaterial, now);
         // The copy's own pixel offsets move it on its tile (east = +x, north = -z): the engineering goggles' pipe connection arrows sit on their pipe's layer (PIPING_LAYER_DOUBLE_SHIFT).
         float offset = TileSpace.TileSize / 32f;
         e.Node.Position = new Vector3(TileSpace.WorldX(s.X) + root.PixelX * offset, TileSpace.WorldY(s.Z) + lift + 0.03f, TileSpace.WorldZ(s.Y) - root.PixelY * offset);

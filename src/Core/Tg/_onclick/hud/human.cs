@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: the human HUD's screen objects (M2 P3: the walk/run button and the health displays; M4a P2, D126: the hands, swap,
-// drop, the inventory toggle, the zone selector, resist, throw and the combat toggle; pulling, 2026-10-15: the pull button; gaps package G4: the memories button; gaps S1: the hunger display) and the locked slots (M4a P2); the
+// drop, the inventory toggle, the zone selector, resist, throw and the combat toggle; pulling, 2026-10-15: the pull button; gaps package G4: the memories button; gaps S1: the hunger display; the navigate and area creator buttons) and the locked slots (M4a P2); the
 // hotkey verb (toggle_hotkey_verbs). The slot datums of the file are generated (var-only).
 
 // tg: code/_onclick/hud/human.dm:1 (the [DmPath] is on hud.cs, hud.dm:401)
@@ -29,8 +29,8 @@ public partial class datum_hud_human : datum_hud
         atom_movable_screen using__1 = null;
         // Static elements
         await add_screen_object(typeof(atom_movable_screen_language_menu), HUD_MOB_LANGUAGE_MENU, HUD_GROUP_STATIC, ui_style, ui_human_language); // gaps L2
-        // The navigate and area creator buttons (:9-10): their screen types are not translated (navigation M9, area creation M5).
-        Dm.Deferred("code/_onclick/hud/human.dm:9", "initialize_screen_objects: the navigate and area creator buttons (M10+)");
+        await add_screen_object(typeof(atom_movable_screen_navigate), HUD_MOB_NAVIGATE_MENU, HUD_GROUP_STATIC, ui_style, ui_human_navigate);
+        await add_screen_object(typeof(atom_movable_screen_area_creator), HUD_MOB_AREA_CREATOR, HUD_GROUP_STATIC, ui_style, ui_human_area);
         await add_screen_object(typeof(atom_movable_screen_combattoggle_flashy), HUD_MOB_INTENTS, HUD_GROUP_INFO, ui_style);
         // The floor changer (:12): multi-z (after the core version)
         Dm.Deferred("code/_onclick/hud/human.dm:12", "initialize_screen_objects: the floor changer button (multi-z, after the core version)");

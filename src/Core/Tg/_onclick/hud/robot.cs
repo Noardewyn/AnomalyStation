@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI2, D326): the cyborg's HUD. As the human's HUD, the language and navigate buttons (their screen types
-// are not translated) and the floor changer (multi-z) are recorded deferred lines. The var block is generated (D111).
+// The whole file (silicons SI2, D326): the cyborg's HUD. As the human's HUD, the floor changer (multi-z) is a recorded
+// deferred line. The var block is generated (D111).
 
 // tg: code/_onclick/hud/robot.dm:1
 public partial class datum_hud_robot : datum_hud
@@ -22,8 +22,7 @@ public partial class datum_hud_robot : datum_hud
         // i, Robit
         mob_living_silicon_robot robit = mymob as mob_living_silicon_robot;
         await add_screen_object(typeof(atom_movable_screen_language_menu), HUD_MOB_LANGUAGE_MENU, HUD_GROUP_STATIC, ui_style, ui_borg_language_menu); // gaps L2
-        // :9 the navigate button: its screen type is not translated, as the human's HUD (human.dm:9)
-        Dm.Deferred("code/_onclick/hud/robot.dm:9", "initialize_screen_objects: the navigate button (as the human's HUD, M10+)");
+        await add_screen_object(typeof(atom_movable_screen_navigate), HUD_MOB_NAVIGATE_MENU, HUD_GROUP_STATIC, ui_style, ui_borg_navigate_menu);
         await add_screen_object(typeof(atom_movable_screen_memories), HUD_MOB_MEMORIES, HUD_GROUP_STATIC, ui_style, ui_borg_memories_menu);
         await add_screen_object(typeof(atom_movable_screen_robot_radio), HUD_CYBORG_RADIO);
 

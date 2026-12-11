@@ -11,10 +11,10 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: the base screen object, the walk/run button, the health indicator and the health dolls (with their limb atoms)
 // (M2 P3, D107); the swap, inventory and hand slots, close, storage_up, drop, the combat toggle, resist, storage,
-// throw_catch and the zone selector (M4a P2, D126, D131). The other screen objects of the file (navigation, the area
-// creator, languages, pull, rest, sleep, the space suit, the mood, hunger and stamina displays, ...) come with
-// their milestones (M4b-M9); gaps S1 (D291): the hunger display and its bar; the slime console's monkey, slime and potion
-// display.
+// throw_catch and the zone selector (M4a P2, D126, D131). The other screen objects of the file (languages, pull, rest,
+// sleep, the space suit, the mood, hunger and stamina displays, ...) come with their milestones (M4b-M9); gaps S1 (D291):
+// the hunger display and its bar; the slime console's monkey, slime and potion display; the navigate and area creator
+// buttons.
 
 /*
 	Screen objects
@@ -551,6 +551,42 @@ public partial class atom_movable_screen_swap_hand : atom_movable_screen
             M.swap_hand();
         }
         return 1;
+    }
+}
+
+// tg: code/_onclick/hud/screen_objects/screen_objects.dm:131  (the navigate button: the Navigate verb, mob/living/navigation.dm; the var
+// block is generated)
+public partial class atom_movable_screen_navigate : atom_movable_screen
+{
+    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:138
+    public override DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        if (!isliving(usr))
+            return DmTask<object>.FromResult(TRUE);
+        mob_living navigator = usr as mob_living;
+        navigator.navigate();
+        return DmTask<object>.FromResult(null);
+    }
+}
+
+// tg: code/_onclick/hud/screen_objects/screen_objects.dm:151  (the area creator button: tg's blueprints' area creation, __HELPERS/areas.dm;
+// the var block is generated)
+public partial class atom_movable_screen_area_creator : atom_movable_screen
+{
+    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:158
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        // isAdminGhostAI(usr) (mob_helpers.dm:357) waits for the admin ghost's AI interaction: no observer passes it yet
+        if (Dm.truthy(usr.incapacitated) || isobserver(usr))
+            return TRUE;
+        area A = get_area(usr) as area;
+        if (!Dm.truthy(A.outdoors))
+        {
+            to_chat(usr, span_warning(I18n.T("There is already a defined structure here.")));
+            return TRUE;
+        }
+        await create_area(usr);
+        return null;
     }
 }
 

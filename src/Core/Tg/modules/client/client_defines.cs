@@ -363,5 +363,7 @@ public partial class client : datum
         key_combos_held = Dm.list();
         // tg: code/modules/tgui/external.dm:160  /client/var/list/tgui_windows = list() (M5 slice 3)
         tgui_windows = Dm.list();
+        // tg: code/modules/mob/living/navigation.dm:11  /client/var/list/navigation_images = list()
+        navigation_images = Dm.list();
     }
 }

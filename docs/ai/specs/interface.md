@@ -59,7 +59,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B7 | The chat icons: flattened pictures, emoji, the language icon | 12 | 5 | done (3 parts), section 7 |
 | B8 | The tgui kit's leftovers and the pet customization window | 11 | 5 || **done**, section 7 |
 | B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | done (4 parts; `title1.mod` waits for the owner, the client checks for the lead's look at the shots), section 7 |
-| B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | |
+| B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | **done**, section 7 |
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | |
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | |
@@ -258,6 +258,7 @@ section 359+n; each package's section repeats them.
 - **3D.** The path line's images are laid on the floor for that client only, as LO1 laid the bot path HUD.
 - **Tests.** Gameplay: a player navigates to a destination and sees the line; a cyborg too.
 - **Numbers.** DV1345-DV1349, seeds 19180-19199, not-translated section 369.
+- **Parts.** One part (the package is small).
 
 ### B11. Other mobs' HUDs and the tutorials
 
@@ -618,6 +619,18 @@ moving one; both now keep the old picture until the new one is in. The crossbree
 the code (the HSL colour filter and its looping chain, the override image, the animated states, the tgui windows) and are shot by the B9
 script; their rows wait for the lead's look at the shots, the holodeck and the summons for a real client on MetaStation (sections 243, 247).
 Tests: protocol `ScreenChildFlickCodecTests`; server `HeldFlickGameplayTests` (seed 19173).
+
+**B10, Navigate.** `mob/living/navigation.dm` whole: the Navigate verb (hidden, run by the HUD's navigate button, which the
+client's Navigate key clicks), its list of destinations (the navigate destination landmarks, "(Above)" and "(Below)" on a multi-z
+level, the nearest way up or down), the path by SSpathfinder with the navigator's access, the line of `navigation.dmi` images on
+its tiles in the navigator's `client.images` alone, tg's 15 s and 5 s cooldowns, the cut by the verb again, on death and on a
+change of level, `find_nearest_stair_or_ladder`. The navigate and area creator screen objects are live, the navigate button is on
+the human's, the cyborg's, the pAI's, the alien's and the larva's HUDs and the area creator button on the human's (the client
+already hid the human's buttons behind its keys and Tab). The client lays the line flat (HIGH_PIPE_LAYER on the game plane) and
+plays tg's fade in and shine on it, as an image's animation is not replicated (DV1345). Left: the area creator for an admin ghost
+with the AI interaction (`isAdminGhostAI`, B13; not-translated section 369); the dextrous guardian's area creator button stays
+with its floor changer in B11's row. Tests: `NavigationTests` (core, 4), `NavigationShineTests` (client, 4),
+`NavigationGameplayTests` (server: a human and a cyborg navigate, 2).
 
 ## Progress
 

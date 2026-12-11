@@ -5639,9 +5639,9 @@ public partial class atom_movable_screen_swap_hand
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/screen_objects.dm:132
-[DmPath("/atom/movable/screen/navigate"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_navigate : atom_movable_screen
+// tg: code/_onclick/hud/screen_objects/screen_objects.dm:132 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/navigate")]
+public partial class atom_movable_screen_navigate
 {
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:132
     public atom_movable_screen_navigate()
@@ -5669,9 +5669,9 @@ public partial class atom_movable_screen_craft : atom_movable_screen
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/screen_objects.dm:152
-[DmPath("/atom/movable/screen/area_creator"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_area_creator : atom_movable_screen
+// tg: code/_onclick/hud/screen_objects/screen_objects.dm:152 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/area_creator")]
+public partial class atom_movable_screen_area_creator
 {
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:152
     public atom_movable_screen_area_creator()

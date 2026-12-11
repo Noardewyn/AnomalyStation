@@ -50657,11 +50657,11 @@ proc	/atom/movable/screen/robot/alerts	Click	code/_onclick/hud/screen_objects/ro
 type	/atom/movable/screen/text	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:106	live	atom_movable_screen_text	0	0
 type	/atom/movable/screen/swap_hand	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:114	live	atom_movable_screen_swap_hand	1	0
 proc	/atom/movable/screen/swap_hand	Click	code/_onclick/hud/screen_objects/screen_objects.dm:117		yes	full	proc
-type	/atom/movable/screen/navigate	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:132	inert	atom_movable_screen_navigate	0	0
-proc	/atom/movable/screen/navigate	Click	code/_onclick/hud/screen_objects/screen_objects.dm:138		no	-	proc
+type	/atom/movable/screen/navigate	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:132	live	atom_movable_screen_navigate	1	0
+proc	/atom/movable/screen/navigate	Click	code/_onclick/hud/screen_objects/screen_objects.dm:138		yes	full	proc
 type	/atom/movable/screen/craft	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:145	live	atom_movable_screen_craft	0	0
-type	/atom/movable/screen/area_creator	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:152	inert	atom_movable_screen_area_creator	0	0
-proc	/atom/movable/screen/area_creator	Click	code/_onclick/hud/screen_objects/screen_objects.dm:158		no	-	proc
+type	/atom/movable/screen/area_creator	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:152	live	atom_movable_screen_area_creator	1	0
+proc	/atom/movable/screen/area_creator	Click	code/_onclick/hud/screen_objects/screen_objects.dm:158		yes	full	proc
 type	/atom/movable/screen/language_menu	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:168	live	atom_movable_screen_language_menu	1	0
 proc	/atom/movable/screen/language_menu	Click	code/_onclick/hud/screen_objects/screen_objects.dm:174		yes	full	proc
 type	/atom/movable/screen/memories	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:178	live	atom_movable_screen_memories	1	0
@@ -52002,14 +52002,14 @@ proc	/mob/living	set_base_pixel_x	code/modules/mob/living/living_update_icons.dm
 proc	/mob/living	set_base_pixel_y	code/modules/mob/living/living_update_icons.dm:195	new_value	yes	full	proc
 proc	/mob/living	Login	code/modules/mob/living/login.dm:1		yes	full	proc
 proc	/mob/living	Logout	code/modules/mob/living/logout.dm:1		yes	full	proc
-proc	/mob/living	__gvb_navigate	code/modules/mob/living/navigation.dm:13	structured_args	no	-	proc root
-proc	/mob/living	navigate	code/modules/mob/living/navigation.dm:13		no	-	verb root
-proc	/mob/living	create_navigation	code/modules/mob/living/navigation.dm:29		no	-	proc root
-proc	/mob/living	create_navigation_line	code/modules/mob/living/navigation.dm:55	navigate_target	no	-	proc root
-proc	/mob/living	finish_navigation	code/modules/mob/living/navigation.dm:87	navigate_target,finding_zchange,path	no	-	proc root
-proc	/mob/living	shine_navigation	code/modules/mob/living/navigation.dm:123		no	-	proc root
-proc	/mob/living	cut_navigation	code/modules/mob/living/navigation.dm:131		no	-	proc root
-proc	/mob/living	find_nearest_stair_or_ladder	code/modules/mob/living/navigation.dm:147	direction	no	-	proc root
+proc	/mob/living	__gvb_navigate	code/modules/mob/living/navigation.dm:13	structured_args	yes	full	proc root
+proc	/mob/living	navigate	code/modules/mob/living/navigation.dm:13		yes	full	verb root
+proc	/mob/living	create_navigation	code/modules/mob/living/navigation.dm:29		yes	full	proc root
+proc	/mob/living	create_navigation_line	code/modules/mob/living/navigation.dm:55	navigate_target	yes	full	proc root
+proc	/mob/living	finish_navigation	code/modules/mob/living/navigation.dm:87	navigate_target,finding_zchange,path	yes	full	proc root
+proc	/mob/living	shine_navigation	code/modules/mob/living/navigation.dm:123		yes	full	proc root
+proc	/mob/living	cut_navigation	code/modules/mob/living/navigation.dm:131		yes	full	proc root
+proc	/mob/living	find_nearest_stair_or_ladder	code/modules/mob/living/navigation.dm:147	direction	yes	full	proc root
 proc	/mob/living	robot_talk	code/modules/mob/living/silicon/silicon_say.dm:1	message,spans,message_mods	yes	full	proc root
 proc	/mob/living	check_stun_immunity	code/modules/mob/living/status_procs.dm:10	check_flags,force_stun	yes	full	proc root
 proc	/mob/living	IsStun	code/modules/mob/living/status_procs.dm:33		yes	full	proc root

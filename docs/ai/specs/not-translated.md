@@ -87,7 +87,7 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/_onclick/hud/hud.dm:307` | `show_hud`: `apply_clickcatcher` | `show_hud` (`create_mob_hud`, `mob/Login`) | never as such (the 3D client clicks by ray) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/hud.dm:308` | `show_hud`: `apply_parallax` | `show_hud` | never as such (the 3D client draws space) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/hud.dm:620` | `view_audit_buttons`: fitting the action groups and the floating buttons into a changed client view (`check_against_view`, `view_to_pixels`, `screen_loc_to_offset`, `offset_to_screen_loc`; the view is a fixed 15 x 15) | `update_for_view` of the fullscreens' view change | never (B9: a first-person client has no tile view size, DV349, D361, so the view never changes; the HUD lays the buttons on tg's 15 x 15 grid, D107) | `_onclick/hud/hud.cs` |
-| `code/_onclick/hud/human.dm:9`, `:12` | `/datum/hud/human/initialize_screen_objects`: the navigate, area creator and floor changer buttons (the language button: gaps L2) | `/datum/hud/New` of a human | M10+ (each with its system) | `_onclick/hud/human.cs` |
+| `code/_onclick/hud/human.dm:12` | `/datum/hud/human/initialize_screen_objects`: the floor changer button (the language button: gaps L2; the navigate and area creator buttons: section 369) | `/datum/hud/New` of a human | M10+ (each with its system) | `_onclick/hud/human.cs` |
 | `code/_onclick/hud/human.dm:12` | `initialize_screen_objects`: the floor changer button (multi-z, after the core version) | `initialize_screen_objects` | after the core version | `_onclick/hud/human.cs` |
 | `code/_onclick/hud/living.dm:4` | `/datum/hud/living/initialize_screen_objects`: the combat toggle button (the pull button is translated, 2026-10-15) | `/datum/hud/New` of a non-carbon living mob | M10 (basic mobs) | `_onclick/hud/living.cs` |
 | `code/_onclick/hud/living.dm:6` | `/datum/hud/living/initialize_screen_objects`: the stamina and floor changer buttons (the language button: gaps L2) | `/datum/hud/New` of a non-carbon living mob | M10+ | `_onclick/hud/living.cs` |
@@ -2387,7 +2387,7 @@ of stacks, the reagents the cyborgs synthesize; `notify_ghosts`, `on_saboteur`'s
 |---|---|---|---|---|
 | `robot/robot_model.dm:935`, `:974`, `:1012`, `admin/verbs/highlander_datum.dm:99` | the syndicate models' tactical map blip and the admins' highlander (`live-partial.txt`) | syndicate cyborgs, admins | SI9 | (generated stubs) |
 | `modules_ninja.dm:494`, `:502` | the space ninja draining a cyborg (`live-partial.txt`) | the ninja | M10+ | (generated stubs) |
-| `_onclick/hud/robot.dm:9`, `:27` | the HUD's navigate and floor changer buttons (as the human's HUD; the language button: gaps L2) | the HUD | M10+ | `_onclick/hud/robot.cs` |
+| `_onclick/hud/robot.dm:27` | the HUD's floor changer button (as the human's HUD; the language button: gaps L2; the navigate button: section 369) | the HUD | M10+ | `_onclick/hud/robot.cs` |
 | `robot.dm` (`GLOB.current_anonymous_theme`), `robot/death.dm` (`SSblackbox.ReportDeath`), `game.dm:204` (`winset` flash) | the admins' anonymous names, the round statistics, the taskbar flash | admins, the chat | presentation, M10+ | the robot's files |
 | `art/statues.dm:79`, `:94` | the drake's and dragonman's glowing eyes (DV12; the sculptors' personality moods, `:416-419`, are live with the personalities, section 315) | a chisel, sculptors | M10+ | `art/statues.cs` |
 
@@ -2442,7 +2442,6 @@ doll's update (`living.dm:843`), `is_guest_key`, the airlock's pAI cable. The de
 |---|---|---|---|---|
 | `pai/debug.dm:1` | the admin verb Make pAI (admin tooling; the dev command `paiize` stands in) | an admin | M10+ (admin verbs) | — |
 | `pai/card.dm:92` | `vv_edit_var` (admin variable editing; `live-partial.txt`) | an admin | M10+ | (generated stub) |
-| `_onclick/hud/pai.dm:9` | the pAI HUD's navigate button (`Dm.Deferred`), as the human's (the language button: gaps L2) | the pAI's HUD | M10+ | `_onclick/hud/pai.cs` |
 
 ## 159. The instruments (silicons SI6c, D326)
 
@@ -2977,7 +2976,7 @@ the captive xenomorph's escape objective reads the area of a mind (always comple
 |---|---|---|---|---|
 | `alien/adult/queen.dm:25` | the royals' see-through component and its toggle (DV460: the first-person client draws no own body over the view) | a praetorian or queen | a third-person view | `alien/adult/queen.cs` |
 | `alien/adult/adult_update_icons.dm:68`, `:87`, `:97` | the emissive blockers of the alien's cuffs and the royals' inhands (DV12, as the carbons') | a cuffed alien, a royal holding an item | the lighting planes | `alien/adult/adult_update_icons.cs` |
-| `_onclick/hud/alien.dm:15`, `:17`, `alien_larva.dm:7`, `:12` | the HUDs' floor changer and navigate buttons (their screen types are inert, as on the human's HUD) | every alien's HUD | multi-z, the navigation (M10+) | `_onclick/hud/alien.cs`, `alien_larva.cs` |
+| `_onclick/hud/alien.dm:15`, `alien_larva.dm:7` | the HUDs' floor changer buttons (its screen type is inert, as on the human's HUD; the navigate buttons: section 369) | every alien's HUD | multi-z | `_onclick/hud/alien.cs`, `alien_larva.cs` |
 | `ventcrawling.dm:139-171` | the pipe vision (its row above): a crawler in the pipes sees the station from the pipe's place | a crawl | the client's view inside the pipes | `modules/mob/living/living.cs` |
 
 ## 190. Washing and the household (gaps H1, D333)
@@ -4401,7 +4400,6 @@ pump's multitool overclock.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `effects/landmarks.dm:621-635` | the navigate destinations (52 on MetaStation, `/obj/effect/landmark/navigate_destination` and its subtypes) stay inert: they only fill `GLOB.navigate_destinations` for the Navigate verb and the HUD's navigate button, which are not ported (`mob/living/navigation.dm`; the HUDs' navigate buttons are deferred leaves too) | the Navigate verb | with the verbs (M10+) | (generated, inert) |
 
 ## 256. MetaStation's machines with windows (gaps MT2, the 2026-11-26 audit)
 Live: `machinery/PDApainter.dm` whole (the painter and its five departmental variants with their PDA and trim lists from SSid_access,
@@ -4987,6 +4985,19 @@ pinned card (`corgi.dm:90`) and the reactions' impure and overheated lines' pict
 `others.dm`). The language's icon over a speaker in runechat (`chatmessage.dm:177`: the icon's picture tag in front of the line's
 text, drawn by the client's runechat before the first line; the rows of sections 70 and 173 closed).
 Nothing is left: the section is closed.
+
+## 369. Navigate (interface.md B10, D430)
+
+Live: `mob/living/navigation.dm` whole (the Navigate verb, its list of destinations, `create_navigation_line`, the path line of images
+for the navigator's client alone, `find_nearest_stair_or_ladder`, the cut on death and on a change of level), the navigate destination
+landmarks that fill `GLOB.navigate_destinations` (`effects/landmarks.dm:621-635`, section 255's row closed), the navigate and area
+creator screen objects (`screen_objects.dm:131-165`) and the navigate button on the human's, the cyborg's, the pAI's, the alien's and
+the larva's HUDs with the human's area creator button (their rows elsewhere closed, or narrowed to the floor changer). The client lays the line
+flat on its tiles and plays tg's shine on it (DV1345).
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `screen_objects.dm:159` | `isAdminGhostAI(usr)`: an admin observer with the AI interaction on may use the area creator; no observer passes it until the admin ghost's AI interaction is ported | an admin ghost's click on the button (no observer HUD has it) | interface B13 | `screen_objects/screen_objects.cs` |
 
 ## 320. The away missions (group 3's A11, D381)
 

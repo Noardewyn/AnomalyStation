@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI6, D326): the pAI's HUD. As the human's and the cyborg's HUDs, the language and navigate buttons (their
-// screen types are not translated) are a recorded deferred line. The var block is generated (D111).
+// The whole file (silicons SI6, D326): the pAI's HUD. The var block is generated (D111).
 
 // tg: code/_onclick/hud/pai.dm:2
 public partial class datum_hud_pai : datum_hud
@@ -21,8 +20,7 @@ public partial class datum_hud_pai : datum_hud
         await base.initialize_screen_objects();
         await add_screen_object(typeof(atom_movable_screen_healthdoll_living), HUD_MOB_HEALTHDOLL, HUD_GROUP_INFO);
         await add_screen_object(typeof(atom_movable_screen_language_menu), HUD_MOB_LANGUAGE_MENU, HUD_GROUP_STATIC, ui_style, ui_pai_language_menu); // gaps L2
-        // :9 the navigate button: its screen type is not translated, as the human's HUD (human.dm:9)
-        Dm.Deferred("code/_onclick/hud/pai.dm:9", "initialize_screen_objects: the navigate button (as the human's HUD, M10+)");
+        await add_screen_object(typeof(atom_movable_screen_navigate), HUD_MOB_NAVIGATE_MENU, HUD_GROUP_STATIC, ui_style, ui_pai_navigate_menu);
         await add_screen_object(typeof(atom_movable_screen_memories), HUD_MOB_MEMORIES, HUD_GROUP_STATIC, ui_style, ui_pai_memories_menu);
 
         await add_screen_object(typeof(atom_movable_screen_pai_software), HUD_PAI_SOFTWARE);

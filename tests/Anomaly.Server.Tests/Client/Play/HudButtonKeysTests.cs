@@ -8,8 +8,8 @@ namespace Anomaly.Server.Tests.Client.Play;
 /// <summary>
 /// ui-overhaul.md section 6, slice E, through a real server: the human HUD draws tg's crafting and language buttons under Tab only and its navigate
 /// button never, and the G, L and M keys send the click of the button's screen entry (<see cref="LiveHud.ButtonEntry"/>; the scene sends a left
-/// click on it, as for tg's action buttons). The crafting click opens tg's crafting window, the language click tg's language menu; tg's navigate
-/// button is not ported, so the server sends none and M does nothing. tg's rest button stands in the bottom-right group and its click rests.
+/// click on it, as for tg's action buttons). The crafting click opens tg's crafting window, the language click tg's language menu; the navigate
+/// click runs tg's Navigate verb (with no destination on this map, its "no navigation signals!" and no window). tg's rest button stands in the bottom-right group and its click rests.
 /// </summary>
 public class HudButtonKeysTests
 {
@@ -38,8 +38,13 @@ public class HudButtonKeysTests
             w.Run(Second);
             Assert.True(WindowOpen(alice, @interface), $"{key}: tg's {@interface} window");
         }
-        // tg's navigate button (human.dm:9) is not ported yet, so the server sends none and M has nothing to click: it does nothing
-        Assert.Equal(0, LiveHud.ButtonEntry(replica, PlayAction.Navigate));
+        // tg's navigate button (human.dm:9): sent, never drawn on the human HUD; M clicks it and the Navigate verb runs
+        long navigate = LiveHud.ButtonEntry(replica, PlayAction.Navigate);
+        Assert.True(navigate != 0, "the server sends tg's navigate button");
+        Assert.Equal(LiveHudRole.Hidden, LiveHud.Placed(LiveHud.RoleOf(replica, replica.Screen[navigate]), humanHud: true, vitals: true));
+        Assert.True(alice.Session.Click(new ClickTarget(TargetKind.Screen, navigate, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        w.Run(Second);
+        Assert.False(WindowOpen(alice, "ListInputWindow"));
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 

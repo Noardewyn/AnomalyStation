@@ -168,7 +168,7 @@ public static class BodyZoneAim
     {
         if (entry.Icon.IsNone)
             return null;
-        // DEVIATION(DVnew-3): the picture's unpainted pixels (a xenomorph's tails, spikes) are no hit area: only the painted zones are, the rest of the
+        // DEVIATION(DV1081): the picture's unpainted pixels (a xenomorph's tails, spikes) are no hit area: only the painted zones are, the rest of the
         // picture is not aimed at (the shot goes through to what is behind it).
         string icon = tables.ResolveResource(entry.Icon), state = tables.ResolveString(entry.IconState);
         // The zone map is the root state's own picture, so its frame is the one the root state draws for the viewer's dir, by its own count: a

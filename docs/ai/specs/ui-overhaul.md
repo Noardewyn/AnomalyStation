@@ -2496,7 +2496,7 @@ still comes from where the player looks, as before.
 **Package 6b (section 21):** the zone-painting tool and the zone maps for the xenomorph sprites (hunter, drone, sentinel,
 praetorian, queen, larva stages; standing, pouncing, lying, dead), used by this overlay, by aiming by look and by the
 server's shots. The tool ships in package 6b; the maps are painted by the designer, not in that package. Tails and
-similar parts are not hit areas (section 8; DVnew-3 in section 21).
+similar parts are not hit areas (section 8; DV1081 in section 21).
 
 **Build notes.** Client only, no server or protocol change. The overlay reads the cached zone map
 (`EntityLayer.ZoneMapOf`, private today) rather than building its own. Logic that can be tested without the engine
@@ -2510,8 +2510,9 @@ the side and with a missing arm, and of a carp.
 **What it is.** A dev-menu tool, "Zone painter" (Tools tab, button "Zone maps"), that paints the body zones of the
 one-picture xenomorph sprites into one file, `godot/assets/zone_maps.json`. The client reads that file for aiming by
 look and for the anatomical focus (section 20); the server embeds the same file at build time (csproj link to
-`src/Core/Tg`) for its shots, so a Save needs a server rebuild before shots follow it. The file ships empty: a frame
-with no painted pixel is hit as a whole picture (DVnew-3).
+`src/Core/Tg`) for its shots, so a Save needs a server rebuild before shots follow it. The file ships with every frame of the
+hunter, drone, sentinel, praetorian, queen and larva pre-painted over tg's own sprites and marked unchecked, for a
+person to review in the painter; a frame with no painted pixel is hit as a whole picture (DV1081).
 
 **The file.** `{ "format": 1, "maps": [ ... ] }`, one entry per picture, state and direction: `icon`, `state`, `dir`
 (1 north, 2 south, 4 east, 8 west), `size` (at most 256 a side), `trim`, `dirs` (the state's direction count, 1 or 4: no xenomorph
@@ -2594,7 +2595,7 @@ noted in the code). The painter writes `res://` through `ProjectSettings.Globali
 run can save; an exported build cannot.
 
 **Deviations (placeholders until merge).**
-- DVnew-3: xeno tails and other non-body parts are not hit areas (section 8); a frame with no painted pixel is hit as a
+- DV1081: xeno tails and other non-body parts are not hit areas (section 8); a frame with no painted pixel is hit as a
   whole picture.
 
 **Playtest (2026-12-10: Debug client, Debug server on 127.0.0.1:7791, player Tester).**

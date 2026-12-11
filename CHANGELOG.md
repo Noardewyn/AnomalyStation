@@ -11,6 +11,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Holding V (anatomical focus) shows the body zones of the person you look at, each coloured and named, with the one you aim at outlined; animals and cyborgs show one "whole body" tag.
 - Holding V shows a lost limb as a faint area in its zone's colour with a dashed outline, its tag reading "MISSING".
+- Xenomorphs are hit by body part: aiming at a xenomorph's head, chest, arms or legs hits that part, its tail is no hit area, and holding V shows its zones. A dev tool (Tools > Zone maps) paints the zones over tg's sprites.
 
 ### Changed
 
@@ -20,7 +21,6 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Looking where a lost arm, leg or head would be now aims at that limb, so a surgeon can attach a new one.
-- Aiming at a xenomorph's face hits its eyes and mouth at the face, not at the crest above it; a queen's crest counts as its head.
 - An item lying on a table takes the click before the table, from any side and angle.
 - The game window now opens inside the usable screen area, clear of the taskbar.
 

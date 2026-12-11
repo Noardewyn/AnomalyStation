@@ -820,7 +820,7 @@ public static class ShotGeometry
             List<Layer> layers = Layers(parts, dir);
             return new ZoneGrid(BodyZoneSide, BodyZoneSide, () => TrimRows(layers, placement), (x, y) => ZoneAt(layers, x, y));
         }
-        // DEVIATION(DVnew-3): a xenomorph's tails and other unpainted pixels are no hit area: the grid is the painted map, and an unpainted pixel has no zone
+        // DEVIATION(DV1081): a xenomorph's tails and other unpainted pixels are no hit area: the grid is the painted map, and an unpainted pixel has no zone
         // (the shot passes through it to what is behind). Known limit: a picture placed or turned (a lying body) is unturned onto the untransformed
         // trim, the rows under its lowest opaque row as the frame draws them; the placed trim is an approximation, to upgrade with the placed picture's scan.
         AuthoredZoneMap frame = AuthoredZoneMaps.Current.Find(FileOf(carbon.icon), carbon.icon_state, dir);

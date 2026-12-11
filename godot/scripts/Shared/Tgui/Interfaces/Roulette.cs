@@ -87,9 +87,10 @@ public static class Roulette
                 new UiNode(UiKind.TableCell) { Key = "bet-header", Bold = true, TextAlign = "center", Text = "Current Bet:" }),
             new UiNode(UiKind.TableRow) { Key = "values" }.With(
                 new UiNode(UiKind.TableCell) { Key = "last-spin", TextAlign = "center", FontSize = "40px", Bold = true, Text = TguiFormat.JsNumber(lastSpin), Color = NumberColor(lastSpin) },
-                new UiNode(UiKind.TableCell) { Key = "bets" }.With(
+                // tg's cell holds two blocks, the bet over the bet buttons (a table cell here lays its children in a row: one box keeps them stacked)
+                new UiNode(UiKind.TableCell) { Key = "bets" }.With(new UiNode(UiKind.Box) { Key = "bets-column" }.With(
                     new UiNode(UiKind.Box) { Key = "current", Bold = true, FontSize = "20px", TextAlign = "center", Text = TguiFormat.JsNumber(data.Num("BetAmount")) + " cr on " + betType },
-                    Amount(10), Amount(50), Amount(100), Amount(500),
+                    new UiNode(UiKind.Box) { Key = "amounts" }.With(Amount(10), Amount(50), Amount(100), Amount(500),
                     new UiNode(UiKind.Stack) { Key = "custom" }.With(
                         new UiNode(UiKind.StackItem) { Key = "custom-button", Grow = 1 }.With(new UiNode(UiKind.Button)
                         {
@@ -99,7 +100,7 @@ public static class Roulette
                         {
                             Key = "custom-amount", Value = customBet, MinValue = 0, MaxValue = 1000, Step = 10, StepPixelSize = 4, Width = "40px",
                             OnChange = value => c.SetState("custom-bet", value),
-                        })))),
+                        })))))),
             new UiNode(UiKind.TableRow) { Key = "swipe" }.With(
                 new UiNode(UiKind.TableCell) { Key = "swipe-cell", Bold = true, FontSize = "14px", TextAlign = "center", Text = "Swipe an ID card with a connected account to spin!" }),
             new UiNode(UiKind.TableRow) { Key = "house" }.With(

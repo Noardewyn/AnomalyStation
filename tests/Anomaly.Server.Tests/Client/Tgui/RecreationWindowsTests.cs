@@ -142,6 +142,11 @@ public class RecreationWindowsTests
         Assert.Equal("10 cr on 1-12", ByKey(tree, "current").Text);
         Assert.Equal("House Balance: 5000 cr", ByKey(tree, "house-balance").Text);
         Assert.Equal("Bolted", ByKey(tree, "anchor").Text);
+        // tg's bet cell is the bet over a block of full-width bet buttons (BetTable.tsx): one column in the cell, not a row as wide as all of them
+        UiNode column = Assert.Single(ByKey(tree, "bets").Children);
+        Assert.Equal(UiKind.Box, column.Kind);
+        Assert.Equal(new[] { "current", "amounts" }, column.Children.Select(n => n.Key));
+        Assert.All(ByKey(tree, "amounts").Children.Where(n => n.Kind == UiKind.Button), b => Assert.True(b.Fluid));
         ByKey(tree, "bet:red").OnClick();
         Assert.Equal(("ChangeBetType", "red"), (acts[0].Action, acts[0].Args.Str("type")));
         ByKey(tree, "amount:100").OnClick();

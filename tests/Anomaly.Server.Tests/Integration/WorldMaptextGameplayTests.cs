@@ -90,4 +90,36 @@ public class WorldMaptextGameplayTests
         Assert.False(Shown(), "gone when the pointer leaves the board");
         Assert.Equal(0, w.World.RuntimeErrorCount);
     }
+
+    /// <summary>
+    /// A holographic sign written while the player already looks at it: tg adds the text image only in MouseEntered (_signboard.dm:173),
+    /// and the client sends the hover of a thing it keeps looking at again every half second (PlaySession.RepeatHoverInterval), so the
+    /// new text shows over the board without the player looking away and back.
+    /// </summary>
+    [Fact]
+    public void A_sign_written_while_hovered_shows_its_text()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19179, TimeoutSteps = 9000 });
+        RealHeadlessWorld.Player p = w.Join("Writer");
+        var me = (mob_living_carbon_human)w.MobOf(p);
+        ReplicaWorld replica = p.Session.Replica;
+        w.Run(10);
+        var sign = In(w, () => Dm.@new<obj_structure_signboard_holosign>(Beside(me)));
+        w.Run(Second);
+        bool Shown() => replica.Images.Values.Any(i => i.AttachedTo == sign.dm_id && Texts(replica, i.Appearance).Contains("OPEN BAR"));
+        var target = new ClickTarget(TargetKind.Entity, sign.dm_id, 0, 0, 0, 16, 16);
+        p.Session.Hover(target, w.Now);
+        w.Run(Second);
+        Assert.False(Shown(), "a blank sign shows no text");
+
+        Do(w, () => Waiting.NoSleep(sign.set_text("OPEN BAR")));
+        for (int i = 0; i < 4; i++)
+        {
+            w.Run(Second / 4);
+            p.Session.Hover(target, w.Now); // the client's per-frame hover of what the crosshair stays on
+        }
+        w.Run(Second);
+        Assert.True(Shown(), "the new text over the board for the player still looking at it");
+        Assert.Equal(0, w.World.RuntimeErrorCount);
+    }
 }

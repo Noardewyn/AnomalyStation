@@ -268,6 +268,31 @@ public class CraftingTests
         r.AssertNoRuntimes();
     }
 
+    // DEVIATION(DV65): a crafted structure stands on the aimed tile, as a stack's recipe is built, not under the crafter
+    [Fact]
+    public void ACraftedStructureStandsOnTheAimedTile()
+    {
+        var (r, bob) = Room(5806);
+        datum_component_personal_crafting crafting = Crafting(r, bob);
+        datum_crafting_recipe aquarium = RecipeOf(r, typeof(datum_crafting_recipe_aquarium));
+        Spawn<obj_item_stack_sheet_iron>(r, 4, 5, 10);
+        Spawn<obj_item_stack_sheet_glass>(r, 4, 5, 10);
+        Spawn<obj_item_aquarium_kit>(r, 3, 4);
+        r.In(() => ClientSeam.Hover(bob.client, locate(5, 4, 1)));
+        r.Step(2);
+
+        object done = null;
+        r.Command(() => Waiting.Detach(Make()));
+        async DmTask Make() => done = await crafting.make_action(aquarium, bob);
+        long start = r.World.Tick;
+        while (done == null && r.World.Tick < start + 400)
+            r.Step();
+        Assert.Equal(TRUE, Dm.num(done));
+        Assert.Single(On<obj_structure_aquarium>(r, 5, 4));
+        Assert.Empty(On<obj_structure_aquarium>(r, 4, 4));
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void RodsHitWithAShardSlapcraftASpearFromTheCableRestraintsNearby()
     {

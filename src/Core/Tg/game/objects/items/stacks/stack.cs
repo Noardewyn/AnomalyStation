@@ -678,9 +678,9 @@ public partial class obj_item_stack : obj_item
     /// DEVIATION(DV65): where a recipe is built. tg builds on the builder's <c>drop_location()</c>; in first person the
     /// player builds where the crosshair aims: the turf of the last map thing it was over (<c>client.dm_aim_turf</c>), when
     /// that is the builder's turf or an open turf next to it that the builder can reach (tg's <c>Adjacent</c>: not through
-    /// a window or a wall corner). Otherwise, and for a builder inside something, tg's own location.
+    /// a window or a wall corner). Otherwise, and for a builder inside something, tg's own location. Personal crafting uses it too.
     /// </summary>
-    public atom build_location(mob builder)
+    public static atom build_location(mob builder)
     {
         atom own = builder?.drop_location() as atom;
         if (own is not turf here || builder.client?.dm_aim_turf is not turf aimed || aimed.gc_destroyed != null)

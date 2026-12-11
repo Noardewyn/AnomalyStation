@@ -404,7 +404,8 @@ public partial class datum_component_personal_crafting : datum_component
         }
 
         atom result;
-        turf craft_turf = get_turf(crafter.loc);
+        // DEVIATION(DV65): a mob crafts where it aims, as a stack's recipe is built
+        turf craft_turf = crafter is mob crafting_mob ? get_turf(obj_item_stack.build_location(crafting_mob)) : get_turf(crafter.loc);
         bool set_materials = !Dm.truthy(Dm.bitand(recipe.crafting_flags, CRAFT_NO_MATERIALS));
         if (ispath(recipe.result, typeof(turf)))
             result = await craft_turf.place_on_top(recipe.result) as atom;
@@ -469,7 +470,7 @@ public partial class datum_component_personal_crafting : datum_component
         if (!Dm.truthy(check_contents(crafter, recipe, contents)))
             return ", missing component.";
 
-        turf dest_turf = get_turf(crafter);
+        turf dest_turf = crafter is mob crafting_mob ? get_turf(obj_item_stack.build_location(crafting_mob)) : get_turf(crafter); // DEVIATION(DV65)
 
         // Mobs call perform_all_checks() twice since they don't have the CRAFT_IGNORE_DO_AFTER flag,
         // one before the do_after() and another after that. While other entities may have that flag and therefore only call the proc once.
@@ -829,7 +830,7 @@ public partial class datum_component_personal_crafting : datum_component
         else if (ismovable(result) && !istype(result, typeof(obj_effect_spawner)))
         {
             atom_movable movable = result as atom_movable;
-            await movable.forceMove(user.drop_location() as atom);
+            await movable.forceMove(obj_item_stack.build_location(user)); // DEVIATION(DV65): where the user aims
         }
         to_chat(user, span_notice(I18n.T("[] crafted.", recipe.name)));
         user.investigate_log(Dm.text("crafted []", recipe), INVESTIGATE_CRAFTING);

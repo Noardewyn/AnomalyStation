@@ -196,7 +196,7 @@ public class StackTests
         // aimed at the floor east of Bob, then the pointer leaves the map: the stool goes east
         r.In(() => ClientSeam.Hover(player, locate(5, 4, 1)));
         r.In(() => ClientSeam.Unhover(player));
-        Assert.Same(r.In(() => locate(5, 4, 1)), r.In(() => iron.build_location(bob)));
+        Assert.Same(r.In(() => locate(5, 4, 1)), r.In(() => obj_item_stack.build_location(bob)));
         Assert.Equal(TRUE, Dm.num(r.In(() => Waiting.NoSleep(iron.make_item(bob, stool, 1)))));
         Assert.Single(On<obj_structure_chair_stool>(r, 5, 4));
         Assert.Single(On<obj_structure_chair_stool>(r, 4, 4));
@@ -204,7 +204,7 @@ public class StackTests
         // aimed at a thing on the floor north of Bob: its turf
         obj_item_stack_sheet_iron loose = New<obj_item_stack_sheet_iron>(r, 4, 5, 1);
         r.In(() => ClientSeam.Hover(player, loose));
-        Assert.Same(r.In(() => locate(4, 5, 1)), r.In(() => iron.build_location(bob)));
+        Assert.Same(r.In(() => locate(4, 5, 1)), r.In(() => obj_item_stack.build_location(bob)));
 
         // CRAFT_ONE_PER_TURF and the other checks read the aimed turf: a second stool east is refused
         r.In(() => ClientSeam.Hover(player, locate(5, 4, 1)));
@@ -212,7 +212,7 @@ public class StackTests
 
         // too far: the open neighbour toward it
         r.In(() => ClientSeam.Hover(player, locate(7, 4, 1)));
-        Assert.Same(r.In(() => locate(5, 4, 1)), r.In(() => iron.build_location(bob)));
+        Assert.Same(r.In(() => locate(5, 4, 1)), r.In(() => obj_item_stack.build_location(bob)));
 
         // nothing dense under the builder: a stool and a directional window can (it closes one side), a girder and a fulltile
         // window cannot; aimed at the next tile they can
@@ -234,7 +234,7 @@ public class StackTests
         // a wall: the own turf
         r.In(() => Waiting.NoSleep(locate(3, 4, 1).ChangeTurf(typeof(turf_closed_wall))));
         r.In(() => ClientSeam.Hover(player, locate(3, 4, 1)));
-        Assert.Same(r.In(() => locate(4, 4, 1)), r.In(() => iron.build_location(bob)));
+        Assert.Same(r.In(() => locate(4, 4, 1)), r.In(() => obj_item_stack.build_location(bob)));
         r.AssertNoRuntimes();
     }
 

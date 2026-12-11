@@ -29,6 +29,9 @@ public sealed class BodyZoneMap
     // tg's groin: the chest's lowest four rows (get_zone_at's rows 10 to 13)
     private const int GroinRows = 4;
 
+    // A head shorter than this (its rows, top to bottom) has no room for a mouth and two eye lines: it stays head, with no face derived
+    private const int MinFaceRows = 5;
+
     private readonly AimZone[] _zones;
 
     // The pixels whose zone is a missing body part's (no picture is drawn there), null when the body has none missing
@@ -70,7 +73,7 @@ public sealed class BodyZoneMap
     public static BodyZoneMap Build(AimZone[] onTop, int width, int height, byte dir, AimZone[] absentParts = null, bool faceAtBottom = false)
     {
         var zones = (AimZone[])onTop.Clone();
-        if (Bounds(onTop, width, height, AimZone.Head, out int left, out int right, out int bottom, out int top))
+        if (Bounds(onTop, width, height, AimZone.Head, out int left, out int right, out int bottom, out int top) && top - bottom + 1 >= MinFaceRows)
         {
             (int first, int last, int eyesFrom, int eyeLine) = faceAtBottom
                 ? (bottom, bottom + 4, bottom + 2, bottom + 3)

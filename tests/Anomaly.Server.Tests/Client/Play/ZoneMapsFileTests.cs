@@ -216,7 +216,7 @@ public class ZoneMapsFileTests
         var frame = new AuthoredZoneMap("icons/mob/nonhuman-player/alienleap.dmi", "alienh_leap", 4, 48, 32, 0, false, cells);
         BodyZoneMap map = BodyZoneMap.FromAuthored(frame);
         Assert.Equal((48, 32), (map.Width, map.Height));
-        Assert.Equal(AimZone.Mouth, map.At(48, 32)); // a one-pixel head: its lowest row is the face's chin row (the face hangs from the head's lower edge)
+        Assert.Equal(AimZone.Head, map.At(48, 32)); // a one-pixel head is too short for a face: it stays head
         Assert.Equal(AimZone.None, map.At(33, 32)); // inside the square and clear
         Assert.Equal(AimZone.None, map.At(49, 32)); // one column past the square
     }
@@ -282,6 +282,38 @@ public class ZoneMapsFileTests
         // the crest's rows (0 to 3) are head, not eyes: the derivation no longer starts from the crest tip
         for (int y = 61; y <= 64; y++)
             Assert.Equal(AimZone.Head, map.At(32, y));
+    }
+
+    [Fact]
+    public void A_head_of_fewer_than_five_rows_derives_no_face_and_one_of_five_rows_derives_its_face()
+    {
+        // a 64-row south frame: a head of rows 0 to `rows` - 1 (top-down) over the middle columns, the chest under it, nothing painted for the face
+        static BodyZoneMap MapOfHead(int rows)
+        {
+            var cells = new byte[64 * 64];
+            for (int row = 0; row < 64; row++)
+                for (int col = 0; col < 64; col++)
+                    cells[row * 64 + col] = (byte)(row < rows && col >= 16 && col < 48 ? 1 : row >= rows && row < 40 && col >= 8 && col < 56 ? 2 : 0);
+            return BodyZoneMap.FromAuthored(new AuthoredZoneMap(Queen, "alienq", 2, 64, 64, 0, false, cells));
+        }
+
+        // four rows: the head's bottom row (y 61) is still head, and no pixel of the head is eyes or mouth
+        BodyZoneMap short4 = MapOfHead(4);
+        for (int y = 1; y <= 64; y++)
+            for (int x = 1; x <= 64; x++)
+                Assert.NotEqual(AimZone.Eyes, short4.At(x, y)); // no face: none of the four rows is eyes
+        Assert.Equal(AimZone.Head, short4.At(32, 61));
+        Assert.Equal(AimZone.Head, short4.At(32, 62));
+        Assert.Equal(AimZone.Head, short4.At(32, 63));
+        Assert.Equal(AimZone.Head, short4.At(32, 64));
+
+        // five rows: the chin is row 4 (y 60) and the mouth fills rows 3 and 4, the eyes rows 0 to 2 with the eye line on row 1
+        BodyZoneMap five = MapOfHead(5);
+        Assert.Equal(AimZone.Mouth, five.At(32, 60));
+        Assert.Equal(AimZone.Mouth, five.At(32, 61));
+        Assert.Equal(AimZone.Eyes, five.At(32, 62));
+        Assert.Equal(AimZone.Eyes, five.At(30, 63)); // the eye line (row 1) at the middle's two sides
+        Assert.Equal(AimZone.Eyes, five.At(34, 63));
     }
 
     [Fact]

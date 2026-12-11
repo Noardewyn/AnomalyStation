@@ -2577,8 +2577,14 @@ commit (`ZoneFileGuard.SelectRefusal`, `SheetRefusal`); the reason is shown unde
 out of the draw.
 
 **Derived zones (an open question for the owner).** A frame with any of eyes, mouth or groin painted keeps its painted
-zones as they are. A frame with none of them painted gets those zones derived by the human rule
-(`BodyZoneMap.Build`): eyes and mouth from the head, and groin from the bottom `GroinRows` (4) rows of the chest. That
+zones as they are. A frame with none of them painted gets those zones derived (`BodyZoneMap.Build`): eyes and mouth from the
+head, and groin from the bottom `GroinRows` (4) rows of the chest. A human's head hangs its face from its top edge (tg's
+doll: the hair is the top; the eyes two to four rows below it, the mouth the two rows under the eyes). An authored
+frame (a xenomorph's) hangs its face from the head's lower edge instead: the mouth on the head's two lowest rows, the
+eyes on the three above them, the eye line on the middle one, because a xenomorph's head includes its crest, which the
+top edge would put the eyes on. A head shorter than 5 rows gets no derived face and stays head. Humans keep the top rule
+(a 7-row human head gives the same rows either way). Which edge a frame's face hangs from is the owner's call, open
+with the rest of this rule. That
 rule rewrites painted chest pixels in those rows to groin, so painting chest low on a frame shows as GROIN in the
 overlay and in aiming by look unless groin is painted too. Limb-level results still agree with the server's shots,
 since groin counts as chest for both. Whether painted chest in those rows should stay chest is the owner's call.

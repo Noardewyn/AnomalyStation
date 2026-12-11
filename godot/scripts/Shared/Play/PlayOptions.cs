@@ -302,6 +302,12 @@ public enum PlayAction : byte
     EscapeMenu,
 
     /// <summary>
+    /// ui-overhaul.md section 20 (package 6a): the anatomical focus, held [V; SS14's faithful preset gives V to the backpack, which leaves this unbound there]:
+    /// while held, the mob under the crosshair shows its body zones on its picture (<see cref="AnatomicalFocus"/>). It selects nothing.
+    /// </summary>
+    AnatomicalFocus,
+
+    /// <summary>
     /// DEVIATION(DV918): the blob overmind's keys (tg has none): each presses one of the overmind's HUD buttons, as a click on it does
     /// (<see cref="LiveHud.ButtonEntry"/>) [1 to 6, Q, E, R, H]. Live only while the own mob is the overmind, where they come before the body's keys
     /// on the same key; for any other mob they do nothing (<see cref="KeyBindings.ActionOf"/>, <see cref="KeyBindings.SharesKeys"/>).
@@ -444,6 +450,7 @@ public sealed class KeyBindings
         b.Set(PlayAction.DebugHud, "F3");
         b.Set(PlayAction.HideInterface, "Shift_F4");
         b.Set(PlayAction.Flashlight, "U"); // slice E: L is the language menu
+        b.Set(PlayAction.AnatomicalFocus, "V"); // section 20: held; the SS14 faithful preset claims V for the backpack
         b.Set(PlayAction.Scoreboard, "Capslock"); // section 15: K is the actions menu
         b.Set(PlayAction.ActionsMenu, "K");
         b.Set(PlayAction.Fullscreen, "F12");
@@ -909,6 +916,7 @@ public sealed class KeyBindings
         PlayAction.AdminHelp => "Admin help (create an admin ticket)",
         PlayAction.CharacterMenu => "Character menu",
         PlayAction.EscapeMenu => "Escape menu (Esc always does it)",
+        PlayAction.AnatomicalFocus => "Anatomical focus (hold)",
         PlayAction.CameraMode => "Camera mode",
         PlayAction.ThirdPersonView => "View: first person, third person",
         PlayAction.Ceiling => "Ceiling",
@@ -1524,13 +1532,13 @@ public sealed class PlayOptions
     public const float MaxFov = 110f;
 
     /// <summary>
-    /// The options file's version (<c>options_version</c>): 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
+    /// The options file's version (<c>options_version</c>): 10 since the anatomical focus took V (<see cref="UpgradeTo10"/>), 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
     /// minimap size, 3 since D157, 2 since D137). A file without it (or older) that still has a default that was changed since gets the new one: the
     /// eye height of D120 (1.2 m) or D137 (1.5 m) becomes D157's 1.3 m, the dev menu on F8 moves to the | key, the minimap's first size (100 per cent)
     /// becomes 200, quick equip on E moves to R and the action buttons on the plain digits to Shift and the digits (<see cref="UpgradeTo6"/>), the
-    /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>).
+    /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>), and the anatomical focus gets V only where no other action of the file holds it (<see cref="UpgradeTo10"/>).
     /// </summary>
-    public const int FileVersion = 9;
+    public const int FileVersion = 10;
 
     /// <summary>The version the file was read with (<see cref="FileVersion"/> when new).</summary>
     public int ReadVersion { get; private set; } = FileVersion;
@@ -1596,7 +1604,26 @@ public sealed class PlayOptions
             UpgradeTo8();
         if (ReadVersion < 9)
             UpgradeTo9();
+        if (ReadVersion < 10)
+            UpgradeTo10();
         ReadVersion = FileVersion;
+    }
+
+    // ui-overhaul.md section 20: the anatomical focus takes V, and a file from before it has no line for it, so it would get V beside a key the file gives
+    // V to another action (a backpack bound to V on purpose). The focus is left unbound there, as the SS14 preset leaves it.
+    private void UpgradeTo10()
+    {
+        ClearFocusOnTakenV(_defaultKeys);
+        if (_classicKeys != null)
+            ClearFocusOnTakenV(_classicKeys);
+        if (_ss14Keys != null)
+            ClearFocusOnTakenV(_ss14Keys);
+    }
+
+    private static void ClearFocusOnTakenV(KeyBindings bindings)
+    {
+        if (Enum.GetValues<PlayAction>().Any(a => a != PlayAction.AnatomicalFocus && bindings.Has(a, "V")))
+            bindings.Set(PlayAction.AnatomicalFocus);
     }
 
     // DV918: a file from before the blob keys names none of them, and its lines took from them the keys of the actions they do not share keys with

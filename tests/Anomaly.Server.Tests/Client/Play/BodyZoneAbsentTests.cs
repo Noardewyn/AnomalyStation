@@ -165,4 +165,39 @@ public class BodyZoneAbsentTests
         Assert.Equal(0, Alpha(picture, mask, 25, 17));
         Assert.Equal(0, Alpha(picture, mask, 16, 18));
     }
+
+    [Fact]
+    public void APictureOfABodyWithAMissingArmFlagsTheArmsAreaAndNoOtherPixel()
+    {
+        // The focus paints the lost area only where the picture of the body has it: the flags are the right arm's area in the picture, and the
+        // zone set the tags are made from names the right arm alone.
+        var (tables, compositor, look) = Body(new[] { "human_head_m", "human_chest_m", "human_l_arm", "human_l_leg", "human_r_leg" }, AllStates);
+        BodyZoneMap map = BodyZoneAim.ZoneMap(tables, compositor, look, South);
+        Assert.True(compositor.TryCompose(tables, look, South, 0, out ComposedRaster picture));
+        AimZone[] zones = BodyZoneAim.PictureZones(tables, compositor, look, picture, map, out bool[] missing);
+        Assert.NotNull(zones);
+
+        // the picture's index of an icon-square pixel (x, y), counted as Alpha does it
+        int Index(int x, int y) => (picture.Image.Height - 1 - (picture.OriginY + y - 1)) * picture.Image.Width + picture.OriginX + x - 1;
+        Assert.True(missing[Index(25, 17)]); // the right arm's area, where nothing is drawn
+        Assert.Equal(AimZone.RightArm, zones[Index(25, 17)]);
+        Assert.False(missing[Index(6, 17)]); // the left arm the body has
+        Assert.False(missing[Index(16, 18)]); // the chest, drawn
+        Assert.False(missing[Index(16, 27)]); // the head, drawn
+        Assert.False(missing[Index(12, 6)]); // the left leg, drawn
+
+        // every flagged pixel is in the right arm's box (columns 23 to 28 past the chest's, rows 12 to 22) and is the right arm's zone
+        var flagged = Enumerable.Range(0, zones.Length).Where(i => missing[i]).ToList();
+        Assert.NotEmpty(flagged);
+        foreach (int i in flagged)
+        {
+            int row = i / picture.Image.Width, col = i % picture.Image.Width;
+            int x = col - picture.OriginX + 1, y = (picture.Image.Height - 1 - row) - picture.OriginY + 1;
+            Assert.Equal(AimZone.RightArm, zones[i]);
+            Assert.InRange(x, 23, 28);
+            Assert.InRange(y, 12, 22);
+        }
+        Assert.Equal(new[] { AimZone.RightArm }, AnatomicalFocus.MissingZones(zones, missing));
+        Assert.Equal("R ARM MISSING", AnatomicalFocus.TagOf(AimZone.RightArm, missing: true));
+    }
 }

@@ -116,6 +116,14 @@ public sealed partial class AppearanceCompositor
         return max;
     }
 
+    /// <summary>
+    /// The direction count of one state of one icon (1, 4 or 8) from its sheet, 0 while the icon is still loading or the sheet has no such state.
+    /// Unlike <see cref="Directions"/> it is the state's own count, not the largest of its appearance: a xenomorph's zone map is the root state's
+    /// picture, so its frame follows this count (BodyZoneAim.ZoneMap).
+    /// </summary>
+    public int StateDirections(string icon, string state)
+        => icon != null && state != null && _library.TryGetIconNow(icon, out IIcon sheet, out _) && sheet.TryGetShown(state, out IIconState shown) ? shown.Dirs : 0;
+
     private void MaxDirs(IAppearanceSource tables, TableRef reference, string parentIcon, int depth, ref int max)
     {
         if (depth > MaxDepth || !tables.TryGetAppearance(reference, out AppearanceEntry entry))

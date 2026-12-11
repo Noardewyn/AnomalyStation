@@ -705,13 +705,11 @@ public static class ShotGeometry
     public static Crossing Cross(obj_projectile p, mob_living target, out string zone)
     {
         zone = null;
-        if (target is not mob_living_carbon carbon || carbon.overlays_standing?[BODYPARTS_LAYER] is not DmList parts || parts.Count == 0)
+        if (target is not mob_living_carbon carbon || !HasBodyFrame(carbon))
             return Crossing.NotApplicable;
         (double cx, double cy, byte mobYaw) = CentreOf(target, p);
         (double ux, double uy) = Heading(Dm.num(p.angle));
         double along = (cx - p.dm_origin_x) * ux + (cy - p.dm_origin_y) * uy;
-        if (along < 0)
-            return Crossing.Miss;
         double px = p.dm_origin_x + ux * along, py = p.dm_origin_y + uy * along;
         double lateral = (px - cx) * uy - (py - cy) * ux; // along the viewer's right, (uy, -ux)
         double height = p.dm_origin_h + p.dm_slope * along;
@@ -720,8 +718,14 @@ public static class ShotGeometry
         if (TryFlight(standing, cx, cy, out double lift, out _))
             height -= lift;
         bool lying = target.body_position == LYING_DOWN;
-        byte dir = lying ? LyingFrame(target, mobYaw, cx, cy, cx - ux, cy - uy) : ChooseDir(mobYaw, cx, cy, cx - ux, cy - uy);
-        zone = ZoneAtPoint(Layers(parts, dir), PlacementOf(target), lateral / MobScale, height / MobScale);
+        int directions = DirectionsOf(carbon);
+        byte dir = lying ? LyingFrame(target, mobYaw, cx, cy, cx - ux, cy - uy, directions) : ChooseDir(mobYaw, cx, cy, cx - ux, cy - uy, directions);
+        ZoneGrid? grid = GridOf(carbon, dir, PlacementOf(target));
+        if (grid == null)
+            return Crossing.NotApplicable;
+        if (along < 0)
+            return Crossing.Miss;
+        zone = ZoneAtPoint(grid.Value, PlacementOf(target), lateral / MobScale, height / MobScale);
         return zone == null ? Crossing.Miss : Crossing.Hit;
     }
 
@@ -732,16 +736,15 @@ public static class ShotGeometry
     /// <c>pixel_z</c>; a giant's picture reaches past the icon square), its lowest drawn body row on the floor (the client's billboard).
     /// </summary>
     public static string ZoneAtPoint(mob_living_carbon carbon, byte dir, double right, double up)
-        => carbon.overlays_standing?[BODYPARTS_LAYER] is DmList parts ? ZoneAtPoint(Layers(parts, dir), PlacementOf(carbon), right, up) : null;
+        => GridOf(carbon, dir, PlacementOf(carbon)) is ZoneGrid grid ? ZoneAtPoint(grid, PlacementOf(carbon), right, up) : null;
 
-    private static string ZoneAtPoint(List<Layer> layers, Affine? placement, double right, double up)
+    private static string ZoneAtPoint(ZoneGrid grid, Affine? placement, double right, double up)
     {
-        int trim = TrimRows(layers, placement);
-        int col = (int)Math.Floor(right + 16), row = (int)Math.Floor(up + trim);
+        int col = (int)Math.Floor(right + grid.Width / 2.0), row = (int)Math.Floor(up + grid.Trim);
         int sx = col, sy = row;
-        if (placement.HasValue && !Unturn(placement.Value, col, row, out sx, out sy))
+        if (placement.HasValue && !Unturn(placement.Value, col, row, grid.Width, grid.Height, out sx, out sy))
             return null;
-        return ZoneAt(layers, sx, sy);
+        return grid.ZoneAt(sx, sy);
     }
 
     /// <summary>
@@ -767,7 +770,7 @@ public static class ShotGeometry
 
     /// <summary>The zone under tg's picture pixel (<paramref name="iconX"/>, <paramref name="iconY"/>, 1 to 32) of the carbon's untransformed frame <paramref name="dir"/>, null for none (the server's grid of R1).</summary>
     public static string ZoneAt(mob_living_carbon carbon, byte dir, int iconX, int iconY)
-        => carbon.overlays_standing?[BODYPARTS_LAYER] is DmList parts ? ZoneAt(Layers(parts, dir), iconX - 1, iconY - 1) : null;
+        => GridOf(carbon, dir, null) is ZoneGrid grid ? grid.ZoneAt(iconX - 1, iconY - 1) : null;
 
     // The mob's centre in absolute tile pixels and its facing (the client's billboard frame reads the high byte of the capsule's yaw).
     private static (double X, double Y, byte Yaw) CentreOf(mob_living target, obj_projectile p)
@@ -789,11 +792,54 @@ public static class ShotGeometry
     /// The frame a lying <paramref name="target"/> shows a viewer at (<paramref name="viewerX"/>, <paramref name="viewerY"/>), from its own state as the
     /// replicator sends it in the posture byte: limp, lying buckled to an object (slice T4c) and the side it was turned to (DV690).
     /// </summary>
-    public static byte LyingFrame(mob_living target, byte yaw, double mobX, double mobY, double viewerX, double viewerY)
-        => ChooseLyingDir(yaw, mobX, mobY, viewerX, viewerY, IsLimp(target), target.dm_lies_buckled, target.dm_turned_face_up);
+    public static byte LyingFrame(mob_living target, byte yaw, double mobX, double mobY, double viewerX, double viewerY, int directions = 4)
+        => ChooseLyingDir(yaw, mobX, mobY, viewerX, viewerY, IsLimp(target), target.dm_lies_buckled, target.dm_turned_face_up, directions);
 
     // One body-part image: its zone, its mask in the frame (rows from the bottom), its pixel offsets and its layer order.
     private readonly record struct Layer(string Zone, uint[] Rows, int OffsetX, int OffsetY);
+
+    // A frame's zones for the shots: its icon square's size, the clear rows under its lowest drawn pixel (computed on demand: a placed body's
+    // is a scan) and the zone at a pixel (0 from the left and from the bottom; null for none).
+    private readonly record struct ZoneGrid(int Width, int Height, Func<int> TrimOf, Func<int, int, string> ZoneAtOf)
+    {
+        public int Trim => TrimOf();
+
+        public string ZoneAt(int x, int y) => ZoneAtOf(x, y);
+    }
+
+    // Package 6b: a carbon whose picture has no body-part images (a xenomorph) is hit by its authored zone map (AuthoredZoneMaps) when it has one.
+    private static bool HasBodyFrame(mob_living_carbon carbon)
+        => carbon.overlays_standing?[BODYPARTS_LAYER] is DmList parts && parts.Count > 0 || AuthoredZoneMaps.Current.HasState(FileOf(carbon.icon), carbon.icon_state);
+
+    // The zones of a carbon's frame in direction dir: its body-part images when it has them, else its authored map (null: a frame with no zones
+    // painted, or none: the 2D rule applies).
+    private static ZoneGrid? GridOf(mob_living_carbon carbon, byte dir, Affine? placement)
+    {
+        if (carbon.overlays_standing?[BODYPARTS_LAYER] is DmList parts && parts.Count > 0)
+        {
+            List<Layer> layers = Layers(parts, dir);
+            return new ZoneGrid(BodyZoneSide, BodyZoneSide, () => TrimRows(layers, placement), (x, y) => ZoneAt(layers, x, y));
+        }
+        // DEVIATION(DV1081): a xenomorph's tails and other unpainted pixels are no hit area: the grid is the painted map, and an unpainted pixel has no zone
+        // (the shot passes through it to what is behind). Known limit: a picture placed or turned (a lying body) is unturned onto the untransformed
+        // trim, the rows under its lowest opaque row as the frame draws them; the placed trim is an approximation, to upgrade with the placed picture's scan.
+        AuthoredZoneMap frame = AuthoredZoneMaps.Current.Find(FileOf(carbon.icon), carbon.icon_state, dir);
+        if (frame == null || !frame.IsPainted)
+            return null;
+        return new ZoneGrid(frame.Width, frame.Height, () => frame.Trim, frame.LimbAt);
+    }
+
+    // The icon's direction count for the frame choice: a body-part carbon keeps the four-direction rule; an authored one takes its state's count
+    // (AuthoredZoneMap.Dirs), so a one-direction state is shot at the frame the client draws (south).
+    private static int DirectionsOf(mob_living_carbon carbon)
+    {
+        if (carbon.overlays_standing?[BODYPARTS_LAYER] is DmList parts && parts.Count > 0)
+            return 4;
+        int dirs = AuthoredZoneMaps.Current.DirsOf(FileOf(carbon.icon), carbon.icon_state);
+        return dirs == 0 ? 4 : dirs;
+    }
+
+    private const int BodyZoneSide = 32;
 
     private static List<Layer> Layers(DmList parts, byte dir)
     {
@@ -855,7 +901,7 @@ public static class ShotGeometry
             for (int x = from; x < to; x++)
             {
                 int sx = x, sy = y;
-                if (placement.HasValue && !Unturn(placement.Value, x, y, out sx, out sy))
+                if (placement.HasValue && !Unturn(placement.Value, x, y, BodyZoneSide, BodyZoneSide, out sx, out sy))
                     continue;
                 if (ZoneAt(layers, sx, sy) != null)
                     return y;
@@ -868,8 +914,10 @@ public static class ShotGeometry
     private static ReadOnlySpan<byte> FrontClockwise => [2, 6, 4, 5, 1, 9, 8, 10]; // S, SE, E, NE, N, NW, W, SW
 
     /// <summary>The client's <c>BillboardMath.ChooseDir</c> for a four-direction icon (tg's body parts).</summary>
-    public static byte ChooseDir(byte yaw, double mobX, double mobY, double viewerX, double viewerY)
+    public static byte ChooseDir(byte yaw, double mobX, double mobY, double viewerX, double viewerY, int directions = 4)
     {
+        if (directions <= 1)
+            return 2; // a one-direction icon is drawn facing south (BillboardMath.ChooseDir)
         double dx = viewerX - mobX, dy = viewerY - mobY;
         if (dx * dx + dy * dy < 1e-9)
             return 2;
@@ -883,8 +931,10 @@ public static class ShotGeometry
     /// lying buckled to an object its front (slice T4c), from every side; otherwise a conscious body lies face down (its back, north), a limp one by the
     /// viewer's side.
     /// </summary>
-    public static byte ChooseLyingDir(byte yaw, double mobX, double mobY, double viewerX, double viewerY, bool limp, bool buckled = false, bool? turnedFaceUp = null)
+    public static byte ChooseLyingDir(byte yaw, double mobX, double mobY, double viewerX, double viewerY, bool limp, bool buckled = false, bool? turnedFaceUp = null, int directions = 4)
     {
+        if (directions <= 1)
+            return 2; // a one-direction icon is drawn facing south from every side (BillboardMath.ChooseLyingDir)
         if (turnedFaceUp is bool up)
             return up ? (byte)2 : (byte)1;
         if (buckled)
@@ -956,18 +1006,18 @@ public static class ShotGeometry
     }
 
     // The source pixel under the placed picture's pixel (x, y from 0): BodyZoneAim.ZoneAt's undo of the root's placement.
-    private static bool Unturn(Affine t, int x, int y, out int sx, out int sy)
+    private static bool Unturn(Affine t, int x, int y, int width, int height, out int sx, out int sy)
     {
         sx = sy = 0;
         double det = t.A * t.E - t.B * t.D;
         if (Math.Abs(det) < 1e-9)
             return false;
         // the point is the centre of the pixel, relative to the square's middle; the transform is undone and moved back
-        double px = x + 0.5 - 16 - t.C, py = y + 0.5 - 16 - t.F;
+        double px = x + 0.5 - width / 2.0 - t.C, py = y + 0.5 - height / 2.0 - t.F;
         double qx = (t.E * px - t.B * py) / det, qy = (-t.D * px + t.A * py) / det;
-        sx = (int)Math.Floor(qx + 16);
-        sy = (int)Math.Floor(qy + 16);
-        return sx >= 0 && sx < 32 && sy >= 0 && sy < 32;
+        sx = (int)Math.Floor(qx + width / 2.0);
+        sy = (int)Math.Floor(qy + height / 2.0);
+        return sx >= 0 && sx < width && sy >= 0 && sy < height;
     }
 
     private static string FileOf(object icon) => icon switch

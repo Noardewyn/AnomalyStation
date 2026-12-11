@@ -252,8 +252,8 @@ public class ActionsMenuClientTests
         KeyBindings keys = KeyBindings.Defaults();
         Assert.Equal(PlayAction.ActionsMenu, keys.ActionOfPress("K", shift: false));
         Assert.Equal(PlayAction.Scoreboard, keys.ActionOfPress("Capslock", shift: false));
-        Assert.Null(keys.ActionOfPress("V", shift: false));
-        Assert.Null(keys.ActionOfPress("V", shift: true));
+        Assert.Equal(PlayAction.AnatomicalFocus, keys.ActionOfPress("V", shift: false));
+        Assert.Equal(PlayAction.AnatomicalFocus, keys.ActionOfPress("V", shift: true));
         Assert.Equal("Caps Lock", KeyChips.Label("Capslock"));
         Assert.Equal("actions_menu", KeyBindings.IdOf(PlayAction.ActionsMenu));
 

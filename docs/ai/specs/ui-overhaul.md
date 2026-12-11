@@ -2452,3 +2452,162 @@ after it is turned off.
   function of the usable rectangle and the window size (top, bottom, left taskbar; a screen smaller than the window).
 - Each round is checked in the running client (`docs/ai/specs/apps.md`'s scripted runs and screenshots).
 - No protocol change in rounds A and B. The manager writes the deviation rows and the `CHANGELOG.md` line.
+
+## 20. Package 6a: anatomical focus (settled with the designer, 2026-12-10)
+
+The designer chose the look from a mockup drawn on tg's real body sprites (coloured fills over thin outlines, a key
+nothing else uses instead of the middle button, stripes for a missing limb). This replaces the Mockup 3 rows in
+section 7 where they differ: there is still no lock and no target header (section 4, "Targeting").
+
+**What the player sees.** While the anatomical focus key is held, the mob under the crosshair shows tg's body zones
+on its own picture, so the player knows where to aim. Letting go removes it. It selects and locks nothing: the zone
+still comes from where the player looks, as before.
+
+- **Key:** a new action, "Anatomical focus (hold)", default **V** in the default layout. V is free there; the SS14
+  faithful preset keeps V for the backpack (its claim wins, so the focus is unbound there); the Classic TG preset
+  keeps V if nothing of its own claims it. Held, not toggled. Not active in cursor mode (Tab) or while typing.
+- **Which mob:** only the mob the crosshair picks (the same pick the hover uses), within 15 m. The own body seen
+  when looking down counts like any other.
+- **Fills:** every pixel of the zone map (section 8, the map aiming uses, cached per picture, look and direction)
+  is filled with its zone's colour over the picture: head `#FFE156`, eyes `#C77DFF`, mouth `#FF8FAB`, chest
+  `#38D9F5`, groin `#8FD694`, both arms `#FFA62B`, both legs `#7AA2FF`, at 38 % opacity. The zone under the
+  crosshair is filled at 62 % and outlined in cyan `#38D9F5` along its border with other zones and the outside.
+  Pixels no body part covers (clothes, hair, held items) get nothing, as they are not hit.
+- **A missing limb:** the area DV1078 gives a lost limb (the body's zone map from the "UI playtest fixes" PR, on main)
+  is drawn where the picture is see-through: evenly faint (about 35 %) in its zone's colour over the whole area. Its
+  edge pixels (a neighbour outside the picture or not lost) carry a dashed outline in the same colour, dashed 2 pixels
+  on and 1 off, the dash being (x + y) mod 3 below 2. When it is the zone under the crosshair the dashes are cyan
+  instead and the fill stays the zone's. Its tag reads the zone's name and "MISSING" ("L ARM MISSING"). Where the
+  picture draws over the area (clothes), the zone's ordinary fill goes over it. The designer chose this look on
+  2026-12-11 after the playtest: stripes do not read on a 15-pixel arm.
+- **Tags:** one per zone present in the map, a dark pill (`rgba(14,18,22,0.85)`, 1 px border, 12 px semibold
+  capitals: HEAD, EYES, MOUTH, CHEST, GROIN, L ARM, R ARM, L LEG, R LEG, left and right being the mob's own) in a
+  column left or right of the mob's picture on screen, joined to the zone's centre by a thin line ending in a dot.
+  A zone whose centre is left of the picture's middle goes left, right of it right; of the middle zones, mouth and
+  groin go left, head, eyes and chest right. Tags in a column keep at least 30 px apart, ordered top to bottom by
+  their zone's height. The tag of the zone under the crosshair has a cyan border and text.
+- **Banner:** a small pill at the top centre of the screen, "ANATOMICAL FOCUS" and "hold V" (the bound key's name).
+- **A mob with no body zones in tg** (a basic mob, a cyborg or other silicon: tg applies their damage to the whole
+  mob, `damage_procs.dm` `apply_damage` uses `def_zone` only for body parts): a dashed light outline round its
+  picture and one tag, "WHOLE BODY" with "no aimed parts". A carbon mob drawn as one picture (a xenomorph, a larva)
+  has zones in tg but no zone map until its frame is painted (section 21): nothing is drawn for it before then.
+- **Not shown:** other mobs' injuries (the client is not told them), armour notes, any lock. No dimming of the view.
+
+**Package 6b (section 21):** the zone-painting tool and the zone maps for the xenomorph sprites (hunter, drone, sentinel,
+praetorian, queen, larva stages; standing, pouncing, lying, dead), used by this overlay, by aiming by look and by the
+server's shots. The tool ships in package 6b; the maps are painted by the designer, not in that package. Tails and
+similar parts are not hit areas (section 8; DV1081 in section 21).
+
+**Build notes.** Client only, no server or protocol change. The overlay reads the cached zone map
+(`EntityLayer.ZoneMapOf`, private today) rather than building its own. Logic that can be tested without the engine
+(the colour per pixel, the tag sides and spacing, the "whole body" decision, the key's default in each preset) goes
+in `godot/scripts/Shared/Play`. Tests: those logic tests, plus a client test that holding the key over a human gives
+the overlay for that mob and releasing removes it; a scripted playtest with screenshots of a human from the front,
+the side and with a missing arm, and of a carp.
+
+## 21. Package 6b: zone painter (built; the xenomorph maps are not painted in this package)
+
+**What it is.** A dev-menu tool, "Zone painter" (Tools tab, button "Zone maps"), that paints the body zones of the
+one-picture xenomorph sprites into one file, `godot/assets/zone_maps.json`. The client reads that file for aiming by
+look and for the anatomical focus (section 20); the server embeds the same file at build time (csproj link to
+`src/Core/Tg`) for its shots, so a Save needs a server rebuild before shots follow it. The file ships with the frames painted so far over tg's own sprites and marked unchecked, for a person to review in the
+painter: the queen and the praetorian, standing and running, and the standing hunter, each in all four directions. Every other
+frame (the drone, the sentinel, the 32 px queen, the pounce, leap, sleep, dead, unconscious and husked frames) has no entry, and
+a frame with no painted pixel is hit as a whole picture (DV1081). Those frames are not painted yet.
+
+**The file.** `{ "format": 1, "maps": [ ... ] }`, one entry per picture, state and direction: `icon`, `state`, `dir`
+(1 north, 2 south, 4 east, 8 west), `size` (at most 256 a side), `trim`, `dirs` (the state's direction count, 1 or 4: no xenomorph
+sheet has an eight-direction state, and a file with 8 is refused; the same on every map of the state, and equal to the state's count in the tg
+sheet, which a test checks when tg's icons are present), `checked` and `rows`. `rows` is the picture
+top-down, one digit per pixel (the zone's AimZone value, 0 for none). Duplicate (icon, state, dir) entries are refused
+on load.
+
+**Castes and sheets.** Hunter (`alienh*`), drone and sentinel (`aliend*`, `aliens*`), praetorian and queen (`alienp*`,
+`alienq*`, 64 px), larva (`larva*`), from `alien.dmi`, `alienqueen.dmi` and `alienleap.dmi`.
+
+**Brushes.** Keys 1 to 9 and 0 (erase), labelled as in the mockup: Head 1, Chest 2, Right arm (mob's own) 3, Left arm 4,
+Right leg (mob's own) 5, Left leg 6, Eyes 7, Mouth 8, Groin 9, Erase 0. Each brush stores its AimZone value, so the
+mob's right arm is stored as 4 and its left arm as 3: the stored values follow the enum, not the key order.
+
+**Tools.** Paint (drag; a stroke is one undo step), Fill (F, the 4-neighbour fill of the same current value among
+opaque pixels), Copy from east mirrored (west only; swaps the arm and leg values), Clear, I checked, Ctrl+Z and the
+undo button (40 steps). Canvas cells 12 px (6 px for the 64 px sheets). Clear pixels (no alpha) show the checker; opaque
+pixels that no zone is painted on are hatched (part of the picture, not a hit area).
+
+**Save guard.** A file that fails to parse is never written over: the painter shows the parse error at the top of its
+window, and Save is off until the file loads (`ZoneFileGuard`, tested in `ZonePainterTests`). The file's own text is
+left as it is. **Save re-reads the file first.** Before writing, Save reads zone_maps.json again: a file the author broke by hand after the
+painter read it does not load, so that parse error becomes the load error (the painter shows it, Save stays off) and nothing is written. A
+file that exists but cannot be opened is refused with "Not saved" and not taken as empty; no file means the save creates it. A write that the
+engine refuses (a read-only file, an I/O error) is shown as "Not saved: ..." and the window goes on. A file that loads is written over as
+before, so an edit made by hand that still loads is overwritten by the painter's set. **Reopen.** Opening the painter reads the file again when no edit is unsaved, or when the file did not load
+(`ZoneFileGuard.ReloadOnOpen`: `loadFailed || !unsaved`); every edit marks the painter dirty, a Save or a read clears it. A reload drops the
+working copy, its undo history and any stroke in progress, and picks the frame that was selected again from the new set. With unsaved edits
+on a file that loaded, the open keeps them and the file is read on a later open, after a Save. A file that did not load is read again even
+when edits were painted on the empty set: Save is refused while the file does not load, so those edits could never be saved, and the edits are
+dropped on that reopen. The guard message "reopen the painter" is true in every case.
+
+**Marks.** The list shows ○ (no map), ◐ (painted, not checked), ● (checked). "Only frames not checked" filters the
+list; the header counts frames checked of the total. Marks are drawn with the draw list, since the default ImGui font
+has no such glyphs.
+
+**Trim.** Each entry stores `trim`: the rows under the picture's lowest opaque row, which the client's billboard floors
+there (AtlasBuilder.TrimBounds, alpha 8). It is stored rather than derived, because the painted rows cannot say that an
+unpainted tail is opaque. The server places shots on the same floor.
+
+**Shots and aiming.** Server (`ShotGeometry.Cross`): a picture with an authored map is hit by its zone at the shot
+point; eyes and mouth count as head, groin as chest (the server reads limbs only, with no derivation). Client aiming
+(`BodyZoneAim`) and the overlay read the same map through `BodyZoneMap.FromAuthored`. A human keeps its body-layer
+table (BodyMasks). The frame a shot reads is the one the client draws: the viewer's side picks it with the state's `dirs`, so a
+one-direction state is south from every side (both sides use `ChooseDir` and `ChooseLyingDir` with that count). The server reads the
+root state's stored `dirs`. The client's billboard choice still uses the appearance's largest count (`Textures.Directions`, eight when an
+overlay has eight directions); the zone lookup maps that dir to the root state's own frame with the sheet's index rule (`ByondDir.Index`,
+then `FromIndex`). For a one-direction root that is south from every side, whatever its overlays; for a four-direction root a diagonal is
+its horizontal side. A test runs the client's lookup and the server's shot from eight viewer angles, standing and lying, for one- and
+four-direction pictures, and compares the zones. A separate client-side test checks the diagonal lookup of an eight-direction overlay.
+**Known limit (open question for the owner):** the client and the server disagree on the frame of one picture, in one case. The case: a
+four-direction root state (`dirs` 4) drawn with an overlay of eight directions, so the appearance's largest count is 8 and the billboard picks
+its frame from eight sectors. Only the diagonal sectors (northeast, southeast, northwest, southwest) of that billboard choice are affected: the
+client maps them to the root's horizontal side (east or west), as the sheet draws them, while the server picks its frame from four sectors. In the
+22.5-degree band beside each diagonal the two sectors differ, so the client finds one frame's zones and the server shoots the other's (the test
+showed it at 135 degrees in a run of the client-to-server comparison with such an overlay: the client drew the root's east frame, the server shot its north one; those rows are not kept in the suite, since they fail by design). Outside those bands, and for every other
+picture (no xeno sheet state has eight directions; the eight-direction overlay is the only source), client and server agree. The server knows only
+the stored `dirs`, not the overlays' counts, so it cannot pick the billboard's sector; the fix needs the appearance's count known to the server
+(stored with the file, or sent with the appearance). No code change for it in this package.
+The painter refuses to paint a frame whose sheet count is not 1 or 4, or whose stored maps have another count, on selection as well as on
+commit (`ZoneFileGuard.SelectRefusal`, `SheetRefusal`); the reason is shown under the picture list and beside the tools, and never thrown
+out of the draw.
+
+**Derived zones (an open question for the owner).** A frame with any of eyes, mouth or groin painted keeps its painted
+zones as they are. A frame with none of them painted gets those zones derived (`BodyZoneMap.Build`): eyes and mouth from the
+head, and groin from the bottom `GroinRows` (4) rows of the chest. A human's head hangs its face from its top edge (tg's
+doll: the hair is the top; the eyes two to four rows below it, the mouth the two rows under the eyes). An authored
+frame (a xenomorph's) hangs its face from the head's lower edge instead: the mouth on the head's two lowest rows, the
+eyes on the three above them, the eye line on the middle one, because a xenomorph's head includes its crest, which the
+top edge would put the eyes on. A head shorter than 5 rows gets no derived face and stays head. Humans keep the top rule
+(a 7-row human head gives the same rows either way). Which edge a frame's face hangs from is the owner's call, open
+with the rest of this rule. That
+rule rewrites painted chest pixels in those rows to groin, so painting chest low on a frame shows as GROIN in the
+overlay and in aiming by look unless groin is painted too. Limb-level results still agree with the server's shots,
+since groin counts as chest for both. Whether painted chest in those rows should stay chest is the owner's call.
+
+**Known limits.** A picture drawn placed or turned (lying) uses the untransformed trim on the server (an approximation,
+noted in the code). The painter writes `res://` through `ProjectSettings.GlobalizePath`, so only an editor or `--path`
+run can save; an exported build cannot.
+
+**Deviations (placeholders until merge).**
+- DV1081: xeno tails and other non-body parts are not hit areas (section 8); a frame with no painted pixel is hit as a
+  whole picture.
+
+**Playtest (2026-12-10: Debug client, Debug server on 127.0.0.1:7791, player Tester).**
+- Painter layout renders: `.../scratchpad/zone-painter/round1.png` (the hunter's south frame in `.../painted-saved.png`).
+- Painted the hunter south frame (`alienh`, dir 2) with 2 Head and 2 Chest cells by clicks, then Save: the screen reads
+  "4 of 429 picture pixels painted" and "Saved 1 frame(s) to res://assets/zone_maps.json". The saved file is kept at
+  `.../scratchpad/zone-painter/zone_maps.painted.json`, and the shipped empty file was put back afterwards.
+- Held V on a hunter two tiles north (spawned on z 1): `.../scratchpad/zone-painter/vhold-hunter3.png` shows the
+  "ANATOMICAL FOCUS / hold V" banner, the tags HEAD (where the painted head cells are) and GROIN (where the painted chest
+  cells went, see derived zones), and the crosshair on the head. The colour fills of the four painted pixels are not
+  clearly visible at this distance.
+- Not driven: drag strokes (only clicks were scripted), a shot in play, the missing-limb overlay (DV1078 area).
+
+**Protocol.** None: client and server share a file embedded at build time; no wire change.

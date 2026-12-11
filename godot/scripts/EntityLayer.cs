@@ -16,6 +16,12 @@ namespace Anomaly.Client;
 public readonly record struct EntityPick(long EntityId, float Distance, Vector3 Point);
 
 /// <summary>
+/// A drawn picture for the anatomical focus (<see cref="EntityLayer.FocusOf"/>): its billboard, the picture shown, the zone of each of its pixels and
+/// which of them are a lost body part's area (null for both: no body-part map).
+/// </summary>
+public sealed record FocusPicture(Billboard Board, ComposedRaster Picture, AimZone[] Zones, bool[] Missing);
+
+/// <summary>
 /// One node per replicated entity (D104). A mob or an item with an appearance is a <see cref="Billboard"/>: tg's own picture composed from its
 /// appearance (<see cref="AppearanceTextures"/>), a Y-axis billboard whose frame is chosen by the angle between the viewer and the mob's facing
 /// (the replicated yaw), or tg's rotated sprite on a floor quad when it lies (<c>Posture</c>). An entity that has no appearance (or whose icons
@@ -1079,7 +1085,7 @@ public partial class EntityLayer : Node3D
         if (!playing)
         {
             if (e.Animating && !e.Spinning && !e.Lunging && quad != null)
-                quad.MaterialOverride = picture.Standing; // (Billboard.PictureMaterial is the quad's override now: the animation's own)
+                quad.MaterialOverride = e.Billboard.PictureMaterial; // the rest material: zoned while the focus shows the zones
             e.Animating = false;
             return;
         }
@@ -1097,7 +1103,7 @@ public partial class EntityLayer : Node3D
         if (e.AnimateMaterial.Shader != shader)
             e.AnimateMaterial.Shader = shader;
         ShaderMaterial source = picture.Standing;
-        e.AnimateMaterial.SetShaderParameter("picture", source.GetShaderParameter("picture"));
+        e.AnimateMaterial.SetShaderParameter("picture", e.Billboard.DrawnTexture);
         e.AnimateMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
         Affine t = look.Transform;
         e.AnimateMaterial.SetShaderParameter("affine", new Vector4((float)t.A, (float)t.B, (float)t.D, (float)t.E));
@@ -2097,7 +2103,7 @@ public partial class EntityLayer : Node3D
         _spinShader ??= GD.Load<Shader>("res://shaders/picture_billboard_spin.gdshader");
         e.SpinMaterial ??= new ShaderMaterial { Shader = _spinShader };
         ShaderMaterial source = picture.Standing;
-        e.SpinMaterial.SetShaderParameter("picture", source.GetShaderParameter("picture"));
+        e.SpinMaterial.SetShaderParameter("picture", e.Billboard.DrawnTexture);
         e.SpinMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
         // BYOND turns clockwise; the shader's roll is counter-clockwise in the quad's plane
         e.SpinMaterial.SetShaderParameter("spin", (float)(-LungeVisual.Turn(e.LungeTurn, age) * Math.PI / 180.0));
@@ -2127,7 +2133,7 @@ public partial class EntityLayer : Node3D
         _spinShader ??= GD.Load<Shader>("res://shaders/picture_billboard_spin.gdshader");
         e.SpinMaterial ??= new ShaderMaterial { Shader = _spinShader };
         ShaderMaterial source = picture.Standing;
-        e.SpinMaterial.SetShaderParameter("picture", source.GetShaderParameter("picture"));
+        e.SpinMaterial.SetShaderParameter("picture", e.Billboard.DrawnTexture);
         e.SpinMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
         e.SpinMaterial.SetShaderParameter("spin", (float)ThrowVisual.Spin(age));
         SpriteRect rect = e.Billboard.Rect;
@@ -2237,6 +2243,31 @@ public partial class EntityLayer : Node3D
         return e.Mask;
     }
 
+    /// <summary>
+    /// ui-overhaul.md section 20 (anatomical focus): the drawn picture of entity <paramref name="id"/> and the body zone of each of its pixels, as it is
+    /// drawn now (<see cref="BodyZoneAim.PictureZones"/>). Zones is null for a drawn thing with no body-part map (a simple mob, a silicon, a
+    /// xenomorph); null overall for a thing not drawn as a picture.
+    /// </summary>
+    public FocusPicture FocusOf(long id)
+    {
+        if (Textures == null || _tables == null || !_entries.TryGetValue(id, out Entry e) || e.Billboard == null || !e.Billboard.Visible)
+            return null;
+        ComposedRaster raster = e.Billboard.Raster;
+        if (raster == null)
+            return null;
+        if (ZoneMapOf(e) == null)
+            return new FocusPicture(e.Billboard, raster, null, null);
+        TableRef look = e.Entity.State.Appearance;
+        // package 6b: a zone painted or saved on the authored maps makes the picture's zones again (Revision)
+        long revision = PaintedZoneMaps.Revision;
+        if (!ReferenceEquals(raster, e.FocusRaster) || look != e.FocusLook || e.DrawnDir != e.FocusDir || revision != e.FocusRevision)
+        {
+            e.FocusZones = BodyZoneAim.PictureZones(_tables, Textures.Compositor, look, raster, e.ZoneMap, out e.FocusMissing);
+            (e.FocusRaster, e.FocusLook, e.FocusDir, e.FocusRevision) = (raster, look, e.DrawnDir, revision);
+        }
+        return new FocusPicture(e.Billboard, raster, e.FocusZones, e.FocusMissing);
+    }
+
     // Package T, slice T4a: the zone map of a mob's drawn frame (BodyZoneAim.ZoneMap: the zone of each pixel, the eyes, mouth and groin included; null: no
     // body parts) and the hit mask made from it, made again only when the picture, the appearance or the frame changed.
     private BodyZoneMap ZoneMapOf(Entry e)
@@ -2245,11 +2276,13 @@ public partial class EntityLayer : Node3D
             return null;
         ComposedRaster raster = e.Billboard?.Raster;
         TableRef look = e.Entity.State.Appearance;
-        if (!ReferenceEquals(raster, e.MaskRaster) || look != e.MaskLook || e.DrawnDir != e.MaskDir)
+        // package 6b: a zone painted or saved on the authored maps makes the frame's map and hit mask again (Revision)
+        long revision = PaintedZoneMaps.Revision;
+        if (!ReferenceEquals(raster, e.MaskRaster) || look != e.MaskLook || e.DrawnDir != e.MaskDir || revision != e.MaskRevision)
         {
             e.ZoneMap = BodyZoneAim.ZoneMap(_tables, Textures.Compositor, look, e.DrawnDir);
             e.Mask = BodyZoneAim.BodyMask(_tables, Textures.Compositor, look, raster, e.ZoneMap);
-            (e.MaskRaster, e.MaskLook, e.MaskDir) = (raster, look, e.DrawnDir);
+            (e.MaskRaster, e.MaskLook, e.MaskDir, e.MaskRevision) = (raster, look, e.DrawnDir, revision);
         }
         return e.ZoneMap;
     }
@@ -2595,6 +2628,13 @@ public partial class EntityLayer : Node3D
         public ComposedRaster MaskRaster;
         public TableRef MaskLook;
         public byte MaskDir;
+        public long MaskRevision; // PaintedZoneMaps.Revision the map was made at
+        public AimZone[] FocusZones; // FocusOf's cache: the zone of each pixel of FocusRaster, made for FocusLook in FocusDir
+        public bool[] FocusMissing; // the same cache: the pixels of a lost body part's area
+        public ComposedRaster FocusRaster;
+        public TableRef FocusLook;
+        public byte FocusDir;
+        public long FocusRevision; // PaintedZoneMaps.Revision the zones were made at
         public bool HitSeen;
         public double HitStart = double.NegativeInfinity;
         public WalkSway Walk;

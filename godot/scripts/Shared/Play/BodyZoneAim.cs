@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared;
@@ -52,11 +53,11 @@ public static class BodyZoneAim
     /// </summary>
     public static BodyZoneMap ZoneMap(IAppearanceSource tables, AppearanceCompositor compositor, TableRef root, byte dir)
     {
-        if (tables == null || compositor == null || root.IsNone || !tables.TryGetAppearance(root, out AppearanceEntry entry) || entry.OverlayCount == 0)
+        if (tables == null || compositor == null || root.IsNone || !tables.TryGetAppearance(root, out AppearanceEntry entry))
             return null;
-        List<TableRef> limbs = Parts(tables, entry, LimbZone);
+        List<TableRef> limbs = entry.OverlayCount == 0 ? new List<TableRef>() : Parts(tables, entry, LimbZone);
         if (limbs.Count == 0)
-            return null;
+            return AuthoredMap(tables, compositor, entry, dir);
         const int side = BodyZoneMap.Side;
         var onTop = new AimZone[side * side]; // the untransformed icon square, (x - 1) + (y - 1) * side
         foreach (TableRef reference in limbs) // the one drawn on top first
@@ -70,6 +71,32 @@ public static class BodyZoneAim
                         onTop[x - 1 + (y - 1) * side] = zone;
         }
         return BodyZoneMap.Build(onTop, dir, AbsentParts(tables, compositor, limbs, dir));
+    }
+
+    /// <summary>
+    /// ui-overhaul.md section 20 (anatomical focus): the zone of each pixel of <paramref name="picture"/> (the composed picture of
+    /// <paramref name="root"/>, row-major from the top, the same pixels as its raster), the body part and region drawn there with the root's
+    /// placement undone as <see cref="BodyMask"/> does; None where no body part is drawn or the pixel lies outside the icon square. Null when
+    /// <paramref name="map"/> is null (no body parts). <paramref name="missing"/> marks the pixels of a lost body part's area (the map's IsAbsent),
+    /// null with the zones. The caller keeps both per picture and frame.
+    /// </summary>
+    public static AimZone[] PictureZones(IAppearanceSource tables, AppearanceCompositor compositor, TableRef root, ComposedRaster picture, BodyZoneMap map, out bool[] missing)
+    {
+        missing = null;
+        if (map == null || tables == null || compositor == null || picture?.Image == null || !TryBack(tables, compositor, root, out Affine back))
+            return null;
+        Raster image = picture.Image;
+        var zones = new AimZone[image.Width * image.Height];
+        missing = new bool[zones.Length]; // the area of a lost body part (BodyZoneMap.IsAbsent), by pixel as zones
+        for (int fromBottom = 0; fromBottom < image.Height; fromBottom++)
+            for (int col = 0; col < image.Width; col++)
+                if (TrySource(back, col - picture.OriginX + 1, fromBottom - picture.OriginY + 1, out int sx, out int sy))
+                {
+                    int index = (image.Height - 1 - fromBottom) * image.Width + col;
+                    zones[index] = map.At(sx, sy);
+                    missing[index] = map.IsAbsent(sx, sy);
+                }
+        return zones;
     }
 
     /// <summary>
@@ -125,14 +152,32 @@ public static class BodyZoneAim
         return compositor.TryRootPlacement(tables, root, out Affine placement) && placement.TryInvert(out back);
     }
 
-    // The pixel of the untransformed icon square under tg's (iconX, iconY) of the picture (back: TryBack's); false when outside it. The point is the
-    // centre of the picture's pixel, and nearest sampling puts that point's source under it.
+    // The pixel of the untransformed icon square under tg's (iconX, iconY) of the picture (back: TryBack's). The point is the centre of the picture's
+    // pixel, and nearest sampling puts that point's source under it. Whether that pixel is inside the square is the map's (BodyZoneMap.At), whose
+    // size is the picture's (a human's 32, a queen's 64).
     private static bool TrySource(Affine back, int iconX, int iconY, out int sourceX, out int sourceY)
     {
         (double x, double y) = back.Apply(iconX - 0.5, iconY - 0.5);
         sourceX = (int)Math.Floor(x) + 1;
         sourceY = (int)Math.Floor(y) + 1;
-        return sourceX >= 1 && sourceX <= AppearanceCompositor.DefaultIconSize && sourceY >= 1 && sourceY <= AppearanceCompositor.DefaultIconSize;
+        return true;
+    }
+
+    // Package 6b: a picture of no body-part pictures (a xenomorph) takes the zones painted for its frame (AuthoredZoneMaps), null when none is painted.
+    private static BodyZoneMap AuthoredMap(IAppearanceSource tables, AppearanceCompositor compositor, AppearanceEntry entry, byte dir)
+    {
+        if (entry.Icon.IsNone)
+            return null;
+        // DEVIATION(DV1081): the picture's unpainted pixels (a xenomorph's tails, spikes) are no hit area: only the painted zones are, the rest of the
+        // picture is not aimed at (the shot goes through to what is behind it).
+        string icon = tables.ResolveResource(entry.Icon), state = tables.ResolveString(entry.IconState);
+        // The zone map is the root state's own picture, so its frame is the one the root state draws for the viewer's dir, by its own count: a
+        // one-direction root is south from every side, and a diagonal on a four-direction root is its horizontal side (IconSheet's index rule). The
+        // appearance's largest count only picks the billboard's dir, which can be diagonal when an overlay has eight directions.
+        int own = compositor.StateDirections(icon, state);
+        byte frame = own == 0 ? dir : ByondDir.FromIndex(ByondDir.Index(dir, own));
+        AuthoredZoneMap map = PaintedZoneMaps.Current.Find(icon, state, frame);
+        return map != null && map.IsPainted ? BodyZoneMap.FromAuthored(map) : null;
     }
 
     // The body-part overlays (zoneOf names a zone for them) of the picture, the one drawn on top first (package T, slice T2: the compositor's own order,

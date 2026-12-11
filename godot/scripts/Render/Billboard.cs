@@ -82,8 +82,17 @@ public partial class Billboard : Node3D
     /// <summary>The picture now shown; null when none.</summary>
     public ComposedRaster Raster => _raster;
 
-    /// <summary>The material that draws the picture at rest (the lunge and the throw swap theirs in and back).</summary>
-    public Material PictureMaterial => _instance?.MaterialOverride;
+    /// <summary>
+    /// The material that draws the picture at rest: the zoned one while ShowZones paints it, else the picture's own. The lunge, the throw and the
+    /// animation swap theirs in and give this one back (it is the rest state, not whatever the quad shows at the moment).
+    /// </summary>
+    public ShaderMaterial PictureMaterial => OnTop ? _onTop : _zonedFor != null ? _zonedMaterial : _plainMaterial;
+
+    /// <summary>
+    /// The texture the picture is drawn with now: the zoned one while ShowZones paints it, else the picture's own. The animation and the spin
+    /// draw with it too, so the zones stay on while the picture moves (<see cref="PictureTexture"/> stays the plain one).
+    /// </summary>
+    public Variant DrawnTexture => _raster == null ? default : _zonedFor != null ? _zonedTexture : _pictureTexture;
 
     /// <summary>True while the mob lies (the picture is tg's turned sprite).</summary>
     public bool Lying => _lying;
@@ -362,7 +371,61 @@ public partial class Billboard : Node3D
             _instance.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
             return;
         }
-        _instance.MaterialOverride = picture.Standing;
+        _plainMaterial = picture.Standing;
+        _zonedFor = null;
+        _instance.MaterialOverride = _plainMaterial;
+    }
+
+    // ui-overhaul.md section 20: the picture's own material (SetPicture's), the same material over the zoned texture (ShowZones) and what it shows
+    private ShaderMaterial _plainMaterial;
+    private ShaderMaterial _zonedMaterial;
+    private ImageTexture _zonedTexture;
+    private ComposedRaster _zonedFor;
+
+    /// <summary>ui-overhaul.md section 20: whether the picture is drawn with its body zones painted over it (<see cref="ShowZones"/>).</summary>
+    public bool ZonesShown => _zonedFor != null;
+
+    /// <summary>
+    /// ui-overhaul.md section 20 (anatomical focus): draws the picture <paramref name="source"/> as <paramref name="painted"/>, the same pixels with the
+    /// body zones painted over them (Shared/Play/AnatomicalFocus.Tint); null puts the picture back. It is the picture's own billboard material with
+    /// another texture, so the placement, the sway and the light are the picture's.
+    /// </summary>
+    public void ShowZones(Raster painted, ComposedRaster source, bool blended = false)
+    {
+        if (_instance == null)
+            _Ready();
+        if (painted == null || source == null || _plainMaterial == null)
+        {
+            _zonedFor = null;
+            if (_plainMaterial != null)
+                ShowPictureTexture();
+            return;
+        }
+        Image image = AppearanceTextures.ToImage(painted);
+        // the same texture while the picture keeps its size: the material keeps its shader's state (a new texture rebuilds it)
+        if (_zonedTexture == null || _zonedTexture.GetWidth() != image.GetWidth() || _zonedTexture.GetHeight() != image.GetHeight())
+            _zonedTexture = ImageTexture.CreateFromImage(image);
+        else
+            _zonedTexture.Update(image);
+        // a lost body part's area is see-through in the picture (its faint fill and its dashed outline): such a painted picture is drawn blended, as a
+        // see-through picture is, since the opaque pass cuts the alpha below the scissor away
+        _zonedMaterial ??= new ShaderMaterial();
+        _zonedMaterial.Shader = blended ? GodotPicture.TranslucentShader : _plainMaterial.Shader;
+        _zonedMaterial.SetShaderParameter("picture", _zonedTexture);
+        _zonedFor = source;
+        ShowPictureTexture();
+    }
+
+    // The quad shows the rest material, or an animation's or a spin's own material while it plays (EntityLayer swaps those in). The rest material
+    // is swapped; an animation's or a spin's keeps the quad and takes the texture, so a picture that moves keeps its zones, and a frame never
+    // draws it without them.
+    private void ShowPictureTexture()
+    {
+        if (_instance.MaterialOverride is ShaderMaterial shown && !ReferenceEquals(shown, _plainMaterial) && !ReferenceEquals(shown, _zonedMaterial)
+            && !ReferenceEquals(shown, _onTop))
+            shown.SetShaderParameter("picture", DrawnTexture);
+        else
+            _instance.MaterialOverride = PictureMaterial;
     }
 
     /// <summary>
@@ -390,6 +453,7 @@ public partial class Billboard : Node3D
     public void Clear()
     {
         _raster = null;
+        _zonedFor = null;
         if (_instance != null)
             _instance.MaterialOverride = null;
         SyncThroughWalls();

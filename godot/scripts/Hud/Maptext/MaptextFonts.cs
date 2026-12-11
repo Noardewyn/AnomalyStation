@@ -19,7 +19,7 @@ public sealed class MaptextFonts : IMaptextMetrics
     private readonly Font[] _faces = new Font[Files.Length + 1]; // the files, then protocol 19's sans (MaptextFont.Sans)
 
     // Protocol version 19: tg's tooltip page asks for "bold 12px Arial, \"Helvetica Neue\", Helvetica, sans-serif" (tooltip.html).
-    private static readonly string[] SansNames = { "Arial", "Helvetica Neue", "Helvetica", "Liberation Sans", "DejaVu Sans", "sans-serif" };
+    internal static readonly string[] SansNames = { "Arial", "Helvetica Neue", "Helvetica", "Liberation Sans", "DejaVu Sans", "sans-serif" };
     private readonly Dictionary<(MaptextFont, bool, bool), Font> _variants = new();
     private readonly string _root;
 

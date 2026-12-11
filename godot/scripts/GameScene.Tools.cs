@@ -86,6 +86,7 @@ public partial class GameScene
         ImGui.TextDisabled(unsaved ? "unsaved changes (kept while the client runs)" : "saved in held_items.json");
         DrawWorldLooks();
         DrawModelTuning();
+        DrawZoneMaps();
     }
 
     private static HeldOffset DrawWieldMove(string label, HeldOffset move, HeldOffset fallback)

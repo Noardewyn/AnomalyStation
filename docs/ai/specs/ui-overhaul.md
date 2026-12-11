@@ -2510,9 +2510,10 @@ the side and with a missing arm, and of a carp.
 **What it is.** A dev-menu tool, "Zone painter" (Tools tab, button "Zone maps"), that paints the body zones of the
 one-picture xenomorph sprites into one file, `godot/assets/zone_maps.json`. The client reads that file for aiming by
 look and for the anatomical focus (section 20); the server embeds the same file at build time (csproj link to
-`src/Core/Tg`) for its shots, so a Save needs a server rebuild before shots follow it. The file ships with every frame of the
-hunter, drone, sentinel, praetorian, queen and larva pre-painted over tg's own sprites and marked unchecked, for a
-person to review in the painter; a frame with no painted pixel is hit as a whole picture (DV1081).
+`src/Core/Tg`) for its shots, so a Save needs a server rebuild before shots follow it. The file ships with the frames painted so far over tg's own sprites and marked unchecked, for a person to review in the
+painter: the queen and the praetorian, standing and running, and the standing hunter, each in all four directions. Every other
+frame (the drone, the sentinel, the 32 px queen, the pounce, leap, sleep, dead, unconscious and husked frames) has no entry, and
+a frame with no painted pixel is hit as a whole picture (DV1081). Those frames are not painted yet.
 
 **The file.** `{ "format": 1, "maps": [ ... ] }`, one entry per picture, state and direction: `icon`, `state`, `dir`
 (1 north, 2 south, 4 east, 8 west), `size` (at most 256 a side), `trim`, `dirs` (the state's direction count, 1 or 4: no xenomorph

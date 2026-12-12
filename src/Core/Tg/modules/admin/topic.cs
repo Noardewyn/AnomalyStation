@@ -505,6 +505,22 @@ public partial class datum_admins : datum
             var nuketeam = Dm.@in(found, GLOB.antagonist_teams) ? found as datum_team_nuclear : null;
             await nuketeam.admin_spawn_reinforcement(usr);
         }
+        // tg: code/modules/admin/topic.dm:1356
+        else if (Dm.truthy(href_list["interview"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            var I = Dm.locate_ref(href_list["interview"]) as datum_interview;
+            if (I != null)
+                await I.ui_interact(usr);
+        }
+        // tg: code/modules/admin/topic.dm:1363
+        else if (Dm.truthy(href_list["interview_man"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            await GLOB.interviews.ui_interact(usr);
+        }
         // tg: code/modules/admin/topic.dm:1376
         else if (Dm.truthy(href_list["del_tag"]))
         {

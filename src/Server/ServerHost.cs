@@ -552,6 +552,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + "PREFERENCE_MAP_VOTING\n" // a player who does not vote in the map vote gives it to his preferred map, as tgstation ships it (config.txt:369)
             + "ROUNDSTART_TRAITS\n" // the quirks picked on the Quirks page given at the round start and the late join, as tgstation ships it (game_options.txt:484)
             + "ANNOUNCE_ADMIN_LOGOUT\n" // the admins are told when an admin logs out during the round, as tgstation ships it (config.txt:357)
+            + TgInterviewsText // the panic bunker's interview questionnaire, as tgstation ships it (config.txt:8 includes interviews.txt)
             + RoundstartRaces(config)
             + (config.StationTraits ? "" : "FORBID_STATION_TRAITS\n") // gaps R2: tg's station traits only when the config turns them on (game_options.txt:158)
             + (config.RealDate || config.RealtimeStart != 0d ? "ALLOW_HOLIDAYS\n" : "") // gaps R6 (D332): tg's holidays with the real date (config.txt:260)
@@ -564,6 +565,18 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + string.Concat(config.TgConfig.Select(line => line + "\n")) // the playtime tracking and the VPN check: tg's own entries of the same name
             + (config.RoundLogsEnabled ? TgLoggingText : "")
             + (config.PersistenceSavesFolder != null ? TgPictureLoggingText : "");
+
+    /// <summary>
+    /// tg's interview questionnaire for the players the panic bunker sends to an interview, its welcome message and questions as
+    /// tgstation ships them in config/interviews.txt (markdown-style links shown as links).
+    /// </summary>
+    public const string TgInterviewsText =
+        "INTERVIEW_WELCOME_MSG Welcome to our server. As you have not played here before, or played very little, we'll need you to answer a few questions below. After you submit your answers they will be reviewed and you may be asked further questions before being allowed to play. Please be patient as there may be others ahead of you.\n"
+        + "INTERVIEW_QUESTIONS Why have you joined the server today?\n"
+        + "INTERVIEW_QUESTIONS Have you played space-station 13 before? If so, on what servers?\n"
+        + "INTERVIEW_QUESTIONS Do you know anybody on the server today? If so, who?\n"
+        + "INTERVIEW_QUESTIONS Have you read and understood our [rules](https://tgstation13.org/wiki/Rules)?\n"
+        + "INTERVIEW_QUESTIONS Do you have any additional comments or questions?\n";
 
     /// <summary>
     /// tg's picture logging, as tgstation ships it (logging.txt:60, config.txt:86): a camera's photos are written to data/picture_logs/,
@@ -746,6 +759,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         }
         _joinedThisTick.Clear();
         _joins.Clear();
+        ProcessReconnects();
         ProcessCloses();
         foreach (int ordinal in _forget)
             _replicator.Forget(ordinal);

@@ -242,6 +242,7 @@ public partial class StatPanelWindow : PanelContainer
                 break;
             case TicketsTab: // draw_tickets: [text, link text, ahelp id, ref]
                 Rows(data.Get("tickets"), 2, data.Get("tickets_links"));
+                DrawInterviews(data);
                 break;
             case Sdql2Tab: // draw_sdql2: [text, link text, ref]
                 Rows(data.Get("sdql2"), 2, data.Get("sdql2_links"));
@@ -270,6 +271,27 @@ public partial class StatPanelWindow : PanelContainer
                     _content.AddChild(button);
                 }
                 break;
+        }
+    }
+
+    // draw_interviews: the "Interviews" header, the manager's link, the counts, then a link to each queued interview
+    private void DrawInterviews(UiValue data)
+    {
+        string manager = Text(Item(data.Get("interview_manager_links"), 0));
+        if (manager.Length == 0)
+            return; // no update_interviews yet
+        var header = new Label { Text = "Interviews" };
+        header.AddThemeFontSizeOverride("font_size", 17);
+        _content.AddChild(header);
+        _content.AddChild(Link("Open Interview Manager Panel", manager));
+        Rows(data.Get("interview_counts"), 2, null);
+        UiValue links = data.Get("interviews_links");
+        int i = 0;
+        foreach (UiValue part in Items(data.Get("interviews")))
+        {
+            string href = Text(Item(links, i++));
+            string status = Text(part.Get("status"));
+            _content.AddChild(href.Length > 0 ? Link(status, href) : new Label { Text = status });
         }
     }
 

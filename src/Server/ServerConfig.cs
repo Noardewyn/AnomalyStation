@@ -363,7 +363,7 @@ public sealed class ServerConfig
 
     /// <summary>
     /// The settings of tg's own config that the host passes through to the world, as tg's <c>KEY value</c> lines (<see cref="TgPassThrough"/>):
-    /// the playtime tracking, the VPN check and the round start's away mission. World input, so a replay's log keeps them.
+    /// the playtime tracking, the VPN check, the round start's away mission and the panic bunker. World input, so a replay's log keeps them.
     /// </summary>
     public IReadOnlyList<string> TgConfig { get; init; } = [];
 
@@ -375,6 +375,7 @@ public sealed class ServerConfig
         ("ipintel_reject_rate_limited", true), ("ipintel_reject_bad", true), ("ipintel_reject_unknown", true),
         ("ipintel_rate_minute", false), ("ipintel_cache_length", false), ("ipintel_exempt_playtime_living", false),
         ("roundstart_away", true), ("gateway_delay", false), ("config_gateway_chance", false),
+        ("panic_bunker", true), ("panic_bunker_living", false), ("panic_bunker_interview", true),
     ];
 
     /// <summary>Where yt-dlp finds ffmpeg, which converts the sound to Ogg Vorbis (<c>--ffmpeg PATH</c>, <c>FFMPEG</c>): ffmpeg's folder or its program; null: it is on the server's path.</summary>
@@ -564,6 +565,9 @@ public sealed class ServerConfig
         ["roundstart_away"] = ("roundstart_away", Kind.Flag),
         ["gateway_delay"] = ("gateway_delay", Kind.Text),
         ["config_gateway_chance"] = ("config_gateway_chance", Kind.Text),
+        ["panic_bunker"] = ("panic_bunker", Kind.Flag),
+        ["panic_bunker_living"] = ("panic_bunker_living", Kind.Text),
+        ["panic_bunker_interview"] = ("panic_bunker_interview", Kind.Flag),
         ["server_name"] = ("server_name", Kind.Text),
         ["server_description"] = ("server_description", Kind.Text),
         ["server_mode"] = ("server_mode", Kind.Text),

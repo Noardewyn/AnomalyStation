@@ -760,6 +760,41 @@ public sealed partial class ServerHost
         }
     }
 
+    /// <summary>The waiting screen's line while a reconnected client joins again (BYOND's reconnect).</summary>
+    public const string ReconnectText = "Reconnecting...";
+
+    // DEVIATION(DV1366): BYOND's .reconnect, asked from inside the world during the tick (tg's approved interview). BYOND's client drops
+    // the connection and connects again; here the connection stays, as across a round restart (D306): the session leaves the world
+    // (client/Del, as a disconnect) and a fresh session of its key joins on the same connection in the next tick (client/New), the
+    // client showing the waiting screen meanwhile.
+    private void ProcessReconnects()
+    {
+        foreach (Session s in _sessions.ToArray())
+        {
+            if (!s.ReconnectAfterTick) continue;
+            s.ReconnectAfterTick = false;
+            if (_replay) continue; // a replay's commands come only from the log, which holds the Leave and the Join the live run queued here
+            if (s.State != SessionState.Joined || s.Connection == null || !s.Connection.IsConnected) continue;
+            _queue.DropSession(s.Ordinal);
+            _queue.Enqueue(new QueuedCommand(World.Tick + 1, s.Ordinal, QueuedCommand.LeaveSeq, CommandKind.Leave));
+            s.State = SessionState.Leaving;
+            s.TransportCounted = true; // the connection's bytes from the window's mark on are the new session's
+            var next = new Session(++_lastOrdinal, s.Key, s.Token, s.Connection)
+            {
+                State = SessionState.Joining,
+                Address = s.Address,
+                LastSeenBefore = s.LastSeenBefore,
+                WindowSentMark = s.WindowSentMark,
+                WindowReceivedMark = s.WindowReceivedMark,
+            };
+            AddSession(next);
+            _byConnection[s.Connection.Id] = next;
+            Send(next, Channel.Control, _codec.Encode(new ServerText(BetweenRounds.Type, ReconnectText)));
+            _queue.Enqueue(new QueuedCommand(World.Tick + 1, next.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, next.Key));
+            _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"reconnect #{s.Ordinal} {s.Key} -> #{next.Ordinal} at tick {World.Tick}"));
+        }
+    }
+
     // ---- sending ----
 
     private void SendDeltas(DeltaFrame frame)

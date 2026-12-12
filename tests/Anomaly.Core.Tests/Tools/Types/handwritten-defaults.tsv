@@ -1675,6 +1675,15 @@
 /datum/fishing_challenge	reward_path	decl	code/modules/fishing/fishing_minigame.dm:51	{"K":"str","N":0,"S":"dud"}
 /datum/fishing_challenge	location	decl	code/modules/fishing/fishing_minigame.dm:69	{"K":"null","N":0}
 /datum/instrument_key	key	decl	code/modules/instruments/instrument_data/_instrument_key.dm:7	{"K":"null","N":0}
+/datum/interview	id	decl	code/modules/interview/interview.dm:11	{"K":"null","N":0}
+/datum/interview	owner	decl	code/modules/interview/interview.dm:15	{"K":"null","N":0}
+/datum/interview	owner_ckey	decl	code/modules/interview/interview.dm:17	{"K":"null","N":0}
+/datum/interview	welcome_message	decl	code/modules/interview/interview.dm:19	{"K":"null","N":0}
+/datum/interview	questions	decl	code/modules/interview/interview.dm:21	{"K":"null","N":0}
+/datum/interview	responses	init	code/modules/interview/interview.dm:23	{"K":"list","N":0,"L":[]}
+/datum/interview	read_only	decl	code/modules/interview/interview.dm:25	{"K":"num","N":0}
+/datum/interview	pos_in_queue	decl	code/modules/interview/interview.dm:27	{"K":"null","N":0}
+/datum/interview	status	decl	code/modules/interview/interview.dm:29	{"K":"str","N":0,"S":"interview_pending"}
 /datum/job_report_menu	owner	decl	code/modules/jobs/job_report.dm:5	{"K":"null","N":0}
 /datum/job_department	display_order	decl	code/modules/jobs/departments/departments.dm:13	{"K":"num","N":0}
 /datum/job_department	abstract_type	override	code/modules/jobs/departments/departments.dm:3	{"K":"type","N":0,"S":"/datum/job_department"}

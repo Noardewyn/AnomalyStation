@@ -102,6 +102,10 @@ public sealed class TguiContext
     /// <summary>tgui's Window <c>theme</c> prop (NtosWindow: the device's theme, M9 slice E); null for tgui-core's default theme.</summary>
     public string WindowTheme { get; set; }
 
+    /// <summary>tgui's Window <c>canClose</c> prop: false hides the title bar's close button, and Esc and the close-windows key leave the window open
+    /// (BYOND's <c>can-close</c> of the window).</summary>
+    public bool CanClose { get; set; } = true;
+
     /// <summary>Enter in the window (the modals' submit).</summary>
     public Action OnEnter { get; set; }
 

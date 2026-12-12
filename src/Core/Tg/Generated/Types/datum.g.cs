@@ -45311,31 +45311,13 @@ public partial class datum_song_handheld { }
 [DmPath("/datum/song/stationary")]
 public partial class datum_song_stationary { }
 
-// tg: code/modules/interview/interview.dm:11
-[DmPath("/datum/interview"), DmGeneratedOnly, DmInert]
-public partial class datum_interview : datum
-{
-    public Type id; // tg: code/modules/interview/interview.dm:11
-    public client owner; // tg: code/modules/interview/interview.dm:15
-    public object owner_ckey; // tg: code/modules/interview/interview.dm:17
-    public object welcome_message; // tg: code/modules/interview/interview.dm:19
-    public DmList questions; // tg: code/modules/interview/interview.dm:21
-    public DmList responses; // tg: code/modules/interview/interview.dm:23
-    public float read_only = 0; // tg: code/modules/interview/interview.dm:25
-    public object pos_in_queue; // tg: code/modules/interview/interview.dm:27
-    public string status = "interview_pending"; // tg: code/modules/interview/interview.dm:29
+// tg: code/modules/interview/interview.dm:11 (the vars the hand-written class does not declare)
+[DmPath("/datum/interview")]
+public partial class datum_interview { }
 
-    // tg: code/modules/interview/interview.dm:23
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        responses = Dm.list(); // tg: code/modules/interview/interview.dm:23
-    }
-}
-
-// tg: code/modules/interview/interview_manager.dm:11
-[DmPath("/datum/interview_manager"), DmGeneratedOnly, DmInert]
-public partial class datum_interview_manager : datum
+// tg: code/modules/interview/interview_manager.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/interview_manager")]
+public partial class datum_interview_manager
 {
     public DmList open_interviews; // tg: code/modules/interview/interview_manager.dm:11
     public DmList interview_queue; // tg: code/modules/interview/interview_manager.dm:13

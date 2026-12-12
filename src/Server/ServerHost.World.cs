@@ -289,6 +289,10 @@ public sealed partial class ServerHost
             // PRELOAD_RSC sends the resources before the login; until then its key stays tg's new player, with no body
             if (s.AwaitingLoad && s.State != SessionState.Closed)
                 continue;
+            // a player the panic bunker sent to an interview cannot join the round (tg takes his verbs and hides his lobby menu); once
+            // approved he reconnects, and the new session joins
+            if (s.State != SessionState.Closed && Dm.truthy(s.Client?.interviewee))
+                continue;
             _directJoins.Remove(s);
             // (the map editor's Play as a new arrival: tg's own late-join point, the arrivals shuttle's chair, and no spawn point of the host's)
             bool arrive = _config.JoinAsArrival;
@@ -1332,6 +1336,13 @@ public sealed partial class ServerHost
         s.Client = null;
         if (s.State is SessionState.LoggingIn or SessionState.Joined)
             s.CloseAfterTick = true; // the reason is set already for a kick; ClientDeleted otherwise
+    }
+
+    void IClientHost.ClientReconnect(client player)
+    {
+        Session s = SessionOfClient(player);
+        if (s?.State == SessionState.Joined)
+            s.ReconnectAfterTick = true;
     }
 
     void IClientHost.ClientMobChanged(client player, mob old_mob, mob new_mob)

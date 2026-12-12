@@ -113,6 +113,9 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
   refuse logins that could not be checked. `IPINTEL_RATING_BAD` (0 to 1, default 1) is the probability from which an address is bad,
   `IPINTEL_RATE_MINUTE` (15) the lookups allowed a minute, `IPINTEL_CACHE_LENGTH` (7) the days an answer is kept and
   `IPINTEL_EXEMPT_PLAYTIME_LIVING` (5) the living minutes after which a player is no longer checked (needs `USE_EXP_TRACKING`). Admins are never checked.
+- `PANIC_BUNKER`, `PANIC_BUNKER_LIVING` and `PANIC_BUNKER_INTERVIEW`: tg's panic bunker, off by default. With the interviews on, a new
+  player with fewer living minutes than `PANIC_BUNKER_LIVING` (counted with `USE_EXP_TRACKING`) answers tg's questionnaire and waits for an
+  admin to approve it. Admins also switch the bunker during the round ([admin-guide.md](admin-guide.md)).
 - `ROUNDSTART_AWAY`: tg's away missions, off by default. At the round start the server loads one of the maps `config/awaymissionconfig.txt`
   enables (tg ships it with all eight commented out: uncomment the ones you want) as a new level behind the station's gateway;
   `GATEWAY_DELAY` (deciseconds, default 18000) is how long the gateway waits before it reaches it, and `CONFIG_GATEWAY_CHANCE` is tg's

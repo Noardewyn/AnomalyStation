@@ -117,7 +117,8 @@ public sealed partial class Replicator
         // that state is the window's data, which the client's stat panel draws: the Status lines, the verbs, the MC, ticket and SDQL2 rows,
         // the admin flags and the debug tab. Each row list comes with its links ("<rows>_links", an href or null per row), built here as
         // the page builds them, so the client sends back only hrefs the server made (ServerHost records them, DV59). The page's
-        // "check_spells" has no handler there; "update_interviews" draws a tab the port does not have yet.
+        // "check_spells" has no handler there. "update_interviews" (:893) keeps the interviews of the Tickets tab: the manager's link (a
+        // list of one, so it is recorded as the rows' links are), the counts as [name, value] rows, and the queued interviews with their links.
         private void TakeStatPanelMessage(string type, UiValue payload)
         {
             bool fresh = !_uiShadow.TryGetValue(Limits.StatPanelUiWindow, out UiShadow shadow);
@@ -139,6 +140,11 @@ public sealed partial class Replicator
                 case "update_tickets":
                     change = WithLinks("tickets", Items(payload), TicketHref);
                     break;
+                case "update_interviews": // draw_interviews :580-633
+                    change = WithLinks("interviews", Items(payload?.Get("interviews")), InterviewHref).MergedWith(UiValue.ObjectOf(
+                        ("interview_counts", UiValue.ListOf(Fields(payload?.Get("status")).Select(f => UiValue.ListOf(new[] { UiValue.Of(f.Key), f.Value })))),
+                        ("interview_manager_links", UiValue.ListOf(new[] { UiValue.Of($"{ClientSeam.TopicLinkPrefix}_src_=holder;admin_token={_statPanelToken};interview_man=1;statpanel_item_click=left") }))));
+                    break;
                 case "update_sdql2":
                     change = WithLinks("sdql2", Items(payload), Sdql2Href);
                     break;
@@ -152,7 +158,8 @@ public sealed partial class Replicator
                 case "remove_admin_tabs": // :878
                     _statPanelToken = null;
                     change = UiValue.ObjectOf(("admin", UiValue.False), ("mc", UiValue.Null), ("mc_links", UiValue.Null), ("tickets", UiValue.Null),
-                        ("tickets_links", UiValue.Null), ("sdql2", UiValue.Null), ("sdql2_links", UiValue.Null));
+                        ("tickets_links", UiValue.Null), ("sdql2", UiValue.Null), ("sdql2_links", UiValue.Null), ("interviews", UiValue.Null),
+                        ("interviews_links", UiValue.Null), ("interview_counts", UiValue.Null), ("interview_manager_links", UiValue.Null));
                     break;
                 case "create_debug": // :863  the Debug Stat Panel tab comes and goes
                     change = UiValue.ObjectOf(("debug", UiValue.Of(!(shadow?.Data.Get("debug")?.Truthy ?? false))));
@@ -225,6 +232,12 @@ public sealed partial class Replicator
         private string TicketHref(UiValue row) => Part(row, 2) is string ahelp
             ? $"{ClientSeam.TopicLinkPrefix}_src_=holder;admin_token={_statPanelToken};ahelp={ahelp};ahelp_action=ticket;statpanel_item_click=left;action=ticket"
             : Part(row, 3) is string target ? $"{ClientSeam.TopicLinkPrefix}src={target};statpanel_item_click=left" : null;
+
+        // draw_interviews :621-628: a queued interview's window through the admin holder
+        private string InterviewHref(UiValue row) => row?.Get("ref") is UiValue target && target.Truthy
+            ? $"{ClientSeam.TopicLinkPrefix}_src_=holder;admin_token={_statPanelToken};interview={Text(target)};statpanel_item_click=left" : null;
+
+        private static IEnumerable<KeyValuePair<string, UiValue>> Fields(UiValue v) => v?.Kind == UiValueKind.Object ? v.Fields : Enumerable.Empty<KeyValuePair<string, UiValue>>();
 
         // draw_sdql2 :530: a statclick's Click
         private static string Sdql2Href(UiValue row) => Part(row, 2) is string target ? $"{ClientSeam.TopicLinkPrefix}src={target};statpanel_item_click=left" : null;

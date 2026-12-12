@@ -15,6 +15,7 @@
 /datum/reagent	abstract_type	override	code/modules/reagents/chemistry/reagents.dm:3	/datum/reagent	/datum
 /datum/heretic_knowledge	abstract_type	override	code/modules/antagonists/heretic/heretic_knowledge.dm:13	/datum/heretic_knowledge	/datum
 /datum/species	inert_mutation	decl	code/modules/mob/living/carbon/human/_species.dm:116	/datum/mutation/dwarfism	null
+/datum/interview	id	decl	code/modules/interview/interview.dm:11	null	0
 /datum/job_department	abstract_type	override	code/modules/jobs/departments/departments.dm:3	/datum/job_department	/datum
 /datum/language/common	syllables	init	code/modules/language/common.dm:27	list(list("a", "ai", "an", "ang", "ao", "ba", "bai", "ban", "bang", "bao", "b...	null
 /datum/language/common	mutual_understanding	init	code/modules/language/common.dm:65	list(/datum/language/beachbum = 33, /datum/language/uncommon = 20)	null

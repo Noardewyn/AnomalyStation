@@ -144,9 +144,37 @@ public partial class datum_controller_subsystem_statpanels : datum_controller_su
     {
         DmList ahelp_tickets = GLOB.ahelp_tickets.stat_entry() as DmList;
         target.stat_panel.send_message("update_tickets", ahelp_tickets);
-        // tg: :115-141  the interviews (GLOB.interviews: the open, queued and closed interviews, "update_interviews"): the panic
-        // bunker's interviews are not ported
-        Dm.Deferred("code/controllers/subsystem/statpanel.dm:115", "set_tickets_tab: the interviews' counts and queue (the panic bunker's interviews)");
+        datum_interview_manager m = GLOB.interviews;
+
+        // get open interview count
+        int dc = 0;
+        foreach (object ckey in Dm.each(m.open_interviews))
+        {
+            var current_interview = m.open_interviews[ckey] as datum_interview;
+            if (current_interview != null && current_interview.owner == null)
+                dc++;
+        }
+        string stat_string = Dm.text("([] online / [] disconnected)", m.open_interviews.len - dc, dc);
+
+        // Prepare each queued interview
+        DmList queued = Dm.list();
+        foreach (datum_interview queued_interview in Dm.each<datum_interview>(m.interview_queue))
+        {
+            Dm.append(ref queued, Dm.list(Dm.list(
+                Dm.kv("ref", REF(queued_interview)),
+                Dm.kv("status", Dm.text("\\[[]\\]: [][] \\[INT-[]\\]", queued_interview.pos_in_queue, queued_interview.owner_ckey,
+                    queued_interview.owner == null ? " (DC)" : "", queued_interview.id)))));
+        }
+
+        DmList data = Dm.list(
+            Dm.kv("status", Dm.list(
+                Dm.kv("Active:", Dm.text("[] []", m.open_interviews.len, stat_string)),
+                Dm.kv("Queued:", Dm.text("[]", m.interview_queue.len)),
+                Dm.kv("Closed:", Dm.text("[]", m.closed_interviews.len)))),
+            Dm.kv("interviews", queued));
+
+        // Push update
+        target.stat_panel.send_message("update_interviews", data);
     }
 
     // tg: code/controllers/subsystem/statpanel.dm:143

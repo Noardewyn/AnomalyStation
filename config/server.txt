@@ -193,6 +193,14 @@ BUG_REPORTS data/bug_reports
 ## player panel, the Check Players Playtime verb and a card's playtime report. Off by default, as in tg.
 #USE_EXP_TRACKING
 
+## tg's panic bunker, on from the server's start (admins also toggle it in the round with Toggle Panic Bunker): with
+## PANIC_BUNKER_INTERVIEW, a new player with fewer living minutes than PANIC_BUNKER_LIVING (needs USE_EXP_TRACKING to count them; without
+## it every new player has none) answers tg's interview questionnaire and waits for an admin to approve it before he can play. Off by
+## default, as in tg.
+#PANIC_BUNKER
+#PANIC_BUNKER_LIVING 60
+#PANIC_BUNKER_INTERVIEW
+
 ## tg's VPN check (ipintel): each connecting address is looked up at the service named by IPINTEL_BASE (the contact address in
 ## IPINTEL_EMAIL goes with the request, so use a real one; tg's example address is refused) and the answer is cached in the server's
 ## database. Off until IPINTEL_EMAIL is set. IPINTEL_RATING_BAD is the probability (0 to 1) from which an address counts as bad; the

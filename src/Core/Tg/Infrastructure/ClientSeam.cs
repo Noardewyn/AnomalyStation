@@ -31,6 +31,13 @@ public interface IClientHost
     /// new), or the mob was deleted (<paramref name="new_mob"/> null). The host updates the session's own entity.
     /// </summary>
     void ClientMobChanged(client player, mob old_mob, mob new_mob);
+
+    /// <summary>
+    /// BYOND's <c>.reconnect</c> client command (tg's <c>winset(client, null, "command=.reconnect")</c>, an approved interview):
+    /// the player's client leaves (<c>client/Del</c>) and connects again, a fresh <c>client/New</c> on the same connection. The
+    /// host does it after the tick; a host without connections does nothing.
+    /// </summary>
+    void ClientReconnect(client player) { }
 }
 
 /// <summary>
@@ -110,6 +117,13 @@ public static partial class ClientSeam
     {
         World world = World.CurrentOrNull;
         if (world != null) Slot.Of(world).Host?.ClientMobChanged(player, old_mob, new_mob);
+    }
+
+    /// <summary>tg's <c>winset(player, null, "command=.reconnect")</c>: asks the ambient world's host to reconnect <paramref name="player"/> (<see cref="IClientHost.ClientReconnect"/>). No ambient world or no host: nothing.</summary>
+    public static void Reconnect(client player)
+    {
+        World world = World.CurrentOrNull;
+        if (world != null && player != null) Slot.Of(world).Host?.ClientReconnect(player);
     }
 
     // ---- host to engine (M1 P1) ----

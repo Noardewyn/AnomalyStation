@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the lobby mob's Login. Not translated: the panic bunker's interview
-// and the BYOND build warning (no BYOND clients).
+// PARTIAL: the lobby mob's Login. Not translated: the BYOND build warning (no BYOND clients).
 
 public partial class mob_dead_new_player : mob_dead
 {
@@ -36,7 +35,15 @@ public partial class mob_dead_new_player : mob_dead
             mind.set_current(this);
         }
 
-        // Check if user should be added to interview queue: the panic bunker (admin tooling)
+        // Check if user should be added to interview queue
+        if (client.holder == null && Dm.truthy(config.Get(typeof(datum_config_entry_flag_panic_bunker))) && Dm.truthy(config.Get(typeof(datum_config_entry_flag_panic_bunker_interview)))
+            && !Dm.@in(client.ckey, GLOB.interviews.approved_ckeys))
+        {
+            object required_living_minutes = config.Get(typeof(datum_config_entry_number_panic_bunker_living));
+            object living_minutes = client.get_exp_living(TRUE);
+            if (Dm.ge(required_living_minutes, living_minutes))
+                client.interviewee = TRUE;
+        }
 
         object dot = await base.Login();
         if (!Dm.truthy(dot) || client == null)
@@ -67,7 +74,7 @@ public partial class mob_dead_new_player : mob_dead
         // and set the player's client up for interview.
         if (Dm.truthy(client.interviewee))
         {
-            Dm.NotTranslated("code/modules/mob/dead/new_player/login.dm:52", "Login: register_for_interview (the panic bunker's interview, admin tooling)");
+            await register_for_interview();
             return null;
         }
 

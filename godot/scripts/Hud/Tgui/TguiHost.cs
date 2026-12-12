@@ -412,6 +412,7 @@ public partial class TguiHost : Control
         TakeTips(frame.Content);
         _afterLayout.Add(() => { }); // the hover is refreshed even with no scrolled box
         frame.Title.Text = window.Title ?? window.Interface;
+        frame.Close.Visible = window.Context?.CanClose != false; // tgui's Window canClose
         frame.StatusIcon.Text = TguiTheme.Glyph(window.Status == 0 ? "eye-slash" : "eye");
         frame.StatusIcon.AddThemeColorOverride("font_color", window.Status switch { 2 => TguiTheme.Named("good").Value, 1 => TguiTheme.Named("average").Value, _ => TguiTheme.Named("bad").Value });
         (double w, double h) = window.Size(1);

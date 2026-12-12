@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the lobby mob. Not translated: the interview (the
-// panic bunker, admin tooling). M10 slice G2: the captaincy of a late joiner. M10x slice B (D281): observing from the lobby
+// PARTIAL: the lobby mob. The panic bunker's interview (register_for_interview) came with the interviews. M10 slice G2: the captaincy of a late joiner. M10x slice B (D281): observing from the lobby
 // (make_me_an_observer, DV199).
 
 // tg: code/modules/mob/dead/new_player/new_player.dm:3
@@ -420,6 +419,34 @@ public partial class mob_dead_new_player : mob_dead
             return FALSE; //This is the only case someone should actually be completely blocked from antag rolling as well
         }
         return TRUE;
+    }
+
+    /**
+     * Prepares a client for the interview system, and provides them with a new interview
+     *
+     * This proc will both prepare the user by removing all verbs from them, as well as
+     * giving them the interview form and forcing it to appear.
+     */
+    // tg: code/modules/mob/dead/new_player/new_player.dm:359
+    public virtual async DmTask register_for_interview()
+    {
+        // First we detain them by removing all the verbs they have on client
+        foreach (object verb_path in Dm.each(client.verbs))
+            remove_verb(client, verb_path);
+
+        // Then remove those on their mob as well
+        foreach (object verb_path in Dm.each(verbs))
+            remove_verb(this, verb_path);
+
+        // Then we create the interview form and show it to the client
+        datum_interview I = GLOB.interviews.interview_for_client(client);
+        if (I != null)
+            await I.ui_interact(this);
+
+        // Add verb for re-opening the interview panel, fixing chat and re-init the verbs for the stat panel
+        SSverbs.assign_verb(this, typeof(datum_verb_metadata_mob_dead_new_player_open_interview)); // ASSIGN_GAME_VERB(src, /mob/dead/new_player, open_interview)
+        // add_verb(client, /client/verb/fix_tgui_panel): tg's chat panel reload; the port's chat window is the client's own (D148), so
+        // the verb does not exist
     }
 
     ///Auto deadmins an admin when they click to toggle the ready button or join game button in the menu

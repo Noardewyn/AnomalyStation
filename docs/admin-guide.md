@@ -346,8 +346,14 @@ database. [hosting.md](hosting.md) lists the keys.
 
 ### The panic bunker
 
-**Toggle Panic Bunker** and **Toggle PB Interviews** work on the host's database and change the bunker's switches. The
-login checks that would hold new players back are not in the game yet, so the bunker holds no one at login.
+**Toggle Panic Bunker** and **Toggle PB Interviews** work on the host's database and change the bunker's switches (a host can
+also start the server with them, [hosting.md](hosting.md)). With the interviews on, a new player with fewer living minutes than the
+bunker asks for gets tg's interview questionnaire instead of the lobby (an admin too: as in tg, the check comes before his
+admin rights attach). When he submits it the admins hear a sound and get a link
+to it; the stat panel's **Tickets** tab lists the queued interviews and opens the **Interview Manager**. In the interview an admin
+reads the answers and can Admin PM the player, **Approve** (he is reconnected into the lobby five seconds later and is not
+interviewed again this round) or **Deny** (he may submit a new questionnaire after a short cooldown). With the interviews off the
+bunker refuses no one at login yet.
 
 ## Debug tools
 
@@ -818,8 +824,8 @@ are not in the game are left out (see [Not available yet](#not-available-yet)).
 | Toggle Entering | `toggle_enter` | SERVER | Toggle the ability to enter the game. | panel |
 | Toggle Guests | `toggle_guests` | SERVER | Toggle the ability for guests to enter the game. | panel |
 | Toggle OOC | `toggle_ooc` | ADMIN | Toggle the OOC channel on or off. | panel |
-| Toggle Panic Bunker | `panic_bunker` | SERVER | Toggles the panic bunker for the server. | panel; the bunker holds no one at login yet |
-| Toggle PB Interviews | `toggle_interviews` | SERVER | Toggle whether new players will be interviewed or blocked from connecting. | panel; the bunker holds no one at login yet |
+| Toggle Panic Bunker | `panic_bunker` | SERVER | Toggles the panic bunker for the server. | panel; with the interviews off it refuses no one at login yet |
+| Toggle PB Interviews | `toggle_interviews` | SERVER | Toggle whether new players will be interviewed or blocked from connecting. | panel |
 | Toggle Random Events | `toggle_random_events` | SERVER | Toggles random events on or off. | panel |
 | Toggle Respawn | `toggle_respawn` | SERVER | Toggle the ability to respawn. | panel |
 

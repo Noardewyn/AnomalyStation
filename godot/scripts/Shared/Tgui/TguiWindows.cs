@@ -371,6 +371,8 @@ public static class TguiInterfaces
         ["GhostPoolProtection"] = GhostPoolProtection.Render, // the admin's Ghost Pool Protection
         ["LogViewer"] = LogViewer.Render, // the admin's View Round Logs
         ["RequestManager"] = RequestManager.Render, // the admin's Requests Manager
+        ["Interview"] = Interview.Render, // the panic bunker's interview
+        ["InterviewManager"] = InterviewManager.Render, // the admins' list of the interviews
         ["Policypanel"] = Policypanel.Render, // the admin's Policy Panel
         ["TrophyAdminPanel"] = TrophyAdminPanel.Render, // the admin's Trophy Manager
         ["PaintingAdminPanel"] = PaintingAdminPanel.Render, // the admin's Paintings Manager
@@ -732,13 +734,13 @@ public sealed class TguiWindows
             _order.Add(window.Index);
     }
 
-    /// <summary>D292: Esc closes the top window (tg's lobby screen is no window to close); false when none is open.</summary>
+    /// <summary>D292: Esc closes the top window (tg's lobby screen is no window to close, nor a window that cannot be closed); false when none is open.</summary>
     public bool CloseTop()
     {
         for (int i = _order.Count - 1; i >= 0; i--)
         {
             TguiWindow window = _windows[_order[i]];
-            if (window.Interface == Limits.LobbyUiInterface)
+            if (window.Interface == Limits.LobbyUiInterface || window.Context?.CanClose == false)
                 continue;
             Close(window);
             return true;
@@ -750,7 +752,7 @@ public sealed class TguiWindows
     public bool CloseAll()
     {
         bool any = false;
-        foreach (TguiWindow window in Open.Where(w => w.Interface != Limits.LobbyUiInterface).ToList())
+        foreach (TguiWindow window in Open.Where(w => w.Interface != Limits.LobbyUiInterface && w.Context?.CanClose != false).ToList())
         {
             Close(window);
             any = true;

@@ -372,6 +372,9 @@ public sealed class Session
     // The close the host does after the tick (set inside the world, done outside it).
     internal bool CloseAfterTick;
 
+    // BYOND's .reconnect the host does after the tick (tg's approved interview; set inside the world, done outside it).
+    internal bool ReconnectAfterTick;
+
     // Chat for the player (ServerText), sent once the session is Joined.
     internal readonly Queue<ServerText> Outbox = new();
 

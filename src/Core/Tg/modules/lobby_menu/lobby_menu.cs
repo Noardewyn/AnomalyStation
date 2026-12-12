@@ -103,8 +103,8 @@ public partial class datum_lobby_menu : datum
         Dm.append(ref GLOB.lobby_menus, this);
         update_visibility();
         // DEVIATION(DV44): an init opens the client's lobby window, so a client that logs back into its body (tg's skin keeps the map
-        // screen) gets none
-        if (client?.mob is mob_dead_new_player)
+        // screen) gets none, and neither does an interviewee (update_visibility keeps tg's map screen for him)
+        if (client?.mob is mob_dead_new_player && !Dm.truthy(client.interviewee))
             send_init();
     }
 

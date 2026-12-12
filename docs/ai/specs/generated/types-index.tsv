@@ -2725,7 +2725,7 @@ proc	/datum/controller/global_vars	InitGlobaloilfry_blacklisted_items	code/modul
 proc	/datum/controller/global_vars	InitGlobalmonkey_recyclers	code/modules/food_and_drinks/machinery/monkeyrecycler.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalholiday_mail	code/modules/holiday/holidays.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaltypecache_holodeck_linked_floorcheck_ok	code/modules/holodeck/computer.dm:30		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalinterviews	code/modules/interview/interview_manager.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalinterviews	code/modules/interview/interview_manager.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalexp_to_update	code/modules/jobs/job_exp.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalexp_to_update	code/modules/jobs/job_exp.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcolored_assistant	code/modules/jobs/job_types/assistant/assistant.dm:1		yes	full	proc root
@@ -43539,31 +43539,31 @@ proc	/datum/song/handheld	find_sync_player	code/modules/instruments/songs/_song.
 type	/datum/song/stationary	/datum/song	code/modules/instruments/songs/_song.dm:436	live	datum_song_stationary	1	0
 proc	/datum/song/stationary	should_stop_playing	code/modules/instruments/songs/_song.dm:436	player	yes	full	proc
 proc	/datum/song/stationary	find_sync_player	code/modules/instruments/songs/_song.dm:443		yes	full	proc
-type	/datum/interview	/datum	code/modules/interview/interview.dm:11	inert	datum_interview	0	0
-proc	/datum/interview	New	code/modules/interview/interview.dm:31	interviewee	no	-	proc
-proc	/datum/interview	approve	code/modules/interview/interview.dm:50	approved_by	no	-	proc root
-proc	/datum/interview	deny	code/modules/interview/interview.dm:69	denied_by	no	-	proc root
-proc	/datum/interview	reconnect_owner	code/modules/interview/interview.dm:86		no	-	proc root
-proc	/datum/interview	ui_interact	code/modules/interview/interview.dm:104	user,ui	no	-	proc
-proc	/datum/interview	ui_state	code/modules/interview/interview.dm:110	user	no	-	proc
-proc	/datum/interview	ui_act	code/modules/interview/interview.dm:115	action,params,ui,state	no	-	proc
-proc	/datum/interview	ui_data	code/modules/interview/interview.dm:143	user	no	-	proc
-proc	/datum/interview	link_self	code/modules/interview/interview.dm:174		no	-	proc root
-type	/datum/interview_manager	/datum	code/modules/interview/interview_manager.dm:11	inert	datum_interview_manager	0	0
-proc	/datum/interview_manager	Destroy	code/modules/interview/interview_manager.dm:21	force	no	-	proc
-proc	/datum/interview_manager	client_login	code/modules/interview/interview_manager.dm:36	C	no	-	proc root
-proc	/datum/interview_manager	client_logout	code/modules/interview/interview_manager.dm:49	C	no	-	proc root
-proc	/datum/interview_manager	interview_for_client	code/modules/interview/interview_manager.dm:62	C	no	-	proc root
-proc	/datum/interview_manager	interview_by_id	code/modules/interview/interview_manager.dm:78	id	no	-	proc root
-proc	/datum/interview_manager	enqueue	code/modules/interview/interview_manager.dm:96	to_queue	no	-	proc root
-proc	/datum/interview_manager	release_from_cooldown	code/modules/interview/interview_manager.dm:120	ckey	no	-	proc root
-proc	/datum/interview_manager	dequeue	code/modules/interview/interview_manager.dm:127		no	-	proc root
-proc	/datum/interview_manager	dequeue_specific	code/modules/interview/interview_manager.dm:148	to_dequeue	no	-	proc root
-proc	/datum/interview_manager	close_interview	code/modules/interview/interview_manager.dm:169	to_close	no	-	proc root
-proc	/datum/interview_manager	ui_interact	code/modules/interview/interview_manager.dm:177	user,ui	no	-	proc
-proc	/datum/interview_manager	ui_state	code/modules/interview/interview_manager.dm:183	user	no	-	proc
-proc	/datum/interview_manager	ui_act	code/modules/interview/interview_manager.dm:186	action,params,ui,state	no	-	proc
-proc	/datum/interview_manager	ui_data	code/modules/interview/interview_manager.dm:196	user	no	-	proc
+type	/datum/interview	/datum	code/modules/interview/interview.dm:11	live	datum_interview	1	0
+proc	/datum/interview	New	code/modules/interview/interview.dm:31	interviewee	yes	full	proc
+proc	/datum/interview	approve	code/modules/interview/interview.dm:50	approved_by	yes	full	proc root
+proc	/datum/interview	deny	code/modules/interview/interview.dm:69	denied_by	yes	full	proc root
+proc	/datum/interview	reconnect_owner	code/modules/interview/interview.dm:86		yes	full	proc root
+proc	/datum/interview	ui_interact	code/modules/interview/interview.dm:104	user,ui	yes	full	proc
+proc	/datum/interview	ui_state	code/modules/interview/interview.dm:110	user	yes	full	proc
+proc	/datum/interview	ui_act	code/modules/interview/interview.dm:115	action,params,ui,state	yes	full	proc
+proc	/datum/interview	ui_data	code/modules/interview/interview.dm:143	user	yes	full	proc
+proc	/datum/interview	link_self	code/modules/interview/interview.dm:174		yes	full	proc root
+type	/datum/interview_manager	/datum	code/modules/interview/interview_manager.dm:11	live	datum_interview_manager	1	0
+proc	/datum/interview_manager	Destroy	code/modules/interview/interview_manager.dm:21	force	yes	full	proc
+proc	/datum/interview_manager	client_login	code/modules/interview/interview_manager.dm:36	C	yes	full	proc root
+proc	/datum/interview_manager	client_logout	code/modules/interview/interview_manager.dm:49	C	yes	full	proc root
+proc	/datum/interview_manager	interview_for_client	code/modules/interview/interview_manager.dm:62	C	yes	full	proc root
+proc	/datum/interview_manager	interview_by_id	code/modules/interview/interview_manager.dm:78	id	yes	full	proc root
+proc	/datum/interview_manager	enqueue	code/modules/interview/interview_manager.dm:96	to_queue	yes	full	proc root
+proc	/datum/interview_manager	release_from_cooldown	code/modules/interview/interview_manager.dm:120	ckey	yes	full	proc root
+proc	/datum/interview_manager	dequeue	code/modules/interview/interview_manager.dm:127		yes	full	proc root
+proc	/datum/interview_manager	dequeue_specific	code/modules/interview/interview_manager.dm:148	to_dequeue	yes	full	proc root
+proc	/datum/interview_manager	close_interview	code/modules/interview/interview_manager.dm:169	to_close	yes	full	proc root
+proc	/datum/interview_manager	ui_interact	code/modules/interview/interview_manager.dm:177	user,ui	yes	full	proc
+proc	/datum/interview_manager	ui_state	code/modules/interview/interview_manager.dm:183	user	yes	full	proc
+proc	/datum/interview_manager	ui_act	code/modules/interview/interview_manager.dm:186	action,params,ui,state	yes	full	proc
+proc	/datum/interview_manager	ui_data	code/modules/interview/interview_manager.dm:196	user	yes	full	proc
 type	/datum/job_report_menu	/datum	code/modules/jobs/job_report.dm:5	live	datum_job_report_menu	1	0
 proc	/datum/job_report_menu	New	code/modules/jobs/job_report.dm:7	owner,viewer	yes	full	proc
 proc	/datum/job_report_menu	ui_state	code/modules/jobs/job_report.dm:11		yes	full	proc
@@ -56364,9 +56364,9 @@ proc	/mob/dead/new_player	ClickOn	code/_onclick/other_mobs.dm:309		yes	full	proc
 proc	/mob/dead/new_player	reload_huds	code/datums/hud.dm:475		yes	full	proc
 proc	/mob/dead/new_player	add_click_catcher	code/datums/hud.dm:481		no	-	proc
 proc	/mob/dead/new_player	sync_mind	code/datums/mind/_mind.dm:534		yes	full	proc
-proc	/mob/dead/new_player	open_interview	code/modules/interview/interview.dm:94		no	-	proc root
-proc	/mob/dead/new_player	__gvb_open_interview	code/modules/interview/interview.dm:94	structured_args	no	-	proc root
-proc	/mob/dead/new_player	Login	code/modules/mob/dead/new_player/login.dm:1		yes	partial	proc
+proc	/mob/dead/new_player	open_interview	code/modules/interview/interview.dm:94		yes	full	proc root
+proc	/mob/dead/new_player	__gvb_open_interview	code/modules/interview/interview.dm:94	structured_args	yes	full	proc root
+proc	/mob/dead/new_player	Login	code/modules/mob/dead/new_player/login.dm:1		yes	full	proc
 proc	/mob/dead/new_player	unrcommended_build_alert	code/modules/mob/dead/new_player/login.dm:62		no	-	proc root
 proc	/mob/dead/new_player	Logout	code/modules/mob/dead/new_player/logout.dm:1		yes	full	proc
 proc	/mob/dead/new_player	Initialize	code/modules/mob/dead/new_player/new_player.dm:22	mapload	yes	full	proc
@@ -56384,7 +56384,7 @@ proc	/mob/dead/new_player	transfer_character	code/modules/mob/dead/new_player/ne
 proc	/mob/dead/new_player	ViewManifest	code/modules/mob/dead/new_player/new_player.dm:319		yes	full	proc root
 proc	/mob/dead/new_player	Move	code/modules/mob/dead/new_player/new_player.dm:324		yes	full	proc
 proc	/mob/dead/new_player	check_job_preferences	code/modules/mob/dead/new_player/new_player.dm:332	warn	yes	full	proc root
-proc	/mob/dead/new_player	register_for_interview	code/modules/mob/dead/new_player/new_player.dm:359		no	-	proc root
+proc	/mob/dead/new_player	register_for_interview	code/modules/mob/dead/new_player/new_player.dm:359		yes	full	proc root
 proc	/mob/dead/new_player	auto_deadmin_on_ready_or_latejoin	code/modules/mob/dead/new_player/new_player.dm:378		yes	full	proc root
 proc	/mob/dead/new_player	handle_player_polling	code/modules/mob/dead/new_player/poll.dm:14		yes	full	proc root
 proc	/mob/dead/new_player	poll_player	code/modules/mob/dead/new_player/poll.dm:29	poll	yes	full	proc root

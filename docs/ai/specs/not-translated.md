@@ -47,7 +47,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/game/atoms_movable.dm:284` | `/atom/movable/update_emissive_block`: the unique emissive blocker (`SET_PLANE` of `em_block`, or `render_target` and a new `em_block`, `:284-291`; DEVIATION DV12); returns the null `em_block` | `/atom/movable/update_overlays` (`atoms_movable.dm:346`) of an atom with `blocks_emissive` `EMISSIVE_BLOCK_UNIQUE` (the doors but the airlock) | never while DV12 stands (D24; lead decision D2); was `Dm.NotTranslated` until M3 P3 | `game/atoms_movable.cs` |
 | `code/game/atoms_movable.dm:293` | `/atom/movable/proc/update_emissive_block`: `fast_emissive_blocker(src)` (`__HELPERS/lighting.dm:36`), the generic emissive blocker appearance (returns null, so no overlay is inserted; DV12) | `/atom/movable/update_overlays` (`atoms_movable.dm:348`), from `update_appearance` | never while DV12 stands (D24; lead decision D2) | `game/atoms_movable.cs` |
 | `code/game/atoms_movable.dm:302` | `/proc/generate_space_underlay`: the underlay's 2D lighting (`generate_for.render_target`, an `/atom/movable/render_step/emissive_blocker` overlay, the `GLOB.starlight_objects` light masked by a `BLEND_MULTIPLY` copy of the turf and that mask on the `LIGHTING_PLANE`, `:302-342`); the space look (`space.dmi` `space` on `PLANE_SPACE`) is translated | a diagonal wall over space (`walls.dm:55`, the `/overspace` shuttle walls) and a space neighbour's `get_smooth_underlay_icon` (`space.dm:160`) | never as such (render relays, emissives and lighting planes are not ported, D24, DV12; the client's starlight, D116/DV22) | `game/atoms_movable.cs` |
-| `code/modules/client/client_procs.dm:288` | client/New: `GLOB.interviews.client_login`, `GLOB.requests.client_login` (the tickets' `ClientLogin` is translated, M10x slice G6) | `client/New` | M10 (admin tooling) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:462` | client/New: `winset(... ".configure graphics-hwmode on")` | `client/New` | never (the BYOND skin, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:529` | client/New: the player's last-seen time and unread admin notes (`SSdbcore.NewQuery`, `display_unread_notes`) | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:538` | client/New: `set_client_age_from_db(tdata)`, the player's age and related accounts (null without a database, as in tg, :719) | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
@@ -59,7 +58,7 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/client/client_procs.dm:593` | client/New: `check_ip_intel` | `client/New` | never (IP intel) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:589` | client/New: the loot panel and the view size datum (`/datum/view_data`: `client.view`) | `client/New` | M2 (the view), M9 (the UI) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:610` | client/New: `set_fullscreen` | `client/New` | M9 (preferences, the window) | `modules/client/client_procs.cs` |
-| `code/modules/client/client_procs.dm:633` | client/Destroy: `GLOB.interviews.client_logout`, `GLOB.requests.client_logout`, `SSserver_maint.UpdateHubStatus` (the tickets' `ClientLogout` is translated, M10x slice G6) | `client/Destroy` | M10 (admin tooling; the hub never) | `modules/client/client_procs.cs` |
+| `code/modules/client/client_procs.dm:635` | client/Destroy: `SSserver_maint.UpdateHubStatus` (the BYOND hub) | `client/Destroy` | never (no BYOND hub) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:647` | client/Destroy: `SSmouse_entered.hovers -= src`, `SSping.currentrun -= src` (neither declared) | `client/Destroy` | M2 (mouse hover), M9 (ping) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:1024` | set_eye: the parallax of the default map (`create_parallax("")`, `set_perspective(eye)`) | `mob/reset_perspective` (Login) | never as such (2D presentation; the 3D client has its own sky) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:1181` | set_right_click_menu_mode: `winset` of the map's right-click mode and the Shift macros | `client/New`, `mob/Login` | never (the BYOND skin, rules 13) | `modules/client/client_procs.cs` |
@@ -1133,7 +1132,6 @@ Not translated, each recorded at its site:
 | What | Milestone | Where |
 |---|---|---|
 | the antag roles of the manifest log (SSdynamic's rulesets and the forced and prevented occupations: syndicate A3, section 132) | the alpha | `logging/manifest.cs` |
-| the interview (observing from the lobby: M10x slice B; the changelog panel: M10x slice H) | after M10 | `new_player.cs`, `login.cs`, `lobby_menu.cs` |
 | the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half of the Quirks and Personality page with its middleware with group 3's A4, section 313, its Personality half with A6, section 315; the Loadout page, the loadout and the height and PDA preferences with A7, section 316) | interface B5 | `_preference.cs`, `preferences.cs`, `PreferencesMenu.cs` |
 
 ## 80. Shuttles (M10 slice G, D272, D273)
@@ -4599,7 +4597,7 @@ AD8 made the Game Panel, the `server.dm` verbs, Manage Job Slots, the lag switch
 | `code/modules/admin/verbs/server.dm:23` | Reboot World's TGS options and `TriggerRoundEndTgsEvent` | Reboot World | none (no TGS) | `modules/admin/verbs/server.cs` |
 | `code/modules/admin/verbs/admingame.dm:395` | Change View Range | the verb | none (the client view is a 3D camera) | `modules/admin/verbs/admingame.cs` |
 | `code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`) | Set Round End Sound: the round end plays no sound yet | the verb | the round end sound pass | `modules/admin/verbs/playsound.cs` |
-| `code/modules/admin/IsBanned.dm:35`, `code/modules/client/client_procs.dm:700` | the panic bunker's connection checks: the bunker's switches change but no connecting player is held | a connecting player | none | `src/Server/ServerHost.Admin.cs` |
+| `code/modules/admin/IsBanned.dm:35`, `code/modules/client/client_procs.dm:700` | the panic bunker's connection checks with its interviews off (`set_client_age_from_db`): no connecting player is refused; with the interviews on, the new players under the living minutes are interviewed (section 373) | a connecting player | none | `src/Server/ServerHost.Admin.cs` |
 | `code/controllers/subsystem/lag_switch.dm:117` | the parallax measure toggles and announces, but nothing changes | the lag switch panel | none (the 3D client has no parallax) | `controllers/subsystem/lag_switch.cs` |
 
 ## 291. The investigation admin tools (D362 AD9, D370)
@@ -4608,7 +4606,6 @@ AD9 made Investigate, View Round Logs, List Bombers, Signalers, DNA and Fingerpr
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/client/client_procs.dm:289`, `:633` | the interviews' login and logout hooks | a client's login and logout | the panic bunker's database pass | `modules/client/client_procs.cs` |
 
 ## 292. Build mode (D362 AD10, D370)
 
@@ -4884,7 +4881,6 @@ verb tabs and the client's stat panel window (DV1310-DV1312). What waits:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/controllers/subsystem/statpanel.dm:115-141` | the Tickets tab's interviews (the open, queued and closed counts, `update_interviews`) | an admin on the Tickets tab | the panic bunker's interviews | `controllers/subsystem/statpanel.cs` |
 | `stat_entry` of SSaugury, SSipintel, SSping, SSprofiler | their MC tab lines: the subsystems are generated only, not in `Master.subsystems` | an admin on the MC tab | each subsystem's port | (generated) |
 
 ## 363. Verbs (B4, D430)
@@ -5096,10 +5092,17 @@ speaks with its body; the imaginary friend's keys too), the admins' VV speech im
 `is_banned_from` with tg's ban cache (`retrieve_ban_cache`, `build_ban_cache`, SSban_cache, the build at `client/New`) on the
 server database's `ban` table through the admin SQL seam, so the OOC ban, the Emote ban (the custom say emote, the imaginary friend's
 custom emote), the ghost control's role ban and every other caller hold; and `addclientmessage` with `GLOB.clientmessages`, shown at
-`client/New`, filled by the host's IsBanned when an admin passes a server or sticky ban. Part 3 (the panic bunker's interviews) keeps
-its rows in `leftovers-inventory.tsv` (package B14).
+`client/New`, filled by the host's IsBanned when an admin passes a server or sticky ban. Part 3 made the panic bunker's interviews
+live: `interview.dm` and `interview_manager.dm` whole (`GLOB.interviews`), the new player's path into an interview at Login
+(`login.dm:17`, the living minutes from the playtime table, `register_for_interview` and the Open Interview verb), the login and
+logout hooks (`client_procs.dm:289`, `:633`), the admin links (`topic.dm:1356`, `:1363`), the Tickets tab's interviews
+(`statpanel.dm:115-141`, `update_interviews`) and the Interview and InterviewManager windows; the approved player reconnects into
+the lobby (BYOND's `.reconnect`, DV1366), and the server ships tg's questionnaire (`config/interviews.txt`).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/admin/IsBanned.dm:62` | the whitelist bypass's message for the admin (`addclientmessage`) | an admin not on the whitelist connecting | the whitelist (DV194) | `src/Server/ServerHost.Admin.cs` |
 | `code/modules/client/client_procs.dm:1294` | `send2adminchat`, the "no admins online" line sent to the admins' external chat through TGS (the line is picked as tg does) | the last admin logging out during the round | none (the server has no TGS) | `modules/client/client_procs.cs` |
+| `code/modules/interview/interview.dm:141` | Check Centcom: `open_centcom_bans`, the CentCom ban database over outside HTTP (the button shows with `CENTCOM_BAN_DB` set and says it is not available) | an admin's Check Centcom in an interview | never (outside services, D61) | `modules/interview/interview.cs` |
+| `code/modules/interview/interview.dm:156` | `check_centcom_permabans`: the button's permaban colour and tip (always none) | an interview's window with `CENTCOM_BAN_DB` set | never (outside services, D61) | `modules/interview/interview.cs` |
+| `code/modules/interview/interview_manager.dm:105` | `send2tgs_adminless_only`'s line to the admins' external chat for a queued interview (its count of the admins present is live) | a player submitting his interview | none (the server has no TGS) | `modules/interview/interview_manager.cs` |

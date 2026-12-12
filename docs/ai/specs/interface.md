@@ -63,7 +63,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | done |
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
-| B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | in progress (part 2 of 3 done; next: part 3, interviews), section 7 |
+| B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | **done**, section 7 |
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | deferred (D433: player content first) |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | deferred (D433: player content first) |
 | B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | deferred (D433: player content first) |
@@ -719,6 +719,23 @@ are live, filled by the host's IsBanned when an admin passes a server ban or a s
 whitelist's `:62` waits for the whitelist, DV194, section 373). The host's queries never sleep, so `retrieve_ban_cache`'s wait
 for a running build never starts. No migration (the `ban` table has its role column). Tests: `RoleBanGameplayTests`
 (19266-19267). Next: part 3 (the interviews).
+
+**B14 part 3 of 3: the panic bunker's interviews.** `interview.dm` and `interview_manager.dm` are live whole (`GLOB.interviews`).
+With the panic bunker and its interviews on, a new player under the bunker's living minutes (the playtime table's Living time, as
+tg's `get_exp_living`) becomes an interviewee at the lobby's Login (`login.dm:17`; as in tg it runs inside `client/New`'s
+`..()`, before the admin's holder attaches, so an admin without the minutes is interviewed too): `register_for_interview` takes his verbs,
+gives him the Open Interview verb and opens tg's questionnaire (the lobby menu was already hidden from an interviewee); the host's
+direct late join (D270) skips him. The Interview window (the welcome or the status, the questions with Save, Submit, and for an
+admin Admin PM, Approve, Deny and Check Centcom; the interviewee cannot close it until approved, tgui's `canClose`) and the
+InterviewManager window are ported; the client's Esc and close-windows key leave a window that cannot be closed. A submitted
+interview queues with tg's admin notice, sound and link (`topic.dm:1356`, `:1363`); the stat panel's Tickets tab shows the
+interviews (`statpanel.dm:115-141`, `update_interviews`: the manager's link, the counts, the queued interviews' links). Approval
+reconnects the player five seconds later (BYOND's `.reconnect`, DV1366: a fresh session on the same connection, the waiting
+screen meanwhile); denial puts him on tg's 18 second cooldown. `client_procs.dm:289` and `:633` keep the interviews' owners across
+a disconnect. The server ships tg's `config/interviews.txt` questionnaire; its markdown links show their address (DV1367). The
+CentCom ban database stays out (no outside HTTP). The bunker's refusal with the interviews off (`set_client_age_from_db`) stays
+section 290's row. Tests: `InterviewGameplayTests` (19268-19270), `InterviewWindowsTests`, `TgConfigTests`. Deviations DV1366,
+DV1367. B14 is done.
 
 ## Progress
 

@@ -39,18 +39,21 @@ public sealed class FixtureModelTests
     // height; across and out from the wall they still mount as their family does.
     private static readonly HashSet<string> OwnHeight = new() { "warning_sign_space" };
 
+    // These were resized on purpose (the water tanks drawn at 85%) and keep their own scale; the rest of their mount is their family's.
+    private static readonly HashSet<string> OwnScale = new() { "water_tank", "chemical_water_stationary" };
+
     [Fact]
     public void VariantsKeepTheirMountAndScale()
     {
         foreach (var family in Catalog.Entries.Where(e => e.Family.Length > 0).GroupBy(e => e.Family))
         {
-            ModelEntry first = family.FirstOrDefault(e => !OwnHeight.Contains(e.Id)) ?? family.First();
+            ModelEntry first = family.FirstOrDefault(e => !OwnHeight.Contains(e.Id) && !OwnScale.Contains(e.Id)) ?? family.First();
             Assert.All(family, e =>
             {
                 Vector3 Mount(ModelEntry m) => OwnHeight.Contains(e.Id) ? m.Offset with { Y = 0 } : m.Offset;
                 Assert.Equal(
                     (first.Rule, Mount(first), first.SourceWidth, first.SourceHeight, first.FitWidth, first.FitHeight, first.Scale),
-                    (e.Rule, Mount(e), e.SourceWidth, e.SourceHeight, e.FitWidth, e.FitHeight, e.Scale));
+                    (e.Rule, Mount(e), e.SourceWidth, e.SourceHeight, e.FitWidth, e.FitHeight, OwnScale.Contains(e.Id) ? first.Scale : e.Scale));
             });
         }
     }

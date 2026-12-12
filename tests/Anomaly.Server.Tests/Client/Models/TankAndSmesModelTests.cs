@@ -35,7 +35,7 @@ public sealed class TankAndSmesModelTests
         Assert.Contains(color, file.Materials[vessel.Primitives[0].Material].Name);
         Vector3[] positions = Build(entry, body).Positions;
         Assert.InRange(positions.Min(p => p.Y), -.001f, .001f);
-        Assert.InRange(positions.Max(p => p.Y), 1.599f, 1.601f);
+        Assert.InRange(positions.Max(p => p.Y), 1.6f * entry.Scale - .001f, 1.6f * entry.Scale + .001f); // 1.6 m, at the entry's own scale
         Assert.All(positions, p => Assert.InRange(Math.Max(Math.Abs(p.X), Math.Abs(p.Z)), 0, .99f));
     }
 

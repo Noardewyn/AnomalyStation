@@ -14,6 +14,7 @@ namespace Anomaly.Client;
 public partial class EntityLayer
 {
     private const float TextLift = 0.004f; // metres in front of the picture
+    private const float ImageTextLift = TileSpace.TileSize / 2f; // a private image's text stands half a tile toward the eye: in front of its host's model or card
 
     private WorldMaptext _worldMaptext;
     private readonly MaptextCollector _textCollector = new();
@@ -115,13 +116,14 @@ public partial class EntityLayer
             if (!_imageTexts.TryGetValue(image.Id, out var shown))
             {
                 MaptextItem[] items = _textCollector.Collect(_tables, image.Appearance, rootOffset: false);
-                List<WorldTextQuad> quads = items.Length == 0 ? new List<WorldTextQuad>() : _worldMaptext.Make(items, billboard: true);
+                // kept under the level's ceiling (a pixel below it): tg's box over a board starts a tile up, where a 2 m wall's ceiling is
+                List<WorldTextQuad> quads = items.Length == 0 ? new List<WorldTextQuad>() : _worldMaptext.Make(items, billboard: true, ceiling: TileSpace.LevelHeight / pixel - 1f);
                 foreach (WorldTextQuad q in quads)
                 {
                     // laid out from the bottom left of a tile-wide icon standing on its tile, as tg's maptext_x and maptext_y count
                     WorldTextRegion r = q.Region;
                     q.Quad.Size = new Vector2(r.Width * pixel, r.Height * pixel);
-                    q.Quad.CenterOffset = new Vector3(-16f * pixel + r.CenterX * pixel, r.CenterY * pixel, TextLift);
+                    q.Quad.CenterOffset = new Vector3(-16f * pixel + r.CenterX * pixel, r.CenterY * pixel, ImageTextLift);
                     AddChild(q.Node);
                 }
                 _imageTexts[image.Id] = shown = (image.Appearance, quads);

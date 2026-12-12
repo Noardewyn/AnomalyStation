@@ -190,4 +190,29 @@ public class MaptextTests
         Assert.Empty(collector.Collect(t, t.Add(new AppearanceEntry())));
         Assert.Empty(collector.Collect(t, TableRef.None));
     }
+
+    /// <summary>
+    /// A hovered signboard's text (_signboard.dm:184-198: a 3.5 x 2.5 tile box a tile above the board) drawn in a first-person room: its box starts at
+    /// the 2 m ceiling, so the quad keeps only the line's rows and is lowered under the ceiling, sampling the same rows of the box.
+    /// </summary>
+    [Fact]
+    public void AHoveredSignsTextIsCutToItsLineAndKeptUnderTheCeiling()
+    {
+        var m = new FixedMetrics();
+        const string sign = "<span style='font-family: \"Grand9K Pixel\"; font-size: 6pt; -dm-text-outline: 1px black'><span style='text-align: center; line-height: 1'>OPENBAR</span></span>";
+        var item = new MaptextItem(sign, 112, 80, -40f, 32f);
+        Assert.True(WorldMaptextPlacement.TryRegion(item, null, out WorldTextRegion box));
+        Assert.Equal((32f, 80f), (box.Bottom, box.Height)); // tg's box: from a tile up, 2.5 tiles tall
+
+        (float top, float bottom) = MaptextClip.Rows(sign, m, 112, 80).Value;
+        Assert.Equal((67f, 80f), (top, bottom)); // one 12 px line at the box's bottom, with its 1 px outline (cut at the box's edge)
+
+        WorldTextRegion fitted = WorldMaptextPlacement.FitUnderCeiling(box, top, bottom, ceiling: 31f);
+        Assert.Equal((31f, 13f, 67f), (fitted.Bottom + fitted.Height, fitted.Height, fitted.BoxTop)); // its top a pixel under the ceiling
+        Assert.Equal((box.Left, box.Width, box.BoxLeft), (fitted.Left, fitted.Width, fitted.BoxLeft));
+
+        WorldTextRegion low = WorldMaptextPlacement.FitUnderCeiling(box with { Bottom = 0f }, top, bottom, ceiling: 31f);
+        Assert.Equal(0f, low.Bottom); // a box already under the ceiling only loses its empty rows
+        Assert.Null(MaptextClip.Rows("", m, 112, 80));
+    }
 }

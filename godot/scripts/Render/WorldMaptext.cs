@@ -43,8 +43,10 @@ public sealed partial class WorldMaptext : Node
     /// <summary>
     /// The quads of <paramref name="items"/> that can show, each with its page; the caller places each quad's node and frees it with <see cref="Release"/>.
     /// <paramref name="card"/>: drawn on a moving thing's picture card (<see cref="Billboard.AddText"/>), which turns them with it.
+    /// <paramref name="ceiling"/>: a private image's text over a standing thing, cut to its lines' rows and kept under this height (icon pixels up
+    /// from the floor, <see cref="WorldMaptextPlacement.FitUnderCeiling"/>).
     /// </summary>
-    public List<WorldTextQuad> Make(MaptextItem[] items, bool billboard, bool card = false)
+    public List<WorldTextQuad> Make(MaptextItem[] items, bool billboard, bool card = false, float? ceiling = null)
     {
         var made = new List<WorldTextQuad>();
         foreach (MaptextItem item in items)
@@ -54,6 +56,8 @@ public sealed partial class WorldMaptext : Node
                 continue; // a mask that is not there yet (or clear): BYOND would show nothing of it
             if (!WorldMaptextPlacement.TryRegion(item, mask, out WorldTextRegion region))
                 continue;
+            if (ceiling is float under && MaptextClip.Rows(item.Text, Anomaly.Client.Hud.Maptext.MaptextRenderer.Shared.Fonts, region.BoxWidth, region.BoxHeight) is { } rows)
+                region = WorldMaptextPlacement.FitUnderCeiling(region, rows.Top, rows.Bottom, under);
             var key = (item.Text, region.BoxWidth, region.BoxHeight);
             _shader ??= GD.Load<Shader>("res://shaders/world_maptext.gdshader");
             var material = new ShaderMaterial { Shader = _shader };

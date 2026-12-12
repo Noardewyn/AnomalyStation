@@ -291,4 +291,20 @@ public static class MaptextClip
 
         return shown;
     }
+
+    /// <summary>
+    /// The rows of a box of <paramref name="boxWidth"/> x <paramref name="boxHeight"/> pixels that <paramref name="text"/>'s shown lines take, outline
+    /// included, in pixels down from the box's top; null when nothing of it shows.
+    /// </summary>
+    public static (float Top, float Bottom)? Rows(string text, IMaptextMetrics metrics, int boxWidth, int boxHeight)
+    {
+        float top = float.MaxValue, bottom = float.MinValue;
+        foreach (ClippedText shown in Visible(MaptextLayout.Place(MaptextMarkup.Parse(text), metrics, boxWidth, boxHeight), metrics, boxWidth, boxHeight))
+        {
+            float lineTop = shown.Text.Baseline - metrics.Ascent(shown.Text.Style) - shown.Text.Style.OutlinePx;
+            top = Math.Min(top, lineTop);
+            bottom = Math.Max(bottom, lineTop + metrics.LineHeight(shown.Text.Style) + 2 * shown.Text.Style.OutlinePx);
+        }
+        return bottom > top ? (Math.Max(0f, top), Math.Min(boxHeight, bottom)) : null;
+    }
 }

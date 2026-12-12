@@ -49,6 +49,22 @@ public static class WorldMaptextPlacement
     }
 
     /// <summary>
+    /// DEVIATION(DV1343): a private image's text over a standing thing (a hovered signboard's, _signboard.dm:184-198) keeps only the rows its lines
+    /// take (<paramref name="rowTop"/> to <paramref name="rowBottom"/>, box pixels down from its top), lowered until their top is under the level's
+    /// ceiling (<paramref name="ceiling"/>, icon pixels up from the floor). tg's box starts a tile above the board, which a first-person room's 2 m
+    /// walls put at the ceiling: the whole box lay above it, hidden. The quad samples the same rows of the box; only where it stands moves.
+    /// </summary>
+    public static WorldTextRegion FitUnderCeiling(WorldTextRegion region, float rowTop, float rowBottom, float ceiling)
+    {
+        float top = Math.Max(rowTop, region.BoxTop), bottom = Math.Min(rowBottom, region.BoxTop + region.Height);
+        if (bottom <= top)
+            return region;
+        float upper = region.Bottom + region.Height - (top - region.BoxTop); // the rows' top in icon pixels
+        upper = Math.Min(upper, ceiling);
+        return region with { Bottom = upper - (bottom - top), Height = bottom - top, BoxTop = top };
+    }
+
+    /// <summary>
     /// How a model shows its sprite's pixels: the sprite's opaque bounds (<paramref name="sprite"/>, its base state's) stretched over the model's front
     /// rectangle (<paramref name="minX"/> to <paramref name="maxY"/>, metres in its own frame), so an icon pixel (x, y from the icon's lower left) lies at
     /// <c>(OffsetX + x * PerPixelX, OffsetY + y * PerPixelY)</c>. The modelled housing is the sprite's (docs/ai/specs/models.md), so its screen is where the

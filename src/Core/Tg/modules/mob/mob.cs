@@ -1434,9 +1434,7 @@ public partial class mob : atom_movable
     // tg: code/modules/mob/mob.dm:1070
     public virtual async DmTask<object> can_interact_with(atom A = null, object treat_mob_as_adjacent = null)
     {
-        // GAP(lead): isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared: no admin ghosts yet (as airlock.cs).
-        bool isAdminGhostAI__gap = false;
-        if (isAdminGhostAI__gap)
+        if (isAdminGhostAI(this))
             return TRUE;
         //Return early. we do not need to check that we are on adjacent turfs (i.e we are inside a closet)
         if (Dm.truthy(treat_mob_as_adjacent) && this == A.loc)

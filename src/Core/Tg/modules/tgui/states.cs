@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M5 slice 3 (D148): the whole file; the cyborg's override (:87-92) came with the cyborgs (silicons SI2, D326), the AI's (:79-85)
-// with the AI (silicons SI4). isAdminGhostAI (admin ghost AI interaction, M10) is a GAP read as FALSE, as in _machinery.cs.
+// with the AI (silicons SI4).
 
 public partial class datum
 {
@@ -35,8 +35,7 @@ public partial class datum
         if (isobserver(user))
         {
             // If they turn on ghost AI control, admins can always interact.
-            bool isAdminGhostAI__gap = false; // GAP(lead): isAdminGhostAI (admin ghost AI control, M10)
-            if (isAdminGhostAI__gap)
+            if (isAdminGhostAI(user))
                 dot = Dm.max(dot, UI_INTERACTIVE);
 
             // Regular ghosts can always at least view if in range.

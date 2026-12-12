@@ -152,8 +152,7 @@
 # The observer's overrides of procs the port declares on its ancestors, left out of the minimal scope (becoming a ghost,
 # flying, Re-enter Corpse, invisibility to the living); without a stub the ancestor's code would run for a ghost. The ghost's
 # Re-enter Corpse button is a screen object's own Click, so none of these stands in its way.
-/mob/dead/observer	AltClickSecondaryOn	M10+	not_translated	an admin observer's alt right click (admin tooling)
-/mob/dead/observer	mouse_drop_dragged	M10+	not_translated	an admin dragging a ghost into a body (admin tooling)
+# Empty since the admin ghost's leftovers: the alt right click and the drag of a ghost into a body are translated (observer.cs).
 
 ## Flashlight (M4a, 2026-10-17: the owner asked for the flashlight)
 # Empty since gaps train 7: gaps DV2 translated the flashlight's on_saboteur, the train the hard hat's.

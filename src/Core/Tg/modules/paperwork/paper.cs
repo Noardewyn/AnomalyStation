@@ -347,8 +347,7 @@ public partial class obj_item_paper : obj_item
     // tg: code/modules/paperwork/paper.dm:335  GAME_VERB_SRC(/obj/item/paper, rename, usr, "Rename paper", null): the body
     public virtual async DmTask __gvb_rename(DmList structured_args = null)
     {
-        // isAdminGhostAI is not declared (no admin ghosts yet, as is_helpers.cs)
-        if (!Dm.truthy(usr.can_read(this)) || Dm.truthy(usr.is_blind()) || Dm.truthy(INCAPACITATED_IGNORING(usr, Dm.bitor(INCAPABLE_RESTRAINTS, INCAPABLE_GRAB))) || isobserver(usr))
+        if (!Dm.truthy(usr.can_read(this)) || Dm.truthy(usr.is_blind()) || Dm.truthy(INCAPACITATED_IGNORING(usr, Dm.bitor(INCAPABLE_RESTRAINTS, INCAPABLE_GRAB))) || (isobserver(usr) && !isAdminGhostAI(usr)))
             return;
         if (ishuman(usr))
         {
@@ -419,8 +418,7 @@ public partial class obj_item_paper : obj_item
             return UI_UPDATE;
         if (!in_range(user, this) && !isobserver(user))
             return UI_CLOSE;
-        // isAdminGhostAI is not declared (no admin ghosts yet, as is_helpers.cs)
-        if (Dm.truthy(INCAPACITATED_IGNORING(user, Dm.bitor(INCAPABLE_RESTRAINTS, INCAPABLE_GRAB))) || isobserver(user))
+        if (Dm.truthy(INCAPACITATED_IGNORING(user, Dm.bitor(INCAPABLE_RESTRAINTS, INCAPABLE_GRAB))) || (isobserver(user) && !isAdminGhostAI(user)))
             return UI_UPDATE;
         // Even harder to read if your blind...braile? humm
         // .. or if you cannot read

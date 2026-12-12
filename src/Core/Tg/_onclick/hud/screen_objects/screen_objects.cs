@@ -576,8 +576,7 @@ public partial class atom_movable_screen_area_creator : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:158
     public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
     {
-        // isAdminGhostAI(usr) (mob_helpers.dm:357) waits for the admin ghost's AI interaction: no observer passes it yet
-        if (Dm.truthy(usr.incapacitated) || isobserver(usr))
+        if (Dm.truthy(usr.incapacitated) || (isobserver(usr) && !isAdminGhostAI(usr)))
             return TRUE;
         area A = get_area(usr) as area;
         if (!Dm.truthy(A.outdoors))

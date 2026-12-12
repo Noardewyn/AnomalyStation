@@ -26,7 +26,8 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
             return false;
         if (!Dm.truthy(paccess_to_check)) // No required_access, allow it.
             return true;
-        // if(isAdminGhostAI(user)) return TRUE: no admin ghosts yet (GAP(lead), is_helpers.cs)
+        if (isAdminGhostAI(user))
+            return true;
 
         //Aquire access from the inserted ID card.
         if (!Dm.truthy(length(access)))

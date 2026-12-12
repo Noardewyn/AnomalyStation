@@ -228,7 +228,8 @@ public partial class obj_structure_signboard : obj_structure
     // tg: code/game/objects/structures/signboards/_signboard.dm:156
     public virtual object is_locked(mob user = null)
     {
-        // isAdminGhostAI(user) (mob_helpers.dm:357): an admin observer with admin rights (check_rights_for, M10); no mob is one yet
+        if (isAdminGhostAI(user))
+            return FALSE;
         return locked;
     }
 

@@ -100,7 +100,7 @@ public partial class obj_machinery_computer_security_telescreen_entertainment : 
         if (!can_watch_tv(user))
             return UI_CLOSE;
         if (!isliving(user))
-            return UI_UPDATE; // isAdminGhostAI(user) ? UI_INTERACTIVE : UI_UPDATE; GAP(lead): isAdminGhostAI needs admin rights (check_rights_for, M10), so no mob is one (is_helpers.cs)
+            return isAdminGhostAI(user) ? UI_INTERACTIVE : UI_UPDATE;
         var living_user = (mob_living)user;
         if (Dm.truthy(living_user.incapacitated))
             return UI_UPDATE;

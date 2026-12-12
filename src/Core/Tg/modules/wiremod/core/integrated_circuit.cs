@@ -455,13 +455,9 @@ public partial class obj_item_integrated_circuit : obj_item
         dot["examined_rel_y"] = examined_rel_y;
         dot["grid_mode"] = grid_mode;
 
-        dot["is_admin"] = Dm.num((Dm.truthy(admin_only) || isAdminGhostAI__gap(user)) && Dm.truthy(check_rights_for(user.client, R_VAREDIT)));
+        dot["is_admin"] = Dm.num((Dm.truthy(admin_only) || isAdminGhostAI(user)) && Dm.truthy(check_rights_for(user.client, R_VAREDIT)));
         return dot;
     }
-
-    // GAP(lead): /proc/isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared (an admin observer with AI interact, M10):
-    // no mob is one yet.
-    private static bool isAdminGhostAI__gap(mob user) => false;
 
     // tg: code/modules/wiremod/core/integrated_circuit.dm:419
     public override object ui_host(mob user = null)
@@ -804,7 +800,7 @@ public partial class obj_item_integrated_circuit : obj_item
             {
                 object component_path = text2path(@params["component_to_print"] as string);
                 obj_item_circuit_component component;
-                if ((!Dm.truthy(admin_only) && !isAdminGhostAI__gap(ui.user)) || !Dm.truthy(check_rights_for(ui.user.client, R_SPAWN)))
+                if ((!Dm.truthy(admin_only) && !isAdminGhostAI(ui.user)) || !Dm.truthy(check_rights_for(ui.user.client, R_SPAWN)))
                 {
                     obj_machinery_component_printer printer = linked_component_printer?.resolve() as obj_machinery_component_printer;
                     if (printer == null)

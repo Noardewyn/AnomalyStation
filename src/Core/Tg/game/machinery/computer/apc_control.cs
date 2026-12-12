@@ -339,9 +339,7 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
     // tg: code/game/machinery/computer/apc_control.dm:32
     public override async DmTask<object> attack_ai(mob user = null)
     {
-        // GAP(lead): isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared: no admin ghosts yet (as _machinery.cs).
-        bool isAdminGhostAI__gap = false;
-        if (!isAdminGhostAI__gap)
+        if (!isAdminGhostAI(user))
         {
             to_chat(user, span_warning(I18n.T("[] does not support AI control.", this))); //You already have APC access, cheater!
             return null;

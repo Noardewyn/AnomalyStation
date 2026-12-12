@@ -62,7 +62,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | **done**, section 7 |
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | done |
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
-| B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | |
+| B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | |
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | deferred (D433: player content first) |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | deferred (D433: player content first) |
@@ -679,6 +679,16 @@ touch or a walk out of range hides the map, and the hologram closes ten seconds 
 drawing reaches every viewer and the operatives' implant maps by the nuclear annotation tag. Nothing of `modules/minimap` is left.
 Tests: core `MinimapBlipTests`, `MinimapDisplayTests`, `MinimapTableTests` (seeds 19221-19236); server `MinimapBlipGameplayTests`,
 `MinimapDisplayGameplayTests`, `MinimapTableGameplayTests` (19220, 19230, 19237), `ProtocolV113Tests`, `ProtocolV114Tests`.
+
+**B13, the ghosts' and the admin ghost's leftovers.** `isAdminGhostAI` and the Toggle Admin AI Interact verb (TRAIT_AI_ACCESS on
+the admin's client, as tg), with `HAS_SILICON_ACCESS` and `HAS_AI_ACCESS` reading it and every reader the port had left as a GAP
+(about thirty sites: tgui's states, the machines' interaction and AI clicks, a ghost's click to `attack_ai`, the airlock, the APC,
+the consoles, the lathes' drag, the circuits, the wires, the modular computers, the area creator, the telepad and more); the admin
+observer's alt right click (tags the ghost itself, as tg) and the drag of a ghost onto a body (`cmd_ghost_drag`, with tg's Yes/No
+alert); the ctrl and ctrl-shift clicks were already live. SSaugury whole: the meteors and the immovable rods on the doom list, the
+ghosts' Auto Follow Debris action (`meteor.dmi` "flaming") while anything is on it, the watchers following the biggest doom, the MC
+tab line. Kept tg bugs: the elevator's radial refuses a ghost, and the meteor's shake skips no watcher. Tests: core `AdminGhostTests`
+(seeds 19240-19245) and `AuguryTests` (seed 19246); server `AdminGhostGameplayTests` (seeds 19248-19249). Not-translated section 372.
 
 ## Progress
 

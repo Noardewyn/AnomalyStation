@@ -25,8 +25,7 @@ public partial class obj_machinery_computer_records : obj_machinery_computer
     {
         DmList data = Dm.list();
 
-        // || isAdminGhostAI(user): no admin ghosts yet (GAP(lead), is_helpers.cs)
-        float has_access = Dm.num(Dm.truthy(authenticated) && isliving(user));
+        float has_access = Dm.num((Dm.truthy(authenticated) && isliving(user)) || isAdminGhostAI(user));
         data["authenticated"] = has_access;
         if (!Dm.truthy(has_access))
             return data;

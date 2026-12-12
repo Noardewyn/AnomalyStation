@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 
 // Gaps E2b (D327): the immovable rod whole and its event: it flies across the station from a side toward the far edge (or homes on
 // a target an admin picks), smashing every wall, thing and mob on its way, levelling up with each sentient kill; two rods meeting
-// collapse into a singularity; a rod hitting a tram's front pushes the tram; a strongman with TRAIT_ROD_SUPLEX suplexes it. SSaugury
-// (the ghosts' doom list) is not ported (as for the meteors, D299); the suplex gives the Feat of Strength achievement and
+// collapse into a singularity; a rod hitting a tram's front pushes the tram; a strongman with TRAIT_ROD_SUPLEX suplexes it. Each rod
+// is on SSaugury's doom list for the ghosts (controllers/subsystem/augury.cs); the suplex gives the Feat of Strength achievement and
 // its athletics experience (gaps SL1); the event's admin setups wait for the admin event panel as the
 // other events' do. The var blocks are generated (D111).
 
@@ -29,7 +29,8 @@ public partial class obj_effect_immovablerod : obj_effect
         var target_atom = Dm.arg<atom>(__extra, 0);
         var specific_target = Dm.arg<atom>(__extra, 1);
         object force_looping = Dm.arg<object>(__extra, 2) ?? FALSE;
-        // if(should_augury) SSaugury.register_doom(src, SEVERITY_ROD): SSaugury is not ported (the meteors' D299)
+        if (Dm.truthy(should_augury))
+            SSaugury?.register_doom(this, SEVERITY_ROD);
 
         turf real_destination = get_turf(target_atom);
         destination_turf = real_destination;
@@ -54,7 +55,7 @@ public partial class obj_effect_immovablerod : obj_effect
     public override object Destroy(float? force = null)
     {
         UnregisterSignal(this, Dm.list(COMSIG_ATOM_ENTERING, COMSIG_MOVABLE_TURF_INITIALIZING));
-        // SSaugury.unregister_doom(src): SSaugury is not ported
+        SSaugury?.unregister_doom(this);
         destination_turf = null;
         special_target = null;
         return base.Destroy(force);

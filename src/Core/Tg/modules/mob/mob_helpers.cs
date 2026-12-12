@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // Login and Logout), check_zone, ran_zone and get_random_valid_zone (M2 P2: the carbon damage procs' zone choice), and
 // findname (M2 F1: a unique random name) and shake_camera (M5x slice 1: an explosion's shake; the client's animate path goes
 // to the presentation's animate sink, which protocol 21 hands to the player's camera) and default_lighting_cutoff (the
-// ghosts, 2026-10-16), stars (M9 slice A) and Gibberish (M9 slice D: the radio), get_player_client (syndicate A1), health_percentage (syndicate X2), the cyborg's is_antag and notify_ghosts (silicons SI2), copy_recent_speech (gaps P3: the mind reader), stifled (gaps SL1: cuffed sign language) and get_path_by_slot (gaps MO2: the MOD chameleon module) and is_touching_rust (the rust healing element) and isAdminObserver (the chapel's altar) translated; the rest of the helpers come with their callers.
+// ghosts, 2026-10-16), stars (M9 slice A) and Gibberish (M9 slice D: the radio), get_player_client (syndicate A1), health_percentage (syndicate X2), the cyborg's is_antag and notify_ghosts (silicons SI2), copy_recent_speech (gaps P3: the mind reader), stifled (gaps SL1: cuffed sign language) and get_path_by_slot (gaps MO2: the MOD chameleon module) and is_touching_rust (the rust healing element) and isAdminObserver (the chapel's altar) and isAdminGhostAI (the admin ghost's AI interaction) translated; the rest of the helpers come with their callers.
 
 // tg: code/modules/mob/mob_helpers.dm:4 (interleaved types, rules 1.9)
 public partial class mob : atom_movable
@@ -68,6 +68,19 @@ public static partial class GlobalProcs
         if (!Dm.truthy(check_rights_for(user.client, R_ADMIN))) // Are they allowed?
             return null;
         return TRUE;
+    }
+
+    ///Returns TRUE/FALSE on whether the mob is an Admin Ghost AI.
+    ///This requires this snowflake check because AI interact gives the access to the mob's client, rather
+    ///than the mob like everyone else, and we keep it that way so they can't accidentally give someone Admin AI access.
+    // tg: code/modules/mob/mob_helpers.dm:357
+    public static bool isAdminGhostAI(object user = null)
+    {
+        if (!Dm.truthy(isAdminObserver(user as mob)))
+            return false;
+        if (!HAS_TRAIT_FROM(((mob)user).client, TRAIT_AI_ACCESS, ADMIN_TRAIT)) // Do they have it enabled?
+            return false;
+        return true;
     }
 
     /**

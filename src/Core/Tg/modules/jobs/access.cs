@@ -23,11 +23,8 @@ public partial class atom_movable : atom
     // tg: code/modules/jobs/access.dm:6
     public virtual async DmTask<object> allowed__proc(mob accessor = null)
     {
-        // GAP(lead): /proc/isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared; it needs an admin observer with
-        // admin rights (check_rights_for, M10), so no mob of M3 is one.
-        bool isAdminGhostAI__gap = false;
         //check if it doesn't require any access at all, or the user is an Adminghost
-        if (Dm.truthy(check_access(null)) || isAdminGhostAI__gap)
+        if (Dm.truthy(check_access(null)) || isAdminGhostAI(accessor))
             return TRUE;
         if (accessor == null) //likely a TK user, and we checked for free access above.
             return FALSE;
@@ -45,8 +42,7 @@ public partial class atom_movable : atom
         if (Dm.truthy(check_access_list(player_access)))
             return TRUE;
 
-        // HAS_SILICON_ACCESS(accessor) (__DEFINES/is_helpers.dm:178), with isAdminGhostAI as above
-        if (HAS_TRAIT(accessor, TRAIT_SILICON_ACCESS) || isAdminGhostAI__gap)
+        if (HAS_SILICON_ACCESS(accessor))
         {
             if (!Dm.truthy(accessor.has_faction(ROLE_SYNDICATE)))
             {

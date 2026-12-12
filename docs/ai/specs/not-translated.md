@@ -299,10 +299,8 @@ Teleport buttons, the chat links (`Topic`, `observer_view`), the double click (`
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/controllers/subsystem/points_of_interest.dm` callers | `make_point_of_interest` and `remove_point_of_interest` of the cult runes, the heretic's final lock (`lock_final.dm`) and CTF (the nuke and its disk, mechs, eye mobs, the immovable rod, his grace, the eightball, the blob core, mob spawners, the deadchat control component, the horrific necktie, the infiltrator shuttle, the colossus and ash drake loot, the pulse rifle, the greentext and the phylactery are live) | their files are not translated | with their files | — |
-| `_onclick/observer.dm:56`, `:76-85`, `computer.dm:414`, the observer rows of `live-partial.txt` "Ghosts" | the admin ghost's clicks and AI interaction (`isAdminGhostAI` reads FALSE), the teleporter hub's click-through; a ghost's single click (`ClickOn`, tg's `attack_ghost`: examine, machine windows to observers, the scans) is translated since E2 (D287), `DblClickOn` and `Topic` since M10x slice C | an admin ghost's clicks (the `Dm.NotTranslated` stubs of the control clicks) | M10+ (admin tooling) | `_onclick/observer.cs`, `Generated/LivePartial/mob.g.cs` |
 | `code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676` | the View Range and Add View Range verbs (DV390: the client has no view size); the ghost-see, darkness and manifest verbs and `_pointed` are translated (leftovers LO1), boo, possess, the darkness and HUD switches and the manifest are the ghost menu's (silicons SI6) | nothing (no command bar) | never as such (DV390) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/mob/dead/observer/observer.dm:378` | Re-enter Corpse: the lag switch's disabled-keyloop notice (`Dm.Deferred`; its measures are off) | a ghost re-entering a dead body | M10 (the lag switch) | `modules/mob/dead/observer/observer.cs` |
-| `code/modules/mob/dead/observer/observer.dm:848` | `can_perform_action`: `isAdminGhostAI(usr)` of an admin (`Dm.NotTranslated`; FALSE for a player) | an admin ghost | M10 (admin tooling) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/mob/dead/dead.dm:24`, `:36-77` | the Server Hop verb and its assignment with a cross-server config (`Dm.NotTranslated`) | a cross-server config | after the core version (one server) | `modules/mob/dead/dead.cs` |
 | `code/datums/mind/_mind.dm`, `antag.dm` (the rest) | the antagonist panel and procs (but `has_antag_datum`), `serialize_list`, `vv_edit_var` (`transfer_to` is translated, M6 slice 5; the memories, `witnessed_death` and `experienced_death` since G4, section 101) | antagonists, reagents | M8-M10 | `datums/mind/*.cs` |
 
@@ -2023,7 +2021,6 @@ elevator mode of `game/machinery/doors/door.dm`.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/transport/transport_module.dm:731` | `isAdminGhostAI` in `attack_ghost`: no ghost is an admin AI ghost, so a ghost's click does nothing | an admin ghost's click on a radial platform | admin tooling (M10+) | `modules/transport/transport_module.cs` |
 | `code/modules/mod/modules/modules_ninja.dm:623` | the ninja's hack of an elevator panel | a ninja's gloves on a panel | the ninja (M10+) | `Generated/LivePartial` |
 | `code/modules/transport/elevator/elev_indicator.dm:156, 164`, `elev_panel.dm:392` | the emissive overlays | always | lighting (D24, DV12) | `modules/transport/elevator/*.cs` |
 
@@ -2575,7 +2572,6 @@ the budget, prices and private buying, NtosCargo and NtosCouponMaster (DV237 end
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `budgetordering.dm:48` | `isAdminGhostAI` (no admin ghosts, GAP(lead) in `is_helpers.cs`) | an admin ghost | admin tooling | `programs/budgetordering.cs` |
 
 ## 169. The bounties (gaps P4c, D327)
 
@@ -2606,7 +2602,6 @@ windows. DV419.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `market_item.dm:61`, `market_telepad.dm:230` | the items' pictures in the uplink and the LTSRBT (`icon2base64(getFlatIcon())`): the server renders no icons (D104), so they show their names | the black market uplink, the LTSRBT window | the client's sprite previews | `modules/cargo/markets/market_item.cs`, `market_telepad.cs` |
-| `market_telepad.dm:275` | `isAdminGhostAI`: an admin ghost places goods without a fee (no admin ghosts, GAP(lead) in `is_helpers.cs`) | an admin ghost | admin tooling | `modules/cargo/markets/market_telepad.cs` |
 | `spy_bounty.dm:228` | the spies' fenced goods: `/datum/market_item/stolen_good` is translated, but no spy steals one | a spy's bounty | the spy (antagonists) | `modules/cargo/markets/market_items/stolen_goods.cs` |
 | `events/market_crash.dm`, `admin_verbs` `new_blackmarket_item` | the market crash event and the admin's new black market item | the random events, an admin | the random events, admin tooling | (inert) |
 
@@ -2729,7 +2724,6 @@ goals (gaps R1, section 182); the meteors' own `shield_defense` is in since D299
 | `events/meteors/dark_matteor_event.dm` `/datum/event_admin_setup/warn_admin/dark_matteor` | the warning before an admin forces the dark matt-eor | the admins' Trigger Event panel | the admin tools (D275) | none |
 | `events/sandstorm.dm` `/datum/event_admin_setup/listed_options/sandstorm` | the admins' choice of the sandstorm's side | the admins' Trigger Event panel | the admin tools (D275) | none |
 | `events/immovable_rod/immovable_rod_event.dm` `/datum/event_admin_setup/set_location/immovable_rod`, `/question/immovable_rod` | the admins' target and forced looping of a rod | the admins' Trigger Event panel | the admin tools (D275) | none |
-| `immovable_rod.dm:36`, `:57` | `SSaugury.register_doom` and `unregister_doom`: the rod on the ghosts' doom list | every rod | SSaugury (as the meteors', D299) | `immovable_rod.cs` |
 
 ## 178. The other space and station events and the troopers (gaps E2c, D327)
 
@@ -3040,7 +3034,6 @@ Translated whole: `research/machinery/_production.dm`, `protolathe.dm`, `circuit
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `_production.dm:458`, `autolathe.dm:448` | `isAdminGhostAI(user)` in the drop direction drag: no mob is an admin ghost AI (`is_helpers.cs`'s GAP: the admins' rights), so that test is always false | an admin AI ghost dragging the drop direction | M10+ (admin tools) | `modules/research/machinery/_production.cs`, `game/machinery/autolathe.cs` |
 | `_production.dm:238-256`, `autolathe.dm:142-184` | the research_designs spritesheet's size prefix of a design's icon class: the client draws every design from its own 32x32 "design" sheet (DV44), so the icon is the design's asset id alone | a design whose picture is not 32x32 | the asset transport (DV44) | `modules/research/machinery/_production.cs`, `game/machinery/autolathe.cs` |
 
 ## 195. The experiments (gaps RD3, D333)
@@ -3079,7 +3072,6 @@ pictures; the list defines `PHYSICAL_STATUSES`, `MENTAL_STATUSES` and `WANTED_ST
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `security.dm:228`, `:240`, `:258`, `:265`, `warrant.dm:132`, `carbon/human/human.dm:340`, `:353` | `SSblackbox.ReportCitation`: the database's citation table (comments, translation rules 13) | every crime and citation written, edited or paid | with the database (not planned) | `security.cs`, `warrant.cs`, `human.cs` |
-| `computer/records/records.dm:11` | `isAdminGhostAI`: an admin ghost or AI's view of a console it is not logged in to | an admin observing | with the admin tools | `game/machinery/computer/records/records.cs` |
 | `effects/wanted_poster.dm:76-78` | the poster's own `wanted`, `poster_being_set` and `poster_ripped` states (`Insert`): the port's `/icon` holds one state (D104), so the hanging flick of a printed poster shows nothing | hanging or ripping a printed poster | with icon states in the recipes (D104) | `game/objects/effects/wanted_poster.cs` |
 | `modules_ninja.dm:222`, `:232`, `:246` | the space ninja's drain and hack of the security records (live-partial rows of section "Gaps SC2") | a ninja's hacker module on the console | M10+ (antagonists, D333) | (generated stubs) |
 
@@ -3768,7 +3760,6 @@ its receiver reads the data list as the sender; the wire bundle calls its parent
 unit test loops over typepaths with a typed variable and so checks nothing (the port checks every design). The editor's adaptation is
 DV571. Left:
 | `wiremod/core/duplicator.dm:223` (`load_circuit`'s input) | tg's "File" option, and a JSON longer than one console line: the console's `load-circuit JSON` is a player's console line, capped at 200 bytes by the protocol (`Limits.MaxDevCommandBytes`), so only a small circuit is typed in | an admin loading a saved circuit | the admin tools | `src/Server/ServerHost.Console.cs` |
-| `wiremod/core/integrated_circuit.dm:417`, `:680` (`isAdminGhostAI`) | an admin ghost or AI's admin view of a circuit (is_admin, printing any component): the port's admin ghost check is a GAP, false | an admin ghost | the admin tools | `modules/wiremod/core/integrated_circuit.cs` |
 
 ## 232. The circuits' components and shells (gaps CI2, D333, D339, D341)
 Translated whole: the components of `modules/wiremod/components/action/` (camera, equipment action with its innate action, laser
@@ -3801,7 +3792,6 @@ equipment action's design has no category. The sound emitter's backwards playbac
 |---|---|---|---|---|
 | `wiremod/components/admin/proccall.dm` | the proc call component and its ProcCallMenu window: an admin's circuit calls any proc (`WrapAdminProcCall` and `HandleUserlessProcCall` are ported; the component itself is not) | an admin circuit | the admin tools (D275) | (inert) |
 | `wiremod/components/admin/sdql.dm` | the SDQL component: an admin's circuit runs an SDQL2 query (SDQL2 is ported, wiremod is not) | an admin circuit | the admin tools (D275) | (inert) |
-| `wiremod/shell/airlock.dm:43` (`isAdminGhostAI`) | an admin ghost or AI opens a circuit airlock: the port's admin ghost check is a GAP, false | an admin ghost | the admin tools | `modules/wiremod/shell/airlock.cs` |
 | the shells' 3D models | the bot, money bot, drone, server, dispenser, scanner, keyboard, gun, undertile and wallmount shells keep tg's sprites; the circuit scanner gate is drawn by the scanner gate's model (required-models.md) | the shells | the models | `godot/assets/models/models.json` |
 
 ## 233. The brain-computer interface and the machines' USB components (gaps CI3, D333, D339, D341)
@@ -4978,7 +4968,6 @@ flat on its tiles and plays tg's shine on it (DV1345).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `screen_objects.dm:159` | `isAdminGhostAI(usr)`: an admin observer with the AI interaction on may use the area creator; no observer passes it until the admin ghost's AI interaction is ported | an admin ghost's click on the button (no observer HUD has it) | interface B13 | `screen_objects/screen_objects.cs` |
 
 ## 370. Other mobs' HUDs (interface.md B11, D430)
 
@@ -5030,6 +5019,26 @@ closing ten seconds after the last viewer and on a loss of power, and Destroy. T
 hologram's emissive twins are not made (DV12); the hologram is scaled to stand over the table under the room's ceiling (DV1359).
 
 Closed: nothing is left; the minimap's last file, the reconnaissance platform, is live (`modules/minimap/minimap_table.cs`).
+
+## 372. The ghosts' and the admin ghost's leftovers (interface.md B13, D430)
+
+Live: `isAdminGhostAI` (`mob_helpers.dm:357`) and the Toggle Admin AI Interact verb (`admin_verbs.dm:555`, TRAIT_AI_ACCESS on the
+admin's client), with `HAS_SILICON_ACCESS` and `HAS_AI_ACCESS` reading it, and every reader in the port: tgui's `ui_status` and
+`ui_status_only_living`, the machine's `can_interact`, `attack_robot` and `attack_ai`, `_try_interact`, a ghost's click
+(`attack_ghost` sends it to `attack_ai`), the observer's `can_perform_action`, `can_interact_with`, the access check, the airlock,
+the APC and its control console, the robotics console, the records consoles, the telescreen, the signboard, the paper, the requests
+console, the elevator platform, the repairbot, the lathes' drop direction drag, the integrated circuit and the circuit airlock, the
+area creator button, the modular computer, its programs and the cargo budget, the black market telepad, the wires (every wire's
+purpose shown, cut and pulse without a tool). The admin observer's alt right click (`observer.dm:929`, tags the clicking ghost as tg
+does) and the drag of a ghost onto a living mob or an eye (`observer.dm:760`, `datum_admins.cmd_ghost_drag`, `admin.dm:131`); the
+ctrl and ctrl-shift clicks were already live (`admin_hotkeys.cs`, `observer.cs`). SSaugury whole (`controllers/subsystem/augury.dm`:
+the doom list, `fire`, the MC tab line, the ghosts' Auto Follow Debris action with `meteor.dmi` "flaming"), with its callers
+(`immovable_rod.dm:36`, `:57`, `meteor_types.dm:42`, `:150`). Kept from tg: the elevator platform's radial refuses a ghost
+(`can_open_lift_radial` wants a living user, `transport_module.dm:620`), and `meteor_effect`'s skip of the watchers reads a plain
+list by key, so it skips no one.
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
 
 ## 320. The away missions (group 3's A11, D381)
 

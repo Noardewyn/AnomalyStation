@@ -26,9 +26,9 @@ public partial class datum_action_innate
     }
 }
 
-// tg: code/controllers/subsystem/augury.dm:62
-[DmPath("/datum/action/innate/augury"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_augury : datum_action_innate
+// tg: code/controllers/subsystem/augury.dm:62 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/augury")]
+public partial class datum_action_innate_augury
 {
     // tg: code/controllers/subsystem/augury.dm:62
     public datum_action_innate_augury()

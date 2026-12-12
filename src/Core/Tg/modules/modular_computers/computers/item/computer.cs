@@ -439,7 +439,12 @@ public partial class obj_item_modular_computer : obj_item
             return dot;
         if (Dm.truthy(enabled))
             await ui_interact(user);
-        // else if(isAdminGhostAI(user)) ... turn_on(user): the admin ghost's override (admin tooling, M10+; FALSE as in states.cs)
+        else if (isAdminGhostAI(user))
+        {
+            object response = await tgui_alert(user, I18n.T("This computer is turned off. Would you like to turn it on?"), I18n.T("Admin Override"), Dm.list(I18n.T("Yes"), I18n.T("No")));
+            if (Dm.eq(response, I18n.T("Yes")))
+                await turn_on(user);
+        }
         return dot;
     }
 

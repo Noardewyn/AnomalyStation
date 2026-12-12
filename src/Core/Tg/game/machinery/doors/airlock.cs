@@ -1173,9 +1173,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (Dm.truthy(dot))
             return dot;
-        // GAP(lead): isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared: no admin ghosts yet.
-        // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178)
-        if (!HAS_TRAIT(user, TRAIT_SILICON_ACCESS))
+        if (!HAS_SILICON_ACCESS(user))
         {
             if (Dm.truthy(isElectrified()) && Dm.truthy(await shock__proc(user as mob_living, 100)))
                 return dot;
@@ -1418,8 +1416,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
     // tg: code/game/machinery/doors/airlock.dm:1073
     public virtual async DmTask<object> try_reinforce(mob user = null, obj_item_stack_sheet material = null, object amt_required = null, object new_security_level = null)
     {
-        // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178), as in attacked_by
-        if (!HAS_TRAIT(user, TRAIT_SILICON_ACCESS) && Dm.truthy(isElectrified()) && Dm.truthy(await shock__proc(user as mob_living, 75)))
+        if (!HAS_SILICON_ACCESS(user) && Dm.truthy(isElectrified()) && Dm.truthy(await shock__proc(user as mob_living, 75)))
             return ITEM_INTERACT_BLOCKING;
         if (Dm.num(material.get_amount()) < Dm.num(amt_required))
         {
@@ -1441,8 +1438,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
     // tg: code/game/machinery/doors/airlock.dm:1090
     public override async DmTask<object> attacked_by(obj_item attacking_item = null, mob_living user = null, DmList modifiers = null, DmList attack_modifiers = null)
     {
-        // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178), with isAdminGhostAI as above
-        if (!HAS_TRAIT(user, TRAIT_SILICON_ACCESS) && Dm.truthy(isElectrified()) && Dm.truthy(Dm.bitand(attacking_item.obj_flags, CONDUCTS_ELECTRICITY)) && Dm.truthy(await shock__proc(user, 75)))
+        if (!HAS_SILICON_ACCESS(user) && Dm.truthy(isElectrified()) && Dm.truthy(Dm.bitand(attacking_item.obj_flags, CONDUCTS_ELECTRICITY)) && Dm.truthy(await shock__proc(user, 75)))
             return ATTACK_FAILED;
         return await base.attacked_by(attacking_item, user, modifiers, attack_modifiers);
     }
@@ -2385,10 +2381,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
     // tg: code/game/machinery/doors/airlock.dm:1824
     public virtual object user_allowed(mob user = null)
     {
-        // GAP(lead): isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared: no admin ghosts in M3.
-        bool isAdminGhostAI__gap = false;
-        // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178), with isAdminGhostAI as above
-        return Dm.num(((HAS_TRAIT(user, TRAIT_SILICON_ACCESS) || isAdminGhostAI__gap) && Dm.truthy(canAIControl(user))) || isAdminGhostAI__gap);
+        return Dm.num((HAS_SILICON_ACCESS(user) && Dm.truthy(canAIControl(user))) || isAdminGhostAI(user));
     }
 
     // tg: code/game/machinery/doors/airlock.dm:1827

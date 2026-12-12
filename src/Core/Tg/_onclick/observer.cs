@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: the ghost's double click (M10x slice C, D281: follow a movable, jump to a turf) and its single click with tg's
 // attack_ghost (the engineering package E2, D287: examine, a machine's window to observers such as the supermatter's, the gas,
-// health and chemical scans). Left out: the admin ghost's clicks (live-partial.txt "Ghosts", docs/ai/specs/not-translated.md section
-// 16; isAdminGhostAI reads FALSE, as in tgui's states.cs) and the inert types' own attack_ghost (the other machines and structures
+// health and chemical scans). The admin ghost's AI interaction (attack_ai on a click) came with the admin ghost's
+// leftovers. Left out: the inert types' own attack_ghost (the other machines and structures
 // of later milestones). Gaps TP1: the teleporter hub's (:76), clicked through to its target.
 
 // tg: code/_onclick/observer.dm:1
@@ -97,7 +97,8 @@ public partial class atom
         {
             if (Dm.truthy(Dm.bitand(user.ghost_hud_flags, GHOST_GAS)) && Dm.truthy(atmos_scan(user: user, target: this, silent: TRUE)))
                 return TRUE;
-            // else if(isAdminGhostAI(user)) attack_ai(user): the admin ghost's AI interaction (admin tooling, M10+; FALSE as in states.cs)
+            else if (isAdminGhostAI(user))
+                await attack_ai(user);
             else if (Dm.truthy(user.client.prefs.read_preference(typeof(datum_preference_toggle_inquisitive_ghost))))
                 user.examinate(this);
         }

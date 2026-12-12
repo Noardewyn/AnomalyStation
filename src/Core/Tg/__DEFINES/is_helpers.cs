@@ -486,9 +486,9 @@ public static partial class GlobalProcs
     }
 
     // tg: code/__DEFINES/is_helpers.dm:178  #define HAS_SILICON_ACCESS(possible_silicon) (M9 slice E: a computer's activation message)
-    // GAP(lead): isAdminGhostAI (mob_helpers.dm:357) needs an admin observer with admin rights (check_rights_for, M10), so no mob is one
-    public static bool HAS_AI_ACCESS(object possible_ai) => HAS_TRAIT(possible_ai as datum, TRAIT_AI_ACCESS);
-    public static bool HAS_SILICON_ACCESS(object possible_silicon) => HAS_TRAIT(possible_silicon as datum, TRAIT_SILICON_ACCESS);
+    // tg: code/__DEFINES/is_helpers.dm:180  #define HAS_AI_ACCESS(possible_ai)
+    public static bool HAS_AI_ACCESS(object possible_ai) => HAS_TRAIT(possible_ai as datum, TRAIT_AI_ACCESS) || isAdminGhostAI(possible_ai);
+    public static bool HAS_SILICON_ACCESS(object possible_silicon) => HAS_TRAIT(possible_silicon as datum, TRAIT_SILICON_ACCESS) || isAdminGhostAI(possible_silicon);
 
     // tg: code/__DEFINES/is_helpers.dm:356  (the M7 supermatter slice: a dusted clown's damage roll)
     public static bool is_clown_job(object job_type)

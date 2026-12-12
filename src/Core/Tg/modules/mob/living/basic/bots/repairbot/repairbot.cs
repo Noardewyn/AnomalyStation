@@ -371,7 +371,7 @@ public partial class mob_living_basic_bot_repairbot : mob_living_basic_bot
         DmList data = await base.ui_data(user) as DmList;
         DmList materials = Dm.list();
         data["repairbot_materials"] = materials;
-        if (Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_LOCKED)) && !issilicon(user)) // isAdminGhostAI: admin tooling
+        if (Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_LOCKED)) && !issilicon(user) && !isAdminGhostAI(user))
             return data;
         DmList custom = data["custom_controls"] as DmList;
         custom["fix_breaches"] = Dm.bitand(repairbot_flags, REPAIRBOT_FIX_BREACHES);

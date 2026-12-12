@@ -134,8 +134,7 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
     // tg: code/modules/vehicles/mecha/mech_fabricator.dm:142
     public override async DmTask<object> mouse_drop_dragged(atom over = null, mob user = null, object src_location = null, object over_location = null, object @params = null)
     {
-        // isAdminGhostAI(user): no mob is an admin ghost AI yet (is_helpers.cs's GAP: the admins' rights are M10's)
-        if (!Dm.truthy(await can_interact(user)) || !HAS_SILICON_ACCESS(user) && !Dm.truthy(await Adjacent(user)))
+        if (!Dm.truthy(await can_interact(user)) || (!HAS_SILICON_ACCESS(user) && !isAdminGhostAI(user)) && !Dm.truthy(await Adjacent(user)))
             return null;
         if (being_built != null)
         {

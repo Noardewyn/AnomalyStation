@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Silicons SI2 (D326): the robotics control console, whole, with tgui's RoboticsControlConsole window. isAdminGhostAI is the
-// GAP(lead) of is_helpers.cs (no admin ghosts yet): its branches read false. The var block is generated (D111).
+// Silicons SI2 (D326): the robotics control console, whole, with tgui's RoboticsControlConsole window. The var block is generated (D111).
 
 // tg: code/game/machinery/computer/robot.dm:1
 public partial class obj_machinery_computer_robotics : obj_machinery_computer
@@ -61,7 +60,8 @@ public partial class obj_machinery_computer_robotics : obj_machinery_computer
             if (Dm.truthy(S.hack_software))
                 data["can_hack"] = TRUE;
         }
-        // else if(isAdminGhostAI(user)) data["can_hack"] = TRUE: no admin ghosts yet (GAP(lead), is_helpers.cs)
+        else if (isAdminGhostAI(user))
+            data["can_hack"] = TRUE;
 
         data["can_detonate"] = FALSE;
         if (isAI(user))
@@ -186,11 +186,10 @@ public partial class obj_machinery_computer_robotics : obj_machinery_computer
         else if (Dm.eq(action, "magbot"))
         {
             mob_living_silicon S = usr as mob_living_silicon;
-            // || isAdminGhostAI(usr): no admin ghosts yet (GAP(lead), is_helpers.cs)
-            if (S != null && Dm.truthy(S.hack_software))
+            if ((S != null && Dm.truthy(S.hack_software)) || isAdminGhostAI(usr))
             {
                 mob_living_silicon_robot R = locate_ref_in(@params["ref"], GLOB.silicon_mobs) as mob_living_silicon_robot;
-                if (R != null && !Dm.truthy(R.emagged) && R.connected_ai == usr && !Dm.truthy(R.scrambledcodes) && Dm.truthy(can_control(usr, R)))
+                if (R != null && !Dm.truthy(R.emagged) && (R.connected_ai == usr || isAdminGhostAI(usr)) && !Dm.truthy(R.scrambledcodes) && Dm.truthy(can_control(usr, R)))
                 {
                     log_silicon(Dm.text("[] emagged [] using robotic console!", key_name(usr), key_name(R)));
                     message_admins(Dm.text("[] emagged cyborg [] using robotic console!", ADMIN_LOOKUPFLW(usr), key_name_admin(R)));

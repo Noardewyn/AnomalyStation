@@ -364,7 +364,8 @@ public partial class datum_wires
 
     public virtual DmList get_status() => Dm.list();
 
-    public virtual bool can_reveal_wires(mob user) => Dm.truthy(user?.is_holding_item_of_type(typeof(obj_item_multitool_abductor)))
+    // tg: code/datums/wires/_wires.dm:276  (the admin ghost with the AI interaction sees every wire's purpose)
+    public virtual bool can_reveal_wires(mob user) => isAdminGhostAI(user) || Dm.truthy(user?.is_holding_item_of_type(typeof(obj_item_multitool_abductor)))
         || !Dm.truthy(randomize) && Dm.truthy(user?.is_holding_item_of_type(typeof(obj_item_blueprints)));
 
     public virtual bool always_reveal_wire(object color) => false;
@@ -382,9 +383,22 @@ public partial class datum_wires
     // tg: code/datums/wires/_wires.dm:376
     public override async DmTask<object> ui_act(object action = null, DmList @params = null, datum_tgui ui = null, datum_ui_state state = null)
     {
-        if (Dm.truthy(await base.ui_act(action, @params, ui, state)) || ui?.user is not mob_living user || !interactable(user))
+        mob ui_user = ui?.user;
+        if (Dm.truthy(await base.ui_act(action, @params, ui, state)) || ui_user == null || !interactable(ui_user))
             return FALSE;
         object color = @params?["wire"];
+        // the admin ghost with the AI interaction cuts and pulses without a tool (_wires.dm:385, :394)
+        bool admin_ghost = isAdminGhostAI(ui_user);
+        if (ui_user is not mob_living user)
+        {
+            if (!admin_ghost || action is not ("cut" or "pulse") || get_wire(color) is not { } ghost_wire)
+                return FALSE;
+            if (Dm.eq(action, "cut"))
+                await cut(ghost_wire, null);
+            else
+                await pulse(ghost_wire, null);
+            return TRUE;
+        }
         if (Dm.eq(action, "attach")) // gaps F1: the attach branch (_wires.dm:401-418)
         {
             obj_item I;
@@ -420,12 +434,13 @@ public partial class datum_wires
         if (wire == null || action is not ("cut" or "pulse"))
             return FALSE;
         object quality = Dm.eq(action, "cut") ? TOOL_WIRECUTTER : TOOL_MULTITOOL;
-        if (user.is_holding_tool_quality(quality) is not obj_item tool)
+        obj_item tool = user.is_holding_tool_quality(quality) as obj_item;
+        if (tool == null && !admin_ghost)
         {
             to_chat(user, span_warning(Dm.eq(action, "cut") ? "You need wirecutters!" : "You need a multitool!"));
             return FALSE;
         }
-        tool.play_tool_sound(holder, 20);
+        tool?.play_tool_sound(holder, 20);
         if (Dm.eq(action, "cut"))
             await cut(wire, user);
         else

@@ -370,7 +370,7 @@ public partial class obj_machinery_ltsrbt : obj_machinery
         }
         datum_bank_account account = null;
         var our_market = (datum_market)SSmarket.markets[typeof(datum_market_blackmarket)];
-        // if(!isAdminGhostAI(user)): no admin ghosts yet (GAP(lead), is_helpers.cs)
+        if (!isAdminGhostAI(user))
         {
             if (!isliving(user))
                 return;

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: message_admins and relay_msg_admins (logging and chat: to_chat to GLOB.admins, which the Master, the timers and the
-// boot code reach), the [DmPath] of /datum/admins (the type the /client var block names, client_defines.dm:43) and the spawn verbs
+// boot code reach), the [DmPath] of /datum/admins (the type the /client var block names, client_defines.dm:43), the ghost drag (cmd_ghost_drag) and the spawn verbs
 // (Spawn with its search window, PodSpawn, Spawn Cargo); the admin panels and the other tools of admin.dm come in the campaign's slices.
 
 public static partial class GlobalProcs
@@ -73,6 +73,53 @@ public partial class datum_admins : datum
         var browser = Dm.@new<datum_browser>(user, "admin2", "Game Panel", 240, 280);
         browser.set_content(dat);
         browser.open();
+    }
+
+    //returns TRUE to let the dragdrop code know we are trapping this event
+    //returns FALSE if we don't plan to trap the event
+    // tg: code/modules/admin/admin.dm:131
+    public virtual async DmTask<object> cmd_ghost_drag(mob_dead_observer frommob = null, mob tomob = null)
+    {
+        //this is the exact two check rights checks required to edit a ckey with vv.
+        if (!Dm.truthy(check_rights(R_VAREDIT, 0)) || !Dm.truthy(check_rights(R_SPAWN | R_DEBUG, 0)))
+            return FALSE;
+
+        if (!Dm.truthy(frommob.ckey))
+            return FALSE;
+
+        string question = "";
+        if (Dm.truthy(tomob.ckey))
+            question = Dm.text("This mob already has a user ([]) in control of it! ", tomob.key);
+        question += Dm.text("Are you sure you want to place []([]) in control of []?", frommob.name, frommob.key, tomob.name);
+
+        object ask = await tgui_alert(usr, question, "Place ghost in control of mob?", Dm.list("Yes", "No"));
+        if (!Dm.eq(ask, "Yes"))
+            return TRUE;
+
+        if (QDELETED(frommob) || QDELETED(tomob)) //make sure the mobs don't go away while we waited for a response
+            return TRUE;
+
+        // Disassociates observer mind from the body mind
+        if (Dm.truthy(tomob.client))
+            tomob.ghostize(FALSE);
+        else
+        {
+            foreach (mob_dead_observer ghost in Dm.each<mob_dead_observer>(GLOB.dead_mob_list))
+            {
+                if (tomob.mind == ghost.mind)
+                    ghost.mind = null;
+            }
+        }
+
+        message_admins(span_adminnotice(Dm.text("[] has put [] in control of [].", key_name_admin(usr), frommob.key, tomob.name)));
+        log_admin(Dm.text("[] stuffed [] into [].", key_name(usr), frommob.key, tomob.name));
+        // BLACKBOX_LOG_ADMIN_VERB("Ghost Drag Control"): the blackbox (not translated)
+
+        tomob.PossessByPlayer(frommob.key);
+        tomob.client?.init_verbs();
+        qdel(frommob);
+
+        return TRUE;
     }
 }
 

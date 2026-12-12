@@ -68,28 +68,6 @@ public partial class mob_living_basic_bot_medbot
     }
 }
 
-// tg: code/modules/mob/dead/observer/observer.dm:7
-public partial class mob_dead_observer
-{
-    // tg: code/modules/mob/dead/observer/observer.dm:929
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Ghosts
-    [DmGeneratedStub]
-    public override DmTask AltClickSecondaryOn(atom target = null)
-    {
-        Dm.NotTranslated("code/modules/mob/dead/observer/observer.dm:929", "AltClickSecondaryOn: an admin observer's alt right click (admin tooling) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/mob/dead/observer/observer.dm:760
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Ghosts
-    [DmGeneratedStub]
-    public override DmTask<object> mouse_drop_dragged(atom over = null, mob user = null, object src_location = null, object over_location = null, object @params = null)
-    {
-        Dm.NotTranslated("code/modules/mob/dead/observer/observer.dm:760", "mouse_drop_dragged: an admin dragging a ghost into a body (admin tooling) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/antagonists/blob/overmind.dm:17
 public partial class mob_eye_blob
 {

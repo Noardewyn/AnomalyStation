@@ -101,7 +101,7 @@ public partial class obj_machinery_airalarm : obj_machinery
             to_chat(user, span_warning(I18n.T("It does nothing!")));
         else
         {
-            if (HAS_TRAIT(user, TRAIT_SILICON_ACCESS)) // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178)
+            if (HAS_SILICON_ACCESS(user))
             {
                 locked = Dm.truthy(locked) ? FALSE : TRUE;
                 return;

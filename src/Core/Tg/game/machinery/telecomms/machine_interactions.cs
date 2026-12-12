@@ -107,7 +107,7 @@ public partial class obj_machinery_telecomms : obj_machinery
             return dot;
 
         mob_living current_user = usr as mob_living;
-        if (!HAS_TRAIT(current_user, TRAIT_SILICON_ACCESS)) // !HAS_SILICON_ACCESS(current_user) (isAdminGhostAI: the admin tools, M10)
+        if (!HAS_SILICON_ACCESS(current_user))
         {
             if (!(current_user.get_active_held_item() is obj_item_multitool))
                 return dot;
@@ -371,7 +371,7 @@ public partial class obj_machinery_telecomms : obj_machinery
         if (!Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
             return null;
 
-        if (!HAS_TRAIT(user, TRAIT_SILICON_ACCESS)) // !HAS_SILICON_ACCESS(user) (isAdminGhostAI: the admin tools, M10)
+        if (!HAS_SILICON_ACCESS(user))
             return held_item as obj_item_multitool;
         if (iscyborg(user) && in_range(user, this))
             return held_item as obj_item_multitool;

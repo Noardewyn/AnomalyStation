@@ -345,8 +345,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
             choices["lock"] = Dm.icon(Dm.resource("icons/hud/radial.dmi"), "radial_lock");
         }
 
-        // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178); isAdminGhostAI is not declared (no admin ghosts yet, as _machinery.cs)
-        bool silicon_access = HAS_TRAIT(user, TRAIT_SILICON_ACCESS);
+        bool silicon_access = HAS_SILICON_ACCESS(user);
         object choice = await show_radial_menu(
             user,
             this,

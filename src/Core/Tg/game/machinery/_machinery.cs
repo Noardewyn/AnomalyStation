@@ -712,16 +712,13 @@ public partial class obj_machinery : obj
         if (Dm.truthy(Dm.bitand(try_use_signal, COMPONENT_CANT_USE_MACHINE_INTERACT)))
             return FALSE;
 
-        // GAP(lead): isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared: no admin ghosts yet (as airlock.cs).
-        bool isAdminGhostAI__gap = false;
-        if (isAdminGhostAI__gap)
+        if (isAdminGhostAI(user))
             return TRUE; //the Gods have unlimited power and do not care for things such as range or blindness
 
         if (user is not mob_living)
             return FALSE; //no ghosts allowed, sorry
 
-        // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178), with isAdminGhostAI as above
-        bool silicon_access = HAS_TRAIT(user, TRAIT_SILICON_ACCESS) || isAdminGhostAI__gap;
+        bool silicon_access = HAS_SILICON_ACCESS(user);
         if (!silicon_access && !Dm.truthy(user.can_hold_items()))
             return FALSE; //spiders gtfo
 
@@ -808,8 +805,7 @@ public partial class obj_machinery : obj
     // tg: code/game/machinery/_machinery.dm:762  (silicons SI4: the cyborg's and the AI's clicks on a machine)
     public override async DmTask<object> attack_robot(mob user = null, object modifiers = null)
     {
-        // isAdminGhostAI: no admin ghosts yet (the GAP above)
-        if (!Dm.truthy(Dm.bitand(interaction_flags_machine, INTERACT_MACHINE_ALLOW_SILICON)))
+        if (!Dm.truthy(Dm.bitand(interaction_flags_machine, INTERACT_MACHINE_ALLOW_SILICON)) && !isAdminGhostAI(user))
             return FALSE;
 
         if (!Dm.truthy(await Adjacent(user)) || !Dm.truthy(can_buckle) || !Dm.truthy(has_buckled_mobs())) //so that borgs (but not AIs, sadly (perhaps in a future PR?)) can unbuckle people from machines
@@ -833,8 +829,7 @@ public partial class obj_machinery : obj
     // tg: code/game/machinery/_machinery.dm:781  (silicons SI4)
     public override async DmTask<object> attack_ai(mob user = null)
     {
-        // isAdminGhostAI: no admin ghosts yet (the GAP above)
-        if (!Dm.truthy(Dm.bitand(interaction_flags_machine, INTERACT_MACHINE_ALLOW_SILICON)))
+        if (!Dm.truthy(Dm.bitand(interaction_flags_machine, INTERACT_MACHINE_ALLOW_SILICON)) && !isAdminGhostAI(user))
             return FALSE;
         if (!Dm.truthy(user.has_faction(ROLE_SYNDICATE)))
         {

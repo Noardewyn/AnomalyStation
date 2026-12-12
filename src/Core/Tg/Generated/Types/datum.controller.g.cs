@@ -346,9 +346,9 @@ public partial class datum_controller_subsystem_assets : datum_controller_subsys
     }
 }
 
-// tg: code/controllers/subsystem/augury.dm:2
-[DmPath("/datum/controller/subsystem/augury"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_augury : datum_controller_subsystem
+// tg: code/controllers/subsystem/augury.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/augury")]
+public partial class datum_controller_subsystem_augury
 {
     public DmList watchers; // tg: code/controllers/subsystem/augury.dm:6
     public DmList doombringers; // tg: code/controllers/subsystem/augury.dm:7

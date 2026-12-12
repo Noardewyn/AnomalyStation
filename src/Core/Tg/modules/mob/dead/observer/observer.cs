@@ -16,7 +16,8 @@ namespace Anomaly.Core.Tg;
 // orbit and its end, the chat links (Topic, observer_view), observe-through-eyes (do_observe, cleanup_observe) and the ghost in
 // the points of interest. Since then: the ghost's data HUDs, the revival alert with its source's picture, the ghost-see, darkness and
 // manifest verbs, the ghost's pointing and jump-to-interact. Left and recorded (docs/ai/specs/not-translated.md section 16,
-// live-partial.txt "Ghosts"): the view range (DV390), the ghost appearance from preferences and the admin procs. The [DmPath] of
+// live-partial.txt "Ghosts"): the view range (DV390) and the ghost appearance from preferences; the admin procs (the alt right
+// click's tag, the drag of a ghost into a body, can_perform_action of an admin ghost with the AI interaction) are translated. The [DmPath] of
 // /mob/dead/observer is on _onclick/click.cs (rules 2.3).
 
 // tg: code/modules/mob/dead/observer/observer.dm:1
@@ -879,6 +880,15 @@ public partial class mob_dead_observer : mob_dead
         return null;
     }
 
+    //this is called when a ghost is drag clicked to something.
+    // tg: code/modules/mob/dead/observer/observer.dm:760
+    public override async DmTask<object> mouse_drop_dragged(atom over = null, mob user = null, object src_location = null, object over_location = null, object @params = null)
+    {
+        if (isobserver(user) && user.client.holder != null && (isliving(over) || iseyemob(over)))
+            await user.client.holder.cmd_ghost_drag(this, (mob)over);
+        return null;
+    }
+
     // tg: code/modules/mob/dead/observer/observer.dm:764  (M10x slice C: the chat links of dead chat and the ghost alerts, D154)
     public override async DmTask<object> Topic(object href = null, DmList href_list = null)
     {
@@ -1012,14 +1022,8 @@ public partial class mob_dead_observer : mob_dead
     // tg: code/modules/mob/dead/observer/observer.dm:847
     public override async DmTask<object> can_perform_action(atom target = null, object action_bitflags = null)
     {
-        // tg: return isAdminGhostAI(usr)
-        // GAP(lead): /proc/isAdminGhostAI and isAdminObserver (modules/mob/mob_helpers.dm:342, :357) are not declared: an
-        // admin observer is a client with an admin holder (check_rights_for), and the port has no admins until M10, so it is
-        // FALSE for every ghost.
-        if (Dm.truthy(usr?.client?.holder))
-            Dm.NotTranslated("code/modules/mob/dead/observer/observer.dm:848", "can_perform_action: isAdminGhostAI(usr) of an admin (admin tooling, M10+)");
         await DmTask.CompletedTask;
-        return FALSE;
+        return Dm.num(isAdminGhostAI(usr));
     }
 
     // tg: code/modules/mob/dead/observer/observer.dm:850
@@ -1125,6 +1129,14 @@ public partial class mob_dead_observer : mob_dead
     public override async DmTask AltClickOn(atom target = null)
     {
         await client.loot_panel.open(get_turf(target));
+    }
+
+    // tg: code/modules/mob/dead/observer/observer.dm:929
+    public override async DmTask AltClickSecondaryOn(atom target = null)
+    {
+        if (client != null && Dm.truthy(check_rights_for(client, R_DEBUG)))
+            client.toggle_tag_datum(this);
+        await DmTask.CompletedTask;
     }
 
     // tg: code/modules/mob/dead/observer/observer.dm:933  (it overrides admin_hotkeys.dm:2's View Variables, which is dead code in tg: the later file wins)

@@ -235,11 +235,9 @@ public partial class obj_machinery_power_apc : obj_machinery_power
     {
         loud ??= 0;
         object dot = null;
-        // GAP(lead): isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared: no admin ghosts yet (as _machinery.cs).
-        bool isAdminGhostAI__gap = false;
-        if (isAdminGhostAI__gap)
+        if (isAdminGhostAI(user))
             return TRUE;
-        if (!(HAS_TRAIT(user, TRAIT_SILICON_ACCESS) || isAdminGhostAI__gap)) // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178)
+        if (!HAS_SILICON_ACCESS(user))
             return TRUE;
         dot = TRUE;
         if (isAI(user) || iscyborg(user))

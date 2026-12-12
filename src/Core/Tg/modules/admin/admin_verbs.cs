@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: add_admin_verbs, AGhost, remove_admin_verbs, Atmos Control Panel, View Behavior Tree, OSay, the bomb verbs, Create Mob Worm and the Give and Remove verbs (mob action, spell, disease, AI controller). The file's other ADMIN_VERBs come in the campaign's
+// PARTIAL: add_admin_verbs, AGhost, Toggle Admin AI Interact, remove_admin_verbs, Atmos Control Panel, View Behavior Tree, OSay, the bomb verbs, Create Mob Worm and the Give and Remove verbs (mob action, spell, disease, AI controller). The file's other ADMIN_VERBs come in the campaign's
 // slices (docs/ai/specs/admin.md). control_freak is BYOND's skin and macro lock (rules 13).
 
 public partial class client
@@ -544,6 +544,23 @@ public partial class datum_admin_verb_atmos_control : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await SSair.ui_interact(user.mob);
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:555  ADMIN_VERB(toggle_ai_interact, R_ADMIN, "Toggle Admin AI Interact", "Allows you to interact with most machines as an AI would as a ghost.", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_toggle_ai_interact : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        bool doesnt_have_silicon_access = !HAS_TRAIT_FROM(user, TRAIT_AI_ACCESS, ADMIN_TRAIT);
+        if (doesnt_have_silicon_access)
+            ADD_TRAIT(user, TRAIT_AI_ACCESS, ADMIN_TRAIT);
+        else
+            REMOVE_TRAIT(user, TRAIT_AI_ACCESS, ADMIN_TRAIT);
+
+        log_admin(Dm.text("[] has [] Admin AI Interact", key_name(user), doesnt_have_silicon_access ? "activated" : "deactivated"));
+        message_admins(Dm.text("[] has [] their AI interaction", key_name_admin(user), doesnt_have_silicon_access ? "activated" : "deactivated"));
+        await DmTask.CompletedTask;
     }
 }
 

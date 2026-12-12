@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// D299: tg's meteors, for the shuttle's flight events. SSaugury (the doom watchers) is not ported, nor the station's meteor waves and shields,
-// which a later package brings; the changeling and dark matter meteors wait for their antagonists and stay inert.
+// D299: tg's meteors, for the shuttle's flight events, each on SSaugury's doom list for the ghosts. The station's meteor waves and shields
+// come with a later package; the changeling and dark matter meteors wait for their antagonists and stay inert.
 
 public partial class datum_controller_global_vars : datum_controller
 {
@@ -48,6 +48,7 @@ public partial class obj_effect_meteor : obj_effect
         var target = Dm.arg<atom>(__extra, 0);
         z_original = z;
         Dm.append(ref GLOB.meteor_list, this);
+        SSaugury?.register_doom(this, threat);
         SpinAnimation();
         chase_target(target);
         setup_extra_drops();
@@ -196,6 +197,9 @@ public partial class obj_effect_meteor : obj_effect
 
         foreach (mob M in Dm.each<mob>(GLOB.player_list))
         {
+            // watchers is a plain list, so watchers[M] reads null and no one is skipped, as in tg
+            if (M.orbiting != null && Dm.truthy(SSaugury?.watchers[M]))
+                continue;
             turf T = get_turf(M);
             if (T == null || T.z != z)
                 continue;

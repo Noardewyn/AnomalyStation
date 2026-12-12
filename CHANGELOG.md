@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Ghosts get Auto Follow Debris while a meteor or rod flies; admin ghosts can toggle AI interaction with machines and drag ghosts into bodies.
 - The Navigate key (and HUD button) lists the station's destinations and lays a shining path line to the one picked, as in tg.
 - Nuclear operatives see tg's blips on their minimap: the nuke, the disk, their team, their cyborgs, mechs and turrets, ladders and stairs.
 - Cyborgs, ghosts, aliens, guardians and basic mobs get tg's floor changer button; a basic mob's HUD gets its combat toggle and stamina display.

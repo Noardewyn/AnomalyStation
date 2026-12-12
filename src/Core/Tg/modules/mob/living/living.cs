@@ -3521,9 +3521,8 @@ public partial class mob_living : mob
 
         if (!Dm.truthy(Dm.bitand(action_bitflags, BYPASS_ADJACENCY)) && (Dm.truthy(Dm.bitand(action_bitflags, NOT_INSIDE_TARGET)) || recursive_loc_check__local(this, target) == null) && !Dm.truthy(await target.IsReachableBy(this)))
         {
-            // HAS_SILICON_ACCESS(src) (__DEFINES/is_helpers.dm:178): GAP(lead): isAdminGhostAI (mob_helpers.dm:357) is not
-            // declared (no admin ghosts in M4a); ispAI expanded inline.
-            if (HAS_TRAIT(this, TRAIT_SILICON_ACCESS) && !istype(this, typeof(mob_living_silicon_pai)))
+            // ispAI expanded inline.
+            if (HAS_SILICON_ACCESS(this) && !istype(this, typeof(mob_living_silicon_pai)))
             {
                 if (!Dm.truthy(Dm.bitand(action_bitflags, ALLOW_SILICON_REACH))) // silicons can ignore range checks (except pAIs)
                 {

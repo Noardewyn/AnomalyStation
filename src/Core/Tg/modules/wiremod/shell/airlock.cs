@@ -64,12 +64,8 @@ public partial class obj_machinery_door_airlock_shell : obj_machinery_door_airlo
         mob user = accessor;
         if (Dm.truthy(Dm.bitand(SEND_SIGNAL(COMSIG_AIRLOCK_SHELL_ALLOWED, Dm.list(this, user)), ACCESS_ALLOWED)))
             return TRUE;
-        return Dm.num(isAdminGhostAI__gap(user));
+        return Dm.num(isAdminGhostAI(user));
     }
-
-    // GAP(lead): /proc/isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared (an admin observer with AI interact, the
-    // admin tools): no mob is one yet.
-    private static bool isAdminGhostAI__gap(mob user) => false;
 
     // tg: code/modules/wiremod/shell/airlock.dm:38
     public override async DmTask<object> get_wires()

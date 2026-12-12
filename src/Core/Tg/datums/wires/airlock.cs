@@ -252,13 +252,13 @@ public partial class datum_wires_airlock
 {
     public override bool interactable(mob user)
         => base.interactable(user) && holder is obj_machinery_door_airlock door && Dm.truthy(door.panel_open) && !Dm.truthy(door.is_secure())
-            && (HAS_TRAIT(user, TRAIT_SILICON_ACCESS) || !Dm.truthy(door.isElectrified()) || !Dm.truthy(door.hasPower())
+            && (HAS_SILICON_ACCESS(user) || !Dm.truthy(door.isElectrified()) || !Dm.truthy(door.hasPower())
                 || user is mob_living_carbon carbon && !Dm.truthy(carbon.should_electrocute(get_area(door))));
 
     public override async DmTask<object> interact(mob user)
     {
         var door = (obj_machinery_door_airlock)holder;
-        if (!HAS_TRAIT(user, TRAIT_SILICON_ACCESS) && Dm.truthy(door.isElectrified()) && Dm.truthy(await door.shock__proc(user as mob_living, 100)))
+        if (!HAS_SILICON_ACCESS(user) && Dm.truthy(door.isElectrified()) && Dm.truthy(await door.shock__proc(user as mob_living, 100)))
             return FALSE;
         return await base.interact(user);
     }

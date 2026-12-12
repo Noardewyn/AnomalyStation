@@ -175,8 +175,8 @@ public partial class datum_computer_file_program : datum_computer_file
         {
             if (issilicon(user) && !ispAI(user))
                 return TRUE;
-            // if(isAdminGhostAI(user)) return TRUE: GAP(lead): /proc/isAdminGhostAI (mob_helpers.dm:357) needs an admin observer
-            // with admin rights (check_rights_for, M10), so no mob is one
+            if (isAdminGhostAI(user))
+                return TRUE;
         }
 
         if (computer != null && Dm.truthy(Dm.bitand(computer.obj_flags, EMAGGED)) && (Dm.truthy(Dm.bitand(program_flags, PROGRAM_ON_SYNDINET_STORE)) || !Dm.truthy(downloading))) //emagged can run anything on syndinet, and can bypass execution locks, but not download.

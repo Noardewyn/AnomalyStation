@@ -58,8 +58,7 @@ public static partial class GlobalProcs
         if (isobserver(user))
         {
             // If they turn on ghost AI control, admins can always interact.
-            bool isAdminGhostAI__gap = false; // GAP(lead): isAdminGhostAI (admin ghost AI control, M10)
-            if (isAdminGhostAI__gap)
+            if (isAdminGhostAI(user))
                 return UI_INTERACTIVE;
 
             // Regular ghosts can always at least view if in range.

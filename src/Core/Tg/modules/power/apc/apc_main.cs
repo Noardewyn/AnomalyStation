@@ -351,8 +351,6 @@ public partial class obj_machinery_power_apc : obj_machinery_power
     // tg: code/modules/power/apc/apc_main.dm:385
     public override async DmTask<object> ui_data(mob user = null)
     {
-        // GAP(lead): isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared: no admin ghosts yet (as _machinery.cs).
-        bool isAdminGhostAI__gap = false;
         DmList data = Dm.list(
             Dm.kv("locked", locked),
             Dm.kv("failTime", failure_timer),
@@ -365,7 +363,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             Dm.kv("totalLoad", display_power(lastused_total)),
             Dm.kv("coverLocked", coverlocked),
             Dm.kv("remoteAccess", Dm.num(user == remote_control_user)),
-            Dm.kv("siliconUser", Dm.num(HAS_TRAIT(user, TRAIT_SILICON_ACCESS) || isAdminGhostAI__gap)), // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178)
+            Dm.kv("siliconUser", Dm.num(HAS_SILICON_ACCESS(user))),
             Dm.kv("malfStatus", get_malf_status(user as mob_living_silicon_ai)),
             Dm.kv("emergencyLights", Dm.not(emergency_lights)),
             Dm.kv("nightshiftLights", nightshift_lights),
@@ -466,9 +464,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         object dot = null;
         dot = await base.ui_act(action, @params, ui, state);
         mob user = ui.user;
-        // GAP(lead): isAdminGhostAI (modules/mob/mob_helpers.dm:357) is not declared: no admin ghosts yet (as _machinery.cs).
-        bool isAdminGhostAI__gap = false;
-        bool silicon_access = HAS_TRAIT(user, TRAIT_SILICON_ACCESS) || isAdminGhostAI__gap; // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178)
+        bool silicon_access = HAS_SILICON_ACCESS(user);
 
         if (Dm.truthy(dot) || !Dm.truthy(can_use(user, 1)) || (Dm.truthy(locked) && !silicon_access && !Dm.truthy(failure_timer) && !Dm.eq(action, "toggle_nightshift")))
             return dot;

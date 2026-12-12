@@ -275,7 +275,7 @@ public partial class obj_machinery_requests_console : obj_machinery
                 }
                 if (!Dm.truthy(can_send_announcements))
                     return dot;
-                if (!Dm.truthy(announcement_authenticated)) // || isAdminGhostAI(usr): no admin ghosts yet (GAP(lead), is_helpers.cs)
+                if (!(Dm.truthy(announcement_authenticated) || isAdminGhostAI(usr)))
                     return dot;
 
                 object message = reject_bad_text(trim(html_encode(@params["message"]), MAX_MESSAGE_LEN), ascii_only: FALSE);
@@ -365,7 +365,7 @@ public partial class obj_machinery_requests_console : obj_machinery
 
         // Check if user can call this emergency (prevent self-calls) RETA
         object user_dept = reta_get_user_department(usr);
-        if (Dm.eq(user_dept, target_dept)) // && !isAdminGhostAI(usr): no admin ghosts yet (GAP(lead), is_helpers.cs)
+        if (Dm.eq(user_dept, target_dept) && !isAdminGhostAI(usr))
         {
             to_chat(usr, span_alert(I18n.T("You cannot call your own department for emergency assistance.")));
             return null;
@@ -561,7 +561,7 @@ public partial class obj_machinery_requests_console : obj_machinery
     {
         await DmTask.CompletedTask;
         DmList data = Dm.list();
-        data["is_admin_ghost_ai"] = FALSE; // isAdminGhostAI(user): no admin ghosts yet (GAP(lead), is_helpers.cs)
+        data["is_admin_ghost_ai"] = Dm.num(isAdminGhostAI(user));
         data["can_send_announcements"] = can_send_announcements;
         data["department"] = department;
         data["emergency"] = emergency;

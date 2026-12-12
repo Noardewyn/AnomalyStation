@@ -187,8 +187,7 @@ public partial class obj_machinery_airalarm : obj_machinery
     // tg: code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:205
     public override async DmTask<object> ui_status(mob user = null, datum_ui_state state = null)
     {
-        // HAS_SILICON_ACCESS(user) (__DEFINES/is_helpers.dm:178); isAdminGhostAI is not declared (no admin ghosts yet, as _machinery.cs)
-        if (HAS_TRAIT(user, TRAIT_SILICON_ACCESS) && Dm.truthy(aidisabled))
+        if (HAS_SILICON_ACCESS(user) && Dm.truthy(aidisabled))
             to_chat(user, I18n.T("AI control has been disabled."));
         else if (!Dm.truthy(shorted))
             return await base.ui_status(user, state);
@@ -253,7 +252,7 @@ public partial class obj_machinery_airalarm : obj_machinery
     public override async DmTask<object> ui_data(mob user = null)
     {
         DmList data = Dm.list();
-        bool silicon = HAS_TRAIT(user, TRAIT_SILICON_ACCESS); // HAS_SILICON_ACCESS(user), as ui_status
+        bool silicon = HAS_SILICON_ACCESS(user);
 
         data["locked"] = locked;
         data["siliconUser"] = silicon ? TRUE : FALSE;
@@ -406,7 +405,7 @@ public partial class obj_machinery_airalarm : obj_machinery
         if (Dm.truthy(dot) || buildstage != AIR_ALARM_BUILD_COMPLETE)
             return dot;
         mob user = ui.user;
-        bool silicon = HAS_TRAIT(user, TRAIT_SILICON_ACCESS); // HAS_SILICON_ACCESS(user), as ui_status
+        bool silicon = HAS_SILICON_ACCESS(user);
         if ((Dm.truthy(locked) && !silicon) || (silicon && Dm.truthy(aidisabled)))
             return dot;
 

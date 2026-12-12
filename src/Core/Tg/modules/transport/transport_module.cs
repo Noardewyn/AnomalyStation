@@ -860,8 +860,12 @@ public partial class obj_structure_transport_linear : obj_structure_transport
             return dot;
         if (!Dm.truthy(radial_travel))
             return dot;
-        // isAdminGhostAI(user): admin tooling (M10+); no ghost is an admin AI ghost in the port
-        return dot;
+        if (!isAdminGhostAI(user))
+            return dot;
+
+        // can_open_lift_radial (:620) refuses a user that is not living, so the radial never opens for a ghost, as in tg
+        await open_lift_radial((mob)user as mob_living);
+        return null;
     }
 
     // tg: code/modules/transport/transport_module.dm:742

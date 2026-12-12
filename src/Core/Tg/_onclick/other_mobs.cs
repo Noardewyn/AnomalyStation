@@ -201,14 +201,8 @@ public partial class atom : datum
     // tg: code/_onclick/other_mobs.dm:96
     public virtual async DmTask<object> _try_interact(mob user = null)
     {
-        // tg: :97  if(isAdminGhostAI(user)) //admin abuse
-        // GAP(lead): isAdminGhostAI (__DEFINES/is_helpers.dm: isAdminObserver(M) && M.client.AI_Interact) needs
-        // check_rights_for, not declared; an admin observer is a ghost with an admin holder, which none has before M10.
-        if (isobserver(user) && Dm.truthy(user.client?.holder))
-        {
-            Dm.NotTranslated("code/_onclick/other_mobs.dm:97", "_try_interact: isAdminGhostAI(user), the admin ghost's interaction (admin rights, M10+)");
-            return null;
-        }
+        if (isAdminGhostAI(user)) //admin abuse
+            return await interact(user);
         if (Dm.truthy(await can_interact(user)))
             return await interact(user);
         return FALSE;

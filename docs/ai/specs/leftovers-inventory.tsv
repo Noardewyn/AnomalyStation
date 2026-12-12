@@ -260,8 +260,6 @@ live-partial	52	/obj/machinery/button ninjadrain_act	B	4: antag: ninja		the spac
 live-partial	56	/obj/item/stock_parts/power_store/cell ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	57	/obj/item/stock_parts/power_store/cell ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	62	/obj/item/pipe get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
-live-partial	77	/mob/dead/observer AltClickSecondaryOn	B	2: admin: the admin ghost's alt right click		an admin observer's alt right click (admin tooling)	src/Core/Tg/Generated/LivePartial	B13
-live-partial	79	/mob/dead/observer mouse_drop_dragged	B	2: admin: dragging a ghost into a body		an admin dragging a ghost into a body (admin tooling)	src/Core/Tg/Generated/LivePartial	B13
 live-partial	80	/obj/machinery/power/smes ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	81	/obj/machinery/power/smes ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	82	/obj/machinery/power/apc ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonist gear, the parity tier after M10)	src/Core/Tg/Generated/LivePartial	
@@ -439,9 +437,7 @@ not-translated s12		`code/controllers/subsystem/explosions.dm:375`	SITE	explosio
 not-translated s12		`code/controllers/subsystem/explosions.dm:470`	SITE	explosions.dm:470 site				
 not-translated s14		`code/game/objects/items/grenades/_grenade.dm:183`	SITE	_grenade.dm:183 site (heretic cosmic field)				
 not-translated s16		`code/controllers/subsystem/points_of_interest.dm` callers	B	4: per type (cult runes, the heretic's final lock, CTF; the blob core's and the others are live)				
-not-translated s16		`_onclick/observer.dm:56`, `:76-85`, `computer.dm:414`, the observer rows of `li	B	2: admin ghost clicks and AI interaction (admin tooling)				B13
 not-translated s16		`code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676`	C	DV390: the view range verbs (no client view size); the ghost-see, darkness and manifest verbs and _pointed translated by LO1	ghost toggles		observer.dm:497-536,:753; modules/mob/dead/observer/observer.cs	
-not-translated s16		`code/modules/mob/dead/observer/observer.dm:848`	B	2: admin ghost (isAdminGhostAI)				B13
 not-translated s16		`code/modules/mob/dead/dead.dm:24`, `:36-77`	C	cross-server Server Hop: one server, no cross-server config (rules 13)				
 not-translated s16		`code/datums/mind/_mind.dm`, `antag.dm` (the rest)	B	2: admin antag panel; 4: antagonists (sites _mind.dm:256, :561 separate)				B17
 not-translated s17		`code/datums/elements/decals/blood.dm:40`	SITE	decals/blood.dm:40 site (emissive, DV12)				
@@ -627,7 +623,6 @@ not-translated s140		modules_ninja.dm:464-480	B	4: antag: ninja
 not-translated s140		marauder.dm:131 (view_size.setTo(4.5))	C	DV358: tile view size has no first-person counterpart				
 not-translated s143		code/datums/elements/turf_transparency.dm:201, :228	SITE					
 not-translated s143		code/datums/elements/turf_transparency.dm:1-174	C	presentation: z pillars (3D client draws every level)				
-not-translated s145		code/modules/transport/transport_module.dm:731	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s145		code/modules/mod/modules/modules_ninja.dm:623	B	4: antag: ninja				
 not-translated s145		code/modules/transport/elevator/elev_indicator.dm:156, 164, elev_panel.dm:392	SITE					
 not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syndicate MMI MISSING				
@@ -662,10 +657,8 @@ not-translated s165		hulk.dm:97-251	C	D80: Goon-derived (hulk swing)
 not-translated s165		spiderwebs.dm:137-end, spider_abilities/web.dm:81-end	B	4: antag: spiders (very sticky, passage, cocoon, spikes, effigy webs and abilities not declared)				
 not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the GIFs itself				
 not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
-not-translated s168		budgetordering.dm:48	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s169		pirate_shuttle_equipment.dm:1-171, :423-end	B	4: antag: pirates				
 not-translated s170		market_item.dm:61, market_telepad.dm:230	C	D104: the server renders no icons (market item pictures)				
-not-translated s170		market_telepad.dm:275	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s170		spy_bounty.dm:228	B	4: antag: spy				
 not-translated s170		events/market_crash.dm, admin_verbs new_blackmarket_item	B	2: admin verbs (new black market item); /datum/round_event/market_crash is live				B21
 not-translated s171		newscaster_data.dm:275, the windows' <Image>	SITE					
@@ -683,7 +676,6 @@ not-translated s177		events/meteors/stray_meteor_event.dm /datum/event_admin_set
 not-translated s177		events/meteors/dark_matteor_event.dm /datum/event_admin_setup/warn_admin/dark_ma	B	2: admin verbs (forced event options)				B20
 not-translated s177		events/sandstorm.dm /datum/event_admin_setup/listed_options/sandstorm	B	2: admin verbs (forced event options)				B20
 not-translated s177		events/immovable_rod/immovable_rod_event.dm /datum/event_admin_setup/set_locatio	B	2: admin verbs (forced event options)				B20
-not-translated s177		immovable_rod.dm:36, :57	B	2: ghosts' doom list (SSaugury, inert)				B13
 not-translated s178		events/portal_storm.dm:24-31 /datum/round_event/portal_storm/portal_storm_narsie	B	4: antag: cult (constructs)				
 not-translated s179		events/stray_cargo.dm, shuttle_catastrophe.dm, shuttle_loan_event.dm /datum/even	B	2: admin verbs (forced event options)				B20
 not-translated s180		events/carp_migration.dm, heart_attack.dm, mass_hallucination.dm, wisdomcow.dm /	B	2: admin verbs (forced event options)				B20
@@ -704,12 +696,10 @@ not-translated s190		modules_ninja.dm:608	B	4: antag: ninja
 not-translated s191		components/ingredients_holder.dm:143	SITE					
 not-translated s192		barsigns.dm:220	C	statistics: SSblackbox				
 not-translated s192		admin/verbs/jukebox_moderation.dm	B	2: admin verbs (jukebox moderation)				B21
-not-translated s194		_production.dm:458, autolathe.dm:448	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s194		_production.dm:238-256, autolathe.dm:142-184	C	DV44: the client's own design sheet				
 not-translated s196		mod/modules/modules_ninja.dm:346-382	B	4: antag: ninja				
 not-translated s196		rdconsole.dm:202, programs/techweb.dm:40	C	DV44: the client's own spritesheets				
 not-translated s198		security.dm:228, :240, :258, :265, warrant.dm:132, carbon/human/human.dm:340, :3	C	SQL: the citation table (rules 13)				
-not-translated s198		computer/records/records.dm:11	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s198		effects/wanted_poster.dm:76-78	C	D104: the port's /icon holds one state				
 not-translated s198		modules_ninja.dm:222, :232, :246	B	4: antag: ninja				
 not-translated s201		antagonists/blood_worm/blood_worm_mob.dm:285	B	4: antag: blood worms				
@@ -783,10 +773,8 @@ not-translated s230		heretic_hunt.dm map, heretic_summon/raw_prophet	B	4: antag:
 not-translated s230		abductor_ship.dm map	B	4: antag: abductors				
 not-translated s230		pirates.dm map	B	4: antag: pirates				
 not-translated s230		the domains' maps	B	left after LO20's recount: the beach bar's Cards Against Spess decks (s240's recreation row, LO18); the clown planet's staff of the honk is live with the wizard sweep (A1), the hoverboard and the wheelchair with the vehicles; every other prop is live	domain props		bitrunning maps; (generated)	
-not-translated s231		wiremod/core/integrated_circuit.dm:417, :680 (isAdminGhostAI)	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s232		wiremod/components/admin/proccall.dm	B	2: admin proc call				B21
 not-translated s232		wiremod/components/admin/sdql.dm	C	SDQL2 not ported (admin query language)				
-not-translated s232		wiremod/shell/airlock.dm:43 (isAdminGhostAI)	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s232		the shells' 3D models	C	models: required-models.md (circuit shells)				
 not-translated s233		messenger_program.dm:633-636	C	logs (talk log)				
 not-translated s233		the BCI's and the circuit implant's 3D model	C	models: required-models.md (BCI chip)				
@@ -1031,7 +1019,6 @@ not-translated s320		`antagonists/heretic/transmutation_rune.dm:267`, `:280`, `h
 not-translated s320		`antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:1	B	4: antag: heretic		new since the plan: the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and h	their generated types	
 not-translated s320		`antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_p	B	4: antag: heretic		new since the plan: the heretic mission's abductor gland and the abductors' posters	their generated types	
 not-translated s368		`grapple_gun.dm:121-123`	B	a seam, BYOND-only or never: the 3D client has no rule yet for which mob transforms are directions (B9)		new since the plan: the zipliner's turn is tg's turn of the picture in the screen's plane (east turns the head to the right): seen from the 	`godot/scripts/Shared/Icons/AppearanceCompositor.cs`	
-not-translated s369		`screen_objects.dm:159`	B	2: admin ghost (isAdminGhostAI)		new since the plan: `isAdminGhostAI(usr)`: an admin observer with the AI interaction on may use the area creator; no observer passes it unti	`screen_objects/screen_objects.cs`	B13
 not-translated s368		`aquarium_content.dm:87`	B	a seam, BYOND-only or never: a held visual's animation inside its holder's picture needs a protocol change (B9)		new since the plan: a held aquarium's fish swims in the hand slot's picture: the picture draws the fish still at its random start (`pixel_z`	`godot/scripts/Hud`, the held visuals	
 not-translated s370		`blood_worm/blood_worm_host_handling.dm:256`	B	4: antag: blood worms		new since the plan: the blood worm host's blood level display (the blood worm waits for its antagonist, D333)	(none)	
 not-translated s370		`tutorials/_tutorial.dm:117`	B	2: interface: tg's keybinding datums		new since the plan: `keybinding_message` names the key of tg's `key_bindings` preference (X to swap hands, Q to drop, as the client's defaul	`modules/tutorials/_tutorial.cs`	

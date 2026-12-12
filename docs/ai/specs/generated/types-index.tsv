@@ -927,7 +927,7 @@ proc	/	input_bitfield	code/datums/browser.dm:335	user,title,bitfield,current_val
 proc	/	int_to_words	code/__HELPERS/text.dm:895	number,carried_string,capitalise	yes	full	global
 proc	/	invert_HTML_colour	code/__HELPERS/colors.dm:40	HTMLstring	no	-	global
 proc	/	ion_num	code/__HELPERS/randoms.dm:26		yes	full	global
-proc	/	isAdminGhostAI	code/modules/mob/mob_helpers.dm:357	user	no	-	global
+proc	/	isAdminGhostAI	code/modules/mob/mob_helpers.dm:357	user	yes	full	global
 proc	/	isAdminObserver	code/modules/mob/mob_helpers.dm:343	user	yes	full	global
 proc	/	is_admin	code/__HELPERS/admin.dm:2	client	yes	full	global
 proc	/	is_banned_from	code/modules/admin/sql_ban_system.dm:17	player_key,roles	yes	full	global
@@ -3171,12 +3171,12 @@ proc	/datum/controller/subsystem/atoms	InitLog	code/controllers/subsystem/atoms.
 proc	/datum/controller/subsystem/atoms	prepare_deletion	code/controllers/subsystem/atoms.dm:219	target	yes	full	proc root
 proc	/datum/controller/subsystem/atoms	Shutdown	code/controllers/subsystem/atoms.dm:226		yes	full	proc
 proc	/datum/controller/subsystem/atoms	InitAtom	code/game/atom/atoms_initializing_EXPENSIVE.dm:2	A,from_template,arguments	yes	full	proc root
-type	/datum/controller/subsystem/augury	/datum/controller/subsystem	code/controllers/subsystem/augury.dm:2	inert	datum_controller_subsystem_augury	0	0
-proc	/datum/controller/subsystem/augury	New	code/controllers/subsystem/augury.dm:1		no	-	proc
-proc	/datum/controller/subsystem/augury	stat_entry	code/controllers/subsystem/augury.dm:13	msg	no	-	proc
-proc	/datum/controller/subsystem/augury	register_doom	code/controllers/subsystem/augury.dm:17	new_doom,severity	no	-	proc root
-proc	/datum/controller/subsystem/augury	unregister_doom	code/controllers/subsystem/augury.dm:21	old_doom	no	-	proc root
-proc	/datum/controller/subsystem/augury	fire	code/controllers/subsystem/augury.dm:26		no	-	proc
+type	/datum/controller/subsystem/augury	/datum/controller/subsystem	code/controllers/subsystem/augury.dm:2	live	datum_controller_subsystem_augury	1	0
+proc	/datum/controller/subsystem/augury	New	code/controllers/subsystem/augury.dm:1		yes	full	proc
+proc	/datum/controller/subsystem/augury	stat_entry	code/controllers/subsystem/augury.dm:13	msg	yes	full	proc
+proc	/datum/controller/subsystem/augury	register_doom	code/controllers/subsystem/augury.dm:17	new_doom,severity	yes	full	proc root
+proc	/datum/controller/subsystem/augury	unregister_doom	code/controllers/subsystem/augury.dm:21	old_doom	yes	full	proc root
+proc	/datum/controller/subsystem/augury	fire	code/controllers/subsystem/augury.dm:26		yes	full	proc
 type	/datum/controller/subsystem/ban_cache	/datum/controller/subsystem	code/controllers/subsystem/ban_cache.dm:6	inert	datum_controller_subsystem_ban_cache	0	0
 proc	/datum/controller/subsystem/ban_cache	New	code/controllers/subsystem/ban_cache.dm:3		no	-	proc
 proc	/datum/controller/subsystem/ban_cache	Initialize	code/controllers/subsystem/ban_cache.dm:11		no	-	proc
@@ -4594,8 +4594,8 @@ type	/datum/admin_verb/deadmin	/datum/admin_verb	code/modules/admin/admin_verbs.
 proc	/datum/admin_verb/deadmin	__avd_do_verb	code/modules/admin/admin_verbs.dm:540	user,structured_args	yes	full	proc
 type	/datum/admin_verb/populate_world	/datum/admin_verb	code/modules/admin/admin_verbs.dm:547	inert	datum_admin_verb_populate_world	0	0
 proc	/datum/admin_verb/populate_world	__avd_do_verb	code/modules/admin/admin_verbs.dm:547	user,structured_args	no	-	proc
-type	/datum/admin_verb/toggle_ai_interact	/datum/admin_verb	code/modules/admin/admin_verbs.dm:555	inert	datum_admin_verb_toggle_ai_interact	0	0
-proc	/datum/admin_verb/toggle_ai_interact	__avd_do_verb	code/modules/admin/admin_verbs.dm:555	user,structured_args	no	-	proc
+type	/datum/admin_verb/toggle_ai_interact	/datum/admin_verb	code/modules/admin/admin_verbs.dm:555	live	datum_admin_verb_toggle_ai_interact	1	0
+proc	/datum/admin_verb/toggle_ai_interact	__avd_do_verb	code/modules/admin/admin_verbs.dm:555	user,structured_args	yes	full	proc
 type	/datum/admin_verb/debug_statpanel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:565	live	datum_admin_verb_debug_statpanel	1	0
 proc	/datum/admin_verb/debug_statpanel	__avd_do_verb	code/modules/admin/admin_verbs.dm:565	user,structured_args	yes	full	proc
 type	/datum/admin_verb/display_sendmaps	/datum/admin_verb	code/modules/admin/admin_verbs.dm:568	inert	datum_admin_verb_display_sendmaps	0	0
@@ -5328,10 +5328,10 @@ proc	/datum/action/innate	unset_ranged_ability	code/datums/actions/innate_action
 proc	/datum/action/innate	InterceptClickOn	code/datums/actions/innate_action.dm:79	clicker,params,clicked_on	yes	full	proc root
 proc	/datum/action/innate	do_ability	code/datums/actions/innate_action.dm:89	clicker,clicked_on	yes	full	proc root
 proc	/datum/action/innate	Remove	code/datums/actions/innate_action.dm:92	removed_from	yes	full	proc
-type	/datum/action/innate/augury	/datum/action/innate	code/controllers/subsystem/augury.dm:62	inert	datum_action_innate_augury	0	0
-proc	/datum/action/innate/augury	Destroy	code/controllers/subsystem/augury.dm:66		no	-	proc
-proc	/datum/action/innate/augury	Activate	code/controllers/subsystem/augury.dm:71		no	-	proc
-proc	/datum/action/innate/augury	Deactivate	code/controllers/subsystem/augury.dm:76		no	-	proc
+type	/datum/action/innate/augury	/datum/action/innate	code/controllers/subsystem/augury.dm:62	live	datum_action_innate_augury	1	0
+proc	/datum/action/innate/augury	Destroy	code/controllers/subsystem/augury.dm:66		yes	full	proc
+proc	/datum/action/innate/augury	Activate	code/controllers/subsystem/augury.dm:71		yes	full	proc
+proc	/datum/action/innate/augury	Deactivate	code/controllers/subsystem/augury.dm:76		yes	full	proc
 type	/datum/action/innate/dash	/datum/action/innate	code/datums/dash_weapon.dm:3	live	datum_action_innate_dash	1	0
 proc	/datum/action/innate/dash	IsAvailable	code/datums/dash_weapon.dm:26	feedback	yes	full	proc
 proc	/datum/action/innate/dash	Activate	code/datums/dash_weapon.dm:36		yes	full	proc
@@ -33226,7 +33226,7 @@ type	/datum/sound_effect/assoc/snore_male	/datum/sound_effect/assoc	code/game/so
 type	/datum/sound_effect/assoc/cat_meow	/datum/sound_effect/assoc	code/game/sound/sound_keys/sound_keys_assoc.dm:38	live	datum_sound_effect_assoc_cat_meow	0	0
 type	/datum/admins	/datum	code/modules/admin/holder2.dm:13	base	datum_admins	1	0
 proc	/datum/admins	Game	code/modules/admin/admin.dm:18		yes	full	proc root
-proc	/datum/admins	cmd_ghost_drag	code/modules/admin/admin.dm:131	frommob,tomob	no	-	proc root
+proc	/datum/admins	cmd_ghost_drag	code/modules/admin/admin.dm:131	frommob,tomob	yes	full	proc root
 proc	/datum/admins	message_pda	code/modules/admin/admin_pda_message.dm:6		yes	full	proc root
 proc	/datum/admins	open_centcom_bans	code/modules/admin/centcom.dm:2	ckey	no	-	proc root
 proc	/datum/admins	check_centcom_permabans	code/modules/admin/centcom.dm:66	ckey	no	-	proc root
@@ -49267,7 +49267,7 @@ proc	/atom	attacked_by	code/_onclick/item_attack.dm:299	attacking_item,user,modi
 proc	/atom	attack_ghost	code/_onclick/observer.dm:50	user	yes	full	proc root
 proc	/atom	attack_hand	code/_onclick/other_mobs.dm:79	user,modifiers	yes	full	proc root
 proc	/atom	attack_hand_secondary	code/_onclick/other_mobs.dm:90	user,modifiers	yes	full	proc root
-proc	/atom	_try_interact	code/_onclick/other_mobs.dm:96	user	yes	partial	proc root
+proc	/atom	_try_interact	code/_onclick/other_mobs.dm:96	user	yes	full	proc root
 proc	/atom	can_interact	code/_onclick/other_mobs.dm:103	user,require_adjacent_turf	yes	full	proc root
 proc	/atom	ui_status	code/_onclick/other_mobs.dm:120	user,state	yes	full	proc
 proc	/atom	interact	code/_onclick/other_mobs.dm:133	user	yes	full	proc root
@@ -56319,7 +56319,7 @@ proc	/mob/dead/observer	update_sight	code/modules/mob/dead/observer/observer.dm:
 proc	/mob/dead/observer	updateghostimages	code/modules/mob/dead/observer/observer.dm:705		yes	full	proc root
 proc	/mob/dead/observer	possess	code/modules/mob/dead/observer/observer.dm:725		yes	full	proc root
 proc	/mob/dead/observer	_pointed	code/modules/mob/dead/observer/observer.dm:753	pointed_at	yes	full	proc
-proc	/mob/dead/observer	mouse_drop_dragged	code/modules/mob/dead/observer/observer.dm:760	over,user	stub	not_translated	proc
+proc	/mob/dead/observer	mouse_drop_dragged	code/modules/mob/dead/observer/observer.dm:760	over,user	yes	full	proc
 proc	/mob/dead/observer	Topic	code/modules/mob/dead/observer/observer.dm:764	href,href_list	yes	full	proc
 proc	/mob/dead/observer	jump_to_interact	code/modules/mob/dead/observer/observer.dm:796	target	yes	full	proc root
 proc	/mob/dead/observer	observer_view	code/modules/mob/dead/observer/observer.dm:804	target	yes	full	proc root
@@ -56327,7 +56327,7 @@ proc	/mob/dead/observer	mind_initialize	code/modules/mob/dead/observer/observer.
 proc	/mob/dead/observer	show_data_huds	code/modules/mob/dead/observer/observer.dm:819		yes	full	proc root
 proc	/mob/dead/observer	remove_data_huds	code/modules/mob/dead/observer/observer.dm:824		yes	full	proc root
 proc	/mob/dead/observer	set_ghost_appearance	code/modules/mob/dead/observer/observer.dm:829		yes	full	proc root
-proc	/mob/dead/observer	can_perform_action	code/modules/mob/dead/observer/observer.dm:847	target,action_bitflags	yes	partial	proc
+proc	/mob/dead/observer	can_perform_action	code/modules/mob/dead/observer/observer.dm:847	target,action_bitflags	yes	full	proc
 proc	/mob/dead/observer	is_literate	code/modules/mob/dead/observer/observer.dm:850		yes	full	proc
 proc	/mob/dead/observer	can_read	code/modules/mob/dead/observer/observer.dm:853	viewed_atom,reading_check_flags,silent	yes	full	proc
 proc	/mob/dead/observer	vv_edit_var	code/modules/mob/dead/observer/observer.dm:856	var_name,var_value	yes	full	proc
@@ -56336,7 +56336,7 @@ proc	/mob/dead/observer	cleanup_observe	code/modules/mob/dead/observer/observer.
 proc	/mob/dead/observer	do_observe	code/modules/mob/dead/observer/observer.dm:890	mob_eye	yes	full	proc root
 proc	/mob/dead/observer	on_observing_z_changed	code/modules/mob/dead/observer/observer.dm:918	source,old_turf,new_turf	yes	full	proc root
 proc	/mob/dead/observer	AltClickOn	code/modules/mob/dead/observer/observer.dm:926	target	yes	full	proc
-proc	/mob/dead/observer	AltClickSecondaryOn	code/modules/mob/dead/observer/observer.dm:929	target	stub	not_translated	proc
+proc	/mob/dead/observer	AltClickSecondaryOn	code/modules/mob/dead/observer/observer.dm:929	target	yes	full	proc
 proc	/mob/dead/observer	CtrlShiftClickOn	code/modules/mob/dead/observer/observer.dm:933	target	yes	full	proc
 proc	/mob/dead/observer	examine	code/modules/mob/dead/observer/observer.dm:939	user	yes	full	proc
 proc	/mob/dead/observer	examine_more	code/modules/mob/dead/observer/observer.dm:944	user	yes	full	proc

@@ -440,9 +440,8 @@ public static class TguiRender
 
     private static Control StackItem(UiNode node, TguiRenderEnv env, bool horizontal)
     {
-        // tg's Stack.Item is a div: block children (Sections: NtOS hub's program cards; fluid Buttons, which tgui-core draws as blocks:
-        // the nuke's keypad columns, syndicate N1a) go one under another in a row's item too
-        bool block = node.Children.Any(child => child.Kind == UiKind.Section || child.Kind == UiKind.Button && child.Fluid);
+        // tg's Stack.Item is a div: block children (Sections, Stacks, fluid Buttons) go one under another in a row's item too
+        bool block = UiNode.StacksInItem(node.Children);
         Control inner = node.Children.Count == 1 ? Build(node.Children[0], env, horizontal) : Container(node.Children, env, horizontal && !block);
         // the item's own text and icon (tg's text children of a Stack.Item: NT CIMS's entry titles and gas names, NtOS's clock)
         if (node.Text != null || node.Icon != null)

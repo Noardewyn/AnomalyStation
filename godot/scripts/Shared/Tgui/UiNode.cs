@@ -552,6 +552,14 @@ public sealed class UiNode
     public static bool FlowsInline(IReadOnlyList<UiNode> children) =>
         children.Count > 1 && (children.All(c => c is { Kind: UiKind.Button, Fluid: false }) || children.All(c => c is { Kind: UiKind.ImageButton, Fluid: false, ButtonsAlt: null, Children.Count: 0 }));
 
+    /// <summary>
+    /// tg's Stack.Item is a div, so its block children go one under another even in an item of a row: Sections (NtOS hub's program cards),
+    /// Stacks (a flex container is a block: the Orion Trail's settlers, one row each) and fluid Buttons, which tgui-core draws as blocks (the
+    /// nuke's keypad columns). Other children of a row's item sit side by side.
+    /// </summary>
+    public static bool StacksInItem(IReadOnlyList<UiNode> children) =>
+        children.Any(c => c.Kind is UiKind.Section or UiKind.Stack || c is { Kind: UiKind.Button, Fluid: true });
+
     /// <summary>Adds children (nulls, React's <c>{false &amp;&amp; ...}</c>, are skipped); returns this node.</summary>
     public UiNode With(params UiNode[] children)
     {

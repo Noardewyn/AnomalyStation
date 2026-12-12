@@ -87,6 +87,42 @@ public class RecreationWindowsTests
     }
 
     [Fact]
+    public void TheOrionJourneyStacksItsCrewWrapsItsTextAndCentresContinue()
+    {
+        const string journey = "{\"gamename\":\"The Orion Trail\",\"gamestatus\":2,\"turns\":1,\"settlers\":[\"Nicole\",\"Allison\",\"Maryann\"]," +
+            "\"settlermoods\":{\"Nicole\":5,\"Allison\":3,\"Maryann\":6},\"food\":80,\"fuel\":60,\"hull\":1,\"electronics\":1,\"engine\":1," +
+            "\"eventname\":null,\"eventtext\":null,\"buttons\":null,\"lings_suspected\":0}";
+        var (tree, _, _) = Render("OrionGame", journey, OrionGame.Render);
+
+        // tg's settlers item holds one Stack per settler: blocks, one row under another, in the status row's item
+        UiNode settlers = ByKey(tree, "settlers");
+        Assert.Equal(new[] { "settler:Nicole", "settler:Allison", "settler:Maryann" }, settlers.Children.Select(n => n.Key));
+        Assert.All(settlers.Children, n => Assert.Equal(UiKind.Stack, n.Kind));
+        Assert.True(UiNode.StacksInItem(settlers.Children));
+
+        // Pluto's blurb wraps at the section's width instead of running past it
+        UiNode blurb = ByKey(tree, "blurb");
+        Assert.StartsWith("Pluto, long since occupied", blurb.Text);
+        Assert.True(blurb.Wrap);
+
+        // Continue is tg's 16em button, centred in a row of its own
+        UiNode row = ByKey(tree, "response:continue");
+        Assert.Equal((UiKind.Stack, false, "center"), (row.Kind, row.Vertical, row.Justify));
+        UiNode button = ByKey(row, "continue");
+        Assert.Equal(("Continue", "arrow-right", "16em"), (button.Text, button.Icon, button.Width as string));
+    }
+
+    [Fact]
+    public void AStackItemStacksItsBlockChildren()
+    {
+        UiNode Row(string key) => new(UiKind.Stack) { Key = key };
+        Assert.True(UiNode.StacksInItem(new[] { Row("a"), Row("b") }));
+        Assert.True(UiNode.StacksInItem(new[] { new UiNode(UiKind.Section) { Key = "a" } }));
+        Assert.True(UiNode.StacksInItem(new[] { new UiNode(UiKind.Button) { Key = "a", Fluid = true }, new UiNode(UiKind.Button) { Key = "b" } }));
+        Assert.False(UiNode.StacksInItem(new[] { new UiNode(UiKind.Button) { Key = "a" }, new UiNode(UiKind.Icon) { Key = "b" } })); // inline pieces sit side by side
+    }
+
+    [Fact]
     public void TheBattleArcadeOpensItsUnlockedWorldsAndAttacks()
     {
         const string map = "{\"ui_panel\":\"World Map\",\"player_current_hp\":100,\"max_hp\":100,\"player_current_mp\":10,\"max_mp\":10,\"player_gold\":0," +

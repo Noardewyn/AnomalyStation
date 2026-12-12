@@ -1561,7 +1561,9 @@ public partial class GameScene : Node3D
                     }
                     break;
             }
-            GD.Print(string.Create(CultureInfo.InvariantCulture, $"[anomaly] script: t={now - _scriptBase:0.00} {step.Action} {step.Key}{(step.Action is ScriptAction.Yaw or ScriptAction.Pitch ? step.Value.ToString(CultureInfo.InvariantCulture) : string.Empty)}"));
+            // a typed text is logged with the control that had the keyboard, so a script whose letters went nowhere shows it
+            string typed = step.Action == ScriptAction.Type ? $"\"{step.Text}\" into {GetViewport().GuiGetFocusOwner()?.GetClass() ?? "nothing"}" : string.Empty;
+            GD.Print(string.Create(CultureInfo.InvariantCulture, $"[anomaly] script: t={now - _scriptBase:0.00} {step.Action} {step.Key}{(step.Action is ScriptAction.Yaw or ScriptAction.Pitch ? step.Value.ToString(CultureInfo.InvariantCulture) : string.Empty)}{typed}"));
         }
         while (_devScript.Count > 0 && now - _scriptBase >= _devScript.Peek().AfterSeconds)
         {

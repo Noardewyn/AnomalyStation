@@ -459,6 +459,9 @@ public partial class client : datum
         // set_client_age_from_db returns null without a database (`if(!SSdbcore.Connect()) return`, :719), which the port never has.
         object cached_player_age = null; //we have to cache this because other shit may change it and we need its current value now down below.
         Dm.Deferred("code/modules/client/client_procs.dm:538", "client/New: set_client_age_from_db(tdata), the player's age and related accounts from the database (never, rules 13; null without a database, as in tg)");
+        // Of set_client_age_from_db, its age query's first column (client_procs.dm:747-754): player_join_date, the player row's firstseen,
+        // which the tutorials read; the host made the row before the client (null without a database, as in tg)
+        player_join_date = admin_sql()?.PlayerJoinDate(Dm.str(ckey));
         if (isnum(cached_player_age) && Dm.eq(cached_player_age, -1)) //first connection
             player_age = 0;
         object nnpa = config.Get(typeof(datum_config_entry_number_notify_new_player_age));

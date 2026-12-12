@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M4a P1: the whole file (docs/ai/specs/m4a-ownership.md, P1). Calls into later milestones' mechanics are rule-1.4 blocks with
-// their milestone: the tutorials (SStutorials, M9), integrity damage (take_damage, destruction M5),
+// their milestone: integrity damage (take_damage, destruction M5),
 // wounds (M6), speech (force_say, M9), the antagonists (M10). Fingerprints and the attack's blood are live (M6 slice 1).
 // The interaction guard of D132 (InertSeam.MissingOverride, docs/ai/specs/interaction.md 7) is at the top of the item's base
 // definitions and of the target's attackby; each returns the value that stops the chain (DV27).
@@ -117,7 +117,12 @@ public partial class obj_item : obj
 
         if (Dm.truthy(user.client) && isitem(target))
         {
-            Dm.Deferred("code/_onclick/item_attack.dm:79", "melee_attack_chain: SStutorials.suggest_tutorial (the switch_hands and drop tutorials; SStutorials is not declared; tutorials, M10+)");
+            // tg's isnull(user.get_inactive_held_item() && living_user?.num_hands > 1): the && gives its second operand, TRUE or FALSE
+            // and never null, when the inactive hand holds something, so the switch hands tutorial is for an empty inactive hand alone
+            if (user.get_inactive_held_item() == null)
+                SStutorials?.suggest_tutorial(user, typeof(datum_tutorial_switch_hands), modifiers);
+            else
+                SStutorials?.suggest_tutorial(user, typeof(datum_tutorial_drop), modifiers);
         }
 
         return TRUE;

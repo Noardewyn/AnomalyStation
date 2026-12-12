@@ -7107,9 +7107,9 @@ public partial class atom_movable_screen_cyborg_death
     }
 }
 
-// tg: code/modules/tutorials/tutorial_instruction.dm:2
-[DmPath("/atom/movable/screen/tutorial_instruction"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_tutorial_instruction : atom_movable_screen
+// tg: code/modules/tutorials/tutorial_instruction.dm:2 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/tutorial_instruction")]
+public partial class atom_movable_screen_tutorial_instruction
 {
     public atom_movable_screen_tutorial_instruction_text instruction_text; // tg: code/modules/tutorials/tutorial_instruction.dm:10
 
@@ -7126,9 +7126,9 @@ public partial class atom_movable_screen_tutorial_instruction : atom_movable_scr
     }
 }
 
-// tg: code/modules/tutorials/tutorial_instruction.dm:31
-[DmPath("/atom/movable/screen/tutorial_instruction_text"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_tutorial_instruction_text : atom_movable_screen
+// tg: code/modules/tutorials/tutorial_instruction.dm:31 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/tutorial_instruction_text")]
+public partial class atom_movable_screen_tutorial_instruction_text
 {
     // tg: code/modules/tutorials/tutorial_instruction.dm:31
     public atom_movable_screen_tutorial_instruction_text()
@@ -7141,9 +7141,9 @@ public partial class atom_movable_screen_tutorial_instruction_text : atom_movabl
     }
 }
 
-// tg: code/modules/tutorials/tutorial_skip.dm:2
-[DmPath("/atom/movable/screen/tutorial_skip"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_tutorial_skip : atom_movable_screen
+// tg: code/modules/tutorials/tutorial_skip.dm:2 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/tutorial_skip")]
+public partial class atom_movable_screen_tutorial_skip
 {
     public atom_movable_screen_tutorial_skip_text skip_text; // tg: code/modules/tutorials/tutorial_skip.dm:10
 
@@ -7161,9 +7161,9 @@ public partial class atom_movable_screen_tutorial_skip : atom_movable_screen
     }
 }
 
-// tg: code/modules/tutorials/tutorial_skip.dm:25
-[DmPath("/atom/movable/screen/tutorial_skip_text"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_tutorial_skip_text : atom_movable_screen
+// tg: code/modules/tutorials/tutorial_skip.dm:25 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/tutorial_skip_text")]
+public partial class atom_movable_screen_tutorial_skip_text
 {
     // tg: code/modules/tutorials/tutorial_skip.dm:25
     public atom_movable_screen_tutorial_skip_text()

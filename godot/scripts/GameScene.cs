@@ -924,7 +924,7 @@ public partial class GameScene : Node3D
         _ownBodyShowable = LookDown.CanShowOwnBody(_rig.Mode == CameraMode.FirstPerson, onTurf, ghost, observing, PostureBits.IsLying(pose.Posture),
             PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f); // DV695: a held drag of oneself ends when the body cannot be shown
         using (Dev.FrameProbe.Scope("GameScene/entities.Update"))
-            _entities.Update(_session.RenderTick, now, observing ? eye : own, observing || (_rig.Mode == CameraMode.FirstPerson && !ghost), _names);
+            _entities.Update(_session.RenderTick, now, observing ? eye : own, LookDown.HidesOwnMob(_rig.Mode == CameraMode.FirstPerson, observing), _names);
 
         // M7x slice D, DV98: tg's scope narrows the first-person field of view by its range modifier (and slows the mouse by as much)
         _scopeZoom = ScopeZoom.Approach(_scopeZoom, _rig.Mode == CameraMode.FirstPerson ? ScopeZoom.Of(_feed.Replica) : 1f, (float)delta);

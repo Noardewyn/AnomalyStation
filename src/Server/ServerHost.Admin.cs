@@ -332,6 +332,12 @@ public sealed partial class ServerHost
         public List<string> AchievementProgress(string table, string ckey) => A(db => db.AchievementProgress(table, ckey));
 
         public bool SaveAchievementProgress(string table, IReadOnlyList<(string Ckey, string Entry)> rows) => A(db => db.SaveAchievementProgress(table, rows));
+
+        public List<(string Ckey, string Key)> TutorialCompletions(IReadOnlyList<string> ckeys) => A(db => db.TutorialCompletions(ckeys));
+
+        public bool SaveTutorialCompletion(string ckey, string key) => A(db => db.SaveTutorialCompletion(ckey, key));
+
+        public string PlayerJoinDate(string ckey) => A(db => db.PlayerJoinDate(ckey));
     }
 
     /// <summary>The IP address of a transport end point (<c>ADDRESS:PORT</c>), or null for one that names none (a loopback test client).</summary>

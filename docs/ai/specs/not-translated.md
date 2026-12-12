@@ -88,7 +88,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/_onclick/hud/hud.dm:308` | `show_hud`: `apply_parallax` | `show_hud` | never as such (the 3D client draws space) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/hud.dm:620` | `view_audit_buttons`: fitting the action groups and the floating buttons into a changed client view (`check_against_view`, `view_to_pixels`, `screen_loc_to_offset`, `offset_to_screen_loc`; the view is a fixed 15 x 15) | `update_for_view` of the fullscreens' view change | never (B9: a first-person client has no tile view size, DV349, D361, so the view never changes; the HUD lays the buttons on tg's 15 x 15 grid, D107) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/screen_objects/screen_objects.dm:829` | `set_selected_zone`: log_manual_zone_selected_update (logging) | `set_selected_zone` | M10 (the game logs) | `_onclick/hud/screen_objects/screen_objects.cs` |
-| `code/_onclick/item_attack.dm:79` | `melee_attack_chain`: SStutorials.suggest_tutorial (the switch_hands and drop tutorials; SStutorials is not declared; tutorials, M9) | `melee_attack_chain` | M9 | `_onclick/item_attack.cs` |
 | `code/modules/mob/living/carbon/carbon_update_icons.dm:343` | `update_worn_handcuffs`: the emissive blocker of the handcuff overlay | `update_worn_handcuffs` (restraints) | never as such (emissives, DV12) | `modules/mob/living/carbon/carbon_update_icons.cs` |
 | `code/modules/mob/living/carbon/carbon_update_icons.dm:360` | `worn_overlays`: the emissive blocker of a worn item | `build_worn_icon` (every worn item) | never as such (emissives, DV12) | `modules/mob/living/carbon/carbon_update_icons.cs` |
 | `code/modules/mob/living/carbon/human/human_update_icons.dm:980` | human `update_body_parts`: the overlays' cached icon dimensions (`get_icon_dimensions`) | `update_body_parts` | M9 (runechat and atom HUD heights; .dmi metadata) | `modules/mob/living/carbon/human/human_update_icons.cs` |
@@ -4511,8 +4510,8 @@ was ported since by other work: stripping a worn storage (`carbon_stripping.cs`,
 (`elements/attack_equip.cs`), hats on helmets (`components/hat_stabilizer.cs`), smoking from a candle (`flashlight.cs`),
 cooking (`food_and_drinks/machinery/`), the anomaly cores' signalers (`research/anomaly/anomaly_core.cs`), ethereals
 (`species_types/ethereal.cs`), suit sensors (`_globalvars/lists/clothing.cs`, the crew monitor) and the wardrobe
-(`subsystem/wardrobe.cs`); the tutorials (`item_attack.dm:79`, section 1's row) and the revival's taskbar flash
-(`observer.dm:417`, section 53's row) keep their rows. Left, each waiting for its owner:
+(`subsystem/wardrobe.cs`); the tutorials (`item_attack.dm:79`) since too (section 370); the revival's taskbar flash
+(`observer.dm:417`, section 53's row) keeps its row. Left, each waiting for its owner:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
@@ -4991,12 +4990,17 @@ level, three to a row; the observer's `tray_view` verb, `observer.dm:567`, with 
 hunger display and power level display, `screen_objects.dm:1358-1387`, refreshed from `adjust_power_level` and a split as tg does);
 the soulscythe spirit's HUD (`hud/soulscythe.dm`: the blood level display, `screen_objects.dm:1336-1351`, and the combat toggle at the
 zone selector's place). tg's spirit never gets `COMSIG_LIVING_LIFE` (its `Life` skips the parent), so its display stays blank in tg:
-the spirit refreshes it itself (DV1350). Left: the tutorials (`modules/tutorials`, `item_attack.dm:79`, section 1's row), the
-package's third part. The vampire's blood level display (`vampire.dm:75`) counts its blood with the display's translation. The
-blood worm's waits for its antagonist:
+the spirit refreshes it itself (DV1350). The tutorials (`modules/tutorials`, SStutorials, `item_attack.dm:79`): the switch hands and
+drop tutorials suggested by tg's melee attack chain, with their instruction bar, "Remind me later" button and the moving hand or drop
+picture (from the middle of the screen, the crosshair's place, DV1351); a finished tutorial is kept in the server's database as tg's
+`tutorial_completions` and read again when the player connects, and the player row's `firstseen` is tg's `player_join_date` (of
+`set_client_age_from_db`, `client_procs.dm:747`), which the tutorials' date checks read. The vampire's blood level display
+(`vampire.dm:75`) counts its blood with the display's translation. Left: the blood worm's display, which waits for its antagonist, and
+the keys the tutorials name:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
+| `tutorials/_tutorial.dm:117` | `keybinding_message` names the key of tg's `key_bindings` preference (X to swap hands, Q to drop, as the client's defaults); the client's own key layout never reaches that preference, so a key rebound in the client's options is not the one named | a player who rebound the swap hands or drop key | the client's key layout on the server | `modules/tutorials/_tutorial.cs` |
 | `blood_worm/blood_worm_host_handling.dm:256` | the blood worm host's blood level display (the blood worm waits for its antagonist, D333) | a blood worm in a host | the blood worm | (none) |
 
 ## 371. The minimap (interface.md B12, D430)

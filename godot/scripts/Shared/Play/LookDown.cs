@@ -81,6 +81,13 @@ public static class LookDown
         bool observing, bool lying, bool limp, bool exosuit, bool scoped)
         => CanShowOwnBody(firstPerson, onTurf, ghost, observing, lying, limp, exosuit, scoped) && -pitch >= BodyFrom(fovDegrees, nearMetres, eyeMetres);
 
+    /// <summary>
+    /// Whether the own mob's picture is left out of the view, only its shadow drawn (D288): in the first-person view, a ghost's as much as a
+    /// living body's (the eye is where its picture stands, so the picture would fill the view), and while seeing through another's eyes (the
+    /// mob looked out of). The free, orbit and third-person cameras draw it.
+    /// </summary>
+    public static bool HidesOwnMob(bool firstPerson, bool observing) => observing || firstPerson;
+
     /// <summary>Whether looking down far enough would show the own body (<see cref="ShowsOwnBody"/> at any pitch): a held drag of oneself ends when it would not.</summary>
     public static bool CanShowOwnBody(bool firstPerson, bool onTurf, bool ghost, bool observing, bool lying, bool limp, bool exosuit, bool scoped)
         => firstPerson && onTurf && !ghost && !observing && !lying && !limp && !exosuit && !scoped;

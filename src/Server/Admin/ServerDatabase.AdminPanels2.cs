@@ -579,6 +579,39 @@ public sealed partial class ServerDatabase
             return true;
         });
 
+    // ---- tutorials ----
+
+    /// <inheritdoc/>
+    public List<(string Ckey, string Key)> TutorialCompletions(IReadOnlyList<string> ckeys)
+        => Failed(() =>
+        {
+            var rows = new List<(string Ckey, string Key)>();
+            if (ckeys == null || ckeys.Count == 0)
+                return rows;
+            var parameters = new (string, object)[ckeys.Count];
+            for (int i = 0; i < ckeys.Count; i++)
+                parameters[i] = ("$ckey" + (i + 1).ToString(CultureInfo.InvariantCulture), ckeys[i]);
+            string options = string.Join(", ", parameters.Select(p => p.Item1));
+            using SqliteCommand c = Command($"SELECT ckey, tutorial_key FROM tutorial_completions WHERE ckey IN ({options})", parameters);
+            using SqliteDataReader r = c.ExecuteReader();
+            while (r.Read())
+                rows.Add((r.GetString(0), r.GetString(1)));
+            return rows;
+        });
+
+    /// <inheritdoc/>
+    public bool SaveTutorialCompletion(string ckey, string key)
+        => ckey is { Length: > 0 and <= 32 } && key is { Length: > 0 and <= 64 } && Failed(() =>
+        {
+            Execute("INSERT INTO tutorial_completions (ckey, tutorial_key) VALUES ($ckey, $key) ON CONFLICT (ckey, tutorial_key) DO NOTHING",
+                ("$ckey", ckey), ("$key", key));
+            return true;
+        });
+
+    /// <inheritdoc/>
+    public string PlayerJoinDate(string ckey)
+        => Failed(() => Scalar("SELECT firstseen FROM player WHERE ckey = $ckey", ("$ckey", ckey)) as string);
+
     private List<AchievementCount> Counts(string sql, params (string, object)[] parameters)
         => Failed(() =>
         {

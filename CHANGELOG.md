@@ -15,6 +15,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The tactical map implant's minimap button opens tg's minimap window: the map with its blips, floors, labels and the leader's pens.
 - The operatives' reconnaissance platform projects its hologram and pulsing light and opens the shared station map to those around it.
 - Ghosts get tg's scanner, vision and data HUD toggle boxes; a player slime sees its hunger and power, the soulscythe's spirit its blood.
+- New players get tg's switch hands and drop tutorials: a hint over the screen the first time they hit an item with an item.
 - Chat pictures of ID cards, wallets and trading cards show the whole thing, the card's job icon and colours included, as in tg.
 - The round-end report shows each uplink purchase's picture, the loot panel draws a mob's whole look, and a chalk outline is only an outline.
 - A line spoken in a language you don't know shows that language's icon in front of the text over the speaker's head.
@@ -54,6 +55,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - The roulette table's window stacks its bet buttons as in tg and fits without a horizontal scrollbar.
+- A ghost in the first-person view no longer sees its own sprite filling the screen.
 - The stat panel opens under the minimap instead of covering it.
 - The Orion Trail's journey lists its crew one under another, wraps the location's text and shows its Continue button, as in tg.
 - Window buttons that tg puts on the right or in the middle, such as a panel's close cross or its Done button, now sit there.

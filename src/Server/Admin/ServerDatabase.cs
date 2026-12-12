@@ -271,6 +271,14 @@ public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
             datetime TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
             PRIMARY KEY (ckey, progress_entry));
         """,
+        // 6: tg's tutorial_completions table (SQL/tgstation_schema.sql:738): the contextual tutorials each player has finished
+        """
+        CREATE TABLE tutorial_completions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ckey TEXT NOT NULL,
+            tutorial_key TEXT NOT NULL,
+            UNIQUE (ckey, tutorial_key));
+        """,
     };
 
     /// <summary>Opens (and migrates) the database at <paramref name="path"/>; null: a database in memory, gone with the host.</summary>

@@ -56060,9 +56060,9 @@ public partial class datum_tram_mfg_info
     public float collisions = 0; // tg: code/modules/transport/tram/tram_controller.dm:83
 }
 
-// tg: code/modules/tutorials/_tutorial.dm:6
-[DmPath("/datum/tutorial"), DmGeneratedOnly, DmInert]
-public partial class datum_tutorial : datum
+// tg: code/modules/tutorials/_tutorial.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/tutorial")]
+public partial class datum_tutorial
 {
     public object grandfather_date; // tg: code/modules/tutorials/_tutorial.dm:6
     public mob user; // tg: code/modules/tutorials/_tutorial.dm:9
@@ -56070,9 +56070,9 @@ public partial class datum_tutorial : datum
     public atom_movable_screen_tutorial_skip skip_button; // tg: code/modules/tutorials/_tutorial.dm:12
 }
 
-// tg: code/modules/tutorials/tutorials/drop.dm:9
-[DmPath("/datum/tutorial/drop"), DmGeneratedOnly, DmInert]
-public partial class datum_tutorial_drop : datum_tutorial
+// tg: code/modules/tutorials/tutorials/drop.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/tutorial/drop")]
+public partial class datum_tutorial_drop
 {
     public string stage = "STAGE_DROP_ITEM"; // tg: code/modules/tutorials/tutorials/drop.dm:11
     public atom_movable_screen drop_preview; // tg: code/modules/tutorials/tutorials/drop.dm:12
@@ -56085,9 +56085,9 @@ public partial class datum_tutorial_drop : datum_tutorial
     }
 }
 
-// tg: code/modules/tutorials/tutorials/switch_hands.dm:9
-[DmPath("/datum/tutorial/switch_hands"), DmGeneratedOnly, DmInert]
-public partial class datum_tutorial_switch_hands : datum_tutorial
+// tg: code/modules/tutorials/tutorials/switch_hands.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/tutorial/switch_hands")]
+public partial class datum_tutorial_switch_hands
 {
     public string stage = "STAGE_SHOULD_SWAP_HAND"; // tg: code/modules/tutorials/tutorials/switch_hands.dm:11
     public atom_movable_screen hand_preview; // tg: code/modules/tutorials/tutorials/switch_hands.dm:12
@@ -56100,11 +56100,10 @@ public partial class datum_tutorial_switch_hands : datum_tutorial
     }
 }
 
-// tg: code/modules/tutorials/_tutorial.dm:158
-[DmPath("/datum/tutorial_manager"), DmGeneratedOnly, DmInert]
-public partial class datum_tutorial_manager : datum
+// tg: code/modules/tutorials/_tutorial.dm:158 (the vars the hand-written class does not declare)
+[DmPath("/datum/tutorial_manager")]
+public partial class datum_tutorial_manager
 {
-    public datum_tutorial tutorial_type; // tg: code/modules/tutorials/_tutorial.dm:158
     public DmList finished_ckeys; // tg: code/modules/tutorials/_tutorial.dm:161
     public DmList performing_ckeys; // tg: code/modules/tutorials/_tutorial.dm:166
 

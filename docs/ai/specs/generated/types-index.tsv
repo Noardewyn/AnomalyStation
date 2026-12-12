@@ -4055,15 +4055,15 @@ proc	/datum/controller/subsystem/tts	fire	code/controllers/subsystem/tts.dm:247	
 proc	/datum/controller/subsystem/tts	queue_tts_message	code/controllers/subsystem/tts.dm:445	target,message,language,speaker,filter,listeners,local,message_range,volume_offset,pitch,special_filters,blip_base,blip_number,force_blips,identifier	yes	full	proc root
 proc	/datum/controller/subsystem/tts	clear_radio_message	code/controllers/subsystem/tts.dm:495	identifier	yes	full	proc root
 proc	/datum/controller/subsystem/tts	random_tts_voice	code/controllers/subsystem/tts.dm:502	gender	yes	full	proc root
-type	/datum/controller/subsystem/tutorials	/datum/controller/subsystem	code/controllers/subsystem/tutorials.dm:3	inert	datum_controller_subsystem_tutorials	0	0
-proc	/datum/controller/subsystem/tutorials	New	code/controllers/subsystem/tutorials.dm:2		no	-	proc
-proc	/datum/controller/subsystem/tutorials	Initialize	code/controllers/subsystem/tutorials.dm:12		no	-	proc
-proc	/datum/controller/subsystem/tutorials	suggest_tutorial	code/controllers/subsystem/tutorials.dm:22	user,tutorial_type	no	-	proc root
-proc	/datum/controller/subsystem/tutorials	init_tutorial_managers	code/controllers/subsystem/tutorials.dm:32		no	-	proc root
-proc	/datum/controller/subsystem/tutorials	load_initial_tutorial_completions	code/controllers/subsystem/tutorials.dm:40		no	-	proc root
-proc	/datum/controller/subsystem/tutorials	on_client_connect	code/controllers/subsystem/tutorials.dm:76	source,client	no	-	proc root
-proc	/datum/controller/subsystem/tutorials	check_completed_tutorials_for_ckey	code/controllers/subsystem/tutorials.dm:85	ckey	no	-	proc root
-proc	/datum/controller/subsystem/tutorials	mark_ckey_completed_tutorial	code/controllers/subsystem/tutorials.dm:105	ckey,tutorial_key	no	-	proc root
+type	/datum/controller/subsystem/tutorials	/datum/controller/subsystem	code/controllers/subsystem/tutorials.dm:3	live	datum_controller_subsystem_tutorials	1	0
+proc	/datum/controller/subsystem/tutorials	New	code/controllers/subsystem/tutorials.dm:2		yes	full	proc
+proc	/datum/controller/subsystem/tutorials	Initialize	code/controllers/subsystem/tutorials.dm:12		yes	full	proc
+proc	/datum/controller/subsystem/tutorials	suggest_tutorial	code/controllers/subsystem/tutorials.dm:22	user,tutorial_type	yes	full	proc root
+proc	/datum/controller/subsystem/tutorials	init_tutorial_managers	code/controllers/subsystem/tutorials.dm:32		yes	full	proc root
+proc	/datum/controller/subsystem/tutorials	load_initial_tutorial_completions	code/controllers/subsystem/tutorials.dm:40		yes	full	proc root
+proc	/datum/controller/subsystem/tutorials	on_client_connect	code/controllers/subsystem/tutorials.dm:76	source,client	yes	full	proc root
+proc	/datum/controller/subsystem/tutorials	check_completed_tutorials_for_ckey	code/controllers/subsystem/tutorials.dm:85	ckey	yes	full	proc root
+proc	/datum/controller/subsystem/tutorials	mark_ckey_completed_tutorial	code/controllers/subsystem/tutorials.dm:105	ckey,tutorial_key	yes	full	proc root
 type	/datum/controller/subsystem/verbs	/datum/controller/subsystem	code/controllers/subsystem/verbs.dm:2	live	datum_controller_subsystem_verbs	1	0
 proc	/datum/controller/subsystem/verbs	New	code/controllers/subsystem/verbs.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/verbs	Initialize	code/controllers/subsystem/verbs.dm:8		yes	full	proc
@@ -48591,50 +48591,50 @@ type	/datum/tram_mfg_info	/datum	code/modules/transport/tram/tram_controller.dm:
 proc	/datum/tram_mfg_info	New	code/modules/transport/tram/tram_controller.dm:92	specific_transport_id	yes	full	proc
 proc	/datum/tram_mfg_info	load_from_json	code/modules/transport/tram/tram_controller.dm:101	json_data	yes	full	proc root
 proc	/datum/tram_mfg_info	export_to_json	code/modules/transport/tram/tram_controller.dm:109		yes	full	proc root
-type	/datum/tutorial	/datum	code/modules/tutorials/_tutorial.dm:6	inert	datum_tutorial	0	0
-proc	/datum/tutorial	New	code/modules/tutorials/_tutorial.dm:14	user	no	-	proc
-proc	/datum/tutorial	Destroy	code/modules/tutorials/_tutorial.dm:19	force	no	-	proc
-proc	/datum/tutorial	manager	code/modules/tutorials/_tutorial.dm:29		no	-	proc root
-proc	/datum/tutorial	perform	code/modules/tutorials/_tutorial.dm:35		no	-	proc root
-proc	/datum/tutorial	should_perform	code/modules/tutorials/_tutorial.dm:41		no	-	proc root
-proc	/datum/tutorial	complete	code/modules/tutorials/_tutorial.dm:47		no	-	proc root
-proc	/datum/tutorial	dismiss	code/modules/tutorials/_tutorial.dm:58		no	-	proc root
-proc	/datum/tutorial	perform_base_completion_effects	code/modules/tutorials/_tutorial.dm:68		no	-	proc root
-proc	/datum/tutorial	perform_completion_effects_with_delay	code/modules/tutorials/_tutorial.dm:83		no	-	proc root
-proc	/datum/tutorial	destroy_self	code/modules/tutorials/_tutorial.dm:91		no	-	proc root
-proc	/datum/tutorial	show_instruction	code/modules/tutorials/_tutorial.dm:101	message	no	-	proc root
-proc	/datum/tutorial	keybinding_message	code/modules/tutorials/_tutorial.dm:116	keybinding_type,message,message_without_keybinds	no	-	proc root
-proc	/datum/tutorial	animate_ui_element	code/modules/tutorials/_tutorial.dm:124	icon_state,initial_screen_loc,target_screen_loc,animate_start_time	no	-	proc root
-type	/datum/tutorial/drop	/datum/tutorial	code/modules/tutorials/tutorials/drop.dm:9	inert	datum_tutorial_drop	0	0
-proc	/datum/tutorial/drop	Destroy	code/modules/tutorials/tutorials/drop.dm:15	force	no	-	proc
-proc	/datum/tutorial/drop	perform	code/modules/tutorials/tutorials/drop.dm:21	modifiers	no	-	proc
-proc	/datum/tutorial/drop	perform_completion_effects_with_delay	code/modules/tutorials/tutorials/drop.dm:31		no	-	proc
-proc	/datum/tutorial/drop	create_drop_preview	code/modules/tutorials/tutorials/drop.dm:38	initial_screen_loc	no	-	proc root
-proc	/datum/tutorial/drop	show_instructions	code/modules/tutorials/tutorials/drop.dm:46		no	-	proc root
-proc	/datum/tutorial/drop	on_swap_hands	code/modules/tutorials/tutorials/drop.dm:60	source,swapped_to,swapped_from	no	-	proc root
-proc	/datum/tutorial/drop	on_dropped_item	code/modules/tutorials/tutorials/drop.dm:73		no	-	proc root
-proc	/datum/tutorial/drop	on_pick_up_item	code/modules/tutorials/tutorials/drop.dm:79		no	-	proc root
-proc	/datum/tutorial/drop	update_held_item	code/modules/tutorials/tutorials/drop.dm:89		no	-	proc root
-proc	/datum/tutorial/drop	on_held_item_moved	code/modules/tutorials/tutorials/drop.dm:99		no	-	proc root
-type	/datum/tutorial/switch_hands	/datum/tutorial	code/modules/tutorials/tutorials/switch_hands.dm:9	inert	datum_tutorial_switch_hands	0	0
-proc	/datum/tutorial/switch_hands	New	code/modules/tutorials/tutorials/switch_hands.dm:17	user	no	-	proc
-proc	/datum/tutorial/switch_hands	Destroy	code/modules/tutorials/tutorials/switch_hands.dm:22	force	no	-	proc
-proc	/datum/tutorial/switch_hands	perform	code/modules/tutorials/tutorials/switch_hands.dm:28	modifiers	no	-	proc
-proc	/datum/tutorial/switch_hands	perform_completion_effects_with_delay	code/modules/tutorials/tutorials/switch_hands.dm:35		no	-	proc
-proc	/datum/tutorial/switch_hands	create_hand_preview	code/modules/tutorials/tutorials/switch_hands.dm:39	initial_screen_loc	no	-	proc root
-proc	/datum/tutorial/switch_hands	show_instructions	code/modules/tutorials/tutorials/switch_hands.dm:47		no	-	proc root
-proc	/datum/tutorial/switch_hands	on_swap_hands	code/modules/tutorials/tutorials/switch_hands.dm:63	source,swapped_to,swapped_from	no	-	proc root
-proc	/datum/tutorial/switch_hands	on_pick_up_item	code/modules/tutorials/tutorials/switch_hands.dm:78		no	-	proc root
-type	/datum/tutorial_manager	/datum	code/modules/tutorials/_tutorial.dm:158	inert	datum_tutorial_manager	0	0
-proc	/datum/tutorial_manager	New	code/modules/tutorials/_tutorial.dm:168	tutorial_type	no	-	proc
-proc	/datum/tutorial_manager	Destroy	code/modules/tutorials/_tutorial.dm:172	force	no	-	proc
-proc	/datum/tutorial_manager	try_perform	code/modules/tutorials/_tutorial.dm:180	user,arguments	no	-	proc root
-proc	/datum/tutorial_manager	should_run	code/modules/tutorials/_tutorial.dm:191	user	no	-	proc root
-proc	/datum/tutorial_manager	complete	code/modules/tutorials/_tutorial.dm:219	user	no	-	proc root
-proc	/datum/tutorial_manager	log_completion_to_database	code/modules/tutorials/_tutorial.dm:233	ckey	no	-	proc root
-proc	/datum/tutorial_manager	dismiss	code/modules/tutorials/_tutorial.dm:249	user	no	-	proc root
-proc	/datum/tutorial_manager	mark_as_completed	code/modules/tutorials/_tutorial.dm:260	ckey	no	-	proc root
-proc	/datum/tutorial_manager	get_key	code/modules/tutorials/_tutorial.dm:266		no	-	proc root
+type	/datum/tutorial	/datum	code/modules/tutorials/_tutorial.dm:6	live	datum_tutorial	1	0
+proc	/datum/tutorial	New	code/modules/tutorials/_tutorial.dm:14	user	yes	full	proc
+proc	/datum/tutorial	Destroy	code/modules/tutorials/_tutorial.dm:19	force	yes	full	proc
+proc	/datum/tutorial	manager	code/modules/tutorials/_tutorial.dm:29		yes	full	proc root
+proc	/datum/tutorial	perform	code/modules/tutorials/_tutorial.dm:35		yes	full	proc root
+proc	/datum/tutorial	should_perform	code/modules/tutorials/_tutorial.dm:41		yes	full	proc root
+proc	/datum/tutorial	complete	code/modules/tutorials/_tutorial.dm:47		yes	full	proc root
+proc	/datum/tutorial	dismiss	code/modules/tutorials/_tutorial.dm:58		yes	full	proc root
+proc	/datum/tutorial	perform_base_completion_effects	code/modules/tutorials/_tutorial.dm:68		yes	full	proc root
+proc	/datum/tutorial	perform_completion_effects_with_delay	code/modules/tutorials/_tutorial.dm:83		yes	full	proc root
+proc	/datum/tutorial	destroy_self	code/modules/tutorials/_tutorial.dm:91		yes	full	proc root
+proc	/datum/tutorial	show_instruction	code/modules/tutorials/_tutorial.dm:101	message	yes	full	proc root
+proc	/datum/tutorial	keybinding_message	code/modules/tutorials/_tutorial.dm:116	keybinding_type,message,message_without_keybinds	yes	full	proc root
+proc	/datum/tutorial	animate_ui_element	code/modules/tutorials/_tutorial.dm:124	icon_state,initial_screen_loc,target_screen_loc,animate_start_time	yes	full	proc root
+type	/datum/tutorial/drop	/datum/tutorial	code/modules/tutorials/tutorials/drop.dm:9	live	datum_tutorial_drop	1	0
+proc	/datum/tutorial/drop	Destroy	code/modules/tutorials/tutorials/drop.dm:15	force	yes	full	proc
+proc	/datum/tutorial/drop	perform	code/modules/tutorials/tutorials/drop.dm:21	modifiers	yes	full	proc
+proc	/datum/tutorial/drop	perform_completion_effects_with_delay	code/modules/tutorials/tutorials/drop.dm:31		yes	full	proc
+proc	/datum/tutorial/drop	create_drop_preview	code/modules/tutorials/tutorials/drop.dm:38	initial_screen_loc	yes	full	proc root
+proc	/datum/tutorial/drop	show_instructions	code/modules/tutorials/tutorials/drop.dm:46		yes	full	proc root
+proc	/datum/tutorial/drop	on_swap_hands	code/modules/tutorials/tutorials/drop.dm:60	source,swapped_to,swapped_from	yes	full	proc root
+proc	/datum/tutorial/drop	on_dropped_item	code/modules/tutorials/tutorials/drop.dm:73		yes	full	proc root
+proc	/datum/tutorial/drop	on_pick_up_item	code/modules/tutorials/tutorials/drop.dm:79		yes	full	proc root
+proc	/datum/tutorial/drop	update_held_item	code/modules/tutorials/tutorials/drop.dm:89		yes	full	proc root
+proc	/datum/tutorial/drop	on_held_item_moved	code/modules/tutorials/tutorials/drop.dm:99		yes	full	proc root
+type	/datum/tutorial/switch_hands	/datum/tutorial	code/modules/tutorials/tutorials/switch_hands.dm:9	live	datum_tutorial_switch_hands	1	0
+proc	/datum/tutorial/switch_hands	New	code/modules/tutorials/tutorials/switch_hands.dm:17	user	yes	full	proc
+proc	/datum/tutorial/switch_hands	Destroy	code/modules/tutorials/tutorials/switch_hands.dm:22	force	yes	full	proc
+proc	/datum/tutorial/switch_hands	perform	code/modules/tutorials/tutorials/switch_hands.dm:28	modifiers	yes	full	proc
+proc	/datum/tutorial/switch_hands	perform_completion_effects_with_delay	code/modules/tutorials/tutorials/switch_hands.dm:35		yes	full	proc
+proc	/datum/tutorial/switch_hands	create_hand_preview	code/modules/tutorials/tutorials/switch_hands.dm:39	initial_screen_loc	yes	full	proc root
+proc	/datum/tutorial/switch_hands	show_instructions	code/modules/tutorials/tutorials/switch_hands.dm:47		yes	full	proc root
+proc	/datum/tutorial/switch_hands	on_swap_hands	code/modules/tutorials/tutorials/switch_hands.dm:63	source,swapped_to,swapped_from	yes	full	proc root
+proc	/datum/tutorial/switch_hands	on_pick_up_item	code/modules/tutorials/tutorials/switch_hands.dm:78		yes	full	proc root
+type	/datum/tutorial_manager	/datum	code/modules/tutorials/_tutorial.dm:158	live	datum_tutorial_manager	1	0
+proc	/datum/tutorial_manager	New	code/modules/tutorials/_tutorial.dm:168	tutorial_type	yes	full	proc
+proc	/datum/tutorial_manager	Destroy	code/modules/tutorials/_tutorial.dm:172	force	yes	full	proc
+proc	/datum/tutorial_manager	try_perform	code/modules/tutorials/_tutorial.dm:180	user,arguments	yes	full	proc root
+proc	/datum/tutorial_manager	should_run	code/modules/tutorials/_tutorial.dm:191	user	yes	full	proc root
+proc	/datum/tutorial_manager	complete	code/modules/tutorials/_tutorial.dm:219	user	yes	full	proc root
+proc	/datum/tutorial_manager	log_completion_to_database	code/modules/tutorials/_tutorial.dm:233	ckey	yes	full	proc root
+proc	/datum/tutorial_manager	dismiss	code/modules/tutorials/_tutorial.dm:249	user	yes	full	proc root
+proc	/datum/tutorial_manager	mark_as_completed	code/modules/tutorials/_tutorial.dm:260	ckey	yes	full	proc root
+proc	/datum/tutorial_manager	get_key	code/modules/tutorials/_tutorial.dm:266		yes	full	proc root
 type	/datum/uplink_item	/datum	code/modules/uplink/uplink_items.dm:63	live	datum_uplink_item	1	0
 proc	/datum/uplink_item	New	code/modules/uplink/uplink_items.dm:114		yes	full	proc
 proc	/datum/uplink_item	get_discount	code/modules/uplink/uplink_items.dm:127		yes	full	proc root
@@ -51009,18 +51009,18 @@ proc	/atom/movable/screen/mob_charge	MouseEntered	code/modules/mob/living/basic/
 proc	/atom/movable/screen/mob_charge	MouseExited	code/modules/mob/living/basic/bots/mulebot/mulebot_hud.dm:63	location,control,params	yes	full	proc
 type	/atom/movable/screen/cyborg_death	/atom/movable/screen	code/modules/mob/living/silicon/death.dm:48	live	atom_movable_screen_cyborg_death	1	0
 proc	/atom/movable/screen/cyborg_death	run_animation	code/modules/mob/living/silicon/death.dm:87	cause_of_death	yes	full	proc root
-type	/atom/movable/screen/tutorial_instruction	/atom/movable/screen	code/modules/tutorials/tutorial_instruction.dm:2	inert	atom_movable_screen_tutorial_instruction	0	0
-proc	/atom/movable/screen/tutorial_instruction	Initialize	code/modules/tutorials/tutorial_instruction.dm:12	mapload,hud_owner,message,client	no	-	proc
-proc	/atom/movable/screen/tutorial_instruction	Destroy	code/modules/tutorials/tutorial_instruction.dm:22		no	-	proc
-proc	/atom/movable/screen/tutorial_instruction	change_message	code/modules/tutorials/tutorial_instruction.dm:27	message	no	-	proc root
-type	/atom/movable/screen/tutorial_instruction_text	/atom/movable/screen	code/modules/tutorials/tutorial_instruction.dm:31	inert	atom_movable_screen_tutorial_instruction_text	0	0
-proc	/atom/movable/screen/tutorial_instruction_text	Initialize	code/modules/tutorials/tutorial_instruction.dm:37	mapload,hud_owner,message,client	no	-	proc
-proc	/atom/movable/screen/tutorial_instruction_text	change_message	code/modules/tutorials/tutorial_instruction.dm:46	message	no	-	proc root
-type	/atom/movable/screen/tutorial_skip	/atom/movable/screen	code/modules/tutorials/tutorial_skip.dm:2	inert	atom_movable_screen_tutorial_skip	0	0
-proc	/atom/movable/screen/tutorial_skip	Initialize	code/modules/tutorials/tutorial_skip.dm:12	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/tutorial_skip	Destroy	code/modules/tutorials/tutorial_skip.dm:20		no	-	proc
-type	/atom/movable/screen/tutorial_skip_text	/atom/movable/screen	code/modules/tutorials/tutorial_skip.dm:25	inert	atom_movable_screen_tutorial_skip_text	0	0
-proc	/atom/movable/screen/tutorial_skip_text	Initialize	code/modules/tutorials/tutorial_skip.dm:34	mapload,hud_owner	no	-	proc
+type	/atom/movable/screen/tutorial_instruction	/atom/movable/screen	code/modules/tutorials/tutorial_instruction.dm:2	live	atom_movable_screen_tutorial_instruction	1	0
+proc	/atom/movable/screen/tutorial_instruction	Initialize	code/modules/tutorials/tutorial_instruction.dm:12	mapload,hud_owner,message,client	yes	full	proc
+proc	/atom/movable/screen/tutorial_instruction	Destroy	code/modules/tutorials/tutorial_instruction.dm:22		yes	full	proc
+proc	/atom/movable/screen/tutorial_instruction	change_message	code/modules/tutorials/tutorial_instruction.dm:27	message	yes	full	proc root
+type	/atom/movable/screen/tutorial_instruction_text	/atom/movable/screen	code/modules/tutorials/tutorial_instruction.dm:31	live	atom_movable_screen_tutorial_instruction_text	1	0
+proc	/atom/movable/screen/tutorial_instruction_text	Initialize	code/modules/tutorials/tutorial_instruction.dm:37	mapload,hud_owner,message,client	yes	full	proc
+proc	/atom/movable/screen/tutorial_instruction_text	change_message	code/modules/tutorials/tutorial_instruction.dm:46	message	yes	full	proc root
+type	/atom/movable/screen/tutorial_skip	/atom/movable/screen	code/modules/tutorials/tutorial_skip.dm:2	live	atom_movable_screen_tutorial_skip	1	0
+proc	/atom/movable/screen/tutorial_skip	Initialize	code/modules/tutorials/tutorial_skip.dm:12	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/tutorial_skip	Destroy	code/modules/tutorials/tutorial_skip.dm:20		yes	full	proc
+type	/atom/movable/screen/tutorial_skip_text	/atom/movable/screen	code/modules/tutorials/tutorial_skip.dm:25	live	atom_movable_screen_tutorial_skip_text	1	0
+proc	/atom/movable/screen/tutorial_skip_text	Initialize	code/modules/tutorials/tutorial_skip.dm:34	mapload,hud_owner	yes	full	proc
 type	/atom/movable/plane_master_controller	/atom/movable	code/_onclick/hud/rendering/plane_master_controller.dm:6	live	atom_movable_plane_master_controller	1	0
 proc	/atom/movable/plane_master_controller	New	code/_onclick/hud/rendering/plane_master_controller.dm:10	loc	yes	full	proc
 proc	/atom/movable/plane_master_controller	Initialize	code/_onclick/hud/rendering/plane_master_controller.dm:13	mapload,hud	yes	full	proc

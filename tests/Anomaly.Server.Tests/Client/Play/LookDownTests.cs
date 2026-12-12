@@ -239,6 +239,14 @@ public class LookDownTests
     }
 
     [Fact]
+    public void TheOwnMobIsLeftOutOfEveryFirstPersonViewAGhostsToo()
+    {
+        Assert.True(LookDown.HidesOwnMob(firstPerson: true, observing: false), "a living body or a ghost looking out of its own eyes");
+        Assert.True(LookDown.HidesOwnMob(firstPerson: false, observing: true), "seeing through another's eyes");
+        Assert.False(LookDown.HidesOwnMob(firstPerson: false, observing: false), "the free, orbit and third-person cameras show it");
+    }
+
+    [Fact]
     public void TheHeldThingsGoDownAsTheBodyRisesIntoView()
     {
         double from = LookDown.BodyFrom(75, Near, Eye);

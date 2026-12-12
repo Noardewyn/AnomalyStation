@@ -2484,9 +2484,9 @@ public partial class datum_controller_subsystem_tts
     }
 }
 
-// tg: code/controllers/subsystem/tutorials.dm:3
-[DmPath("/datum/controller/subsystem/tutorials"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_tutorials : datum_controller_subsystem
+// tg: code/controllers/subsystem/tutorials.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/tutorials")]
+public partial class datum_controller_subsystem_tutorials
 {
     public DmList tutorial_managers; // tg: code/controllers/subsystem/tutorials.dm:8
     public DmList tutorial_managers_by_key; // tg: code/controllers/subsystem/tutorials.dm:10

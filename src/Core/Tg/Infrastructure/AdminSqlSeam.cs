@@ -333,6 +333,20 @@ public interface IAdminSql
 
     /// <summary>insert_entries's MassInsert into a progress score's table (_awards.dm:363); the rows are (ckey, progress_entry).</summary>
     bool SaveAchievementProgress(string table, IReadOnlyList<(string Ckey, string Entry)> rows);
+
+    // ---- tutorials.dm, _tutorial.dm, client_procs.dm ----
+
+    /// <summary>
+    /// The tutorials the players have finished (SStutorials' <c>SELECT ckey, tutorial_key FROM tutorial_completions WHERE ckey in (...)</c>,
+    /// tutorials.dm:58, and its one-ckey form, :89); null when it fails.
+    /// </summary>
+    List<(string Ckey, string Key)> TutorialCompletions(IReadOnlyList<string> ckeys);
+
+    /// <summary>log_completion_to_database's INSERT (_tutorial.dm:237); a row already there stays.</summary>
+    bool SaveTutorialCompletion(string ckey, string key);
+
+    /// <summary>The player's <c>firstseen</c> (set_client_age_from_db's query, client_procs.dm:747): tg's player_join_date; null for a key never seen.</summary>
+    string PlayerJoinDate(string ckey);
 }
 
 /// <summary>The world's admin SQL database (none by default).</summary>

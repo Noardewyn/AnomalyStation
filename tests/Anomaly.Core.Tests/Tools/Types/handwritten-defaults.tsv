@@ -2009,6 +2009,7 @@
 /datum/tgui_alert	choice	decl	code/modules/tgui_input/alert.dm:57	{"K":"null","N":0}
 /datum/tgui_color_picker	choice	decl	code/modules/tgui_input/color.dm:43	{"K":"null","N":0}
 /datum/tgui_list_input	choice	decl	code/modules/tgui_input/list.dm:57	{"K":"null","N":0}
+/datum/tutorial_manager	tutorial_type	decl	code/modules/tutorials/_tutorial.dm:158	{"K":"null","N":0}
 /datum/uplink_item	stock_key	decl	code/modules/uplink/uplink_items.dm:83	{"K":"str","N":0,"S":"uplink_shared_stock_unique"}
 /datum/uplink_category	weight	decl	code/modules/uplink/uplink_items.dm:124	{"K":"num","N":0}
 /datum/port	order	decl	code/modules/wiremod/core/port.dm:26	{"K":"num","N":1}

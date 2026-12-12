@@ -786,11 +786,19 @@ public static class DevCommands
         return Inv($"{Label(target)}: {typePath} {(made != null ? "gained" : "refused by tg")}");
     }
 
+    /// <summary>Whether <paramref name="target"/> holds an action of the type at <paramref name="typePath"/> (or a subtype).</summary>
+    public static bool HasAction(mob target, string typePath)
+    {
+        Type type = DmTypes.FromPath(typePath);
+        return type != null && Dm.each<datum_action>(target.actions).Any(type.IsInstanceOfType);
+    }
+
     /// <summary>
     /// <c>action WHO TYPE</c>: WHO's first action of that type (or a subtype) pressed, its <c>Trigger</c> with WHO as the clicker and <c>usr</c>,
-    /// as BYOND runs a click on its button. Detached: an action may sleep (an input, a do_after).
+    /// as BYOND runs a click on its button. Detached: an action may sleep (an input, a do_after). A ghost presses its own actions (the
+    /// server sends a ghost's other commands to its body).
     /// </summary>
-    public static string Action(mob_living target, string typePath)
+    public static string Action(mob target, string typePath)
     {
         ArgumentNullException.ThrowIfNull(target);
         Type type = DmTypes.FromPath(typePath);
@@ -811,9 +819,9 @@ public static class DevCommands
             {
                 world.usr = caller;
             }
-            return Inv($"{Label(target)}: {Dm.str(action.name)} pressed");
+            return Inv($"{Dm.str(target.name)}: {Dm.str(action.name)} pressed");
         }
-        return Inv($"action: {Label(target)} has no {typePath}");
+        return Inv($"action: {Dm.str(target.name)} has no {typePath}");
     }
 
     /// <summary>

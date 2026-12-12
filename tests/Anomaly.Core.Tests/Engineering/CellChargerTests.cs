@@ -51,6 +51,15 @@ public class CellChargerTests
         return (obj_item_stock_parts_power_store_cell)cell;
     });
 
+    // steps until the subsystem has just finished a run, so the action after it does not depend on where the master controller's
+    // random first-fire offsets put that subsystem's ticks (every subsystem added to the controller moves them)
+    private static void JustAfterRunOf(AudioRoom r, Func<datum_controller_subsystem> ss)
+    {
+        float fired = r.In(() => ss().times_fired);
+        for (int i = 0; i < 200 && r.In(() => ss().times_fired) == fired; i++)
+            r.Step();
+    }
+
     [Fact]
     public void AnEmptyCellGoesInChargesByTgsRateAndShowsItsLevelOnTheCharger()
     {
@@ -60,6 +69,7 @@ public class CellChargerTests
         Assert.Empty(Overlays(r, charger)); // nothing in it, nothing drawn
 
         var cell = Cell(r, 0);
+        JustAfterRunOf(r, () => SSmachines); // the picture of an empty cell before the charger's first cycle
         Assert.Equal(ITEM_INTERACT_SUCCESS, r.In(() => Waiting.NoSleep(charger.item_interaction(bob, cell, Dm.list()))));
         r.Step();
         Assert.Same(cell, r.In(() => charger.charging));

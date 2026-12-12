@@ -65,6 +65,15 @@ public class DuelingGU1Tests
 
     private static List<obj_projectile> Flying(AudioRoom r) => r.In(() => Dm.each<obj_projectile>().Where(p => Dm.truthy(p.fired) && !QDELETED(p)).ToList());
 
+    // steps until the subsystem has just finished a run, so the action after it does not depend on where the master controller's
+    // random first-fire offsets put that subsystem's ticks (every subsystem added to the controller moves them)
+    private static void JustAfterRunOf(AudioRoom r, Func<datum_controller_subsystem> ss)
+    {
+        float fired = r.In(() => ss().times_fired);
+        for (int i = 0; i < 200 && r.In(() => ss().times_fired) == fired; i++)
+            r.Step();
+    }
+
     // step until every fired shot is gone (hit or out of range)
     private static void LetFly(AudioRoom r)
     {
@@ -375,6 +384,7 @@ public class DuelingGU1Tests
         obj_item_gun_energy_laser_thermal_inferno inferno = Hold<obj_item_gun_energy_laser_thermal_inferno>(r, bob);
         r.In(() => Waiting.NoSleep(rob.fully_heal()));
         r.Step(11 * Second); // the knockdown (10 s) is over
+        JustAfterRunOf(r, () => SSmobs); // his Life warms him toward normal: the shot lands before the next one
         r.In(() => rob.bodytemperature = ((datum_species)rob.dna.species).bodytemp_cold_damage_limit - 200);
         Assert.True(Dm.truthy(Pull(r, bob, inferno, rob)), "the inferno pistol did not fire");
         LetFly(r);

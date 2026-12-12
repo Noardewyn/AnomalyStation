@@ -141,5 +141,10 @@ public sealed class AdminGhostGameplayTests : IDisposable
         });
         w.Run(5);
         Assert.Contains(boss.Session.Replica.Actions.Buttons, b => b.Name == "Auto Follow Debris");
+
+        // the dev console presses the ghost's own button (an aghosted admin's other dev commands go to the body it left)
+        boss.Session.DevCommand("action me /datum/action/innate/augury");
+        w.Run(5);
+        Assert.True(In(w, () => Dm.@in(ghost, SSaugury.watchers)), w.Err.ToString());
     }
 }

@@ -96,6 +96,15 @@ public class CasinoTests
         return (plain[0], plain[1]);
     });
 
+    // steps until the subsystem has just finished a run, so the action after it does not depend on where the master controller's
+    // random first-fire offsets put that subsystem's ticks (every subsystem added to the controller moves them)
+    private static void JustAfterRunOf(AudioRoom r, Func<datum_controller_subsystem> ss)
+    {
+        float fired = r.In(() => ss().times_fired);
+        for (int i = 0; i < 200 && r.In(() => ss().times_fired) == fired; i++)
+            r.Step();
+    }
+
     [Fact]
     public void A_holochip_buys_spins_and_a_line_of_five_pays_a_thousand_credits()
     {
@@ -121,6 +130,7 @@ public class CasinoTests
         Assert.True(c.Feed.Any("balloon: 100 credits inserted"));
 
         c.R.In(() => Waiting.NoSleep(c.Bob.dropItemToGround(c.Bob.get_active_held_item() as obj_item)));
+        JustAfterRunOf(c.R, () => SSmachines); // its process adds a credit each run: none falls inside the spin below
         float money = c.R.In(() => c.Slots.money); // 3000 and a credit every two seconds of its process
         Act(c.R, c.Bob, window, "spin");
         Assert.Equal(95f, c.R.In(() => c.Slots.balance));

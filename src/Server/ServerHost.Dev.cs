@@ -470,6 +470,10 @@ public sealed partial class ServerHost
 
         if (dev.Verb == DevVerb.Revive && (string.Equals(dev.Who, "me", StringComparison.OrdinalIgnoreCase) ? requester : FindMovable(dev.Who, out _)) is mob_dead_observer ghost)
             return DevCommands.ReviveGhost(ghost);
+        // a ghost's own actions (the doom list's Auto Follow Debris, its HUD's) are pressed on the ghost, not on its body
+        if (dev.Verb == DevVerb.Action && (string.Equals(dev.Who, "me", StringComparison.OrdinalIgnoreCase) ? requester : FindMovable(dev.Who, out _)) is mob_dead_observer actor
+            && DevCommands.HasAction(actor, dev.TypePath))
+            return DevCommands.Action(actor, dev.TypePath);
         mob_living target = ResolveTarget(dev.Who, requester, out string problem);
         if (target == null) return problem;
         switch (dev.Verb)

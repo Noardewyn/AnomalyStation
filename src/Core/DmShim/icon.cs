@@ -48,11 +48,28 @@ public class icon
         return _pixels.Value;
     }
 
-    /// <summary>DM <c>icon.Width()</c> of an image the world made at run time.</summary>
-    public float Width() => Pixels().Width;
+    /// <summary>
+    /// DM <c>icon.Width()</c>: the size its own last <c>Scale</c> or <c>Crop</c> set (tg's minimap makes its picture so), else that of an
+    /// image the world made at run time.
+    /// </summary>
+    public float Width() => OwnSize() is { } size ? size.Width : Pixels().Width;
 
-    /// <summary>DM <c>icon.Height()</c> of an image the world made at run time.</summary>
-    public float Height() => Pixels().Height;
+    /// <summary>DM <c>icon.Height()</c>, as <see cref="Width"/>.</summary>
+    public float Height() => OwnSize() is { } size ? size.Height : Pixels().Height;
+
+    // The size the last Scale or Crop of the operations gave the icon, null when none did
+    private (int Width, int Height)? OwnSize()
+    {
+        for (int i = dm_ops.Count - 1; i >= 0; i--)
+        {
+            (int function, object with, int x, int y) = dm_ops[i];
+            if (function == ScaleFunction && with is ValueTuple<int, int> scaled)
+                return scaled;
+            if (function == CropFunction && with is ValueTuple<int, int> corner)
+                return (corner.Item1 - x + 1, corner.Item2 - y + 1);
+        }
+        return null;
+    }
 
     /// <summary>
     /// DM <c>icon.GetPixel(x, y)</c> (BYOND ref <c>/icon/proc/GetPixel</c>) of an image the world made at run time: <c>"#rrggbb"</c>, with

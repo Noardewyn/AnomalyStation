@@ -174,6 +174,8 @@ public partial class GameScene : Node3D
     private Render.MirrorPass _mirrors; // the live mirror's reflection
     private DevConsolePanel _console;
     private MinimapPanel _minimap;
+    private MinimapWindow _minimapWindow; // version 113 (D430): tg's minimap display
+    private HudRect _minimapFirstPlace;
     private Label _cameraHint;
     private Tween _cameraHintTween;
     private OptionsPanel _optionsPanel;
@@ -302,6 +304,8 @@ public partial class GameScene : Node3D
         _ghostIcons = textures.Library;
         if (_minimap != null)
             _minimap.Icons = textures.Library; // tg's minimap blips
+        if (_minimapWindow != null)
+            _minimapWindow.Icons = textures.Library; // tg's minimap display
         AddChild(_shuttleFx = new ShuttleFx { Name = "ShuttleFx", OwnZ = () => _session?.Prediction is { } own ? own.RenderPosition().Item3 : 0 });
         _feed.Spawned += _shuttleFx.OnSpawned;
         Quality.Environment = GetNode<WorldEnvironment>("WorldEnvironment").Environment; // the preset sets its fog (DV62)
@@ -460,6 +464,12 @@ public partial class GameScene : Node3D
         Vector2 screen = GetViewport().GetVisibleRect().Size;
         float tile = _options.HudMetricsAt(screen.X, screen.Y).Tile;
         minimapChrome.Place(new Vector2(0.25f, 1.4f) * tile, Vector2.One * MinimapPanel.Side);
+        // the size the panel gives itself there (MinimapPanel.Follow), for the stat panel's first place under it
+        float minimapSide = MinimapPanel.Side * _options.MinimapSizePercent / 100f * screen.Y / 1080f;
+        _minimapFirstPlace = new HudRect(0.25f * tile, 1.4f * tile, minimapSide, minimapSide);
+        _minimapWindow = new MinimapWindow();
+        _minimapWindow.Bind(ui, _options, SaveOptions);
+        _minimapWindow.Icons = _ghostIcons; // tg's sprites (null until the icons are loaded, which set it then)
         _console = new DevConsolePanel();
         ui.AddChild(_console);
         _console.Bind(_consoleModel, () => _options.Bindings, new WindowChrome(_console, "dev_console", _options, SaveOptions));
@@ -562,7 +572,7 @@ public partial class GameScene : Node3D
     }
 
     /// <summary>D282: a panel over the game holds the keys and the pointer (the menu, the options, the dev console).</summary>
-    private bool PanelsOpen => _escMenu.IsOpen || _optionsPanel.IsOpen || _console.IsOpen || GuidebookOpen;
+    private bool PanelsOpen => _escMenu.IsOpen || _optionsPanel.IsOpen || _console.IsOpen || GuidebookOpen || _minimapWindow?.Visible == true; // tg's minimap display: drawn on with the pointer
 
     private bool GuidebookOpen => _guidebook?.IsOpen == true;
 
@@ -861,6 +871,7 @@ public partial class GameScene : Node3D
         // Third-person play: what the own mob cannot see is shaded and not drawn (not for a ghost, nor in the free camera).
         _ownZ = pose.Z;
         _minimap.Follow(_feed, hasOwn, pose.Z, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null); // D315
+        _minimapWindow.Follow(_feed); // version 113: tg's minimap display, while the own mob has one open
         _fovOn = _rig.Mode == CameraMode.Orbit && hasOwn && !ghost && !cameraEye && _options.ThirdPersonFov;
         // the light and the gas fog are the own level's, whatever height the camera hangs at (third person and the free camera rise above the walls, a level's height);
         // they are built at the end of _Ready, and a frame can come before

@@ -4995,10 +4995,15 @@ the nukie medbot, Cayenne). tg's syndicate potion implants Cayenne's tacmap into
 kept, the mob gets none. The minimap's blank picture on an away mission is tg's: `/area/awaymission` skips the minimap
 (`away_content.dm:14`), so only the cordon is drawn.
 
+The minimap action opens tg's minimap display as a window of the client (protocol 113, DV1356): translated whole, `minimap_action.dm`
+(`Trigger`, `add_huds`, `remove_huds`, the owner's z changes), `hud/minimap_display.dm` (the blips by tag, the drawing, the labels shared by
+annotation tag, the hover text, the floors and the fixed level), `minimal_z_level.dm`, `minimap_toolbar.dm` (the four pens, the eraser, the
+clear and label buttons), `minimap_drawing.dm`, the dimmer and the label. The window draws the display the server reads and sends its mouse
+back as BYOND's mouse procs on tg's screen objects; the stat panel opens under the minimap (DV1357). The dev verb `action` presses an action
+for scripted runs.
+
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules/minimap/minimap_action.dm` (`Trigger`, `add_huds`, `remove_huds`, the z changes; the action stays inert) | the minimap action's click: tg's minimap display opens as a window (D430) | the tacmap implant, the syndicate cyborgs, the nukie medbot | B12 part 2 | (generated, inert) |
-| `modules/minimap/hud/minimap_display.dm`, `minimal_z_level.dm`, `minimap_dimmer.dm`, `minimap_label.dm`, `minimap_toolbar.dm`, `minimap_drawing.dm` | tg's larger minimap display with its toolbar, drawing and labels shared by tag, its floor buttons and dimmer | the minimap action | B12 part 2 | (generated, inert) |
 | `modules/minimap/minimap_table.dm` | the reconnaissance platform (the operatives' holotable): its animation, light, viewers and drawing for TRAIT_MINIMAP_TABLE_DRAW | the nuclear base | B12 part 3 | (generated, inert) |
 
 ## 320. The away missions (group 3's A11, D381)

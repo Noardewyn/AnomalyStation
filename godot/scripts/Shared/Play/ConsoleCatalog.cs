@@ -116,6 +116,7 @@ public static class ConsoleCatalog
         new("unpossess", ConsoleRoute.Dev, "unpossess", "back to the body you left with possess (a ghost when there is none)"),
         new("givecontrol", ConsoleRoute.Dev, "givecontrol WHO PLAYER [delete] [force]", "tg's admin Give Direct Control: PLAYER plays WHO (delete: PLAYER's old mob)"),
         new("paiize", ConsoleRoute.Dev, "paiize WHO", "tg's admin Make pAI: a pAI card at WHO's feet and WHO's player the pAI in it"),
+        new("action", ConsoleRoute.Dev, "action [WHO] ACTION", "presses WHO's action button of that type, as a click on it (/datum/action/minimap)"),
         new("trauma", ConsoleRoute.Dev, "trauma [WHO] TRAUMA", "tg's Give brain trauma: a lobotomy-resilient brain trauma (/datum/brain_trauma/mild/phobia/clowns)"),
         new("lazyload", ConsoleRoute.Dev, "lazyload [WHO] KEY", "tg's Load/Jump Lazy Template: loads it (LT_NINJAHOLDING) and moves WHO in"),
         new("forcenukies", ConsoleRoute.Dev, "forcenukies [off]", "the next roundstart with 5+ ready players runs the nuclear operatives (off: cancel)"),

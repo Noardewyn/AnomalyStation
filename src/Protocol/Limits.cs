@@ -669,6 +669,24 @@ public static class Limits
     /// <summary>Version 112: the most UTF-8 bytes of a blip's name in a <see cref="MinimapBlipsMessage"/> (the server cuts a longer one).</summary>
     public const int MaxMinimapBlipNameBytes = 128;
 
+    /// <summary>Version 113: tg's display pixels a tile (MINIMAP_PIXEL_MULTIPLIER): a <see cref="MinimapDisplayMessage"/>'s picture is its level's minimap at this scale.</summary>
+    public const int MinimapDisplayScale = 2;
+
+    /// <summary>Version 113: the most pixels of a side of a <see cref="MinimapDisplayMessage"/>'s picture (the map's side at <see cref="MinimapDisplayScale"/>), and of a pixel offset.</summary>
+    public const int MaxMinimapDisplaySide = MaxMapSize * MinimapDisplayScale;
+
+    /// <summary>Version 113: tg's toolbar buttons (the active tool of a <see cref="MinimapDisplayMessage"/> is 0 to this).</summary>
+    public const int MinimapDisplayTools = 7;
+
+    /// <summary>Version 113: the highest layer of a <see cref="MinimapDisplayMessage"/>'s blip (tg's are 12 and 15).</summary>
+    public const int MaxMinimapDisplayLayer = 255;
+
+    /// <summary>Version 113: the most UTF-8 bytes of a label's text in a <see cref="MinimapDisplayMessage"/> (tg's are at most 25 characters).</summary>
+    public const int MaxMinimapLabelBytes = 256;
+
+    /// <summary>Version 113: the drawing's colours in a <see cref="MinimapDisplayMessage"/> (tg's four).</summary>
+    public const int MaxMinimapDrawingColours = 255;
+
     /// <summary>Version 70: the most UTF-8 bytes of a <see cref="BuildPreviewMessage"/>'s icon file and of its icon state.</summary>
     public const int MaxBuildPreviewTextBytes = 256;
 
@@ -842,6 +860,9 @@ public static class Limits
     /// file's; past it the sender is flooding.
     /// </summary>
     public static readonly RateLimit FilePartDropRate = new(500, MaxPickedFileBytes / MaxFilePartBytes + 500);
+
+    /// <summary>Version 113: the minimap window's mouse messages (a drag sends one a frame while the pointer moves).</summary>
+    public static readonly RateLimit MinimapInputRate = new(120, 240);
 }
 
 /// <summary>A token bucket: <see cref="PerSecond"/> tokens refill per second of game time (20 ticks), at most <see cref="Burst"/> are kept.</summary>

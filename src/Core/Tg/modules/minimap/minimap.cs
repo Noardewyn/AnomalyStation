@@ -10,7 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // load_z also runs for MinimapSeam (D315), on a datum it never registers, to make the client's minimap outside the world's step; the
-// world's own cache (GLOB.minimaps, get_minimap_for_z) serves tg's blips and displays (DEVIATION(DV266): the picture is not scaled).
+// world's own cache (GLOB.minimaps, get_minimap_for_z) serves tg's blips and displays; the seam reads the cropped cells, and the client draws
+// them at its own zoom (DEVIATION(DV266)), tg's display at the scaled picture's two pixels a tile.
 
 public partial class datum_minimap : datum
 {
@@ -79,7 +80,7 @@ public partial class datum_minimap : datum
         this.min_y = min_y;
 
         base_map.Crop(min_x, min_y, max_x, max_y);
-        // DEVIATION(DV266): no base_map.Scale(Width() * MINIMAP_PIXEL_MULTIPLIER, ...): the client draws the picture at its own zoom.
+        base_map.Scale(base_map.Width() * MINIMAP_PIXEL_MULTIPLIER, base_map.Height() * MINIMAP_PIXEL_MULTIPLIER);
 
         return TRUE;
     }

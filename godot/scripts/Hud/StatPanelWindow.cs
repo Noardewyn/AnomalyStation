@@ -53,8 +53,9 @@ public partial class StatPanelWindow : PanelContainer
     /// sent with the rows); the toggle button goes on <paramref name="layer"/>.
     /// </summary>
     /// <param name="rowRight">the right edge of the top-left HUD row (the action buttons), which the toggle goes beside</param>
+    /// <param name="firstPlace">the window's place until the player moves it (HudFrame.StatPanelPlace: clear of the minimap)</param>
     public void Bind(ReplicaWorld replica, Action<string> command, Action<string, UiValue> act, Action<string> topic, CanvasLayer layer, PlayOptions options, Action saved,
-        Func<float> rowRight)
+        Func<float> rowRight, Rect2 firstPlace)
     {
         _rowRight = rowRight;
         _topic = topic;
@@ -78,7 +79,7 @@ public partial class StatPanelWindow : PanelContainer
         column.AddChild(scroll);
         column.AddChild(_chrome.Grip());
         layer.AddChild(this);
-        _chrome.Place(new Vector2(16, 120), new Vector2(340, 420));
+        _chrome.Place(firstPlace.Position, firstPlace.Size);
         _toggle = new Button { Text = "Stat Panel", FocusMode = FocusModeEnum.None, Visible = false, Position = new Vector2(96, 8), TooltipText = "tg's stat panel: the status, the verbs and the admin tabs" };
         _toggle.Pressed += Toggle;
         layer.AddChild(_toggle);

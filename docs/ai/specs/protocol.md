@@ -3841,3 +3841,28 @@ message when it differs from the last one sent to that join; a mob that loses it
 (a tile is two of the sprite's pixels, never under one screen pixel per sprite pixel); the hover text names the nearest blip in range first
 (`MinimapLayout.BlipAt`, tg's `get_hover_text`), then a dev tracker, then the area.
 
+
+## 117. Version 113 (D430 question 2: tg's minimap display as a window)
+
+tg's minimap display (`code/modules/minimap/hud`), opened by a minimap action's button (the tactical map implant's), is a window of the client
+(DV1356): the server keeps tg's screen objects in the hud and leaves them out of the replicated screen (`MinimapSeam.InWindow`), reads the
+open display (`MinimapSeam.Display`) and sends it; the window's mouse comes back as BYOND's mouse procs on those objects.
+
+**MinimapDisplay** (id 44, server to client, State channel, after the tick's MinimapBlips): `[u8 open 0|1]`, and when open `[varuint z]
+[varuint floor] [u8 can draw 0|1] [u8 active tool] [varuint width] [varuint height] [count] ([varint pixel w] [varint pixel z] [varuint x]
+[varuint y] [string icon] [string state] [u8 large 0|1] [string name] [varuint layer])... [count] ([varint pixel w] [varint pixel z]
+[string text])... [count] ([u32 colour])... [drawing runs over width * height: (varuint count, varuint value)...]`. The picture is tg's
+scaled base map (two pixels a tile, `MINIMAP_PIXEL_MULTIPLIER`), at most `Limits.MaxMinimapDisplaySide` a side; the floor is the z indicator's
+number (0: none); the active tool is the active toolbar button's slot plus one (0: none, at most `Limits.MinimapDisplayTools`); each blip and
+label stands at its pixel offset from the picture's lower left (tg's `pixel_w`, `pixel_z`), a blip with its tile (0, 0 when it has none) and
+its plane layer (at most `Limits.MaxMinimapDisplayLayer`), a label's text without tags (at most `Limits.MaxMinimapLabelBytes`); the drawing's
+runs start at the bottom row, a value naming a colour (0xRRGGBBAA, at most `Limits.MaxMinimapDrawingColours`) or 0 for none. The server sends
+the display's level's MinimapMessage (version 67) first when the join lacks it, and the message when it differs from the last one sent; a
+closed message once when the display goes.
+
+**MinimapInput** (id 45, client to server, State channel): `[u8 kind] [varint x] [varint y] [u8 right 0|1]`, the kind 1 Press, 2 Drag,
+3 Release, 4 Click (at a display pixel, `right` a right click), 5 Exit (the pointer left the map), 6 Tool (x the toolbar slot, `right` the
+label button's right click), 7 Floor (x +1 up, -1 down), 8 Close; x and y within `Limits.MaxMinimapDisplaySide`. Rate limited
+(`Limits.MinimapInputRate`), queued as a command for the next tick (`CommandKind.MinimapInput`) and run as BYOND's MouseDown, MouseDrag,
+MouseUp and Click on the display (with tg's icon-x, icon-y and screen-loc params at that pixel), MouseExited, a Click on the toolbar button or
+the floor arrow, or the action's Trigger (`MinimapSeam.Input`). Nothing happens without an open display.

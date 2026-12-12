@@ -35,6 +35,12 @@ public enum CommandKind : byte
     /// the file's name, <see cref="QueuedCommand.FileBytes"/> its bytes, none for a refusal to pick one. World input, so the replay log keeps it.
     /// </summary>
     FileAnswer,
+
+    /// <summary>
+    /// Version 113: the minimap window's mouse (D430): <see cref="QueuedCommand.Text"/> is <c>kind,x,y,right</c> (<see cref="Anomaly.Protocol.MinimapInputMessage"/>),
+    /// run as BYOND's mouse procs on tg's minimap display (<c>MinimapSeam.Input</c>). World input, so the replay log keeps it.
+    /// </summary>
+    MinimapInput,
 }
 
 /// <summary>

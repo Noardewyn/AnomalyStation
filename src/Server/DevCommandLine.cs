@@ -327,6 +327,10 @@ public enum DevVerb : byte
     /// <summary><c>buy [WHO] TYPE</c> is the uplink window's buy button (components/uplink.dm, "buy") pressed for WHO's traitor uplink with one
     /// <c>/datum/uplink_item</c> type picked: tg's purchase_item, its cost, its item in WHO's hands and its line in the purchase log.</summary>
     Buy,
+
+    /// <summary><c>action [WHO] TYPE</c> presses WHO's action button of one <c>/datum/action</c> type (its <c>Trigger</c>, as a click on the
+    /// button does): a scripted run's way to an action, such as the tactical map implant's minimap (WHO defaults to <c>me</c>).</summary>
+    Action,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -920,6 +924,13 @@ public static class DevCommandLine
                 command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
                 return true;
             }
+            case DevVerb.Action:
+            {
+                if (w.Length != 2 && w.Length != 3) return Fail("usage: action [WHO] TYPE", out error);
+                if (!IsTypePath(w[^1], "/datum/action")) return Fail($"'{w[^1]}' is not a type path (/datum/action/...)", out error);
+                command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
+                return true;
+            }
             case DevVerb.Quirk:
             {
                 if (w.Length != 2 && w.Length != 3) return Fail("usage: quirk [WHO] TYPE", out error);
@@ -1427,6 +1438,7 @@ public static class DevCommandLine
             case "outfit": verb = DevVerb.Outfit; return true;
             case "antag": verb = DevVerb.Antag; return true;
             case "trauma": verb = DevVerb.Trauma; return true;
+            case "action": verb = DevVerb.Action; return true;
             case "quirk": verb = DevVerb.Quirk; return true;
             case "buy": verb = DevVerb.Buy; return true;
             case "robotize": verb = DevVerb.Robotize; return true;

@@ -2176,8 +2176,9 @@ public sealed partial class Replicator : IReplicator
                 // M4c slice 3: BYOND draws no screen object whose invisibility is above the viewer's see_invisible (BYOND ref
                 // /atom/var/invisibility); tg hides the empty action palette so (INVISIBILITY_ABSTRACT, action_button.dm:328).
                 float seeInvisible = player.mob?.see_invisible ?? Defines.SEE_INVISIBLE_LIVING;
+                // Version 113 (D430): tg's minimap display and its buttons are drawn as the minimap window (MinimapDisplay), not as screen entries
                 for (int i = 1; i <= screen.Count; i++)
-                    if (screen[(float)i] is atom_movable m && m.dm_id != 0 && m.invisibility <= seeInvisible) _current.Add(m);
+                    if (screen[(float)i] is atom_movable m && m.dm_id != 0 && m.invisibility <= seeInvisible && !MinimapSeam.InWindow(m)) _current.Add(m);
                 CollectHudImages(player, seeInvisible); // DV899: the children of the own HUD-plane images (the riding minigame's)
                 _current.Sort(static (a, b) => a.dm_id.CompareTo(b.dm_id));
                 FillGroups(player);

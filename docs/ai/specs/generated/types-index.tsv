@@ -1141,7 +1141,7 @@ proc	/	onclose	code/datums/browser.dm:474	user,windowid,source	no	-	global
 proc	/	openToolTip	code/modules/tooltip/tooltip.dm:110	user,tip_src,params,title,content,theme	yes	full	global
 proc	/	outline_filter	code/__HELPERS/filters.dm:272	size,color,flags	yes	full	global
 proc	/	overlays2text	code/controllers/subsystem/overlays.dm:18	overlays	no	-	global
-proc	/	params2screenpixel	code/__HELPERS/type2type.dm:324	scr_loc	no	-	global
+proc	/	params2screenpixel	code/__HELPERS/type2type.dm:324	scr_loc	yes	full	global
 proc	/	parse_caught_click_modifiers	code/__HELPERS/turfs.dm:264	modifiers,origin,viewing_client	no	-	global
 proc	/	parse_slot_flags	code/__HELPERS/mobs.dm:549	slot_flags	yes	full	global
 proc	/	parse_zone	code/__HELPERS/mobs.dm:501	zone	yes	full	global
@@ -8081,21 +8081,21 @@ proc	/datum/action/change_pointer_color	apply_button_icon	code/modules/library/s
 type	/datum/action/peephole_cancel	/datum/action	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:409	inert	datum_action_peephole_cancel	0	0
 proc	/datum/action/peephole_cancel	Trigger	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:415	clicker,trigger_flags	no	-	proc
 proc	/datum/action/peephole_cancel	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:426	force	no	-	proc
-type	/datum/action/minimap	/datum/action	code/modules/minimap/minimap_action.dm:3	inert	datum_action_minimap	0	0
-proc	/datum/action/minimap	Trigger	code/modules/minimap/minimap_action.dm:25	clicker,trigger_flags	no	-	proc
-proc	/datum/action/minimap	Grant	code/modules/minimap/minimap_action.dm:51	grant_to	no	-	proc
-proc	/datum/action/minimap	Remove	code/modules/minimap/minimap_action.dm:55	remove_from	no	-	proc
-proc	/datum/action/minimap	has_minimap_huds	code/modules/minimap/minimap_action.dm:59	hud	no	-	proc root
-proc	/datum/action/minimap	get_open_minimap_display	code/modules/minimap/minimap_action.dm:65	hud	no	-	proc root
-proc	/datum/action/minimap	add_huds	code/modules/minimap/minimap_action.dm:70	hud,minimap,initial_display_z_level	no	-	proc root
-proc	/datum/action/minimap	set_tracked_owner	code/modules/minimap/minimap_action.dm:76	new_owner	no	-	proc root
-proc	/datum/action/minimap	get_anchor_z_level	code/modules/minimap/minimap_action.dm:85	current_z_level	no	-	proc root
-proc	/datum/action/minimap	get_opening_display_z_level	code/modules/minimap/minimap_action.dm:89	anchor_z_level,current_z_level	no	-	proc root
-proc	/datum/action/minimap	is_forbidden_minimap_z	code/modules/minimap/minimap_action.dm:95	z_level	no	-	proc root
-proc	/datum/action/minimap	on_owner_z_changed	code/modules/minimap/minimap_action.dm:100	source,old_turf,new_turf,same_z_layer	no	-	proc root
-proc	/datum/action/minimap	handle_owner_z_changed	code/modules/minimap/minimap_action.dm:104	owner_mob,new_z_level	no	-	proc root
-proc	/datum/action/minimap	remove_huds	code/modules/minimap/minimap_action.dm:139	hud	no	-	proc root
-type	/datum/action/minimap/nuclear	/datum/action/minimap	code/modules/minimap/minimap_action.dm:130	inert	datum_action_minimap_nuclear	0	0
+type	/datum/action/minimap	/datum/action	code/modules/minimap/minimap_action.dm:3	live	datum_action_minimap	1	0
+proc	/datum/action/minimap	Trigger	code/modules/minimap/minimap_action.dm:25	clicker,trigger_flags	yes	full	proc
+proc	/datum/action/minimap	Grant	code/modules/minimap/minimap_action.dm:51	grant_to	yes	full	proc
+proc	/datum/action/minimap	Remove	code/modules/minimap/minimap_action.dm:55	remove_from	yes	full	proc
+proc	/datum/action/minimap	has_minimap_huds	code/modules/minimap/minimap_action.dm:59	hud	yes	full	proc root
+proc	/datum/action/minimap	get_open_minimap_display	code/modules/minimap/minimap_action.dm:65	hud	yes	full	proc root
+proc	/datum/action/minimap	add_huds	code/modules/minimap/minimap_action.dm:70	hud,minimap,initial_display_z_level	yes	full	proc root
+proc	/datum/action/minimap	set_tracked_owner	code/modules/minimap/minimap_action.dm:76	new_owner	yes	full	proc root
+proc	/datum/action/minimap	get_anchor_z_level	code/modules/minimap/minimap_action.dm:85	current_z_level	yes	full	proc root
+proc	/datum/action/minimap	get_opening_display_z_level	code/modules/minimap/minimap_action.dm:89	anchor_z_level,current_z_level	yes	full	proc root
+proc	/datum/action/minimap	is_forbidden_minimap_z	code/modules/minimap/minimap_action.dm:95	z_level	yes	full	proc root
+proc	/datum/action/minimap	on_owner_z_changed	code/modules/minimap/minimap_action.dm:100	source,old_turf,new_turf,same_z_layer	yes	full	proc root
+proc	/datum/action/minimap	handle_owner_z_changed	code/modules/minimap/minimap_action.dm:104	owner_mob,new_z_level	yes	full	proc root
+proc	/datum/action/minimap	remove_huds	code/modules/minimap/minimap_action.dm:139	hud	yes	full	proc root
+type	/datum/action/minimap/nuclear	/datum/action/minimap	code/modules/minimap/minimap_action.dm:130	live	datum_action_minimap_nuclear	0	0
 type	/datum/action/exit_possession	/datum/action	code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:415	live	datum_action_exit_possession	1	0
 proc	/datum/action/exit_possession	IsAvailable	code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:420	feedback	yes	full	proc
 proc	/datum/action/exit_possession	Trigger	code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:423	clicker,trigger_flags	yes	full	proc
@@ -50896,69 +50896,69 @@ proc	/atom/movable/screen/mafia_popup	Initialize	code/modules/mafia/controller.d
 proc	/atom/movable/screen/mafia_popup	Destroy	code/modules/mafia/controller.dm:894		yes	full	proc
 proc	/atom/movable/screen/mafia_popup	update_text	code/modules/mafia/controller.dm:898	text	yes	full	proc root
 proc	/atom/movable/screen/mafia_popup	null_text	code/modules/mafia/controller.dm:908	to_clear	yes	full	proc root
-type	/atom/movable/screen/minimap_z_indicator	/atom/movable/screen	code/modules/minimap/hud/minimal_z_level.dm:2	inert	atom_movable_screen_minimap_z_indicator	0	0
-proc	/atom/movable/screen/minimap_z_indicator	Initialize	code/modules/minimap/hud/minimal_z_level.dm:6	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/minimap_z_indicator	on_z_level_change	code/modules/minimap/hud/minimal_z_level.dm:15	old_turf,new_turf,same_z_layer	no	-	proc root
-proc	/atom/movable/screen/minimap_z_indicator	on_minimap_change_request	code/modules/minimap/hud/minimal_z_level.dm:20	hud_owner,new_z_change	no	-	proc root
-proc	/atom/movable/screen/minimap_z_indicator	get_displayed_z_level	code/modules/minimap/hud/minimal_z_level.dm:33	current_turf	no	-	proc root
-proc	/atom/movable/screen/minimap_z_indicator	set_floor_text	code/modules/minimap/hud/minimal_z_level.dm:39	used_z	no	-	proc root
-type	/atom/movable/screen/minimap_z_up	/atom/movable/screen	code/modules/minimap/hud/minimal_z_level.dm:49	inert	atom_movable_screen_minimap_z_up	0	0
-proc	/atom/movable/screen/minimap_z_up	Click	code/modules/minimap/hud/minimal_z_level.dm:55	location,control,params	no	-	proc
-type	/atom/movable/screen/minimap_z_down	/atom/movable/screen	code/modules/minimap/hud/minimal_z_level.dm:60	inert	atom_movable_screen_minimap_z_down	0	0
-proc	/atom/movable/screen/minimap_z_down	Click	code/modules/minimap/hud/minimal_z_level.dm:66	location,control,params	no	-	proc
-type	/atom/movable/screen/minimap_display	/atom/movable/screen	code/modules/minimap/hud/minimap_display.dm:5	inert	atom_movable_screen_minimap_display	0	0
-proc	/atom/movable/screen/minimap_display	Initialize	code/modules/minimap/hud/minimap_display.dm:49	mapload,hud_owner,minimap,minimap_blip_tags,initial_fixed_z_level,annotation_share_tag,can_draw	no	-	proc
-proc	/atom/movable/screen/minimap_display	apply_fixed_z_minimap	code/modules/minimap/hud/minimap_display.dm:71	target_z	no	-	proc root
-proc	/atom/movable/screen/minimap_display	Destroy	code/modules/minimap/hud/minimap_display.dm:79		no	-	proc
-proc	/atom/movable/screen/minimap_display	set_new_hud	code/modules/minimap/hud/minimap_display.dm:108	hud_owner	no	-	proc
-proc	/atom/movable/screen/minimap_display	Click	code/modules/minimap/hud/minimap_display.dm:133	location,control,params	no	-	proc
-proc	/atom/movable/screen/minimap_display	remove_nearest_label	code/modules/minimap/hud/minimap_display.dm:144	icon_x,icon_y,user	no	-	proc root
-proc	/atom/movable/screen/minimap_display	MouseEntered	code/modules/minimap/hud/minimap_display.dm:167	location,control,params	no	-	proc
-proc	/atom/movable/screen/minimap_display	MouseDrag	code/modules/minimap/hud/minimap_display.dm:170	over_object,src_location,over_location,src_control,over_control,params	no	-	proc
-proc	/atom/movable/screen/minimap_display	on_client_mouseup	code/modules/minimap/hud/minimap_display.dm:183	source	no	-	proc root
-proc	/atom/movable/screen/minimap_display	MouseMove	code/modules/minimap/hud/minimap_display.dm:188	location,control,params	no	-	proc
-proc	/atom/movable/screen/minimap_display	get_hover_text	code/modules/minimap/hud/minimap_display.dm:202	x,y	no	-	proc root
-proc	/atom/movable/screen/minimap_display	MouseExited	code/modules/minimap/hud/minimap_display.dm:230	location,control,params	no	-	proc
-proc	/atom/movable/screen/minimap_display	on_z_level_change	code/modules/minimap/hud/minimap_display.dm:237	source	no	-	proc root
-proc	/atom/movable/screen/minimap_display	resolve_and_change_z_level	code/modules/minimap/hud/minimap_display.dm:249	new_z	no	-	proc root
-proc	/atom/movable/screen/minimap_display	change_z_level	code/modules/minimap/hud/minimap_display.dm:257	new_z,new_minimap	no	-	proc root
-proc	/atom/movable/screen/minimap_display	set_fixed_z_level	code/modules/minimap/hud/minimap_display.dm:264	new_fixed_z,apply_immediately	no	-	proc root
-proc	/atom/movable/screen/minimap_display	show_tagged_blips	code/modules/minimap/hud/minimap_display.dm:269		no	-	proc root
-proc	/atom/movable/screen/minimap_display	on_tagged_blip_add	code/modules/minimap/hud/minimap_display.dm:279	source,blip	no	-	proc root
-proc	/atom/movable/screen/minimap_display	on_tagged_blip_remove	code/modules/minimap/hud/minimap_display.dm:293	source,blip	no	-	proc root
-proc	/atom/movable/screen/minimap_display	set_minimap	code/modules/minimap/hud/minimap_display.dm:299	minimap	no	-	proc root
-proc	/atom/movable/screen/minimap_display	add_blip	code/modules/minimap/hud/minimap_display.dm:317	name,icon_state,x,y,large,layer	no	-	proc root
-proc	/atom/movable/screen/minimap_display	update_blip	code/modules/minimap/hud/minimap_display.dm:326	name,x,y	no	-	proc root
-proc	/atom/movable/screen/minimap_display	remove_blip	code/modules/minimap/hud/minimap_display.dm:334	name	no	-	proc root
-proc	/atom/movable/screen/minimap_display	remove_all_blips	code/modules/minimap/hud/minimap_display.dm:342		no	-	proc root
-proc	/atom/movable/screen/minimap_display	z_change_request	code/modules/minimap/hud/minimap_display.dm:350	hud_owner,new_z_change	no	-	proc root
-proc	/atom/movable/screen/minimap_display	get_viewed_z_level	code/modules/minimap/hud/minimap_display.dm:356		no	-	proc root
-proc	/atom/movable/screen/minimap_display	get_clamped_connected_z	code/modules/minimap/hud/minimap_display.dm:361	requested_z,source_z	no	-	proc root
-proc	/atom/movable/screen/minimap_display	activate_button	code/modules/minimap/hud/minimap_display.dm:379	button	no	-	proc root
-proc	/atom/movable/screen/minimap_display	deactivate_button	code/modules/minimap/hud/minimap_display.dm:395		no	-	proc root
-proc	/atom/movable/screen/minimap_display	set_cursor_icon	code/modules/minimap/hud/minimap_display.dm:402	cursor_icon	no	-	proc root
-proc	/atom/movable/screen/minimap_display	get_screen_pixel_size	code/modules/minimap/hud/minimap_display.dm:408		no	-	proc root
-proc	/atom/movable/screen/minimap_display	update_toolbar_button_states	code/modules/minimap/hud/minimap_display.dm:416		no	-	proc root
-proc	/atom/movable/screen/minimap_display	reposition_toolbar_buttons	code/modules/minimap/hud/minimap_display.dm:424		no	-	proc root
-proc	/atom/movable/screen/minimap_display	clear_canvas	code/modules/minimap/hud/minimap_display.dm:441	user	no	-	proc root
-proc	/atom/movable/screen/minimap_display	clear_all_annotations	code/modules/minimap/hud/minimap_display.dm:448	user,annotation_type,annotation_type_name	no	-	proc root
-proc	/atom/movable/screen/minimap_display	async_place_label	code/modules/minimap/hud/minimap_display.dm:465	user,icon_x,icon_y	no	-	proc root
-proc	/atom/movable/screen/minimap_display	get_or_create_annotation_list	code/modules/minimap/hud/minimap_display.dm:500	annotation_type,z_level	no	-	proc root
-proc	/atom/movable/screen/minimap_display	refresh_visible_annotations	code/modules/minimap/hud/minimap_display.dm:515		no	-	proc root
-proc	/atom/movable/screen/minimap_display	sync_visible_objects	code/modules/minimap/hud/minimap_display.dm:536	z_level	no	-	proc root
-proc	/atom/movable/screen/minimap_display	show_minimap_element	code/modules/minimap/hud/minimap_display.dm:547	element	no	-	proc root
-proc	/atom/movable/screen/minimap_display	hide_minimap_element	code/modules/minimap/hud/minimap_display.dm:554	element	no	-	proc root
-proc	/atom/movable/screen/minimap_display	show_minimap_elements	code/modules/minimap/hud/minimap_display.dm:560	elements	no	-	proc root
-proc	/atom/movable/screen/minimap_display	hide_minimap_elements	code/modules/minimap/hud/minimap_display.dm:564	elements	no	-	proc root
-proc	/atom/movable/screen/minimap_display	hide_visible_elements_by_type	code/modules/minimap/hud/minimap_display.dm:568	element_type	no	-	proc root
-proc	/atom/movable/screen/minimap_display	clear_tagged_blips	code/modules/minimap/hud/minimap_display.dm:575		no	-	proc root
-type	/atom/movable/screen/minimap_display/nuclear	/atom/movable/screen/minimap_display	code/modules/minimap/hud/minimap_display.dm:582	inert	atom_movable_screen_minimap_display_nuclear	0	0
+type	/atom/movable/screen/minimap_z_indicator	/atom/movable/screen	code/modules/minimap/hud/minimal_z_level.dm:2	live	atom_movable_screen_minimap_z_indicator	1	0
+proc	/atom/movable/screen/minimap_z_indicator	Initialize	code/modules/minimap/hud/minimal_z_level.dm:6	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/minimap_z_indicator	on_z_level_change	code/modules/minimap/hud/minimal_z_level.dm:15	old_turf,new_turf,same_z_layer	yes	full	proc root
+proc	/atom/movable/screen/minimap_z_indicator	on_minimap_change_request	code/modules/minimap/hud/minimal_z_level.dm:20	hud_owner,new_z_change	yes	full	proc root
+proc	/atom/movable/screen/minimap_z_indicator	get_displayed_z_level	code/modules/minimap/hud/minimal_z_level.dm:33	current_turf	yes	full	proc root
+proc	/atom/movable/screen/minimap_z_indicator	set_floor_text	code/modules/minimap/hud/minimal_z_level.dm:39	used_z	yes	full	proc root
+type	/atom/movable/screen/minimap_z_up	/atom/movable/screen	code/modules/minimap/hud/minimal_z_level.dm:49	live	atom_movable_screen_minimap_z_up	1	0
+proc	/atom/movable/screen/minimap_z_up	Click	code/modules/minimap/hud/minimal_z_level.dm:55	location,control,params	yes	full	proc
+type	/atom/movable/screen/minimap_z_down	/atom/movable/screen	code/modules/minimap/hud/minimal_z_level.dm:60	live	atom_movable_screen_minimap_z_down	1	0
+proc	/atom/movable/screen/minimap_z_down	Click	code/modules/minimap/hud/minimal_z_level.dm:66	location,control,params	yes	full	proc
+type	/atom/movable/screen/minimap_display	/atom/movable/screen	code/modules/minimap/hud/minimap_display.dm:5	live	atom_movable_screen_minimap_display	1	0
+proc	/atom/movable/screen/minimap_display	Initialize	code/modules/minimap/hud/minimap_display.dm:49	mapload,hud_owner,minimap,minimap_blip_tags,initial_fixed_z_level,annotation_share_tag,can_draw	yes	full	proc
+proc	/atom/movable/screen/minimap_display	apply_fixed_z_minimap	code/modules/minimap/hud/minimap_display.dm:71	target_z	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	Destroy	code/modules/minimap/hud/minimap_display.dm:79		yes	full	proc
+proc	/atom/movable/screen/minimap_display	set_new_hud	code/modules/minimap/hud/minimap_display.dm:108	hud_owner	yes	full	proc
+proc	/atom/movable/screen/minimap_display	Click	code/modules/minimap/hud/minimap_display.dm:133	location,control,params	yes	full	proc
+proc	/atom/movable/screen/minimap_display	remove_nearest_label	code/modules/minimap/hud/minimap_display.dm:144	icon_x,icon_y,user	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	MouseEntered	code/modules/minimap/hud/minimap_display.dm:167	location,control,params	yes	full	proc
+proc	/atom/movable/screen/minimap_display	MouseDrag	code/modules/minimap/hud/minimap_display.dm:170	over_object,src_location,over_location,src_control,over_control,params	yes	full	proc
+proc	/atom/movable/screen/minimap_display	on_client_mouseup	code/modules/minimap/hud/minimap_display.dm:183	source	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	MouseMove	code/modules/minimap/hud/minimap_display.dm:188	location,control,params	yes	full	proc
+proc	/atom/movable/screen/minimap_display	get_hover_text	code/modules/minimap/hud/minimap_display.dm:202	x,y	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	MouseExited	code/modules/minimap/hud/minimap_display.dm:230	location,control,params	yes	full	proc
+proc	/atom/movable/screen/minimap_display	on_z_level_change	code/modules/minimap/hud/minimap_display.dm:237	source	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	resolve_and_change_z_level	code/modules/minimap/hud/minimap_display.dm:249	new_z	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	change_z_level	code/modules/minimap/hud/minimap_display.dm:257	new_z,new_minimap	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	set_fixed_z_level	code/modules/minimap/hud/minimap_display.dm:264	new_fixed_z,apply_immediately	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	show_tagged_blips	code/modules/minimap/hud/minimap_display.dm:269		yes	full	proc root
+proc	/atom/movable/screen/minimap_display	on_tagged_blip_add	code/modules/minimap/hud/minimap_display.dm:279	source,blip	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	on_tagged_blip_remove	code/modules/minimap/hud/minimap_display.dm:293	source,blip	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	set_minimap	code/modules/minimap/hud/minimap_display.dm:299	minimap	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	add_blip	code/modules/minimap/hud/minimap_display.dm:317	name,icon_state,x,y,large,layer	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	update_blip	code/modules/minimap/hud/minimap_display.dm:326	name,x,y	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	remove_blip	code/modules/minimap/hud/minimap_display.dm:334	name	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	remove_all_blips	code/modules/minimap/hud/minimap_display.dm:342		yes	full	proc root
+proc	/atom/movable/screen/minimap_display	z_change_request	code/modules/minimap/hud/minimap_display.dm:350	hud_owner,new_z_change	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	get_viewed_z_level	code/modules/minimap/hud/minimap_display.dm:356		yes	full	proc root
+proc	/atom/movable/screen/minimap_display	get_clamped_connected_z	code/modules/minimap/hud/minimap_display.dm:361	requested_z,source_z	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	activate_button	code/modules/minimap/hud/minimap_display.dm:379	button	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	deactivate_button	code/modules/minimap/hud/minimap_display.dm:395		yes	full	proc root
+proc	/atom/movable/screen/minimap_display	set_cursor_icon	code/modules/minimap/hud/minimap_display.dm:402	cursor_icon	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	get_screen_pixel_size	code/modules/minimap/hud/minimap_display.dm:408		yes	full	proc root
+proc	/atom/movable/screen/minimap_display	update_toolbar_button_states	code/modules/minimap/hud/minimap_display.dm:416		yes	full	proc root
+proc	/atom/movable/screen/minimap_display	reposition_toolbar_buttons	code/modules/minimap/hud/minimap_display.dm:424		yes	full	proc root
+proc	/atom/movable/screen/minimap_display	clear_canvas	code/modules/minimap/hud/minimap_display.dm:441	user	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	clear_all_annotations	code/modules/minimap/hud/minimap_display.dm:448	user,annotation_type,annotation_type_name	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	async_place_label	code/modules/minimap/hud/minimap_display.dm:465	user,icon_x,icon_y	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	get_or_create_annotation_list	code/modules/minimap/hud/minimap_display.dm:500	annotation_type,z_level	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	refresh_visible_annotations	code/modules/minimap/hud/minimap_display.dm:515		yes	full	proc root
+proc	/atom/movable/screen/minimap_display	sync_visible_objects	code/modules/minimap/hud/minimap_display.dm:536	z_level	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	show_minimap_element	code/modules/minimap/hud/minimap_display.dm:547	element	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	hide_minimap_element	code/modules/minimap/hud/minimap_display.dm:554	element	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	show_minimap_elements	code/modules/minimap/hud/minimap_display.dm:560	elements	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	hide_minimap_elements	code/modules/minimap/hud/minimap_display.dm:564	elements	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	hide_visible_elements_by_type	code/modules/minimap/hud/minimap_display.dm:568	element_type	yes	full	proc root
+proc	/atom/movable/screen/minimap_display	clear_tagged_blips	code/modules/minimap/hud/minimap_display.dm:575		yes	full	proc root
+type	/atom/movable/screen/minimap_display/nuclear	/atom/movable/screen/minimap_display	code/modules/minimap/hud/minimap_display.dm:582	live	atom_movable_screen_minimap_display_nuclear	0	0
 type	/atom/movable/screen/minimap_element	/atom/movable/screen	code/modules/minimap/hud/minimap_element.dm:2	live	atom_movable_screen_minimap_element	1	0
 proc	/atom/movable/screen/minimap_element	Destroy	code/modules/minimap/hud/minimap_element.dm:9		yes	full	proc
-type	/atom/movable/screen/minimap_element/drawing	/atom/movable/screen/minimap_element	code/modules/minimap/hud/minimap_drawing.dm:3	inert	atom_movable_screen_minimap_element_drawing	0	0
-proc	/atom/movable/screen/minimap_element/drawing	clear_canvas	code/modules/minimap/hud/minimap_drawing.dm:5	base_map	no	-	proc root
-proc	/atom/movable/screen/minimap_element/drawing	draw_box	code/modules/minimap/hud/minimap_drawing.dm:11	box_color,start_x,start_y,end_x,end_y,erase_pixel_range,erase_padding_multiplier	no	-	proc root
-proc	/atom/movable/screen/minimap_element/drawing	draw_line	code/modules/minimap/hud/minimap_drawing.dm:21	line_color,x0,y0,x1,y1,erase_pixel_range,erase_padding_multiplier	no	-	proc root
+type	/atom/movable/screen/minimap_element/drawing	/atom/movable/screen/minimap_element	code/modules/minimap/hud/minimap_drawing.dm:3	live	atom_movable_screen_minimap_element_drawing	1	0
+proc	/atom/movable/screen/minimap_element/drawing	clear_canvas	code/modules/minimap/hud/minimap_drawing.dm:5	base_map	yes	full	proc root
+proc	/atom/movable/screen/minimap_element/drawing	draw_box	code/modules/minimap/hud/minimap_drawing.dm:11	box_color,start_x,start_y,end_x,end_y,erase_pixel_range,erase_padding_multiplier	yes	full	proc root
+proc	/atom/movable/screen/minimap_element/drawing	draw_line	code/modules/minimap/hud/minimap_drawing.dm:21	line_color,x0,y0,x1,y1,erase_pixel_range,erase_padding_multiplier	yes	full	proc root
 type	/atom/movable/screen/minimap_element/label	/atom/movable/screen/minimap_element	code/modules/minimap/hud/minimap_label.dm:3	live	atom_movable_screen_minimap_element_label	0	0
 type	/atom/movable/screen/minimap_element/blip	/atom/movable/screen/minimap_element	code/modules/minimap/hud/minimap_tracking_blip.dm:2	live	atom_movable_screen_minimap_element_blip	1	0
 proc	/atom/movable/screen/minimap_element/blip	Initialize	code/modules/minimap/hud/minimap_tracking_blip.dm:14	mapload,hud_owner,track_target,icon_state,icon,large,blip_tag	yes	full	proc
@@ -50970,34 +50970,34 @@ proc	/atom/movable/screen/minimap_element/blip	update_minimap	code/modules/minim
 proc	/atom/movable/screen/minimap_element/blip	on_target_z_changed	code/modules/minimap/hud/minimap_tracking_blip.dm:67	source,old_turf,new_turf,same_z_layer	yes	full	proc root
 proc	/atom/movable/screen/minimap_element/blip	on_tracked_or_container_moved	code/modules/minimap/hud/minimap_tracking_blip.dm:77	source,old_loc	yes	full	proc root
 proc	/atom/movable/screen/minimap_element/blip	update_blip	code/modules/minimap/hud/minimap_tracking_blip.dm:81		yes	full	proc root
-type	/atom/movable/screen/minimap_toolbar_button	/atom/movable/screen	code/modules/minimap/hud/minimap_toolbar.dm:4	inert	atom_movable_screen_minimap_toolbar_button	0	0
-proc	/atom/movable/screen/minimap_toolbar_button	Initialize	code/modules/minimap/hud/minimap_toolbar.dm:21	mapload,hud_owner,minimap_display	no	-	proc
-proc	/atom/movable/screen/minimap_toolbar_button	Destroy	code/modules/minimap/hud/minimap_toolbar.dm:25		no	-	proc
-proc	/atom/movable/screen/minimap_toolbar_button	MouseEntered	code/modules/minimap/hud/minimap_toolbar.dm:29	location,control,params	no	-	proc
-proc	/atom/movable/screen/minimap_toolbar_button	MouseExited	code/modules/minimap/hud/minimap_toolbar.dm:34	location,control,params	no	-	proc
-proc	/atom/movable/screen/minimap_toolbar_button	is_active	code/modules/minimap/hud/minimap_toolbar.dm:40		no	-	proc root
-proc	/atom/movable/screen/minimap_toolbar_button	update_active_state	code/modules/minimap/hud/minimap_toolbar.dm:44		no	-	proc root
-proc	/atom/movable/screen/minimap_toolbar_button	on_activate	code/modules/minimap/hud/minimap_toolbar.dm:51		no	-	proc root
-proc	/atom/movable/screen/minimap_toolbar_button	on_deactivate	code/modules/minimap/hud/minimap_toolbar.dm:55		no	-	proc root
-proc	/atom/movable/screen/minimap_toolbar_button	on_mouse_drag	code/modules/minimap/hud/minimap_toolbar.dm:61	x,y	no	-	proc root
-proc	/atom/movable/screen/minimap_toolbar_button	on_mouse_up	code/modules/minimap/hud/minimap_toolbar.dm:65		no	-	proc root
-proc	/atom/movable/screen/minimap_toolbar_button	on_click	code/modules/minimap/hud/minimap_toolbar.dm:70	icon_x,icon_y,right_click	no	-	proc root
-type	/atom/movable/screen/minimap_toolbar_button/draw	/atom/movable/screen/minimap_toolbar_button	code/modules/minimap/hud/minimap_toolbar.dm:74	inert	atom_movable_screen_minimap_toolbar_button_draw	0	0
-proc	/atom/movable/screen/minimap_toolbar_button/draw	on_mouse_drag	code/modules/minimap/hud/minimap_toolbar.dm:76	x,y	no	-	proc
-proc	/atom/movable/screen/minimap_toolbar_button/draw	Click	code/modules/minimap/hud/minimap_toolbar.dm:98	location,control,params	no	-	proc
-type	/atom/movable/screen/minimap_toolbar_button/draw/red	/atom/movable/screen/minimap_toolbar_button/draw	code/modules/minimap/hud/minimap_toolbar.dm:103	inert	atom_movable_screen_minimap_toolbar_button_draw_red	0	0
-type	/atom/movable/screen/minimap_toolbar_button/draw/yellow	/atom/movable/screen/minimap_toolbar_button/draw	code/modules/minimap/hud/minimap_toolbar.dm:109	inert	atom_movable_screen_minimap_toolbar_button_draw_yellow	0	0
-type	/atom/movable/screen/minimap_toolbar_button/draw/purple	/atom/movable/screen/minimap_toolbar_button/draw	code/modules/minimap/hud/minimap_toolbar.dm:115	inert	atom_movable_screen_minimap_toolbar_button_draw_purple	0	0
-type	/atom/movable/screen/minimap_toolbar_button/draw/blue	/atom/movable/screen/minimap_toolbar_button/draw	code/modules/minimap/hud/minimap_toolbar.dm:121	inert	atom_movable_screen_minimap_toolbar_button_draw_blue	0	0
-type	/atom/movable/screen/minimap_toolbar_button/erase	/atom/movable/screen/minimap_toolbar_button	code/modules/minimap/hud/minimap_toolbar.dm:128	inert	atom_movable_screen_minimap_toolbar_button_erase	0	0
-proc	/atom/movable/screen/minimap_toolbar_button/erase	on_mouse_drag	code/modules/minimap/hud/minimap_toolbar.dm:133	x,y	no	-	proc
-proc	/atom/movable/screen/minimap_toolbar_button/erase	Click	code/modules/minimap/hud/minimap_toolbar.dm:155	location,control,params	no	-	proc
-type	/atom/movable/screen/minimap_toolbar_button/clear	/atom/movable/screen/minimap_toolbar_button	code/modules/minimap/hud/minimap_toolbar.dm:161	inert	atom_movable_screen_minimap_toolbar_button_clear	0	0
-proc	/atom/movable/screen/minimap_toolbar_button/clear	is_active	code/modules/minimap/hud/minimap_toolbar.dm:165		no	-	proc
-proc	/atom/movable/screen/minimap_toolbar_button/clear	Click	code/modules/minimap/hud/minimap_toolbar.dm:168	location,control,params	no	-	proc
-type	/atom/movable/screen/minimap_toolbar_button/label	/atom/movable/screen/minimap_toolbar_button	code/modules/minimap/hud/minimap_toolbar.dm:174	inert	atom_movable_screen_minimap_toolbar_button_label	0	0
-proc	/atom/movable/screen/minimap_toolbar_button/label	on_click	code/modules/minimap/hud/minimap_toolbar.dm:179	icon_x,icon_y,right_click	no	-	proc
-proc	/atom/movable/screen/minimap_toolbar_button/label	Click	code/modules/minimap/hud/minimap_toolbar.dm:189	location,control,params	no	-	proc
+type	/atom/movable/screen/minimap_toolbar_button	/atom/movable/screen	code/modules/minimap/hud/minimap_toolbar.dm:4	live	atom_movable_screen_minimap_toolbar_button	1	0
+proc	/atom/movable/screen/minimap_toolbar_button	Initialize	code/modules/minimap/hud/minimap_toolbar.dm:21	mapload,hud_owner,minimap_display	yes	full	proc
+proc	/atom/movable/screen/minimap_toolbar_button	Destroy	code/modules/minimap/hud/minimap_toolbar.dm:25		yes	full	proc
+proc	/atom/movable/screen/minimap_toolbar_button	MouseEntered	code/modules/minimap/hud/minimap_toolbar.dm:29	location,control,params	yes	full	proc
+proc	/atom/movable/screen/minimap_toolbar_button	MouseExited	code/modules/minimap/hud/minimap_toolbar.dm:34	location,control,params	yes	full	proc
+proc	/atom/movable/screen/minimap_toolbar_button	is_active	code/modules/minimap/hud/minimap_toolbar.dm:40		yes	full	proc root
+proc	/atom/movable/screen/minimap_toolbar_button	update_active_state	code/modules/minimap/hud/minimap_toolbar.dm:44		yes	full	proc root
+proc	/atom/movable/screen/minimap_toolbar_button	on_activate	code/modules/minimap/hud/minimap_toolbar.dm:51		yes	full	proc root
+proc	/atom/movable/screen/minimap_toolbar_button	on_deactivate	code/modules/minimap/hud/minimap_toolbar.dm:55		yes	full	proc root
+proc	/atom/movable/screen/minimap_toolbar_button	on_mouse_drag	code/modules/minimap/hud/minimap_toolbar.dm:61	x,y	yes	full	proc root
+proc	/atom/movable/screen/minimap_toolbar_button	on_mouse_up	code/modules/minimap/hud/minimap_toolbar.dm:65		yes	full	proc root
+proc	/atom/movable/screen/minimap_toolbar_button	on_click	code/modules/minimap/hud/minimap_toolbar.dm:70	icon_x,icon_y,right_click	yes	full	proc root
+type	/atom/movable/screen/minimap_toolbar_button/draw	/atom/movable/screen/minimap_toolbar_button	code/modules/minimap/hud/minimap_toolbar.dm:74	live	atom_movable_screen_minimap_toolbar_button_draw	1	0
+proc	/atom/movable/screen/minimap_toolbar_button/draw	on_mouse_drag	code/modules/minimap/hud/minimap_toolbar.dm:76	x,y	yes	full	proc
+proc	/atom/movable/screen/minimap_toolbar_button/draw	Click	code/modules/minimap/hud/minimap_toolbar.dm:98	location,control,params	yes	full	proc
+type	/atom/movable/screen/minimap_toolbar_button/draw/red	/atom/movable/screen/minimap_toolbar_button/draw	code/modules/minimap/hud/minimap_toolbar.dm:103	live	atom_movable_screen_minimap_toolbar_button_draw_red	0	0
+type	/atom/movable/screen/minimap_toolbar_button/draw/yellow	/atom/movable/screen/minimap_toolbar_button/draw	code/modules/minimap/hud/minimap_toolbar.dm:109	live	atom_movable_screen_minimap_toolbar_button_draw_yellow	0	0
+type	/atom/movable/screen/minimap_toolbar_button/draw/purple	/atom/movable/screen/minimap_toolbar_button/draw	code/modules/minimap/hud/minimap_toolbar.dm:115	live	atom_movable_screen_minimap_toolbar_button_draw_purple	0	0
+type	/atom/movable/screen/minimap_toolbar_button/draw/blue	/atom/movable/screen/minimap_toolbar_button/draw	code/modules/minimap/hud/minimap_toolbar.dm:121	live	atom_movable_screen_minimap_toolbar_button_draw_blue	0	0
+type	/atom/movable/screen/minimap_toolbar_button/erase	/atom/movable/screen/minimap_toolbar_button	code/modules/minimap/hud/minimap_toolbar.dm:128	live	atom_movable_screen_minimap_toolbar_button_erase	1	0
+proc	/atom/movable/screen/minimap_toolbar_button/erase	on_mouse_drag	code/modules/minimap/hud/minimap_toolbar.dm:133	x,y	yes	full	proc
+proc	/atom/movable/screen/minimap_toolbar_button/erase	Click	code/modules/minimap/hud/minimap_toolbar.dm:155	location,control,params	yes	full	proc
+type	/atom/movable/screen/minimap_toolbar_button/clear	/atom/movable/screen/minimap_toolbar_button	code/modules/minimap/hud/minimap_toolbar.dm:161	live	atom_movable_screen_minimap_toolbar_button_clear	1	0
+proc	/atom/movable/screen/minimap_toolbar_button/clear	is_active	code/modules/minimap/hud/minimap_toolbar.dm:165		yes	full	proc
+proc	/atom/movable/screen/minimap_toolbar_button/clear	Click	code/modules/minimap/hud/minimap_toolbar.dm:168	location,control,params	yes	full	proc
+type	/atom/movable/screen/minimap_toolbar_button/label	/atom/movable/screen/minimap_toolbar_button	code/modules/minimap/hud/minimap_toolbar.dm:174	live	atom_movable_screen_minimap_toolbar_button_label	1	0
+proc	/atom/movable/screen/minimap_toolbar_button/label	on_click	code/modules/minimap/hud/minimap_toolbar.dm:179	icon_x,icon_y,right_click	yes	full	proc
+proc	/atom/movable/screen/minimap_toolbar_button/label	Click	code/modules/minimap/hud/minimap_toolbar.dm:189	location,control,params	yes	full	proc
 type	/atom/movable/screen/fov_blocker	/atom/movable/screen	code/modules/mob/living/living_fov.dm:129	live	atom_movable_screen_fov_blocker	0	0
 type	/atom/movable/screen/mob_charge	/atom/movable/screen	code/modules/mob/living/basic/bots/mulebot/mulebot_hud.dm:11	live	atom_movable_screen_mob_charge	1	0
 proc	/atom/movable/screen/mob_charge	update_battery_overlay	code/modules/mob/living/basic/bots/mulebot/mulebot_hud.dm:23	target_battery	yes	full	proc root

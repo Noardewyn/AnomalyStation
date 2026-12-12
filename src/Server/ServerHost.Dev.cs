@@ -499,6 +499,7 @@ public sealed partial class ServerHost
             case DevVerb.Outfit: return DevCommands.Outfit(target, dev.TypePath);
             case DevVerb.Antag: return DevCommands.Antag(target, dev.TypePath);
             case DevVerb.Trauma: return DevCommands.Trauma(target, dev.TypePath);
+            case DevVerb.Action: return DevCommands.Action(target, dev.TypePath);
             case DevVerb.Quirk: return DevCommands.Quirk(target, dev.TypePath);
             case DevVerb.Buy: return DevCommands.Buy(target, dev.TypePath);
             case DevVerb.Robotize: return DevCommands.Robotize(target);

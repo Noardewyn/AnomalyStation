@@ -261,7 +261,9 @@ public static class ProtocolVersion
     /// bit 6, <see cref="ScreenChild.Flick"/>: a held analyzer's scan in the hand slot and on the view model).
     /// Version 112 (D430 question 2; docs/ai/specs/protocol.md section 116; MessagesV112.cs): the MinimapBlips message (id 43), tg's minimap blips
     /// of the session's level that its mob's minimap displays show, drawn on the client's minimap.
-    public const ushort Current = 112;
+    /// Version 113 (D430 question 2; docs/ai/specs/protocol.md section 117; MessagesV113.cs): the MinimapDisplay message (id 44), tg's minimap
+    /// display drawn as a window, and the MinimapInput message (id 45), the window's mouse.
+    public const ushort Current = 113;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: only file2list, modulo_angle_to_dir, angle2dir, dir2angle, type2top, dir2offset (M3 P3: the light fixture's
-// light offset) and heat2colour with its channels (M4b slice 3: the hotspots' colour), body_zone2cover_flags, cover_flags2body_zones (M6 slice 2: the clothing's zone damage; the carbon inventory's copy moved here), slot2body_zone (gaps VI1), color_matrix2color_hex, dir2text and text2dir (M5 slice 2: the materials' contact effects and colours, the floor tiles' rotation) translated (the configuration reads its
+// light offset) and heat2colour with its channels (M4b slice 3: the hotspots' colour), body_zone2cover_flags, cover_flags2body_zones (M6 slice 2: the clothing's zone damage; the carbon inventory's copy moved here), slot2body_zone (gaps VI1), color_matrix2color_hex, params2screenpixel (the minimap display), dir2text and text2dir (M5 slice 2: the materials' contact effects and colours, the floor tiles' rotation) translated (the configuration reads its
 // files with file2list and names its entries with type2top, boot package, wave 3; the Move chain and the mob's space
 // movement turn directions into angles and back, package D, wave 4); the other conversions of type2type.dm are translated
 // with the code that uses them.
@@ -322,6 +322,18 @@ public static partial class GlobalProcs
         else if (s == ITEM_SLOT_LEGCUFFED)
             return pick(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG);
         return null;
+    }
+
+    /// Converts a screen loc param to a x,y coordinate pixel on the screen.
+    // tg: code/__HELPERS/type2type.dm:324
+    public static DmList params2screenpixel(object scr_loc = null)
+    {
+        DmList x_and_y = Dm.splittext(scr_loc, ",");
+        DmList x_dirty = Dm.splittext(x_and_y[1], ":");
+        DmList y_dirty = Dm.splittext(x_and_y[2], ":");
+        float x = (Dm.num(text2num(x_dirty[1])) - 1) * ICON_SIZE_X + Dm.num(text2num(x_dirty[2]));
+        float y = (Dm.num(text2num(y_dirty[1])) - 1) * ICON_SIZE_Y + Dm.num(text2num(y_dirty[2]));
+        return Dm.list(x, y);
     }
 
     //will drop all values not on the diagonal

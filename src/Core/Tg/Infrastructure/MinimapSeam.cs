@@ -28,7 +28,7 @@ public readonly record struct MinimapBlipView(int X, int Y, string Icon, string 
 public sealed record MinimapPicture(int Z, int MinX, int MinY, int Width, int Height, uint[] Pixels, int[] Areas, List<string> AreaNames, List<string> AreaCodes);
 
 /// <summary>Makes a z-level's minimap with tg's <c>load_z</c>.</summary>
-public static class MinimapSeam
+public static partial class MinimapSeam
 {
     /// <summary>The minimap of <paramref name="z"/>, or null for a level with nothing tg draws (space, reserved levels).</summary>
     public static MinimapPicture Build(World world, int z)

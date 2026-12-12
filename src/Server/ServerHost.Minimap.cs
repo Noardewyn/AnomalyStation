@@ -15,9 +15,11 @@ public sealed partial class ServerHost
     private World _minimapWorld;
     private readonly Dictionary<int, byte[]> _minimaps = new(); // null for a level with nothing tg draws, or one that failed
 
-    private void SendMinimap(Session s)
+    private void SendMinimap(Session s) => SendMinimapOf(s, TurfOf(s.Client?.mob) is turf t ? (int)t.z : 0);
+
+    // A level's minimap, once a join: the own mob's level, or the level tg's display shows (version 113)
+    private void SendMinimapOf(Session s, int z)
     {
-        int z = TurfOf(s.Client?.mob) is turf t ? (int)t.z : 0;
         if (z is < 1 or > Limits.MaxMapLevels || !s.MinimapLevels.Add(z))
             return;
         if (_minimapWorld != World)
@@ -89,6 +91,63 @@ public sealed partial class ServerHost
             return;
         s.MinimapBlipsSent = bytes;
         Send(s, Channel.State, bytes);
+    }
+
+    // Version 113 (D430 question 2): tg's minimap display the session's mob has open (code/modules/minimap/hud), drawn by the client as a
+    // window: read every tick outside the step (MinimapSeam.Display) and sent when it changed, after the minimap of the level it shows; once
+    // closed when it goes.
+    private void SendMinimapDisplay(Session s)
+    {
+        MinimapDisplayView view = MinimapSeam.Display(World, s.Client?.mob, Limits.MaxMinimapBlips);
+        if (view != null && (view.Z > Limits.MaxMapLevels || view.Width > Limits.MaxMinimapDisplaySide || view.Height > Limits.MaxMinimapDisplaySide))
+            view = null; // a picture the wire cannot carry (none of tg's maps)
+        var message = new MinimapDisplayMessage { Open = view != null };
+        if (view == null && s.MinimapDisplaySent == null)
+            return; // never shown one: nothing to close
+        if (view != null)
+        {
+            SendMinimapOf(s, view.Z);
+            (message.Z, message.Floor, message.CanDraw, message.ActiveTool) = (view.Z, Math.Clamp(view.Floor, 0, Limits.MaxMapLevels), view.CanDraw,
+                Math.Clamp(view.ActiveTool, 0, Limits.MinimapDisplayTools));
+            (message.Width, message.Height) = (view.Width, view.Height);
+            foreach (MinimapDisplayBlipView b in view.Blips)
+                message.Blips.Add(new MinimapDisplayBlip(ClampPixel(b.PixelW), ClampPixel(b.PixelZ), Math.Clamp(b.X, 0, Limits.MaxMapSize), Math.Clamp(b.Y, 0, Limits.MaxMapSize),
+                    b.Icon, b.State, b.Large, b.Name.Length > 32 ? b.Name[..32] : b.Name, Math.Clamp(b.Layer, 0, Limits.MaxMinimapDisplayLayer))); // 32 chars fit the name cap's bytes
+            foreach (MinimapDisplayLabelView l in view.Labels)
+                message.Labels.Add(new MinimapDisplayLabel(ClampPixel(l.PixelW), ClampPixel(l.PixelZ), l.Text.Length > 64 ? l.Text[..64] : l.Text));
+            message.Colours.AddRange(view.Colours);
+            if (view.Colours.Count > 0)
+                AddMinimapRuns(message.DrawingRuns, Array.ConvertAll(view.Drawing, pixel => (int)pixel));
+        }
+        byte[] bytes = Codec.Encode(message);
+        if (s.MinimapDisplaySent is byte[] previous && previous.AsSpan().SequenceEqual(bytes))
+            return;
+        s.MinimapDisplaySent = view == null ? null : bytes;
+        Send(s, Channel.State, bytes);
+    }
+
+    private static int ClampPixel(int pixel) => Math.Clamp(pixel, -Limits.MaxMinimapDisplaySide, Limits.MaxMinimapDisplaySide);
+
+    // Version 113: the minimap window's mouse, queued for the next tick as world input (the replay log keeps it)
+    private void ReceiveMinimapInput(Session s, ReadOnlySpan<byte> message)
+    {
+        if (s.State != SessionState.Joined) { Strike(s, "a command before Welcome"); return; }
+        if (!Codec.TryDecode(message, out MinimapInputMessage input, out ProtocolError error)) { Strike(s, "a malformed MinimapInput (" + error + ")"); return; }
+        if (!s.MinimapInputBucket.Take(World.Tick)) { RateLimited(s); return; }
+        string text = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{(byte)input.Kind},{input.X},{input.Y},{(input.Right ? 1 : 0)}");
+        _queue.Enqueue(new QueuedCommand(World.Tick + 1, s.Ordinal, QueuedCommand.LeaveSeq - 1, CommandKind.MinimapInput, text));
+    }
+
+    private void ApplyMinimapInput(Session s, in QueuedCommand command)
+    {
+        if (s?.Client == null || command.Text is not string text)
+            return;
+        string[] v = text.Split(',');
+        if (v.Length != 4 || !byte.TryParse(v[0], out byte kind) || kind is < (byte)Anomaly.Protocol.MinimapInputKind.Press or > (byte)Anomaly.Protocol.MinimapInputKind.Close
+            || !int.TryParse(v[1], System.Globalization.CultureInfo.InvariantCulture, out int x) || !int.TryParse(v[2], System.Globalization.CultureInfo.InvariantCulture, out int y))
+            return;
+        using (World.Enter())
+            MinimapSeam.Input(s.Client, (Anomaly.Core.Tg.MinimapInputKind)kind, x, y, v[3] == "1");
     }
 
     private byte[] MakeMinimap(int z)

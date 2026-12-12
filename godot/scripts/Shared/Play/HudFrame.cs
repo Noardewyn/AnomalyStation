@@ -631,6 +631,20 @@ public static class HudFrame
         return sections;
     }
 
+    /// <summary>
+    /// The stat panel window's first place (before the player moves it): under the minimap's first place <paramref name="minimap"/>, or right of
+    /// it when it does not fit under it, kept on the screen. tg opens the stat panel at login (D430), and the minimap shows from the join
+    /// (D315): neither covers the other.
+    /// </summary>
+    public static HudRect StatPanelPlace(HudRect minimap, float screenWidth, float screenHeight, float width, float height, float gap)
+    {
+        float below = minimap.Bottom + gap;
+        if (below + height <= screenHeight - gap)
+            return new HudRect(minimap.Left, below, width, height);
+        float right = Math.Max(0f, Math.Min(minimap.Right + gap, screenWidth - width));
+        return new HudRect(right, minimap.Top, width, Math.Max(1f, Math.Min(height, screenHeight - gap - minimap.Top)));
+    }
+
     /// <summary>DV785: where the command verbs' button (tg's stat panel tabs) stands in the docked layout: at the right end of the Info section's header <paramref name="heading"/>, centred on it.</summary>
     public static HudRect CommandsPlace(HudRect heading, float width, float height)
         => new(heading.Right - width, MathF.Round(heading.Top + (heading.Height - height) / 2f), width, height);

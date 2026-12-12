@@ -61,7 +61,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | done (4 parts; `title1.mod` stays removed, D432; the client checks for the lead's look at the shots), section 7 |
 | B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | **done**, section 7 |
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | in progress (part 1 of 3 done) |
-| B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | in progress (part 1 of 3, the blips and the implant) |
+| B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | in progress (part 2 of 3, the blips, the implant and tg's display as a window) |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | |
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | |
@@ -288,7 +288,8 @@ section 359+n; each package's section repeats them.
   window from the minimap action and the table.
 - **Parts.** (1) The blips (`_minimap.dm`, the tracking blip, `get_minimap_for_z`), every blip site and the tacmap implant, drawn on
   D315's minimap (protocol 112, DV1355): done. (2) tg's minimap display as a window (`minimap_display.dm`, the toolbar, drawing, labels,
-  the floor buttons and dimmer) opened by the minimap action's `Trigger`. (3) The minimap table (`minimap_table.dm`) and its drawing for
+  the floor buttons and dimmer) opened by the minimap action's `Trigger` (protocol 113, DV1356; the stat panel opens under the minimap,
+  DV1357): done. (3) The minimap table (`minimap_table.dm`) and its drawing for
   its users. What is left is not-translated section 371.
 - **Tests.** Gameplay: a nuclear operative with the implant sees the nuke's blip; the table's drawing reaches its users.
 - **Numbers.** DV1355-DV1359, seeds 19220-19239, not-translated section 371.

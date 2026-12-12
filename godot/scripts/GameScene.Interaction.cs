@@ -183,7 +183,7 @@ public partial class GameScene
         var commands = new StatPanelWindow();
         commands.Bind(replica, command => _session?.RunVerb(command), (action, parameters) => _session?.UiAct(Limits.StatPanelUiWindow, action, parameters),
             href => _session?.Topic(href),
-            ui, _options, SaveOptions, () => _hudLayer?.TopLeftRowRight(48f) ?? 0f);
+            ui, _options, SaveOptions, () => _hudLayer?.TopLeftRowRight(48f) ?? 0f, StatPanelFirstPlace());
         _statPanel = commands;
         commands.DockedIn = () => _hudLayer?.InfoHeading is HudRect head ? new Rect2(head.Left, head.Top, head.Width, head.Height) : null; // DV785
         commands.DockedFont = () => _hudLayer?.StripFontSize ?? 14; // DV790: as the Settings button beside it
@@ -197,6 +197,14 @@ public partial class GameScene
         replica.ScreenEntryChanged += OnScreenEntry;
         replica.ScreenEntryRemoved += OnScreenGone;
         BuildShotScript();
+    }
+
+    // under the minimap's first place, so neither covers the other at the join (tg opens the stat panel at login)
+    private Rect2 StatPanelFirstPlace()
+    {
+        Vector2 screen = GetViewport().GetVisibleRect().Size;
+        HudRect at = HudFrame.StatPanelPlace(_minimapFirstPlace, screen.X, screen.Y, 340f, 420f, 8f);
+        return new Rect2(at.Left, at.Top, at.Width, at.Height);
     }
 
     private void TeardownInteraction()

@@ -12,6 +12,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The Navigate key (and HUD button) lists the station's destinations and lays a shining path line to the one picked, as in tg.
 - Nuclear operatives see tg's blips on their minimap: the nuke, the disk, their team, their cyborgs, mechs and turrets, ladders and stairs.
 - Cyborgs, ghosts, aliens, guardians and basic mobs get tg's floor changer button; a basic mob's HUD gets its combat toggle and stamina display.
+- The tactical map implant's minimap button opens tg's minimap window: the map with its blips, floors, labels and the leader's pens.
 - Chat pictures of ID cards, wallets and trading cards show the whole thing, the card's job icon and colours included, as in tg.
 - The round-end report shows each uplink purchase's picture, the loot panel draws a mob's whole look, and a chalk outline is only an outline.
 - A line spoken in a language you don't know shows that language's icon in front of the text over the speaker's head.
@@ -51,6 +52,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - The roulette table's window stacks its bet buttons as in tg and fits without a horizontal scrollbar.
+- The stat panel opens under the minimap instead of covering it.
 - Window buttons that tg puts on the right or in the middle, such as a panel's close cross or its Done button, now sit there.
 - The dev console's teleport no longer reports a jump to a secret level, such as the museum, that only an admin may make: it says why.
 - An away mission an admin loads mid-round no longer disconnects everyone: the joined players get the new level and keep playing.

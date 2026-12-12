@@ -39,6 +39,8 @@ public class NoStaticStateTests
         (typeof(ClientSeam), "OwnInterfaces"),
         // a minimap display type's initial blip tags, read from its var defaults
         (typeof(MinimapSeam), "_displayTags"),
+        // a minimap drawing's raster, kept weakly per drawing object (no state shared between worlds)
+        (typeof(MinimapSeam), "_rasters"),
     };
 
     [Fact]

@@ -200,6 +200,9 @@ public sealed partial class ServerHost
             case CommandKind.FileAnswer:
                 ApplyFileAnswer(SessionOf(command.Session), command);
                 break;
+            case CommandKind.MinimapInput:
+                ApplyMinimapInput(SessionOf(command.Session), command);
+                break;
             case CommandKind.Console:
                 ApplyConsole(world, command.Text);
                 break;

@@ -257,6 +257,9 @@ public sealed partial class ServerHost
             case MessageId.UiActPart when channel == Channel.State:
                 ReceiveUiActPart(s, message);
                 return;
+            case MessageId.MinimapInput when channel == Channel.State:
+                ReceiveMinimapInput(s, message);
+                return;
             default:
                 // A second Hello, a server message, the version-1 InputFrame, or a right message on the wrong channel.
                 Strike(s, string.Create(CultureInfo.InvariantCulture, $"{id} is not a client command on the {channel} channel"));
@@ -821,6 +824,7 @@ public sealed partial class ServerHost
             SendMinimap(s); // version 67
             SendMinimapMobs(s, frame.Tick); // version 68
             SendMinimapBlips(s, frame.Tick); // version 112
+            SendMinimapDisplay(s); // version 113
             SendBuildPreview(s); // version 70
             SendGunSight(s); // version 92
             SendPointerIcon(s); // version 111
@@ -1036,6 +1040,7 @@ public sealed partial class ServerHost
         SendPlayerInfo(s); // version 105 (chat.md 7.3): tg sends it when the panel is ready (tgui_panel.dm:89); the join's Login recorded it
         s.MinimapLevels.Clear(); // version 67: a join's client has no minimap yet
         s.MinimapBlipsSent = null; // version 112: nor its blips
+        s.MinimapDisplaySent = null; // version 113: nor tg's display
         s.BuildPreview = BuildPreviewMessage.None; // version 70: nor a build preview
         s.GunSight = GunSightMessage.None; // version 92: nor a gun sight
         s.PointerIcon = PointerIconMessage.None; // version 111: nor a pointer icon

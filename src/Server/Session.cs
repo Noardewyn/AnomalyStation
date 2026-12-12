@@ -160,6 +160,12 @@ public sealed class Session
     /// <summary>Version 107: the file parts dropped unkept (<see cref="Limits.FilePartDropRate"/>).</summary>
     internal TokenBucket FilePartDropBucket = new(Limits.FilePartDropRate);
 
+    /// <summary>Version 113: the minimap window's mouse (<see cref="Limits.MinimapInputRate"/>).</summary>
+    internal TokenBucket MinimapInputBucket = new(Limits.MinimapInputRate);
+
+    /// <summary>Version 113 (D430): the last MinimapDisplay message this join's client got, null before the first.</summary>
+    public byte[] MinimapDisplaySent { get; set; }
+
     /// <summary>Version 107: the file prompts sent to this client, and the files the world took from it (the tests read them).</summary>
     public int FilePromptsSent { get; set; }
 

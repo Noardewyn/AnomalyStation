@@ -157,6 +157,12 @@ public interface IWorldFeed
     /// <summary>Protocol version 112 (D430): tg's minimap blips of the own level that the own mob is shown, null before the first.</summary>
     MinimapBlipsMessage MinimapBlips => null;
 
+    /// <summary>Protocol version 113 (D430): tg's minimap display the own mob has open (a window), null before the first and after its close.</summary>
+    MinimapDisplayMessage MinimapDisplay => null;
+
+    /// <summary>Protocol version 113: sends what the minimap window's mouse did (nothing for a feed with no server).</summary>
+    void SendMinimapInput(MinimapInputMessage input) { }
+
     /// <summary>Protocol version 84 (gaps E2a): the weather of the own mob's level the server last sent, null before the first.</summary>
     WeatherMessage Weather => null;
 

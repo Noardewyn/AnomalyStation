@@ -787,6 +787,36 @@ public static class DevCommands
     }
 
     /// <summary>
+    /// <c>action WHO TYPE</c>: WHO's first action of that type (or a subtype) pressed, its <c>Trigger</c> with WHO as the clicker and <c>usr</c>,
+    /// as BYOND runs a click on its button. Detached: an action may sleep (an input, a do_after).
+    /// </summary>
+    public static string Action(mob_living target, string typePath)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        Type type = DmTypes.FromPath(typePath);
+        if (type == null || !typeof(datum_action).IsAssignableFrom(type))
+            return Inv($"action: {typePath} is no /datum/action type of tg's");
+        foreach (datum_action action in Dm.each<datum_action>(target.actions))
+        {
+            if (!type.IsInstanceOfType(action))
+                continue;
+            World world = World.Current;
+            object caller = world.usr;
+            try
+            {
+                world.usr = target;
+                Waiting.Detach(action.Trigger(target));
+            }
+            finally
+            {
+                world.usr = caller;
+            }
+            return Inv($"{Label(target)}: {Dm.str(action.name)} pressed");
+        }
+        return Inv($"action: {Label(target)} has no {typePath}");
+    }
+
+    /// <summary>
     /// <c>quirk WHO TYPE</c> is tg's admin "Add/Remove Quirks" (human.dm:774) with the quirk picked: a quirk WHO has is removed
     /// (<c>remove_quirk</c>), any other added (<c>add_quirk</c>, with WHO's client as its source, so a quirk that reads the character's
     /// preferences reads them).

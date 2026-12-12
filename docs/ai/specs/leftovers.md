@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 55 | 222 | 0 | 0 | 5 | 282 |
+| `Dm.Deferred` sites | 0 | 54 | 222 | 0 | 0 | 5 | 281 |
 | `live-partial.txt` rows | 0 | 85 | 28 | 0 | 0 | 0 | 113 |
-| `not-translated.md` rows | 2 | 236 | 221 | 2 | 173 | 0 | 634 |
+| `not-translated.md` rows | 2 | 236 | 221 | 2 | 172 | 0 | 633 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 381 | 472 | 2 | 173 | 5 | 1035 |
+| All | 2 | 380 | 472 | 2 | 172 | 5 | 1033 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -569,7 +569,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (161 items)
+### Group 2: the interface and the admin tools (160 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -609,7 +609,8 @@ D359); the achievements (D332's, allowed by D359).
 | admin ghost | 2 | `code/modules/mob/dead/observer/observer; `screen_objects.dm:159` |
 | admin: one item each | 27 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
-| one item each | 10 | the game preferences window (every speci; the inert types' own `attack_ghost`: the; `modules/minimap/minimap_table.dm`; code/datums/minigames_menu.dm:52 ... |
+| interface: one item each | 3 | `code/modules/client/verbs/ooc.dm:77-93`; `code/modules/antagonists/blob/overmind.; `tutorials/_tutorial.dm:117` |
+| one item each | 6 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; the game preferences window (every speci; the inert types' own `attack_ghost`: the ... |
 
 | admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | interface: one item each | 14 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |

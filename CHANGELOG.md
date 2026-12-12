@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.25.0-pre-alpha] - 2026-12-12
+
+### Protocol
+
+- Network protocol 111: clients and servers older than 1.25.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - Each release carries a Windows server beside the Linux one, with a signed manifest from which the launcher downloads the server for your system.

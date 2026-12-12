@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 56 | 222 | 0 | 0 | 5 | 283 |
+| `Dm.Deferred` sites | 0 | 55 | 222 | 0 | 0 | 5 | 282 |
 | `live-partial.txt` rows | 0 | 85 | 28 | 0 | 0 | 0 | 113 |
-| `not-translated.md` rows | 2 | 239 | 221 | 2 | 173 | 0 | 637 |
+| `not-translated.md` rows | 2 | 236 | 221 | 2 | 173 | 0 | 634 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 385 | 472 | 2 | 173 | 5 | 1039 |
+| All | 2 | 381 | 472 | 2 | 173 | 5 | 1035 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -569,7 +569,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (166 items)
+### Group 2: the interface and the admin tools (161 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -597,7 +597,6 @@ D359); the achievements (D332's, allowed by D359).
 | admin ghost AI | 7 | code/modules/transport/transport_module.; budgetordering.dm:48; market_telepad.dm:275; _production.dm:458, autolathe.dm:448 ... |
 | interface: achievements | 6 | code/modules/antagonists/wizard/equipmen; code/modules/antagonists/wizard/grand_ri; `antagonists/cult/cult_items.dm:668`, `c; `antagonists/heretic/heretic_knowledge.d ... |
 | admin: asay | 4 | code/modules/tgui_input/say_modal/speech; code/modules/mob/dead/observer/observer_; code/modules/mob/living/living_say.dm:12; code/datums/brain_damage/imaginary_frien |
-| the minimap's display and table | 3 | `modules/minimap/minimap_action.dm` (`Tr; `modules/minimap/hud/minimap_display.dm`; `modules/minimap/minimap_table.dm` |
 | interface: the tgui kit and the client's presentation | 2 | `tgui/packages/tgui/interfaces/Hypertoru; `OperatingComputer.tsx` (the operations' |
 | admin tools | 2 | brain_damage/imaginary_friend.dm:274, :3; clothing/outfits/ (standard.dm, ert.dm,  |
 | admin: datum serialization | 2 | code/datums/martial/_martial.dm:46; /datum/memory serialize_list |
@@ -609,9 +608,8 @@ D359); the achievements (D332's, allowed by D359).
 | interface: the client checks | 2 | the client |
 | admin ghost | 2 | `code/modules/mob/dead/observer/observer; `screen_objects.dm:159` |
 | admin: one item each | 27 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
-| interface: one item each | 4 | code/_onclick/hud/ghost.dm:17; `code/modules/client/verbs/ooc.dm:77-93`; _onclick/hud/soulscythe.dm; `code/modules/antagonists/blob/overmind. |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
-| one item each | 8 | the game preferences window (every speci; the inert types' own `attack_ghost`: the; `modules/mob/living/basic/slime/`; code/datums/minigames_menu.dm:52 ... |
+| one item each | 10 | the game preferences window (every speci; the inert types' own `attack_ghost`: the; `modules/minimap/minimap_table.dm`; code/datums/minigames_menu.dm:52 ... |
 
 | admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | interface: one item each | 14 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
@@ -637,7 +635,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (206 items)
+### Group 4: everything else, the antagonists last (207 items)
 
 | System | Items | Examples |
 |---|---|---|
@@ -655,8 +653,8 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | antag: spiders | 3 | code/modules/reagents/chemistry/reagents; spiderwebs.dm:137-end, spider_abilities/; slime_extracts.dm:140 (slimemobspawn/spi |
 | antag: spy | 3 | uplink_items.dm:188-218; spy_bounty.dm:228; guns/ballistic/shotgun.dm:121-190 |
 | blob plan B7 | 3 | `code/modules/mob/living/brain/brain.dm:; cell_lines/common.dm blob spore, blobber; `code/modules/antagonists/blob/blob_anta |
+| antag: blood worms | 3 | code/modules/antagonists/changeling/powe; antagonists/blood_worm/blood_worm_mob.dm; `blood_worm/blood_worm_host_handling.dm: |
 | antags | 2 | dynamic_ruleset_roundstart.dm, dynamic_r; mod_types.dm (the ninja's, the wizard's, |
-| antag: blood worms | 2 | code/modules/antagonists/changeling/powe; antagonists/blood_worm/blood_worm_mob.dm |
 | antag: nukies' battlecruiser | 2 | emags.dm:227-252, computer/communication; communications.dm:122-135 |
 | antag: space dragon | 2 | dna_probe.dm:189-193; space_dragon.dm:112-127, meteor_deflecti |
 | per type | 2 | `code/controllers/subsystem/points_of_in; `code/game/objects/effects/anomalies/ano |

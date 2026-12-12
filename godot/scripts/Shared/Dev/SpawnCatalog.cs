@@ -328,11 +328,11 @@ public sealed class SpawnCatalog
 
     /// <summary>
     /// Whether a path is among the favourites: named there, or under a branch named there (the branch's path with a slash after it, which the
-    /// map editor's palette stars as a whole).
+    /// map editor's palette stars as a whole), the branch's own type included.
     /// </summary>
     public static bool IsFavourite(IReadOnlySet<string> favourites, string path)
     {
-        if (favourites.Contains(path))
+        if (favourites.Contains(path) || favourites.Contains(path + "/"))
             return true;
         for (int at = path.LastIndexOf('/'); at > 0; at = path.LastIndexOf('/', at - 1))
         {

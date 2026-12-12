@@ -174,15 +174,13 @@ public partial class mob_living : mob
 
         if (Dm.eq(message_mods[RADIO_EXTENSION], MODE_ADMIN))
         {
-            // tg: :123  SSadmin_verbs.dynamic_invoke_verb(client, /datum/admin_verb/cmd_admin_say, message): the admin tools (M10)
-            Dm.Deferred("code/modules/mob/living/living_say.dm:123", "say: the admin channel (asay; the admin tools, M10+)");
+            await SSadmin_verbs.dynamic_invoke_verb(client, typeof(datum_admin_verb_cmd_admin_say), message);
             return null;
         }
 
         if (Dm.eq(message_mods[RADIO_EXTENSION], MODE_DEADMIN))
         {
-            // tg: :127  SSadmin_verbs.dynamic_invoke_verb(client, /datum/admin_verb/dsay, message): the admin tools (M10)
-            Dm.Deferred("code/modules/mob/living/living_say.dm:127", "say: the admins' dead chat (dsay; the admin tools, M10+)");
+            await SSadmin_verbs.dynamic_invoke_verb(client, typeof(datum_admin_verb_dsay), message);
             return null;
         }
 

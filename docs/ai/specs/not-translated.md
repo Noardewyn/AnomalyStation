@@ -986,7 +986,7 @@ and forced speech the earlier milestones had left as leaves (their rows in the s
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/admin/verbs/pray.dm:12`, `:19-49`, `tgui_input/say_modal/speech.dm:46`, `observer_say.dm:42`, `client_procs.dm:210`, `:225`, `:1052`, `living.dm:2821` | the admin side of speech: asay and dsay, an admin's OOC line and colours, the mutes and bans, the OOC and say logs, a prayer's type, signal, requests and the admins' boxed message, the automatic spam mute, the admin say macro and the speech impediment verb (`Dm.Deferred`, comments) | an admin; a prayer (the player's own line is shown) | M10 (the admin tools, D73) | `modules/client/verbs/ooc.cs`, `modules/admin/verbs/pray.cs` and the others named |
+| `code/modules/client/verbs/ooc.dm:29` | the OOC role ban (`is_banned_from`, which answers no for every role until the ban cache is ported; the rest of this row, asay and dsay, the mutes, the prayer, the spam mute, the admin say macro and the speech impediment, is done, interface.md B14) | an OOC line | interface.md B14 part 2 (bans) | `modules/client/verbs/ooc.cs` |
 | `modules/client/preferences.dm:477` (DV161) | the say window's light mode (`tgui_say_light_mode`, an inert preference type: it reads its default); the speech preferences themselves (the heart, the ignore list and the Ignore and Unignore verbs, the runechat and chat toggles, the max chat length, the typing indicator) are read from the player's preferences | the say window | with the client preferences | `modules/client/preferences.cs` |
 | `code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78` | the tgui window of the say modal (its skin element, scripts, winset placement and the ui scale): the client's own window (D250, `Hud/SayWindow.cs`) | the say keys | never (rules 13) | `modules/tgui_input/say_modal/modal.cs` |
 
@@ -1542,7 +1542,6 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/game/objects/items/crayons.dm:867`, `:925`, `:1022` | the sprayed face's overlay (`face_decal`), restyling a robotic limb (a radial menu) | a spray can on a face or a robotic limb | M10+; the limb with J5 and P1 | `game/objects/items/crayons.cs` |
-| `code/game/objects/items/charter.dm:60` | the admins' message with the REJECT link and its gong (admin tooling): a non-standard name is approved by its timer | proposing a free-form name | M10+ (admin tooling) | `game/objects/items/charter.cs` |
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:243` | the torn outline of a broken bottle (an icon `Blend` and `SwapColor`, both in the shim since syndicate G4c): the broken bottle draws the whole bottle | a smashed bottle | M10+ (icon operations) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
 | `code/modules/photography/camera/other.dm:12` | the camera obscura's revenant statuses | a revenant on a photo | M10+ (antagonists) | `modules/photography/camera/other.cs` |
 | live-partial rows of section "Gaps J3" | the photo's `get_save_vars` (map export) (the key's `manual_suicide`, the balloon's `vv_edit_var`, the picture's `Copy`, its log and (de)serialization (section 317) and the screentips are translated) | admin tooling | M10+ | (generated stubs) |
@@ -2445,7 +2444,6 @@ the SpawnersMenu window), the drone HUD (`_onclick/hud/drones.dm`, generated).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `basic/drone/_drone.dm:213` | `auto_deadmin_on_login`'s silicon deadmin (`Dm.Deferred`) | an admin becoming a drone | M10+ (admin tooling) | `basic/drone/_drone.cs` |
 | `basic/drone/drones_as_items.dm:42` | the drones' required playtime (`Dm.Deferred`): the database's job exp | a ghost taking a shell with the playtime config on | M10+ | `basic/drone/drones_as_items.cs` |
 
 ## 161. Syndicate cyborgs (silicons SI9, D326)
@@ -2887,8 +2885,7 @@ one wins, so "slow down" sets the run intent and "run" only gives its cooldown (
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `brain_damage/imaginary_friend.dm:234`, `:238` | the imaginary friend's admin say and dead say (`Dm.Deferred`, as `living_say.cs`) | an admin as an imaginary friend | the admin tools (M10+) | `datums/brain_damage/imaginary_friend.cs` |
-| `brain_damage/imaginary_friend.dm:274`, `:366-373` | the lag switch's runechat measure (never on, as `chatmessage.cs`), the custom emote's ban and mute checks (no ban database, no mutes, as `living/emote.cs`; comments) | the friend's speech bubble, its `me` | the admin tools (M10+) | `datums/brain_damage/imaginary_friend.cs` |
+| `brain_damage/imaginary_friend.dm:366-368` | the custom emote's Emote role ban (`is_banned_from` answers no until the ban cache is ported; the lag switch at `:274` and the mute at `:371` are done) | the friend's `me` | interface.md B14 part 2 (bans) | `datums/brain_damage/imaginary_friend.cs` |
 | `antagonists/voidwalker/voidwalker_traumas.dm` | the voided traumas (inert, never gained at random: `random_gain = FALSE`; the burdened and honorbound traumas came with gaps CH1) | the voidwalker | the voidwalker | (generated) |
 | the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the experimental cloner, the tinfoil hat, the drug and alcohol reagents, the drunk blackout, the deathmatch modifiers, the mind swap's trapped owner, the madness curse, the station trait jobs | their trauma calls come with them (the traumas they give are live) | those systems | theirs | (not translated) |
 
@@ -4699,7 +4696,7 @@ AD13d1 made tg's notes, memos, watchlist and messages, the known alts panel, the
 |---|---|---|---|---|
 | `code/modules/client/client_procs.dm:587` | `convert_notes_sql`, the import of BYOND's old notes savefile | a key's first connection | none (the port never had that savefile) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:401`, `:907` | `add_system_note` for a spoofed client version and the aimbot check | a login, a suspicious click rate | none | `modules/client/client_procs.cs` |
-| `code/modules/client/client_procs.dm:510`, `:566` | `adminGreet`, `validate_key_in_db` | a login | none | `modules/client/client_procs.cs` |
+| `code/modules/client/client_procs.dm:566` | `validate_key_in_db` | a login | none | `modules/client/client_procs.cs` |
 | `code/modules/admin/known_alts.dm` (after an add) | the ban panel offered for the new alt (DV1063) | adding a known alt | the ban panel | `modules/admin/known_alts.cs` |
 | `code/controllers/subsystem/blackbox.dm` | `CheckPlayerCount` (the `legacy_population` row), `record_feedback`, `BLACKBOX_LOG_ADMIN_VERB` | the blackbox's fire, any admin verb | none | `controllers/subsystem/blackbox.cs` |
 | `code/modules/client/verbs/ooc.dm` (`self_notes`, `self_playtime`) | a player's menu entry for their own notes and playtime (the verbs work; the stat panel lists mob verbs only and the escape menu has no button) | a player | the client's verb menu | `modules/client/verbs/ooc.cs` |
@@ -5096,3 +5093,16 @@ their rows now wait for the lead's look at the shots and the hand checks they na
 |---|---|---|---|---|
 | `aquarium_content.dm:87` | a held aquarium's fish swims in the hand slot's picture: the picture draws the fish still at its random start (`pixel_z` -8 to +7), so a start of +2 or more leaves it behind the tank's lid; BYOND animates a vis_contents child in the inventory too | a tank in the hand | a protocol change: a held visual's animation inside its holder's picture | `godot/scripts/Hud`, the held visuals |
 | `grapple_gun.dm:121-123` | the zipliner's turn is tg's turn of the picture in the screen's plane (east turns the head to the right): seen from the north side, where east is on the viewer's left, his head points back along the line; turning it by the viewer's side would need a rule for which of a mob's transforms are directions (the owner's question) | a zipline seen from its far side | the owner's answer | `godot/scripts/Shared/Icons/AppearanceCompositor.cs` |
+
+## 373. The admin side of speech and of the client's login and logout (interface.md B14, D430)
+
+Part 1 of 3 made asay and dsay live from the say window's Admin channel (opened by the admin say key, DV1365) and the say keys (`:d`; a ghost admin's `:j`
+speaks with its body; the imaginary friend's keys too), the admins' VV speech impediment, the drone's silicon auto-deadmin,
+`adminGreet` (the admin login and logout notices; tg's `ANNOUNCE_ADMIN_LOGOUT` is on as tgstation ships it) with
+`handle_admin_logout`, and the charter's message to the admins with its REJECT link and gong. Parts 2 (the role bans with the ban
+cache, the admins' messages for a player) and 3 (the panic bunker's interviews) keep their rows in `leftovers-inventory.tsv`
+(package B14) and in the sections named there.
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/client/client_procs.dm:1294` | `send2adminchat`, the "no admins online" line sent to the admins' external chat through TGS (the line is picked as tg does) | the last admin logging out during the round | none (the server has no TGS) | `modules/client/client_procs.cs` |

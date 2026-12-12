@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // slots', the antagonist tools', the SDQL2 query links, the sticky ban panel's, the polls', the Round Status page's and the chat lines' links. Not
 // translated (a click on one tells the admin it is not available): the permissions panel's (editrightsbrowser*), the shuttle keys
 // trigger_centcom_recall, move_shuttle and unlock_shuttle, the ban panel's other keys (intervaltype, searchunban*, unbanpagecount, editbanid,
-// unbanid, rebanid, unbanlog; newbankey), makerobot, adminchecklaws, reject_custom_name, player_ticket_history, slowquery, ctf_toggle, tag_datum
+// unbanid, rebanid, unbanlog; newbankey), makerobot, adminchecklaws, player_ticket_history, slowquery, ctf_toggle, tag_datum
 // and debug_z_levels.
 
 // tg: code/modules/admin/holder2.dm:12
@@ -1339,6 +1339,15 @@ public partial class datum_admins : datum
 
             var M = Dm.locate_ref(href_list["HeadsetMessage"]) as mob;
             await usr.client.admin_headset_message(M);
+        }
+
+        // tg: code/modules/admin/topic.dm:879
+        else if (Dm.truthy(href_list["reject_custom_name"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            if (Dm.locate_ref(href_list["reject_custom_name"]) is obj_item_station_charter charter)
+                charter.reject_proposed(usr);
         }
 
         // tg: code/modules/admin/topic.dm:886

@@ -51873,7 +51873,7 @@ proc	/mob/living	get_exp_list	code/modules/mob/living/living.dm:2765	minutes	yes
 proc	/mob/living	tram_slam_land	code/modules/mob/living/living.dm:2785		yes	full	proc root
 proc	/mob/living	ominous_nosebleed	code/modules/mob/living/living.dm:2803		yes	full	proc root
 proc	/mob/living	Write_Memory	code/modules/mob/living/living.dm:2811	dead,gibbed	yes	full	proc root
-proc	/mob/living	admin_give_speech_impediment	code/modules/mob/living/living.dm:2821	admin	yes	skeleton	proc root
+proc	/mob/living	admin_give_speech_impediment	code/modules/mob/living/living.dm:2821	admin	yes	full	proc root
 proc	/mob/living	admin_add_mood_event	code/modules/mob/living/living.dm:2842	admin	yes	full	proc root
 proc	/mob/living	admin_remove_mood_event	code/modules/mob/living/living.dm:2854	admin	yes	full	proc root
 proc	/mob/living	add_mood_event	code/modules/mob/living/living.dm:2871	category,type	yes	full	proc root
@@ -111036,7 +111036,7 @@ proc	/client	__avd_spawn_atom	code/modules/admin/admin.dm:38		no	-	proc root
 proc	/client	__avd_spawn_atom_pod	code/modules/admin/admin.dm:78		no	-	proc root
 proc	/client	__avd_spawn_cargo	code/modules/admin/admin.dm:99		no	-	proc root
 proc	/client	__avd_create_or_modify_area	code/modules/admin/admin.dm:111		no	-	proc root
-proc	/client	adminGreet	code/modules/admin/admin.dm:172	logout	no	-	proc root
+proc	/client	adminGreet	code/modules/admin/admin.dm:172	logout	yes	full	proc root
 proc	/client	__avd_fax_panel	code/modules/admin/admin_fax_panel.dm:1		no	-	proc root
 proc	/client	__avd_investigate_show	code/modules/admin/admin_investigate.dm:15		no	-	proc root
 proc	/client	__avd_message_pda	code/modules/admin/admin_pda_message.dm:2		no	-	proc root
@@ -111429,7 +111429,7 @@ proc	/client	toggle_fullscreen	code/modules/client/client_procs.dm:1246		no	-	ve
 proc	/client	__gvb_toggle_fullscreen	code/modules/client/client_procs.dm:1246	structured_args	no	-	proc root
 proc	/client	set_fullscreen	code/modules/client/client_procs.dm:1252		no	-	proc root
 proc	/client	clear_screen	code/modules/client/client_procs.dm:1257		yes	full	proc root
-proc	/client	handle_admin_logout	code/modules/client/client_procs.dm:1267		no	-	proc root
+proc	/client	handle_admin_logout	code/modules/client/client_procs.dm:1267		yes	full	proc root
 proc	/client	acquire_dpi	code/modules/client/client_procs.dm:1297		no	-	proc root
 proc	/client	get_days_to_play_antag	code/modules/client/preferences/middleware/antags.dm:126	checked_antag_flag	yes	full	proc root
 proc	/client	is_veteran	code/modules/client/preferences/playtime_reward_cloak.dm:19		yes	full	proc root

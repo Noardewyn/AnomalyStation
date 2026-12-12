@@ -222,7 +222,8 @@ public partial class mob_living_basic_drone : mob_living_basic
     {
         if (client?.holder == null)
             return TRUE;
-        Dm.Deferred("code/modules/mob/living/basic/drone/_drone.dm:213", "auto_deadmin_on_login: the admins' auto-deadmin for silicons (admin tooling)");
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_auto_deadmin_silicons))) || ((int)Dm.num(client.prefs?.toggles) & DEADMIN_POSITION_SILICON) != 0)
+            return client.holder.auto_deadmin();
         return base.auto_deadmin_on_login();
     }
 

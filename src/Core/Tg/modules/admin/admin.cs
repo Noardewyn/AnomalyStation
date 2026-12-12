@@ -245,3 +245,28 @@ public partial class datum_admin_verb_spawn_cargo : datum_admin_verb
         log_admin(Dm.text("[] spawned cargo pack [] at []", key_name(user), chosen, AREACOORD(user.mob)));
     }
 }
+
+public partial class client : datum
+{
+    /// Sends a message to adminchat when anyone with a holder logs in or logs out.
+    /// Is dependent on admin preferences and configuration settings, which means that this proc can fire without sending a message.
+    // tg: code/modules/admin/admin.dm:172
+    public virtual void adminGreet(float? logout = null)
+    {
+        logout ??= FALSE;
+        if (!Dm.truthy(SSticker.HasRoundStarted()))
+            return;
+
+        if (Dm.truthy(logout) && Dm.truthy(config.Get(typeof(datum_config_entry_flag_announce_admin_logout))))
+        {
+            message_admins(Dm.text("Admin logout: []", key_name(this)));
+            return;
+        }
+
+        if (!Dm.truthy(logout) && Dm.truthy(config.Get(typeof(datum_config_entry_flag_announce_admin_login))) && ((int)Dm.num(prefs?.toggles) & ANNOUNCE_LOGIN) != 0)
+        {
+            message_admins(Dm.text("Admin login: []", key_name(this)));
+            return;
+        }
+    }
+}

@@ -77,8 +77,8 @@ public partial class datum_tgui_say : datum
         }
         if (Dm.eq(channel, ADMIN_CHANNEL))
         {
-            // tg: :46  SSadmin_verbs.dynamic_invoke_verb(client, /datum/admin_verb/cmd_admin_say, entry): the admin tools (M10)
-            Dm.Deferred("code/modules/tgui_input/say_modal/speech.dm:46", "delegate_speech: the admin channel (asay; the admin tools, M10+)");
+            // tg: :46  a call of a proc that may sleep: the say window's reply does not wait for it
+            Waiting.Detach(SSadmin_verbs.dynamic_invoke_verb(client, typeof(datum_admin_verb_cmd_admin_say), entry));
             return TRUE;
         }
         if (Dm.eq(channel, PRAY_CHANNEL))

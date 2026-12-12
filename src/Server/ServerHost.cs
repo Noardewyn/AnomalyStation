@@ -551,6 +551,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + "COMMENDATION_PERCENT_POLL 0.05\n" // gaps R5: the end-of-round commendations' poll, as tgstation ships it (game_options.txt:24)
             + "PREFERENCE_MAP_VOTING\n" // a player who does not vote in the map vote gives it to his preferred map, as tgstation ships it (config.txt:369)
             + "ROUNDSTART_TRAITS\n" // the quirks picked on the Quirks page given at the round start and the late join, as tgstation ships it (game_options.txt:484)
+            + "ANNOUNCE_ADMIN_LOGOUT\n" // the admins are told when an admin logs out during the round, as tgstation ships it (config.txt:357)
             + RoundstartRaces(config)
             + (config.StationTraits ? "" : "FORBID_STATION_TRAITS\n") // gaps R2: tg's station traits only when the config turns them on (game_options.txt:158)
             + (config.RealDate || config.RealtimeStart != 0d ? "ALLOW_HOLIDAYS\n" : "") // gaps R6 (D332): tg's holidays with the real date (config.txt:260)

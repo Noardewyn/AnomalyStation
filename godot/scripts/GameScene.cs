@@ -1241,6 +1241,18 @@ public partial class GameScene : Node3D
         _pressKey = key; // ui-overhaul.md section 10: the physical key a slot key's hold ends on
         if (action is PlayAction bound && TgKeybindings.Of(bound) is TgKeybinding kb)
         {
+            if (kb.Name == SayChannels.Admin)
+            {
+                // tg's admin say key (client_procs.dm:1052) is a macro set for admins only that opens the say window on the Admin
+                // channel; for anyone else it does nothing. DEVIATION(DV1365): the client opens it when the server lets it open
+                // the dev menu (an admin, D322).
+                if (DevAccessAllowed && _feed is GameClient && _sayWindow != null)
+                {
+                    _sayWindow.Open(SayChannels.Admin);
+                    GetViewport().SetInputAsHandled();
+                }
+                return;
+            }
             // D430: a tg keybinding datum bound on the Controls page: the server runs it (version 109), with the tile under the crosshair
             _session?.NamedKeybinding(kb.Name, tile: TileOfTarget(_target, out (int X, int Y, int Z) tile) ? tile : null);
             return;

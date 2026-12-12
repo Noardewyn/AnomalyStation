@@ -63,7 +63,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | done |
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
-| B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | |
+| B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | in progress (part 1 of 3 done; next: part 2, bans and messages), section 7 |
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | deferred (D433: player content first) |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | deferred (D433: player content first) |
 | B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | deferred (D433: player content first) |
@@ -316,6 +316,14 @@ section 359+n; each package's section repeats them.
 - **Tests.** Gameplay: an admin's `:a` line from the say bar reaches the admins; a muted player cannot OOC; a charter
   rename reaches the admins with its link.
 - **Numbers.** DV1365-DV1369, seeds 19260-19279, not-translated section 373.
+- **Parts.** (1) speech and the admin's login and logout: the asay and dsay sites, the ghost's puppet key, the VV speech
+  impediment (`living.dm:2821`), the drone's auto-deadmin, `adminGreet` and `handle_admin_logout` (`client_procs.dm:510`,
+  `:642`), the charter's REJECT link (done); (2) bans and messages: `is_banned_from` with tg's ban cache (`sql_ban_system.dm`
+  `retrieve_ban_cache`, `build_ban_cache`, SSban_cache, `client_procs.dm:569`) on the server's `ban` table, so the OOC and
+  Emote role bans (`ooc.dm:29`, `imaginary_friend.dm:366-368`, `mob_say.dm:179`) hold; `addclientmessage` and
+  `GLOB.clientmessages` (`client_procs.dm:581`, filled by IsBanned's bypass notices); (3) the panic bunker's interviews
+  (`interview.dm`, `interview_manager.dm`, their windows, `client_procs.dm:289`, `:633`, the Tickets tab's counts
+  `statpanel.dm:115-141`). The handoff is in the campaign scratch (`logs/b14/handoff.md`).
 
 ### B15. The admin panels on the database
 
@@ -689,6 +697,16 @@ alert); the ctrl and ctrl-shift clicks were already live. SSaugury whole: the me
 ghosts' Auto Follow Debris action (`meteor.dmi` "flaming") while anything is on it, the watchers following the biggest doom, the MC
 tab line. Kept tg bugs: the elevator's radial refuses a ghost, and the meteor's shake skips no watcher. Tests: core `AdminGhostTests`
 (seeds 19240-19245) and `AuguryTests` (seed 19246); server `AdminGhostGameplayTests` (seeds 19248-19249). Not-translated section 372.
+
+**B14, the admin side of speech and of the client's login and logout (part 1 of 3).** asay and dsay are live from the say
+window's Admin channel, which tg's admin say key opens for an admin (the client's key for the `Admin` keybinding datum, F3
+in Classic TG, DV1365), and from the say keys of the living (`:d`; `:p` is tg's entertainment radio key, which takes the
+letter from asay in tg's own table), the ghost (with `:j`, the body it left speaks) and the imaginary friend; the admins' VV "Impede Speech" (`admin_give_speech_impediment`); the drone's silicon auto-deadmin
+(`AUTO_DEADMIN_SILICONS` or the admin's own toggle); `adminGreet` with `handle_admin_logout` (the server writes tg's shipped
+`ANNOUNCE_ADMIN_LOGOUT`, so the admins read "Admin logout" during the round; the TGS relay stays a row, section 373); the
+charter's proposal to the admins with the proposer's links, the REJECT link (`topic.dm:879`, `reject_custom_name`) and the gong.
+Section 70's umbrella row was mostly done already (the OOC mutes, the prayer, the spam mute, the admin say macro, DV1320); it
+narrows to the OOC role ban, part 2's. Next: part 2 (the bans and messages), then part 3 (the interviews). Tests: `AdminSpeechGameplayTests` (19260-19265), `TgConfigTests`. Deviation DV1365.
 
 ## Progress
 

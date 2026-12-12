@@ -436,8 +436,7 @@ public partial class client : datum
         {
             add_admin_verbs();
             display_admin_memos(this);
-            // tg: :510  adminGreet(): the admin's login notice (not ported)
-            Dm.Deferred("code/modules/client/client_procs.dm:510", "client/New: adminGreet, the admin's login notice (the TGS relay)");
+            adminGreet(); // tg: :510
         }
         if (Dm.truthy(mob) && Dm.truthy(reconnecting))
         {
@@ -597,8 +596,7 @@ public partial class client : datum
         {
             holder.owner = null;
             Dm.remove(ref GLOB.admins, this);
-            // tg: :642  handle_admin_logout(): the logout notice and the "no admins online" relay to TGS (not ported)
-            Dm.Deferred("code/modules/client/client_procs.dm:642", "client/Destroy: handle_admin_logout (the admin logout notice and the TGS relay, not ported)");
+            handle_admin_logout(); // tg: :642
         }
 
         QDEL_LIST_ASSOC_VAL(char_render_holders);
@@ -680,6 +678,37 @@ public partial class client : datum
         }
         calculate_move_dir();
     }
+
+    // tg: code/modules/client/client_procs.dm:1267
+    public virtual void handle_admin_logout()
+    {
+        adminGreet(logout: TRUE);
+        if (Dm.length(GLOB.admins) > 0 || !Dm.truthy(SSticker.IsRoundInProgress())) // We only want to report this stuff if we are currently playing.
+            return;
+
+        DmList message_to_send = Dm.list();
+        handle_admin_logout__cheesy_messages ??= Dm.list(
+            "Forever alone :(",
+            "I have no admins online!",
+            "I need a hug :(",
+            "I need someone on me :(",
+            "I want a man :(",
+            "I'm all alone :(",
+            "I'm feeling lonely :(",
+            "I'm so lonely :(",
+            "Someone come hold me :(",
+            "What happened? Where has everyone gone?",
+            "Where has everyone gone?",
+            "Why does nobody love me? :(");
+
+        message_to_send.Add(pick(handle_admin_logout__cheesy_messages));
+        message_to_send.Add("(No admins online)");
+
+        // tg: :1294  send2adminchat("Server", jointext(message_to_send, " ")): the TGS relay to the admins' external chat, which this
+        // server does not have
+    }
+
+    private static ref DmList handle_admin_logout__cheesy_messages => ref TgState.Current.client__handle_admin_logout__cheesy_messages;
 
     // tg: code/modules/client/client_procs.dm:1090
     public virtual object get_parallax(object map = null)
@@ -858,6 +887,8 @@ public sealed partial class TgState
 {
     // tg: code/modules/client/client_procs.dm:174  /client/proc/is_localhost(): var/static/localhost_addresses (rules 10.6)
     internal DmList client__is_localhost__localhost_addresses = Dm.list("127.0.0.1", "::1", null);
+    // tg: code/modules/client/client_procs.dm:1273  /client/proc/handle_admin_logout(): var/static/list/cheesy_messages (rules 10.6)
+    internal DmList client__handle_admin_logout__cheesy_messages;
 }
 
 public partial class client

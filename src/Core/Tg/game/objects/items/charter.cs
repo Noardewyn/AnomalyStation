@@ -9,7 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps J3, D298). The admins' reject link is admin tooling (a row); a name waits for its timer and is approved, as tg's with no admin about. The var blocks are generated.
+// The whole file (gaps J3, D298): a proposed name goes to the admins with its REJECT link and is approved by its timer unless an admin
+// rejects it. The var blocks are generated.
 
 // tg: code/game/objects/items/charter.dm:2
 public partial class obj_item_station_charter : obj_item
@@ -74,7 +75,17 @@ public partial class obj_item_station_charter : obj_item
         to_chat(user, span_notice(I18n.T("Your name has been sent to your employers for approval.")));
         // Autoapproves after a certain time
         response_timer_id = _addtimer(Dm.@new<datum_callback>(this, nameof(rename_station), new_name, user.name, user.real_name, key_name(user)), approval_time, TIMER_STOPPABLE, file: "code/game/objects/items/charter.dm", line: 59);
-        Dm.Deferred("code/game/objects/items/charter.dm:60", "attack_self: the message to the admins with the REJECT link and the adminhelp sound (admin tooling; the name is approved by its timer)");
+        to_chat(GLOB.admins,
+            span_adminnotice(Dm.text("<b><font color=orange>CUSTOM STATION RENAME:</font></b>[] proposes to rename the [] to [] (will autoapprove in []). [] (<A href='byond://?_src_=holder;[];reject_custom_name=[]'>REJECT</A>) []", ADMIN_LOOKUPFLW(user), name_type, new_name, DisplayTimeText(approval_time), ADMIN_SMITE(user), HrefToken(forceGlobal: TRUE), REF(this), ADMIN_CENTCOM_REPLY(user))),
+            type: MESSAGE_TYPE_PRAYER);
+        foreach (client admin_client in Dm.each<client>(GLOB.admins))
+        {
+            if (((int)Dm.num(admin_client.prefs.toggles) & SOUND_ADMINHELP) != 0)
+            {
+                window_flash(admin_client, ignorepref: TRUE);
+                Dm.output_to(admin_client, sound(Dm.resource("sound/effects/gong.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
+            }
+        }
         return null;
     }
 

@@ -301,15 +301,13 @@ public partial class mob_eye_imaginary_friend : mob_eye
 
         if (Dm.eq(message_mods[RADIO_EXTENSION], MODE_ADMIN))
         {
-            // tg: :234  SSadmin_verbs.dynamic_invoke_verb(client, /datum/admin_verb/cmd_admin_say, message): the admin tools (M10)
-            Dm.Deferred("code/datums/brain_damage/imaginary_friend.dm:234", "send_speech: the admin channel (asay; the admin tools, M10+)");
+            await SSadmin_verbs.dynamic_invoke_verb(client, typeof(datum_admin_verb_cmd_admin_say), message);
             return;
         }
 
         if (Dm.eq(message_mods[RADIO_EXTENSION], MODE_DEADMIN))
         {
-            // tg: :238  SSadmin_verbs.dynamic_invoke_verb(client, /datum/admin_verb/dsay, message): the admin tools (M10)
-            Dm.Deferred("code/datums/brain_damage/imaginary_friend.dm:238", "send_speech: the admins' dead chat (dsay; the admin tools, M10+)");
+            await SSadmin_verbs.dynamic_invoke_verb(client, typeof(datum_admin_verb_dsay), message);
             return;
         }
 

@@ -61,7 +61,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | done (4 parts; `title1.mod` stays removed, D432; the client checks for the lead's look at the shots), section 7 |
 | B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | **done**, section 7 |
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | in progress (part 2 of 3 done) |
-| B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | in progress (part 2 of 3, the blips, the implant and tg's display as a window) |
+| B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | |
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | |
@@ -290,7 +290,7 @@ section 359+n; each package's section repeats them.
   D315's minimap (protocol 112, DV1355): done. (2) tg's minimap display as a window (`minimap_display.dm`, the toolbar, drawing, labels,
   the floor buttons and dimmer) opened by the minimap action's `Trigger` (protocol 113, DV1356; the stat panel opens under the minimap,
   DV1357): done. (3) The minimap table (`minimap_table.dm`) and its drawing for
-  its users. What is left is not-translated section 371.
+  its users (protocol 114, DV1358): done. Nothing is left (not-translated section 371 is closed).
 - **Tests.** Gameplay: a nuclear operative with the implant sees the nuke's blip; the table's drawing reaches its users.
 - **Numbers.** DV1355-DV1359, seeds 19220-19239, not-translated section 371.
 
@@ -653,6 +653,22 @@ Part 2, the ghost's boxes and the slime's and the soulscythe's HUDs: tg's seven 
 the shock picture from 7 up); the soulscythe spirit's blood level display and its combat toggle at the zone selector's place. tg's
 spirit never refreshes its display (its `Life` skips the parent): it does here (DV1350); the vampire's display now counts too.
 Tests: core `MobHudButtonsTests` (seeds 19204-19206); server `SlimeHudGameplayTests` (seed 19207).
+
+**B12, the minimap.** D430 question 2's form: D315's minimap stays and tg's minimap comes on top of it. Part 1, the blips: `_minimap.dm`,
+the tracking blip, `get_minimap_for_z` and every blip site (the dark mechs, the stairs and ladders, the syndicate turret, the nuke and the
+disk, the syndicate cyborg models, the nukie medbot, Cayenne) with the tactical map implant and the operatives' outfits; the client's
+minimap draws tg's blips for those whose minimap action lists their tags (protocol 112, DV1355). Part 2, tg's minimap display as a window
+of the client (protocol 113, DV1356): the minimap action's Trigger, the display with its blips, the drawing and labels shared by
+annotation tag, the hover text, the floors, the toolbar's pens, eraser, clear and label buttons, the dimmer; the window's mouse comes
+back as BYOND's mouse procs on tg's objects; the stat panel opens under the minimap (DV1357); a dev verb `action` presses an action.
+Part 3, the reconnaissance platform (`minimap_table.dm` whole): a touch, or a click from up to three tiles, plays the hologram's startup
+to every client and opens the station's nuclear display for the toucher 5.1 s later, with the pens for TRAIT_MINIMAP_TABLE_DRAW (the
+leader's implant); the projecting table's hologram overlay; its light centred on its two tiles and pulsing as tg's loops (protocol 114,
+the light flags' bit 3, DV1358); its viewers' blips on their minimap (`MinimapSeam.BlipTagsOf`); the window's close button, a second
+touch or a walk out of range hides the map, and the hologram closes ten seconds after the last viewer or at a loss of power. The table's
+drawing reaches every viewer and the operatives' implant maps by the nuclear annotation tag. Nothing of `modules/minimap` is left.
+Tests: core `MinimapBlipTests`, `MinimapDisplayTests`, `MinimapTableTests` (seeds 19221-19236); server `MinimapBlipGameplayTests`,
+`MinimapDisplayGameplayTests`, `MinimapTableGameplayTests` (19220, 19230, 19237), `ProtocolV113Tests`, `ProtocolV114Tests`.
 
 ## Progress
 

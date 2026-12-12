@@ -168,7 +168,8 @@ public class CreateAndDestroyTests
             DmList cached_contents = spawn_at.contents.Copy();
             // The ghosts (D151): a ghost made on a turf goes to the arrivals shuttle or the station's centre (observer.dm:127-131);
             // the toy room has no station level (tg's unit test room is on the station map).
-            var types = ValidMovableTypes().Where(t => !typeof(mob_dead_observer).IsAssignableFrom(t)).ToList();
+            // The reconnaissance platform shows the station's level (minimap_table.dm:179), which the toy room lacks too.
+            var types = ValidMovableTypes().Where(t => !typeof(mob_dead_observer).IsAssignableFrom(t) && t != typeof(obj_machinery_minimap_table)).ToList();
             Assert.True(types.Count > 20, "found only " + types.Count + " types");
 
             // GAP(M3 P1 -> lead): the hand-written skeletons that got tg's var block reach their listed leaf (VarBlockLeaves).

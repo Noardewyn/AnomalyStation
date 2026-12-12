@@ -445,7 +445,7 @@ ruins, the CentCom level and the transit and reserved levels. The port runs the 
 - [x] tg's escape menu: an Esc menu with tg's items in the client's own style (D282; M10x G3-G6, 1.0.4-pre-alpha to 1.0.6-pre-alpha)
 - [ ] Hotkeys help (win: HotkeysHelp); tg's keybindings (`/datum/keybinding` 86/86 live; the client's Settings window has a Keybindings tab, D282)
 - [ ] tgui input leftovers (win: CheckboxInput; KeyComboModal done, B5)
-- [ ] The minimap (`modules/minimap` 107/127, new in this snapshot; D315: `load_z` translated for every player's minimap, DV266; tg's blips, every blip site and the tacmap implant on that minimap (B12 part 1, DV1355); the minimap action opens tg's display as a window with its toolbar, drawing, labels and floors (B12 part 2, protocol 113, DV1356); the minimap table not yet)
+- [x] The minimap (`modules/minimap` 127/127, new in this snapshot; D315: `load_z` translated for every player's minimap, DV266; tg's blips, every blip site and the tacmap implant on that minimap (B12 part 1, DV1355); the minimap action opens tg's display as a window with its toolbar, drawing, labels and floors (B12 part 2, protocol 113, DV1356); the reconnaissance platform's hologram, pulsing light and shared map for its viewers (B12 part 3, protocol 114, DV1358))
 - [ ] The new players' tutorials (`modules/tutorials` 0/48)
 - [ ] The playtime tracker, the achievements, the votes and the memories (sections 2 and 4; the language menu came with gaps L2; the achievements came with interface B1)
 

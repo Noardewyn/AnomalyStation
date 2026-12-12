@@ -92995,27 +92995,27 @@ type	/obj/machinery/rnd/production/techfab/department/medical	/obj/machinery/rnd
 type	/obj/machinery/rnd/production/techfab/department/cargo	/obj/machinery/rnd/production/techfab/department	code/modules/research/machinery/departmental_techfab.dm:29	live	obj_machinery_rnd_production_techfab_department_cargo	0	1
 type	/obj/machinery/rnd/production/techfab/department/science	/obj/machinery/rnd/production/techfab/department	code/modules/research/machinery/departmental_techfab.dm:36	live	obj_machinery_rnd_production_techfab_department_science	0	0
 type	/obj/machinery/rnd/production/techfab/department/security	/obj/machinery/rnd/production/techfab/department	code/modules/research/machinery/departmental_techfab.dm:43	live	obj_machinery_rnd_production_techfab_department_security	0	1
-type	/obj/machinery/minimap_table	/obj/machinery	code/modules/minimap/minimap_table.dm:3	inert	obj_machinery_minimap_table	0	0
-proc	/obj/machinery/minimap_table	Initialize	code/modules/minimap/minimap_table.dm:51	mapload	no	-	proc
-proc	/obj/machinery/minimap_table	Destroy	code/modules/minimap/minimap_table.dm:60	force	no	-	proc
-proc	/obj/machinery/minimap_table	post_machine_initialize	code/modules/minimap/minimap_table.dm:69		no	-	proc
-proc	/obj/machinery/minimap_table	RangedAttackOn	code/modules/minimap/minimap_table.dm:73	attacker,modifiers	no	-	proc
-proc	/obj/machinery/minimap_table	interact	code/modules/minimap/minimap_table.dm:78	user	no	-	proc
-proc	/obj/machinery/minimap_table	play_animation	code/modules/minimap/minimap_table.dm:95	icon_state,duration	no	-	proc root
-proc	/obj/machinery/minimap_table	activate	code/modules/minimap/minimap_table.dm:104	activator	no	-	proc root
-proc	/obj/machinery/minimap_table	deactivate	code/modules/minimap/minimap_table.dm:114		no	-	proc root
-proc	/obj/machinery/minimap_table	light_pulsate	code/modules/minimap/minimap_table.dm:123		no	-	proc root
-proc	/obj/machinery/minimap_table	deactive_without_viewers	code/modules/minimap/minimap_table.dm:147		no	-	proc root
-proc	/obj/machinery/minimap_table	show_minimap	code/modules/minimap/minimap_table.dm:151	user	no	-	proc root
-proc	/obj/machinery/minimap_table	hide_minimap	code/modules/minimap/minimap_table.dm:155	user	no	-	proc root
-proc	/obj/machinery/minimap_table	add_table_huds	code/modules/minimap/minimap_table.dm:161	hud	no	-	proc root
-proc	/obj/machinery/minimap_table	can_user_draw	code/modules/minimap/minimap_table.dm:169	user	no	-	proc root
-proc	/obj/machinery/minimap_table	remove_table_huds	code/modules/minimap/minimap_table.dm:172	hud	no	-	proc root
-proc	/obj/machinery/minimap_table	resolve_target_z	code/modules/minimap/minimap_table.dm:176		no	-	proc root
-proc	/obj/machinery/minimap_table	set_minimap	code/modules/minimap/minimap_table.dm:188		no	-	proc root
-proc	/obj/machinery/minimap_table	on_set_is_operational	code/modules/minimap/minimap_table.dm:192		no	-	proc
-proc	/obj/machinery/minimap_table	update_overlays	code/modules/minimap/minimap_table.dm:199		no	-	proc
-proc	/obj/machinery/minimap_table	OnProximityExit	code/modules/minimap/minimap_table.dm:217	gone	no	-	proc
+type	/obj/machinery/minimap_table	/obj/machinery	code/modules/minimap/minimap_table.dm:3	live	obj_machinery_minimap_table	1	0
+proc	/obj/machinery/minimap_table	Initialize	code/modules/minimap/minimap_table.dm:51	mapload	yes	full	proc
+proc	/obj/machinery/minimap_table	Destroy	code/modules/minimap/minimap_table.dm:60	force	yes	full	proc
+proc	/obj/machinery/minimap_table	post_machine_initialize	code/modules/minimap/minimap_table.dm:69		yes	full	proc
+proc	/obj/machinery/minimap_table	RangedAttackOn	code/modules/minimap/minimap_table.dm:73	attacker,modifiers	yes	full	proc
+proc	/obj/machinery/minimap_table	interact	code/modules/minimap/minimap_table.dm:78	user	yes	full	proc
+proc	/obj/machinery/minimap_table	play_animation	code/modules/minimap/minimap_table.dm:95	icon_state,duration	yes	full	proc root
+proc	/obj/machinery/minimap_table	activate	code/modules/minimap/minimap_table.dm:104	activator	yes	full	proc root
+proc	/obj/machinery/minimap_table	deactivate	code/modules/minimap/minimap_table.dm:114		yes	full	proc root
+proc	/obj/machinery/minimap_table	light_pulsate	code/modules/minimap/minimap_table.dm:123		yes	full	proc root
+proc	/obj/machinery/minimap_table	deactive_without_viewers	code/modules/minimap/minimap_table.dm:147		yes	full	proc root
+proc	/obj/machinery/minimap_table	show_minimap	code/modules/minimap/minimap_table.dm:151	user	yes	full	proc root
+proc	/obj/machinery/minimap_table	hide_minimap	code/modules/minimap/minimap_table.dm:155	user	yes	full	proc root
+proc	/obj/machinery/minimap_table	add_table_huds	code/modules/minimap/minimap_table.dm:161	hud	yes	full	proc root
+proc	/obj/machinery/minimap_table	can_user_draw	code/modules/minimap/minimap_table.dm:169	user	yes	full	proc root
+proc	/obj/machinery/minimap_table	remove_table_huds	code/modules/minimap/minimap_table.dm:172	hud	yes	full	proc root
+proc	/obj/machinery/minimap_table	resolve_target_z	code/modules/minimap/minimap_table.dm:176		yes	full	proc root
+proc	/obj/machinery/minimap_table	set_minimap	code/modules/minimap/minimap_table.dm:188		yes	full	proc root
+proc	/obj/machinery/minimap_table	on_set_is_operational	code/modules/minimap/minimap_table.dm:192		yes	full	proc
+proc	/obj/machinery/minimap_table	update_overlays	code/modules/minimap/minimap_table.dm:199		yes	full	proc
+proc	/obj/machinery/minimap_table	OnProximityExit	code/modules/minimap/minimap_table.dm:217	gone	yes	full	proc
 type	/obj/machinery/mineral	/obj/machinery	code/modules/mining/machine_processing.dm:7	live	obj_machinery_mineral	1	1
 proc	/obj/machinery/mineral	Initialize	code/modules/mining/machine_processing.dm:18	mapload	yes	full	proc
 proc	/obj/machinery/mineral	register_input_turf	code/modules/mining/machine_processing.dm:24		yes	full	proc root

@@ -30,6 +30,12 @@ public partial class atom : datum
     /// 0.4 s, then 0 over the rest, effects_sparks.dm:58); 0 for none. Sent with the light (protocol version 102).
     /// </summary>
     public byte dm_light_fade;
+
+    /// <summary>
+    /// DV1358: the atom's light pulses as the reconnaissance platform's (minimap_table.dm's light_pulsate on its middleman's light: the
+    /// alpha 150 to 255 and back, 2 s each way, the scale 1.25 and 0.75, 3 s each, sine eased). Sent with the light (protocol version 114).
+    /// </summary>
+    public bool dm_light_pulse;
 }
 
 // tg: code/modules/lighting/light_middleman.dm:4
@@ -80,6 +86,7 @@ public partial class datum_light_middleman : datum
         {
             parent.dm_light_flicker = false; // the light is its own again (parent.set_light_render_source(""))
             parent.dm_light_fade = 0;
+            parent.dm_light_pulse = false;
         }
     }
 }

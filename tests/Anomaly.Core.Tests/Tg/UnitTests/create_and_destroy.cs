@@ -246,6 +246,9 @@ public sealed class datum_unit_test_create_and_destroy : TgUnitTest
         // runs on a station map.
         foreach (Type t in Dm.each_cast<Type>(typesof(typeof(mob_dead_observer))))
             uncreatables.Add(t);
+        // ADAPTED (the reconnaissance platform): its map is the station's highest level (minimap_table.dm:179, set_minimap); the port's
+        // test room has no station level, where tg's unit test runs on a station map.
+        uncreatables.Add(typeof(obj_machinery_minimap_table));
         //Should not exist outside of holders (unit_test.dm:290, M6 slice 1: the blood trail, live since then)
         uncreatables.Add(typeof(obj_effect_decal_cleanable_blood_trail));
         //This should be obvious (unit_test.dm:299; silicons SI8: the malf AI's doomsday device, live since then)

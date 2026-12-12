@@ -13332,9 +13332,9 @@ public partial class obj_machinery_rnd_production_techfab_department_security : 
     }
 }
 
-// tg: code/modules/minimap/minimap_table.dm:3
-[DmPath("/obj/machinery/minimap_table"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_minimap_table : obj_machinery
+// tg: code/modules/minimap/minimap_table.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/machinery/minimap_table")]
+public partial class obj_machinery_minimap_table
 {
     public object hologram_icon_file = Dm.resource("icons/obj/machines/minimap_table_hologram.dmi"); // tg: code/modules/minimap/minimap_table.dm:17
     public string target_z_trait = "Station"; // tg: code/modules/minimap/minimap_table.dm:19

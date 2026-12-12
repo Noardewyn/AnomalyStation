@@ -3865,4 +3865,13 @@ closed message once when the display goes.
 label button's right click), 7 Floor (x +1 up, -1 down), 8 Close; x and y within `Limits.MaxMinimapDisplaySide`. Rate limited
 (`Limits.MinimapInputRate`), queued as a command for the next tick (`CommandKind.MinimapInput`) and run as BYOND's MouseDown, MouseDrag,
 MouseUp and Click on the display (with tg's icon-x, icon-y and screen-loc params at that pixel), MouseExited, a Click on the toolbar button or
-the floor arrow, or the action's Trigger (`MinimapSeam.Input`). Nothing happens without an open display.
+the floor arrow, or the action's Trigger (`MinimapSeam.Input`). Nothing happens without an open display. Since version 114 Close also closes a
+display the reconnaissance platform opened (its `hide_minimap` for the viewer).
+
+## 118. Version 114 (DV1358: the reconnaissance platform's pulsing light)
+
+The light's flags byte (version 3's Light, `Codec.V3`) gains bit 3 (8), `LightState.Pulse`: the light pulses as the reconnaissance
+platform's (`minimap_table.dm`'s `light_pulsate`, which loops its middleman's light's alpha from 255 to 150 and back, 2 s each way, and its
+scale between 1.25 and 0.75, 3 s each way, sine eased). The server sets it from the atom's `dm_light_pulse` (set while the table projects);
+the client's lamp multiplies its energy by the alpha over 255 and its range by the scale from when it first sees the light pulsing
+(`LightPulse`). A flags byte with a bit above 3 set is refused. No message changes.

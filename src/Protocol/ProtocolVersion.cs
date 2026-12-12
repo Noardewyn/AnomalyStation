@@ -263,7 +263,8 @@ public static class ProtocolVersion
     /// of the session's level that its mob's minimap displays show, drawn on the client's minimap.
     /// Version 113 (D430 question 2; docs/ai/specs/protocol.md section 117; MessagesV113.cs): the MinimapDisplay message (id 44), tg's minimap
     /// display drawn as a window, and the MinimapInput message (id 45), the window's mouse.
-    public const ushort Current = 113;
+    /// Version 114 (DV1358; docs/ai/specs/protocol.md section 118): the light flags' bit 3, the light pulses as the reconnaissance platform's.
+    public const ushort Current = 114;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

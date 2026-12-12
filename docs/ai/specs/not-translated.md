@@ -5017,9 +5017,15 @@ clear and label buttons), `minimap_drawing.dm`, the dimmer and the label. The wi
 back as BYOND's mouse procs on tg's screen objects; the stat panel opens under the minimap (DV1357). The dev verb `action` presses an action
 for scripted runs.
 
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `modules/minimap/minimap_table.dm` | the reconnaissance platform (the operatives' holotable): its animation, light, viewers and drawing for TRAIT_MINIMAP_TABLE_DRAW | the nuclear base | B12 part 3 | (generated, inert) |
+The reconnaissance platform (`minimap_table.dm`, the operatives' holotable on their base) is translated whole: a touch or a click from up to
+three tiles plays the hologram's startup to every client and opens the station's nuclear minimap display for the toucher 5.1 seconds later
+(the same window; the drawers are those with TRAIT_MINIMAP_TABLE_DRAW, the leader's implant), the projecting table's hologram overlay and
+pulsing light (protocol 114, DV1358), the viewers' blips on their minimap (`MinimapSeam.BlipTagsOf`), the drawing and labels shared with the
+operatives' implants by the nuclear annotation tag, the proximity monitor that hides the map from a viewer who walks out of range, the
+closing ten seconds after the last viewer and on a loss of power, and Destroy. The window's close button hides a table's map (DV1356). The
+hologram's emissive twins are not made (DV12).
+
+Closed: nothing is left; the minimap's last file, the reconnaissance platform, is live (`modules/minimap/minimap_table.cs`).
 
 ## 320. The away missions (group 3's A11, D381)
 

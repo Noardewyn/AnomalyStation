@@ -43,7 +43,7 @@ public enum MinimapInputKind : byte
     Tool = 6,
     /// <summary>A click on the floor buttons: X is 1 up, -1 down.</summary>
     Floor = 7,
-    /// <summary>The window's close: the minimap action again, tg's toggle.</summary>
+    /// <summary>The window's close: the minimap action again, tg's toggle (or the reconnaissance platform's hide_minimap).</summary>
     Close = 8,
 }
 
@@ -208,12 +208,19 @@ public static partial class MinimapSeam
                     ClientSeam.Click(player, step, ClientSeam.ClickParams(LEFT_CLICK));
                 break;
             case MinimapInputKind.Close:
+                // a reconnaissance platform's display: tg closes it with a touch of the table (interact's hide_minimap), which also takes
+                // the viewer off the table's list (an operative's own minimap button would leave it there)
+                foreach (obj_machinery_minimap_table table in TablesViewedBy(World.Current, viewer))
+                {
+                    WithUsr(player, () => Waiting.Detach(table.hide_minimap(viewer)));
+                    return;
+                }
                 foreach (datum_action_minimap action in Dm.each<datum_action_minimap>(viewer.actions))
                 {
                     if (action.get_open_minimap_display(viewer.hud_used) == null)
                         continue;
                     WithUsr(player, () => Waiting.Detach(action.Trigger(viewer))); // tg closes the display with its action's button
-                    break;
+                    return;
                 }
                 break;
         }

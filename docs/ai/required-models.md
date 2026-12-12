@@ -320,6 +320,10 @@ These are images only the patient sees (tg's client images, `override` on an inv
 
 ## Antagonists
 
+- **The reconnaissance platform** (B12, `modules/minimap/minimap_table.dm`, `icons/obj/machines/minimap_table.dmi` and the hologram
+  `icons/obj/machines/minimap_table_hologram.dmi`): the operatives' two-tile holotable on their base, its screens (`off`, the animated
+  `idle`) and the hologram over it (`startup`, the looping `idle`, `closing`; 91x75 px, drawn above mobs). Meanwhile the client draws
+  tg's sprites in 2D.
 - **Changeling weapons** (gaps K1, `antagonists/changeling/powers/mutations.dm`, `icons/obj/weapons/changeling_items.dmi` and the
   inhands `icons/mob/inhands/antag/changeling_lefthand.dmi`, `_righthand.dmi`): the arm blade (`arm_blade`; the false armblade sting's
   and the synthetic arm blade use the same sprite), the tentacle (`tentacle`, with the projectile's end `tentacle_end` and the beam

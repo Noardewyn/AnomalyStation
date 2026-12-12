@@ -118,6 +118,8 @@ public partial class LightLayer : Node3D
         public FlameFlicker Flicker; // DV688: a flame's light (tg's fire_flicker_middleman), its energy flickering
         public byte FadeTicks;       // DV688: a spark's light fading out over these deciseconds (0: none), since FadeStart
         public double FadeStart;
+        public double PulseStart = -1; // DV1358: the reconnaissance platform's light pulsing since then (-1: none)
+        public float PulseRange;       // the range the pulse scales
         public bool Small;   // range below SmallRange: drawn only within SmallLightTiles
         public bool View;    // D383: a lamp of another level a map view draws, on MapViewLayer, lighting that layer alone
     }
@@ -1329,15 +1331,19 @@ public partial class LightLayer : Node3D
     }
 
     // DV688: a flame's lamp flickers (tg's fire_flicker_middleman): its energy times the flicker's brightness now; a spark's fades out.
+    // DV1358: the reconnaissance platform's lamp pulses, its energy and its range.
     private void FlickerLamps()
     {
         double now = Time.GetTicksMsec() / 1000.0;
         foreach (Lamp lamp in _lamps.Values)
         {
-            if (lamp.Flicker == null && lamp.FadeTicks == 0)
+            if (lamp.Flicker == null && lamp.FadeTicks == 0 && lamp.PulseStart < 0)
                 continue;
-            double brightness = (lamp.Flicker?.At(now) ?? 1) * (lamp.FadeTicks != 0 ? LightFade.At(now - lamp.FadeStart, lamp.FadeTicks / 10.0) : 1);
+            double brightness = (lamp.Flicker?.At(now) ?? 1) * (lamp.FadeTicks != 0 ? LightFade.At(now - lamp.FadeStart, lamp.FadeTicks / 10.0) : 1)
+                * (lamp.PulseStart >= 0 ? LightPulse.Brightness(now - lamp.PulseStart) : 1);
             lamp.Light.LightEnergy = lamp.Fade * lamp.Energy * (float)brightness;
+            if (lamp.PulseStart >= 0)
+                lamp.Light.OmniRange = lamp.PulseRange * (float)LightPulse.Scale(now - lamp.PulseStart);
         }
     }
 
@@ -1424,8 +1430,10 @@ public partial class LightLayer : Node3D
         lamp.Energy = l.Power * LampStrength * TgLightMath.FalloffAtCoord(0f, 0f, 0f, l.Range, 0, 360f, Math.Max(l.Height, 0f)) * (IsFire(id) ? FireLampBoost : 1f) * TurfShare(id, at.X, at.Y, at.Z);
         lamp.Light.LightColor = new Color(((l.Rgba >> 24) & 255) / 255f, ((l.Rgba >> 16) & 255) / 255f, ((l.Rgba >> 8) & 255) / 255f);
         float range = Math.Max(l.Range, 1f) * TileSpace.TileSize;
-        if (lamp.Light.OmniRange != range)
+        if (lamp.Light.OmniRange != range && !l.Pulse)
             lamp.Light.OmniRange = range; // a flicker changes the power only: the shadow stays
+        lamp.PulseRange = range;
+        lamp.PulseStart = !l.Pulse ? -1 : lamp.PulseStart >= 0 ? lamp.PulseStart : Time.GetTicksMsec() / 1000.0; // DV1358: from when it is first seen pulsing
         lamp.Light.LightEnergy = lamp.Fade * lamp.Energy;
         lamp.Flicker = l.Flicker ? lamp.Flicker ?? new FlameFlicker(unchecked((int)id ^ (int)(id >> 32))) : null;
         if (l.Fade != lamp.FadeTicks)

@@ -546,6 +546,7 @@ public class MobLifecycleTests
             .Where(t => t != typeof(obj_effect_landmark_bitrunning_crate_replacer)) // landmarks.dm:43: returns under UNIT_TESTS; the port's production branch needs its domain's crates (gaps BR1)
             .Where(t => !typeof(obj_machinery_gravity_generator_main).IsAssignableFrom(t)) // M3 R4: its 3x3 frame does not fit the room's corner
             .Where(t => !typeof(mob_dead_observer).IsAssignableFrom(t)) // the ghosts (D151): made on a turf it needs a station level (observer.dm:127-131), which MobRoom lacks
+            .Where(t => t != typeof(obj_machinery_minimap_table)) // the reconnaissance platform shows the station's level (minimap_table.dm:179), which MobRoom lacks
             .Where(t => t != typeof(obj_effect_decal_cleanable_blood_trail)) // unit_test.dm:290: "Should not exist outside of holders" (M6 slice 1)
             .Where(t => !typeof(obj_machinery_doomsday_device).IsAssignableFrom(t)) // unit_test.dm:299: "This should be obvious" (silicons SI8)
             // the APC (M7 slice 3) sets its area's channels off when it is made outside the map load and when it goes

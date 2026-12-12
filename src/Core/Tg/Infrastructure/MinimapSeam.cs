@@ -76,24 +76,46 @@ public static partial class MinimapSeam
     /// <summary>
     /// The blip tags <paramref name="viewer"/> is shown (D430 question 2: tg's blips on the client's minimap for those tg shows them to):
     /// those of the displays its minimap actions open, each the action's own <c>minimap_blip_tags</c> when it has any, else its display
-    /// type's <c>valid_minimap_blip_tags</c> (minimap_display.dm:59-60). Read raw, outside the step.
+    /// type's <c>valid_minimap_blip_tags</c> (minimap_display.dm:59-60); and while it views a reconnaissance platform's display, that
+    /// display type's tags (the table passes none of its own, minimap_table.dm:168). Read raw, outside the step.
     /// </summary>
     // DEVIATION(DV1355): tg shows these only in an open display; the client's minimap shows them whenever the mob has such an action
     public static List<string> BlipTagsOf(World world, mob viewer)
     {
         ArgumentNullException.ThrowIfNull(world);
         var tags = new List<string>();
-        if (viewer?.actions == null)
+        if (viewer == null)
             return tags;
         foreach (datum_action_minimap action in Dm.each<datum_action_minimap>(viewer.actions))
         {
             IEnumerable<string> own = action.minimap_blip_tags is { Count: > 0 } listed ? Dm.each<string>(listed)
-                : action.huds?["tac_minimap"] is Type display ? DisplayTags(world, display) : [];
-            foreach (string tag in own)
-                if (!tags.Contains(tag))
-                    tags.Add(tag);
+                : action.huds?[HUD_TAC_MINIMAP] is Type display ? DisplayTags(world, display) : [];
+            Merge(tags, own);
         }
+        foreach (obj_machinery_minimap_table table in TablesViewedBy(world, viewer))
+            if (table.table_huds?[HUD_TAC_MINIMAP] is Type display)
+                Merge(tags, DisplayTags(world, display));
         return tags;
+    }
+
+    private static void Merge(List<string> tags, IEnumerable<string> more)
+    {
+        foreach (string tag in more)
+            if (!tags.Contains(tag))
+                tags.Add(tag);
+    }
+
+    /// <summary>The reconnaissance platforms (tg's <c>/obj/machinery/minimap_table</c>) whose <c>viewers</c> hold <paramref name="viewer"/>. Read raw.</summary>
+    public static List<obj_machinery_minimap_table> TablesViewedBy(World world, mob viewer)
+    {
+        ArgumentNullException.ThrowIfNull(world);
+        var tables = new List<obj_machinery_minimap_table>();
+        if (viewer == null || TgState.Of(world).SSmachines?.machines_by_type?[typeof(obj_machinery_minimap_table)] is not DmList all)
+            return tables;
+        foreach (obj_machinery_minimap_table table in Dm.each<obj_machinery_minimap_table>(all))
+            if (table.gc_destroyed == null && table.viewers != null && Dm.@in(viewer, table.viewers))
+                tables.Add(table);
+        return tables;
     }
 
     private static readonly ConcurrentDictionary<Type, string[]> _displayTags = new();

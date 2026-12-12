@@ -42,7 +42,7 @@ public static partial class Codec
         w.WriteSingle(light.Range);
         w.WriteSingle(light.Power);
         w.WriteUInt32(light.Rgba);
-        w.WriteByte((byte)((light.On ? 1 : 0) | (light.Flicker ? 2 : 0) | (light.Fade != 0 ? 4 : 0))); // version 99: bit 1, the flicker; 102: bit 2, the fade
+        w.WriteByte((byte)((light.On ? 1 : 0) | (light.Flicker ? 2 : 0) | (light.Fade != 0 ? 4 : 0) | (light.Pulse ? 8 : 0))); // version 99: bit 1, the flicker; 102: bit 2, the fade; 114: bit 3, the pulse
         if (light.Fade != 0)
             w.WriteByte(light.Fade);
         w.WriteSingle(light.Angle);
@@ -83,7 +83,7 @@ public static partial class Codec
         float power = r.ReadSingle();
         uint rgba = r.ReadUInt32();
         byte flags = r.ReadByte();
-        if ((flags & ~7) != 0)
+        if ((flags & ~15) != 0)
             throw Bad("a light flags byte sets bits that are not defined");
         byte fade = 0;
         if ((flags & 4) != 0 && (fade = r.ReadByte()) == 0)
@@ -94,7 +94,7 @@ public static partial class Codec
         float ox = r.ReadSingle();
         float oy = r.ReadSingle();
         byte system = r.ReadByte();
-        var light = new LightState(range, power, rgba, (flags & 1) != 0, angle, dir, height, ox, oy, system, (flags & 2) != 0, fade);
+        var light = new LightState(range, power, rgba, (flags & 1) != 0, angle, dir, height, ox, oy, system, (flags & 2) != 0, fade, (flags & 8) != 0);
         CheckLight(light);
         return light;
     }

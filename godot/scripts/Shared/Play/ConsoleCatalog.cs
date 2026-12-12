@@ -54,6 +54,7 @@ public static class ConsoleCatalog
         new("revive", ConsoleRoute.Dev, "revive WHO", "bring back to life, fully healed and standing (tg's admin rejuvenate); a ghost whose body was gibbed gets a new one"),
         new("knockdown", ConsoleRoute.Dev, "knockdown WHO S", "knock down for S seconds (0 to 60)"),
         new("stun", ConsoleRoute.Dev, "stun WHO S", "stun for S seconds (0 to 60)"),
+        new("vomit", ConsoleRoute.Dev, "vomit WHO", "throw up at once (tg's vomit(), forced: an empty stomach throws up too)"),
         new("bleed", ConsoleRoute.Dev, "bleed WHO ZONE STACKS", "make a body part bleed (-30 to 30 stacks)"),
         new("blood", ConsoleRoute.Dev, "blood WHO ML", "set the blood volume (0 to 2000)"),
         new("dismember", ConsoleRoute.Dev, "dismember WHO ZONE", "cut off a limb or the head, or split the chest open (tg's dismember)"),

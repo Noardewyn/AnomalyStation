@@ -198,6 +198,8 @@ public partial class mob_living_basic_slime
             if (Dm.truthy(ckey)) // Player slimes are more robust at spliting. Once an oversight of poor copypasta, now a feature!
                 await baby.set_nutrition(new_nutrition);
             baby.powerlevel = new_powerlevel;
+            atom_movable_screen_slime_power power_hud = baby.hud_used?.screen_objects[HUD_MOB_SLIME_POWER] as atom_movable_screen_slime_power;
+            power_hud?.update_maptext();
             if (mutation_chance != 0)
                 baby.mutation_chance = Dm.clamp(mutation_chance + rand(-5, 5), 0, 100);
             else

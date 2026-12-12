@@ -2588,9 +2588,9 @@ public partial class datum_hud_guardian { }
 [DmPath("/datum/hud/living/ooze")]
 public partial class datum_hud_living_ooze { }
 
-// tg: code/_onclick/hud/slime.dm:2
-[DmPath("/datum/hud/living/slime"), DmGeneratedOnly, DmInert]
-public partial class datum_hud_living_slime : datum_hud_living
+// tg: code/_onclick/hud/slime.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/hud/living/slime")]
+public partial class datum_hud_living_slime
 {
     // tg: code/_onclick/hud/slime.dm:2
     public datum_hud_living_slime()
@@ -2636,9 +2636,9 @@ public partial class datum_hud_robot
     }
 }
 
-// tg: code/_onclick/hud/soulscythe.dm:2
-[DmPath("/datum/hud/soulscythe"), DmGeneratedOnly, DmInert]
-public partial class datum_hud_soulscythe : datum_hud
+// tg: code/_onclick/hud/soulscythe.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/hud/soulscythe")]
+public partial class datum_hud_soulscythe
 {
     // tg: code/_onclick/hud/soulscythe.dm:2
     public datum_hud_soulscythe()

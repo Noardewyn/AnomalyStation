@@ -1768,23 +1768,74 @@ public sealed partial class TgState
         1.2f, "#494949");
 }
 
-// tg: code/_onclick/hud/screen_objects/screen_objects.dm:1346
+// tg: code/_onclick/hud/screen_objects/screen_objects.dm:1336
+/// The blood level display: a number on a blood drop, updated on every life tick of a mob that always knows its blood and whose
+/// blood changes every tick (the soulscythe's spirit).
 public partial class atom_movable_screen_blood_level : atom_movable_screen
 {
+    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1325  #define FORMAT_BLOOD_LEVEL_HUD_MAPTEXT(value) (file-local, #undef at :1353)
+    internal static string FORMAT_BLOOD_LEVEL_HUD_MAPTEXT(object value) => MAPTEXT(Dm.text("<div align='center' valign='middle' style='position:relative; top:0px; left:6px'><font color='#FFDDDD'>[]</font></div>", round(Dm.num(value), 1)));
+
+    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1340
+    [DmParams("mapload", "hud_owner")]
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        datum_hud hud_owner = Dm.arg<datum_hud>(__extra, 0);
+        object dot = base.Initialize(mapload, __extra);
+        if (hud_owner == null)
+            return INITIALIZE_HINT_QDEL;
+        RegisterSignal(hud_owner.mymob, COMSIG_LIVING_LIFE, nameof(on_mob_life));
+        return dot;
+    }
+
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1346
     public virtual void on_mob_life(mob_living source = null, object seconds_per_tick = null)
     {
-        Dm.NotTranslated("code/_onclick/hud/screen_objects/screen_objects.dm:1346", "on_mob_life: M4a P2 (skeleton)");
+        // SIGNAL_HANDLER
+        if (!isliving(source))
+            return;
+        maptext = FORMAT_BLOOD_LEVEL_HUD_MAPTEXT(source.get_blood_volume());
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/screen_objects.dm:1382
+// tg: code/_onclick/hud/screen_objects/screen_objects.dm:1358
+/// A player slime's power level display: its power out of the most, with a shock picture from power 7 up.
 public partial class atom_movable_screen_slime_power : atom_movable_screen
 {
+    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1367
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        object dot = await base.Click(location, control, @params);
+        to_chat(usr, span_notice(I18n.T("Shows you how much electricity they are generating. The higher this is, the higher chance you will strike with overwhelming electrical force.")));
+        return dot;
+    }
+
+    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1371
+    [DmParams("mapload", "hud_owner")]
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        update_maptext();
+        return dot;
+    }
+
+    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1375
+    public override async DmTask<object> update_icon_state(params object[] __extra)
+    {
+        object dot = await base.update_icon_state(__extra);
+        icon_state = Dm.str(base_icon_state);
+        if (hud?.mymob is mob_living_basic_slime slime_owner && slime_owner.powerlevel >= 7)
+            icon_state += "_shock";
+        return dot;
+    }
+
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1382
     public virtual void update_maptext()
     {
-        Dm.NotTranslated("code/_onclick/hud/screen_objects/screen_objects.dm:1382", "update_maptext: M4a P2 (skeleton)");
+        if (hud?.mymob is not mob_living_basic_slime slime_owner)
+            return;
+        maptext = atom_movable_screen_xenobio_console.FORMAT_XENOBIO_HUD_MAPTEXT(Dm.text("[]/[]", slime_owner.powerlevel, SLIME_MAX_POWER));
+        update_appearance(UPDATE_ICON);
     }
 }
 

@@ -60,7 +60,6 @@ Dm.Deferred	194	code/game/machinery/computer/_computer.dm:84	C	DV12: emissives a
 Dm.Deferred	195	code/game/machinery/computer/communications.dm:331	C	cross-server messages: one server (rules 13)		ui_act sendToOtherSector: the cross-server messages (other servers)	src/Core/Tg/game/machinery/computer/communications.cs:365	
 Dm.Deferred	199	code/game/machinery/newscaster/newscaster_data.dm:275	C	D104: the photo's PNG in the round's log folder		save_photo: the photo's PNG in the round's log folder (the server renders no icons, D104)	src/Core/Tg/game/machinery/newscaster/newscaster_data.cs:291	
 Dm.Deferred	201	code/_onclick/item_attack.dm:79	B	2: tutorials (SStutorials)		melee_attack_chain: SStutorials.suggest_tutorial (the switch_hands and drop tutorials; SStutorials is not declared; tutorials, M10+)	src/Core/Tg/_onclick/item_attack.cs:120	B11
-Dm.Deferred	209	code/_onclick/hud/ghost.dm:17	B	2: interface: the ghost HUD's scanner and data HUD toggles		initialize_screen_objects: the scanner and HUD toggle boxes (the scans and data HUDs, out of the minimal ghost scope, D151; M10+)	src/Core/Tg/_onclick/hud/ghost.cs:37	B11
 Dm.Deferred	217	code/_onclick/hud/screen_objects/map_view.dm:41	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_display: delete_parallax of the map (2D presentation, not drawn by the 3D client)	src/Core/Tg/_onclick/hud/screen_objects/map_view.cs:69	
 Dm.Deferred	218	code/_onclick/hud/screen_objects/map_view.dm:50	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_display: the map's parallax and popup planes' perspective (2D presentation, not drawn by the 3D client)	src/Core/Tg/_onclick/hud/screen_objects/map_view.cs:78	
 Dm.Deferred	219	code/_onclick/hud/screen_objects/map_view.dm:104	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		display_to_client: the popup plane master group and the map's parallax (2D presentation, not drawn by the 3D client)	src/Core/Tg/_onclick/hud/screen_objects/map_view.cs:125	
@@ -569,7 +568,6 @@ not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays
 not-translated s109		`modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and	C	logs: log_silicon and the bots' admin logs				
 not-translated s109		live-partial rows of section "Gaps C3"	B	2: admin VV; 4: antag: ninja drain (mop fantasy is A elsewhere)				B16
 not-translated s110		`space_fauna/` `revenant/`, `space_dragon/`, `demon/`, `spider/` but	B	4: antag/events: revenant, space dragon, demons, meteor heart (Araneus live)				
-not-translated s110		`modules/mob/living/basic/slime/`	B	2: other mobs' HUDs (player slime HUD and power display)				B11
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
 not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg voice filter graphs played plain				
@@ -809,7 +807,6 @@ not-translated s236		goldgrub.dm:151	SITE
 not-translated s236		raptor_dex.dm:32, :43-47, raptordex.dm:23, :34-38	C	DV619: the client draws the pictures from icon states				
 not-translated s236		the mobs' 3D models	C	models: required-models.md (Lavaland and ice moon mobs)				
 not-translated s237		_megafauna.dm:69, boss.dm:44	C	seethrough_mob: a 2D large-sprite trick (DV499)				
-not-translated s237		_onclick/hud/soulscythe.dm	B	2: interface: other mobs' HUDs (the soulscythe spirit)			_onclick/hud/soulscythe.dm; (inert)	B11
 not-translated s237		megafauna/legion.dm:114	SITE					
 not-translated s237		create_legion_turrets.dm:81	C	DV623: deliberate fix of a tg bug				
 not-translated s237		mining_loot/megafauna/the_thing.dm:129, :165	C	DV624: deliberate deviation				

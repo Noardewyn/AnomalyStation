@@ -302,7 +302,6 @@ Teleport buttons, the chat links (`Topic`, `observer_view`), the double click (`
 | `code/controllers/subsystem/points_of_interest.dm` callers | `make_point_of_interest` and `remove_point_of_interest` of the cult runes, the heretic's final lock (`lock_final.dm`) and CTF (the nuke and its disk, mechs, eye mobs, the immovable rod, his grace, the eightball, the blob core, mob spawners, the deadchat control component, the horrific necktie, the infiltrator shuttle, the colossus and ash drake loot, the pulse rifle, the greentext and the phylactery are live) | their files are not translated | with their files | — |
 | `_onclick/observer.dm:56`, `:76-85`, `computer.dm:414`, the observer rows of `live-partial.txt` "Ghosts" | the admin ghost's clicks and AI interaction (`isAdminGhostAI` reads FALSE), the teleporter hub's click-through; a ghost's single click (`ClickOn`, tg's `attack_ghost`: examine, machine windows to observers, the scans) is translated since E2 (D287), `DblClickOn` and `Topic` since M10x slice C | an admin ghost's clicks (the `Dm.NotTranslated` stubs of the control clicks) | M10+ (admin tooling) | `_onclick/observer.cs`, `Generated/LivePartial/mob.g.cs` |
 | `code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676` | the View Range and Add View Range verbs (DV390: the client has no view size); the ghost-see, darkness and manifest verbs and `_pointed` are translated (leftovers LO1), boo, possess, the darkness and HUD switches and the manifest are the ghost menu's (silicons SI6) | nothing (no command bar) | never as such (DV390) | `modules/mob/dead/observer/observer.cs` |
-| `_onclick/hud/ghost.dm:17` | the ghost HUD's HUD-box buttons (`Dm.Deferred` lines; the floor changer in B11, Orbit and Teleport translated in M10x slice C, DNR and settings in silicons SI6, the spawners menu button in SI7, the minigames button in gaps S4d, the language menu button in gaps L2) | every ghost HUD | M10+ (out of D151's scope) | `_onclick/hud/ghost.cs` |
 | `code/modules/mob/dead/observer/observer.dm:378` | Re-enter Corpse: the lag switch's disabled-keyloop notice (`Dm.Deferred`; its measures are off) | a ghost re-entering a dead body | M10 (the lag switch) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/mob/dead/observer/observer.dm:848` | `can_perform_action`: `isAdminGhostAI(usr)` of an admin (`Dm.NotTranslated`; FALSE for a player) | an admin ghost | M10 (admin tooling) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/mob/dead/dead.dm:24`, `:36-77` | the Server Hop verb and its assignment with a cross-server config (`Dm.NotTranslated`) | a cross-server config | after the core version (one server) | `modules/mob/dead/dead.cs` |
@@ -1580,7 +1579,6 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `space_fauna/` `revenant/`, `space_dragon/`, `demon/`, `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (revenant, dragon, demons, the spider nest, the meteor heart; the morph came with group 3's A10, the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
-| `modules/mob/living/basic/slime/` | `_onclick/hud/slime.dm` and `screen_objects.dm:1359`: a player slime's HUD and power display | a player slime | P-science | `slime/slime.cs`, `slime/life.cs` |
 | `controllers/subsystem/minor_mapping.dm:108` | the hull weakpoints (the type is inert); the migration and the flat satchels under the floor run (LO14) | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `datums/components/butchering.dm` recycler, mecha, wearable | the recycler's, the mech drill's and the wearable's variants (a person's limb, the replacement limb and the neck slice are translated) | a recycler, a mech | M10+ | `datums/components/butchering.cs` |
@@ -3968,7 +3966,6 @@ turf lists (two colossus bolts on one wall in a tick); a hotspot made on a wall 
 | `_megafauna.dm:79-87`, `boss.dm:118` | the achievements, the score and the medals of a megafauna or a boss kill; the `kill_achievement` element gives its awards since interface B1 | a megafauna's death | the achievements (D332, owner-deferred) | `datums/elements/kill_achievement.cs` |
 | `_megafauna.dm:69`, `boss.dm:44` | the see-through of a big mob (`seethrough_mob`: a client image trick for large sprites) stays inert | always | M10+ (the client) | (inert) |
 | `_maps/map_files/IceBoxStation`, the ice moon's ruins | the wendigo's, the frost miner's, the clockwork defender's and the Thing's arenas: the ice moon is not loaded, so they live only where something spawns them | the ice moon | the ice moon (not loaded) | (not loaded) |
-| `_onclick/hud/soulscythe.dm` | the soulscythe spirit's HUD (its blood level) | a possessed soulscythe | the HUD screens | (inert) |
 | `megafauna/legion.dm:114` | the small legion's eyes glowing (`emissive_appearance`) | always | DV12 | `megafauna/legion.cs` |
 | `create_legion_turrets.dm:81` | tg passes the sentinel's tracer icon and state swapped, so its tracer draws nothing; here it draws (DV623) | a legion sentinel | DV623 | `datums/actions/mobs/create_legion_turrets.cs` |
 | `mining_loot/megafauna/the_thing.dm:129`, `:165` | the AI's `deployed_shell` is not set to the human shell the AI-uplink brain puts it in (DV624) | an AI deployed into the brain's body | DV624 | `mining_loot/megafauna/the_thing.cs` |
@@ -4983,6 +4980,24 @@ flat on its tiles and plays tg's shine on it (DV1345).
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `screen_objects.dm:159` | `isAdminGhostAI(usr)`: an admin observer with the AI interaction on may use the area creator; no observer passes it until the admin ghost's AI interaction is ported | an admin ghost's click on the button (no observer HUD has it) | interface B13 | `screen_objects/screen_objects.cs` |
+
+## 370. Other mobs' HUDs (interface.md B11, D430)
+
+Translated: the floor changer on every HUD tg gives one (`human.dm:12`, `robot.dm:27`, `ghost.dm:15`, `alien_larva.dm:7`,
+`alien.dm:15`, `guardian.dm:4`, `generic_dextrous.dm:24`, `living.dm:6`), the dextrous HUD's area creator, the living HUD's combat
+toggle and stamina display (`living.dm:4`, `:6`); the ghost HUD's scanner and HUD toggle boxes (`ghost.dm:17`,
+`screen_objects/ghost.dm:74-149`: the health, chem and gas scanners, ghost vision, the data HUDs, the t-ray view and the darkness
+level, three to a row; the observer's `tray_view` verb, `observer.dm:567`, with them); the player slime's HUD (`hud/slime.dm`: its
+hunger display and power level display, `screen_objects.dm:1358-1387`, refreshed from `adjust_power_level` and a split as tg does);
+the soulscythe spirit's HUD (`hud/soulscythe.dm`: the blood level display, `screen_objects.dm:1336-1351`, and the combat toggle at the
+zone selector's place). tg's spirit never gets `COMSIG_LIVING_LIFE` (its `Life` skips the parent), so its display stays blank in tg:
+the spirit refreshes it itself (DV1350). Left: the tutorials (`modules/tutorials`, `item_attack.dm:79`, section 1's row), the
+package's third part. The vampire's blood level display (`vampire.dm:75`) counts its blood with the display's translation. The
+blood worm's waits for its antagonist:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `blood_worm/blood_worm_host_handling.dm:256` | the blood worm host's blood level display (the blood worm waits for its antagonist, D333) | a blood worm in a host | the blood worm | (none) |
 
 ## 371. The minimap (interface.md B12, D430)
 

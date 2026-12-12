@@ -14,7 +14,8 @@ namespace Anomaly.Core.Tests.Interface;
 /// The other mobs' HUD buttons in a booted two-level toy room: every HUD tg gives a floor changer has it at tg's place (the human's
 /// and the ghost's vertical one), the dextrous HUD its area creator, the living HUD of a basic mob its combat toggle and stamina
 /// display; a ghost's changer takes it up and down a level, a basic mob's toggle switches its combat mode and its stamina display
-/// follows its stamina loss.
+/// follows its stamina loss. The ghost's HUD boxes toggle its scanners and vision; a player slime sees its hunger and power, the
+/// soulscythe's spirit its blood.
 /// </summary>
 public class MobHudButtonsTests
 {
@@ -139,6 +140,124 @@ public class MobHudButtonsTests
         float maxHealth = r.In(() => Dm.num(mouse.maxHealth));
         Assert.True(loss > 0, "the mouse took stamina damage");
         Assert.Equal($"stamina_{(int)Math.Ceiling(loss / (maxHealth * 0.2f))}", r.In(() => stamina.icon_state as string));
+        r.AssertNoRuntimes();
+    }
+
+    // A ghost of a player who joined at (x, y) and left the body.
+    private static (mob_dead_observer Ghost, client Player) Ghost(AudioRoom r, mob_living_carbon_human body)
+    {
+        client player = r.In(() => body.client);
+        r.In(() => body.ghostize(TRUE));
+        r.Step(4);
+        return (Assert.IsType<mob_dead_observer>(r.In(() => player.mob)), player);
+    }
+
+    [Fact]
+    public void A_ghosts_HUD_boxes_stand_three_to_a_row_and_toggle_its_scanners_and_vision()
+    {
+        var (r, bob) = Room(19204);
+        var (ghost, player) = Ghost(r, bob);
+
+        // ghost.dm:17-19: valid_subtypesof(hudbox) in tg's order, at position_hudbox(i - 1)
+        Type[] order =
+        {
+            typeof(atom_movable_screen_ghost_hudbox_health_scanner), typeof(atom_movable_screen_ghost_hudbox_chem_scanner),
+            typeof(atom_movable_screen_ghost_hudbox_gas_scanner), typeof(atom_movable_screen_ghost_hudbox_ghost),
+            typeof(atom_movable_screen_ghost_hudbox_data_huds), typeof(atom_movable_screen_ghost_hudbox_tray_icon),
+            typeof(atom_movable_screen_ghost_hudbox_darkness_level),
+        };
+        for (int i = 1; i <= order.Length; i++)
+        {
+            atom box = Button(r, ghost, $"ghost_hudbox:{i}");
+            Assert.IsType(order[i - 1], box);
+            Assert.Equal($"SOUTH:{6 + (i - 1) / 3 * 16}, CENTER+5:{7 + (i - 1) % 3 * 15}", r.In(() => ((atom_movable)box).screen_loc as string));
+            Assert.True(r.In(() => Dm.@in(box, ghost.client.screen)), $"box {i} is on the screen");
+            // screen_objects/ghost.dm:82: the toggle's own picture over the box
+            string picture = r.In(() => Dm.str(((atom_movable_screen_ghost_hudbox)box).hud_icon_state));
+            Assert.Contains(picture, r.In(() => Dm.each(box.overlays).Select(o => o is string st ? st : Dm.str((o as IDmAppearance)?.icon_state)).ToList()));
+        }
+
+        // the health scanner box flips GHOST_HEALTH and lights up while it is on (screen_objects/ghost.dm:86-107)
+        atom health = Button(r, ghost, "ghost_hudbox:1");
+        bool scanning = r.In(() => Dm.truthy(Dm.bitand(ghost.ghost_hud_flags, GHOST_HEALTH)));
+        r.Command(() => ClientSeam.Click(player, health, "icon-x=16;icon-y=16;left=1;button=left"));
+        r.Step(2);
+        Assert.NotEqual(scanning, r.In(() => Dm.truthy(Dm.bitand(ghost.ghost_hud_flags, GHOST_HEALTH))));
+        Assert.Equal(scanning ? "smallbox" : "smallbox_active", r.In(() => health.icon_state as string));
+
+        // the data HUDs box shows and hides the data HUDs (observer.dm:618)
+        atom data = Button(r, ghost, "ghost_hudbox:5");
+        bool huds = r.In(() => Dm.truthy(Dm.bitand(ghost.ghost_hud_flags, GHOST_DATA_HUDS)));
+        Assert.Equal(huds ? "smallbox_active" : "smallbox", r.In(() => data.icon_state as string));
+        r.Command(() => ClientSeam.Click(player, data, "icon-x=16;icon-y=16;left=1;button=left"));
+        r.Step(2);
+        Assert.NotEqual(huds, r.In(() => Dm.truthy(Dm.bitand(ghost.ghost_hud_flags, GHOST_DATA_HUDS))));
+        Assert.Equal(huds ? "smallbox" : "smallbox_active", r.In(() => data.icon_state as string));
+
+        // the darkness box cycles the lighting cutoff (observer.dm:520); the tray box runs a t-ray scan; neither ever lights up
+        float cutoff = r.In(() => Dm.num(ghost.lighting_cutoff));
+        atom darkness = Button(r, ghost, "ghost_hudbox:7");
+        r.Command(() => ClientSeam.Click(player, darkness, "icon-x=16;icon-y=16;left=1;button=left"));
+        r.Step(2);
+        Assert.NotEqual(cutoff, r.In(() => Dm.num(ghost.lighting_cutoff)));
+        Assert.Equal("smallbox", r.In(() => darkness.icon_state as string));
+        atom tray = Button(r, ghost, "ghost_hudbox:6");
+        r.Command(() => ClientSeam.Click(player, tray, "icon-x=16;icon-y=16;left=1;button=left"));
+        r.Step(2);
+        Assert.Equal("smallbox", r.In(() => tray.icon_state as string));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void A_player_slimes_HUD_shows_its_hunger_and_power()
+    {
+        var (r, _) = Room(19205);
+        var slime = Play(r, r.In(() => Dm.@new<mob_living_basic_slime>(locate(6, 2, 1))), "Slime");
+        var hunger = Assert.IsType<atom_movable_screen_hunger>(Button(r, slime, HUD_MOB_HUNGER));
+        Assert.Equal(ui_slime_hunger, r.In(() => hunger.screen_loc as string));
+        var power = Assert.IsType<atom_movable_screen_slime_power>(Button(r, slime, HUD_MOB_SLIME_POWER));
+        Assert.Equal(ui_slime_powerlevel, r.In(() => power.screen_loc as string));
+        Assert.True(r.In(() => Dm.@in(power, slime.client.screen)), "the power display is on the slime's screen");
+
+        // life.dm:75: a change of power rewrites the display; from 7 up it shows the shock picture (screen_objects.dm:1375)
+        (string text, string state) low = r.In(() =>
+        {
+            slime.adjust_power_level(-SLIME_MAX_POWER);
+            slime.adjust_power_level(3);
+            return (Dm.str(power.maptext), power.icon_state as string);
+        });
+        Assert.Contains($">3/{SLIME_MAX_POWER}<", low.text);
+        Assert.Equal("slime_display", low.state);
+        (string text, string state) high = r.In(() =>
+        {
+            slime.adjust_power_level(SLIME_MAX_POWER);
+            return (Dm.str(power.maptext), power.icon_state as string);
+        });
+        Assert.Contains($">{SLIME_MAX_POWER}/{SLIME_MAX_POWER}<", high.text);
+        Assert.Equal("slime_display_shock", high.state);
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void The_soulscythe_spirits_HUD_shows_its_blood_and_its_combat_toggle()
+    {
+        var (r, _) = Room(19206);
+        var spirit = Play(r, r.In(() => Dm.@new<mob_living_basic_soulscythe>(locate(6, 2, 1))), "Spirit");
+        var blood = Assert.IsType<atom_movable_screen_blood_level>(Button(r, spirit, HUD_MOB_BLOOD_LEVEL));
+        Assert.Equal(ui_blooddisplay, r.In(() => blood.screen_loc as string));
+        var toggle = Assert.IsType<atom_movable_screen_combattoggle_flashy>(Button(r, spirit, HUD_MOB_INTENTS));
+        Assert.Equal(ui_zonesel, r.In(() => toggle.screen_loc as string));
+
+        // the blood display follows the spirit's blood every life tick
+        r.Step(3 * Second);
+        (string text, float volume) seen = r.In(() => (Dm.str(blood.maptext), Dm.num(spirit.get_blood_volume())));
+        Assert.Contains($">{(int)MathF.Round(seen.volume)}<", seen.text);
+
+        client player = r.In(() => spirit.client);
+        bool before = r.In(() => Dm.truthy(spirit.combat_mode));
+        r.Command(() => ClientSeam.Click(player, toggle, "icon-x=16;icon-y=16;left=1;button=left"));
+        r.Step(2);
+        Assert.NotEqual(before, r.In(() => Dm.truthy(spirit.combat_mode)));
         r.AssertNoRuntimes();
     }
 }

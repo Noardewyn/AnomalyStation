@@ -4979,9 +4979,9 @@ public partial class atom_movable_screen_ghost_minigames_menu
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/ghost.dm:75
-[DmPath("/atom/movable/screen/ghost/hudbox"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_ghost_hudbox : atom_movable_screen_ghost
+// tg: code/_onclick/hud/screen_objects/ghost.dm:75 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/ghost/hudbox")]
+public partial class atom_movable_screen_ghost_hudbox
 {
     public object hud_icon_state; // tg: code/_onclick/hud/screen_objects/ghost.dm:78
     public object relevant_flag; // tg: code/_onclick/hud/screen_objects/ghost.dm:80
@@ -4995,7 +4995,7 @@ public partial class atom_movable_screen_ghost_hudbox : atom_movable_screen_ghos
 }
 
 // tg: code/_onclick/hud/screen_objects/ghost.dm:110
-[DmPath("/atom/movable/screen/ghost/hudbox/health_scanner"), DmGeneratedOnly, DmInert]
+[DmPath("/atom/movable/screen/ghost/hudbox/health_scanner"), DmGeneratedOnly]
 public partial class atom_movable_screen_ghost_hudbox_health_scanner : atom_movable_screen_ghost_hudbox
 {
     // tg: code/_onclick/hud/screen_objects/ghost.dm:110
@@ -5009,7 +5009,7 @@ public partial class atom_movable_screen_ghost_hudbox_health_scanner : atom_mova
 }
 
 // tg: code/_onclick/hud/screen_objects/ghost.dm:116
-[DmPath("/atom/movable/screen/ghost/hudbox/chem_scanner"), DmGeneratedOnly, DmInert]
+[DmPath("/atom/movable/screen/ghost/hudbox/chem_scanner"), DmGeneratedOnly]
 public partial class atom_movable_screen_ghost_hudbox_chem_scanner : atom_movable_screen_ghost_hudbox
 {
     // tg: code/_onclick/hud/screen_objects/ghost.dm:116
@@ -5023,7 +5023,7 @@ public partial class atom_movable_screen_ghost_hudbox_chem_scanner : atom_movabl
 }
 
 // tg: code/_onclick/hud/screen_objects/ghost.dm:122
-[DmPath("/atom/movable/screen/ghost/hudbox/gas_scanner"), DmGeneratedOnly, DmInert]
+[DmPath("/atom/movable/screen/ghost/hudbox/gas_scanner"), DmGeneratedOnly]
 public partial class atom_movable_screen_ghost_hudbox_gas_scanner : atom_movable_screen_ghost_hudbox
 {
     // tg: code/_onclick/hud/screen_objects/ghost.dm:122
@@ -5037,7 +5037,7 @@ public partial class atom_movable_screen_ghost_hudbox_gas_scanner : atom_movable
 }
 
 // tg: code/_onclick/hud/screen_objects/ghost.dm:128
-[DmPath("/atom/movable/screen/ghost/hudbox/ghost"), DmGeneratedOnly, DmInert]
+[DmPath("/atom/movable/screen/ghost/hudbox/ghost"), DmGeneratedOnly]
 public partial class atom_movable_screen_ghost_hudbox_ghost : atom_movable_screen_ghost_hudbox
 {
     // tg: code/_onclick/hud/screen_objects/ghost.dm:128
@@ -5051,7 +5051,7 @@ public partial class atom_movable_screen_ghost_hudbox_ghost : atom_movable_scree
 }
 
 // tg: code/_onclick/hud/screen_objects/ghost.dm:134
-[DmPath("/atom/movable/screen/ghost/hudbox/data_huds"), DmGeneratedOnly, DmInert]
+[DmPath("/atom/movable/screen/ghost/hudbox/data_huds"), DmGeneratedOnly]
 public partial class atom_movable_screen_ghost_hudbox_data_huds : atom_movable_screen_ghost_hudbox
 {
     // tg: code/_onclick/hud/screen_objects/ghost.dm:134
@@ -5065,7 +5065,7 @@ public partial class atom_movable_screen_ghost_hudbox_data_huds : atom_movable_s
 }
 
 // tg: code/_onclick/hud/screen_objects/ghost.dm:140
-[DmPath("/atom/movable/screen/ghost/hudbox/tray_icon"), DmGeneratedOnly, DmInert]
+[DmPath("/atom/movable/screen/ghost/hudbox/tray_icon"), DmGeneratedOnly]
 public partial class atom_movable_screen_ghost_hudbox_tray_icon : atom_movable_screen_ghost_hudbox
 {
     // tg: code/_onclick/hud/screen_objects/ghost.dm:140
@@ -5079,7 +5079,7 @@ public partial class atom_movable_screen_ghost_hudbox_tray_icon : atom_movable_s
 }
 
 // tg: code/_onclick/hud/screen_objects/ghost.dm:146
-[DmPath("/atom/movable/screen/ghost/hudbox/darkness_level"), DmGeneratedOnly, DmInert]
+[DmPath("/atom/movable/screen/ghost/hudbox/darkness_level"), DmGeneratedOnly]
 public partial class atom_movable_screen_ghost_hudbox_darkness_level : atom_movable_screen_ghost_hudbox
 {
     // tg: code/_onclick/hud/screen_objects/ghost.dm:146
@@ -6305,7 +6305,7 @@ public partial class atom_movable_screen_hunger_bar
 }
 
 // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1336 (the var block of a hand-written class)
-[DmPath("/atom/movable/screen/blood_level"), DmInert]
+[DmPath("/atom/movable/screen/blood_level")]
 public partial class atom_movable_screen_blood_level
 {
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1336
@@ -6318,7 +6318,7 @@ public partial class atom_movable_screen_blood_level
 }
 
 // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1359 (the var block of a hand-written class)
-[DmPath("/atom/movable/screen/slime_power"), DmInert]
+[DmPath("/atom/movable/screen/slime_power")]
 public partial class atom_movable_screen_slime_power
 {
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1359

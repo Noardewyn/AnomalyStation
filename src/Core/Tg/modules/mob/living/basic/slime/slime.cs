@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps package C4): the extract crossbreeds and the slime's own HUD wait with xenobiology (rows).
+// The whole file (gaps package C4): the extract crossbreeds wait with xenobiology (rows).
 
 /// Basically a big bag of nutrition that grows and splits. Slimes also have several life stages and a lot of potential targets.
 // tg: code/modules/mob/living/basic/slime/slime.dm:7

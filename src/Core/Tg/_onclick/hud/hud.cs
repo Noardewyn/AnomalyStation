@@ -737,6 +737,8 @@ public partial class datum_hud : datum
     // "hand_slot:[slot]". GAP(lead): the macros have no Defines member yet: local copies (I1 cleanup).
     internal static string HUD_KEY_ITEM_SLOT(object slot) => Dm.text("item_slot:[]", slot);
     internal static string HUD_KEY_HAND_SLOT(object slot) => Dm.text("hand_slot:[]", slot);
+    // tg: code/__DEFINES/hud.dm:124  #define HUD_KEY_GHOST_HUDBOX(slot) "ghost_hudbox:[slot]"
+    internal static string HUD_KEY_GHOST_HUDBOX(object slot) => Dm.text("ghost_hudbox:[]", slot);
 
     // tg: code/__HELPERS/hud.dm:1  /proc/ui_hand_position(i) //values based on old hand ui positions (CENTER:-/+16,SOUTH:5)
     // GAP(lead): __HELPERS/hud.dm has no GlobalProcs members yet: local copies (I1 cleanup).

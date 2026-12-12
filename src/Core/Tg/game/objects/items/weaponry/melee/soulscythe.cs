@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. The var blocks are generated. The spirit's HUD (_onclick/hud/soulscythe.dm, its blood level) waits for the
-// HUD screens.
+// The whole file. The var blocks are generated. The spirit's HUD is _onclick/hud/soulscythe.cs.
 
 // tg: code/game/objects/items/weaponry/melee/soulscythe.dm:3
 public partial class obj_item_soulscythe : obj_item
@@ -353,6 +352,9 @@ public partial class mob_living_basic_soulscythe : mob_living_basic
     {
         if (!IS_UNCONSCIOUS_OR_CRIT(this))
             adjust_blood_volume(round(1 * Dm.num(seconds_per_tick)), maximum: obj_item_soulscythe.MAX_BLOOD_LEVEL);
+        // DEVIATION(DV1350): tg's Life never calls the parent, so COMSIG_LIVING_LIFE never reaches the blood level display that
+        // the spirit's HUD registers for it and the display stays blank; the display is refreshed here instead.
+        (hud_used?.screen_objects[HUD_MOB_BLOOD_LEVEL] as atom_movable_screen_blood_level)?.on_mob_life(this, seconds_per_tick);
         return null;
     }
 }

@@ -121,6 +121,7 @@ public partial class mob_living_basic_slime
     public virtual void adjust_power_level(object to_adjust = null)
     {
         powerlevel = Dm.clamp(powerlevel + Dm.num(to_adjust), SLIME_MIN_POWER, SLIME_MAX_POWER);
-        // The power display (screen_objects.dm:1359) is the slime's own HUD: a player slime's, a row.
+        atom_movable_screen_slime_power power_hud = hud_used?.screen_objects[HUD_MOB_SLIME_POWER] as atom_movable_screen_slime_power;
+        power_hud?.update_maptext();
     }
 }

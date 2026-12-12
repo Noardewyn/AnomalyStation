@@ -685,6 +685,28 @@ public partial class mob_dead_observer : mob_dead
         Waiting.Detach(__gvb_view_manifest(Dm.list()));
     }
 
+    // tg: code/modules/mob/dead/observer/observer.dm:567  GAME_VERB(/mob/dead/observer, tray_view, "T-ray scan", null): the verb's
+    // body (the ghost HUD's Tray View box and the ghost menu's T-ray button run the same scan)
+    public virtual async DmTask __gvb_tray_view(DmList structured_args = null)
+    {
+        await DmTask.CompletedTask;
+        if (lag_switch_measure(DISABLE_GHOST_ZOOM_TRAY) && client?.holder == null)
+        {
+            to_chat(usr, span_notice(I18n.T("That verb is currently globally disabled.")));
+            return;
+        }
+        t_ray_scan(this);
+    }
+
+    // tg: code/modules/mob/dead/observer/observer.dm:567  the verb (as toggle_ghostsee's): the body does not sleep
+    public virtual void tray_view(params object[] __extra)
+    {
+        mob resolved_caller = usr ?? this;
+        if (resolved_caller.client == null)
+            return;
+        Waiting.NoSleep(__gvb_tray_view(Dm.list()));
+    }
+
     // tg: code/modules/mob/dead/observer/observer.dm:538  GAME_VERB(/mob/dead/observer, observe, "Observe", null): the verb's body
     // (M10x slice C). tg's ways in are the verb panel and the command bar, which the port has not; the orbit menu's auto-observe
     // reaches do_observe (orbit.dm:40).

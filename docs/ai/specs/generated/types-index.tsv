@@ -8649,8 +8649,8 @@ type	/datum/hud/living	/datum/hud	code/_onclick/hud/living.dm:1	base	datum_hud_l
 proc	/datum/hud/living	initialize_screen_objects	code/_onclick/hud/living.dm:1		yes	full	proc
 type	/datum/hud/living/ooze	/datum/hud/living	code/_onclick/hud/ooze.dm:2	live	datum_hud_living_ooze	1	0
 proc	/datum/hud/living/ooze	initialize_screen_objects	code/_onclick/hud/ooze.dm:2		yes	full	proc
-type	/datum/hud/living/slime	/datum/hud/living	code/_onclick/hud/slime.dm:2	inert	datum_hud_living_slime	0	0
-proc	/datum/hud/living/slime	initialize_screen_objects	code/_onclick/hud/slime.dm:4		no	-	proc
+type	/datum/hud/living/slime	/datum/hud/living	code/_onclick/hud/slime.dm:2	live	datum_hud_living_slime	1	0
+proc	/datum/hud/living/slime	initialize_screen_objects	code/_onclick/hud/slime.dm:4		yes	full	proc
 type	/datum/hud/living/mulebot	/datum/hud/living	code/modules/mob/living/basic/bots/mulebot/mulebot_hud.dm:72	live	datum_hud_living_mulebot	1	0
 proc	/datum/hud/living/mulebot	initialize_screen_objects	code/modules/mob/living/basic/bots/mulebot/mulebot_hud.dm:72		yes	full	proc
 type	/datum/hud/pai	/datum/hud	code/_onclick/hud/pai.dm:3	live	datum_hud_pai	1	0
@@ -8660,8 +8660,8 @@ type	/datum/hud/revenant	/datum/hud	code/_onclick/hud/revenanthud.dm:2	inert	dat
 proc	/datum/hud/revenant	initialize_screen_objects	code/_onclick/hud/revenanthud.dm:4		no	-	proc
 type	/datum/hud/robot	/datum/hud	code/_onclick/hud/robot.dm:2	live	datum_hud_robot	1	0
 proc	/datum/hud/robot	initialize_screen_objects	code/_onclick/hud/robot.dm:4		yes	full	proc
-type	/datum/hud/soulscythe	/datum/hud	code/_onclick/hud/soulscythe.dm:2	inert	datum_hud_soulscythe	0	0
-proc	/datum/hud/soulscythe	initialize_screen_objects	code/_onclick/hud/soulscythe.dm:4		no	-	proc
+type	/datum/hud/soulscythe	/datum/hud	code/_onclick/hud/soulscythe.dm:2	live	datum_hud_soulscythe	1	0
+proc	/datum/hud/soulscythe	initialize_screen_objects	code/_onclick/hud/soulscythe.dm:4		yes	full	proc
 type	/datum/inventory_slot	/datum	code/_onclick/hud/inventory_slot.dm:11	base	datum_inventory_slot	1	0
 proc	/datum/inventory_slot	create_element	code/_onclick/hud/inventory_slot.dm:29	hud	yes	full	proc root
 proc	/datum/inventory_slot	get_slot_item	code/_onclick/hud/inventory_slot.dm:38	owner	yes	full	proc root
@@ -50535,18 +50535,18 @@ proc	/atom/movable/screen/ghost/settings	MouseEntered	code/_onclick/hud/screen_o
 proc	/atom/movable/screen/ghost/settings	Click	code/_onclick/hud/screen_objects/ghost.dm:62		yes	full	proc
 type	/atom/movable/screen/ghost/minigames_menu	/atom/movable/screen/ghost	code/_onclick/hud/screen_objects/ghost.dm:66	live	atom_movable_screen_ghost_minigames_menu	1	0
 proc	/atom/movable/screen/ghost/minigames_menu	Click	code/_onclick/hud/screen_objects/ghost.dm:70		yes	full	proc
-type	/atom/movable/screen/ghost/hudbox	/atom/movable/screen/ghost	code/_onclick/hud/screen_objects/ghost.dm:75	inert	atom_movable_screen_ghost_hudbox	0	0
-proc	/atom/movable/screen/ghost/hudbox	update_overlays	code/_onclick/hud/screen_objects/ghost.dm:82		no	-	proc
-proc	/atom/movable/screen/ghost/hudbox	update_icon_state	code/_onclick/hud/screen_objects/ghost.dm:86		no	-	proc
-proc	/atom/movable/screen/ghost/hudbox	is_active	code/_onclick/hud/screen_objects/ghost.dm:94	observer	no	-	proc root
-proc	/atom/movable/screen/ghost/hudbox	Click	code/_onclick/hud/screen_objects/ghost.dm:97	location,control,params	no	-	proc
-type	/atom/movable/screen/ghost/hudbox/health_scanner	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:110	inert	atom_movable_screen_ghost_hudbox_health_scanner	0	0
-type	/atom/movable/screen/ghost/hudbox/chem_scanner	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:116	inert	atom_movable_screen_ghost_hudbox_chem_scanner	0	0
-type	/atom/movable/screen/ghost/hudbox/gas_scanner	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:122	inert	atom_movable_screen_ghost_hudbox_gas_scanner	0	0
-type	/atom/movable/screen/ghost/hudbox/ghost	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:128	inert	atom_movable_screen_ghost_hudbox_ghost	0	0
-type	/atom/movable/screen/ghost/hudbox/data_huds	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:134	inert	atom_movable_screen_ghost_hudbox_data_huds	0	0
-type	/atom/movable/screen/ghost/hudbox/tray_icon	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:140	inert	atom_movable_screen_ghost_hudbox_tray_icon	0	0
-type	/atom/movable/screen/ghost/hudbox/darkness_level	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:146	inert	atom_movable_screen_ghost_hudbox_darkness_level	0	0
+type	/atom/movable/screen/ghost/hudbox	/atom/movable/screen/ghost	code/_onclick/hud/screen_objects/ghost.dm:75	live	atom_movable_screen_ghost_hudbox	1	0
+proc	/atom/movable/screen/ghost/hudbox	update_overlays	code/_onclick/hud/screen_objects/ghost.dm:82		yes	full	proc
+proc	/atom/movable/screen/ghost/hudbox	update_icon_state	code/_onclick/hud/screen_objects/ghost.dm:86		yes	full	proc
+proc	/atom/movable/screen/ghost/hudbox	is_active	code/_onclick/hud/screen_objects/ghost.dm:94	observer	yes	full	proc root
+proc	/atom/movable/screen/ghost/hudbox	Click	code/_onclick/hud/screen_objects/ghost.dm:97	location,control,params	yes	full	proc
+type	/atom/movable/screen/ghost/hudbox/health_scanner	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:110	live	atom_movable_screen_ghost_hudbox_health_scanner	0	0
+type	/atom/movable/screen/ghost/hudbox/chem_scanner	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:116	live	atom_movable_screen_ghost_hudbox_chem_scanner	0	0
+type	/atom/movable/screen/ghost/hudbox/gas_scanner	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:122	live	atom_movable_screen_ghost_hudbox_gas_scanner	0	0
+type	/atom/movable/screen/ghost/hudbox/ghost	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:128	live	atom_movable_screen_ghost_hudbox_ghost	0	0
+type	/atom/movable/screen/ghost/hudbox/data_huds	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:134	live	atom_movable_screen_ghost_hudbox_data_huds	0	0
+type	/atom/movable/screen/ghost/hudbox/tray_icon	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:140	live	atom_movable_screen_ghost_hudbox_tray_icon	0	0
+type	/atom/movable/screen/ghost/hudbox/darkness_level	/atom/movable/screen/ghost/hudbox	code/_onclick/hud/screen_objects/ghost.dm:146	live	atom_movable_screen_ghost_hudbox_darkness_level	0	0
 type	/atom/movable/screen/human	/atom/movable/screen	code/_onclick/hud/screen_objects/human.dm:2	live	atom_movable_screen_human	0	0
 type	/atom/movable/screen/human/toggle	/atom/movable/screen/human	code/_onclick/hud/screen_objects/human.dm:5	live	atom_movable_screen_human_toggle	1	0
 proc	/atom/movable/screen/human/toggle	Click	code/_onclick/hud/screen_objects/human.dm:11		yes	full	proc
@@ -50788,14 +50788,14 @@ proc	/atom/movable/screen/hunger	update_hunger_bar	code/_onclick/hud/screen_obje
 type	/atom/movable/screen/hunger_bar	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:1272	live	atom_movable_screen_hunger_bar	1	0
 proc	/atom/movable/screen/hunger_bar	Initialize	code/_onclick/hud/screen_objects/screen_objects.dm:1292	mapload,hud_owner	yes	full	proc
 proc	/atom/movable/screen/hunger_bar	update_fullness	code/_onclick/hud/screen_objects/screen_objects.dm:1298	new_fullness,instant	yes	full	proc root
-type	/atom/movable/screen/blood_level	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:1336	inert	atom_movable_screen_blood_level	1	0
-proc	/atom/movable/screen/blood_level	Initialize	code/_onclick/hud/screen_objects/screen_objects.dm:1340	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/blood_level	on_mob_life	code/_onclick/hud/screen_objects/screen_objects.dm:1346	source,seconds_per_tick	yes	skeleton	proc root
-type	/atom/movable/screen/slime_power	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:1359	inert	atom_movable_screen_slime_power	1	0
-proc	/atom/movable/screen/slime_power	Click	code/_onclick/hud/screen_objects/screen_objects.dm:1367	location,control,params	no	-	proc
-proc	/atom/movable/screen/slime_power	Initialize	code/_onclick/hud/screen_objects/screen_objects.dm:1371	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/slime_power	update_icon_state	code/_onclick/hud/screen_objects/screen_objects.dm:1375		no	-	proc
-proc	/atom/movable/screen/slime_power	update_maptext	code/_onclick/hud/screen_objects/screen_objects.dm:1382		yes	skeleton	proc root
+type	/atom/movable/screen/blood_level	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:1336	live	atom_movable_screen_blood_level	1	0
+proc	/atom/movable/screen/blood_level	Initialize	code/_onclick/hud/screen_objects/screen_objects.dm:1340	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/blood_level	on_mob_life	code/_onclick/hud/screen_objects/screen_objects.dm:1346	source,seconds_per_tick	yes	full	proc root
+type	/atom/movable/screen/slime_power	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:1359	live	atom_movable_screen_slime_power	1	0
+proc	/atom/movable/screen/slime_power	Click	code/_onclick/hud/screen_objects/screen_objects.dm:1367	location,control,params	yes	full	proc
+proc	/atom/movable/screen/slime_power	Initialize	code/_onclick/hud/screen_objects/screen_objects.dm:1371	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/slime_power	update_icon_state	code/_onclick/hud/screen_objects/screen_objects.dm:1375		yes	full	proc
+proc	/atom/movable/screen/slime_power	update_maptext	code/_onclick/hud/screen_objects/screen_objects.dm:1382		yes	full	proc root
 type	/atom/movable/screen/xenobio_console	/atom/movable/screen	code/_onclick/hud/screen_objects/screen_objects.dm:1391	live	atom_movable_screen_xenobio_console	1	0
 proc	/atom/movable/screen/xenobio_console	Initialize	code/_onclick/hud/screen_objects/screen_objects.dm:1397	mapload,hud_owner	yes	full	proc
 proc	/atom/movable/screen/xenobio_console	on_update_hud	code/_onclick/hud/screen_objects/screen_objects.dm:1407	slimes,monkeys,max_slimes	yes	full	proc root
@@ -56296,8 +56296,8 @@ proc	/mob/dead/observer	view_manifest	code/modules/mob/dead/observer/observer.dm
 proc	/mob/dead/observer	__gvb_view_manifest	code/modules/mob/dead/observer/observer.dm:534	structured_args	yes	full	proc root
 proc	/mob/dead/observer	observe	code/modules/mob/dead/observer/observer.dm:538		yes	full	verb root
 proc	/mob/dead/observer	__gvb_observe	code/modules/mob/dead/observer/observer.dm:538	structured_args	yes	full	proc root
-proc	/mob/dead/observer	__gvb_tray_view	code/modules/mob/dead/observer/observer.dm:567	structured_args	no	-	proc root
-proc	/mob/dead/observer	tray_view	code/modules/mob/dead/observer/observer.dm:567		no	-	verb root
+proc	/mob/dead/observer	__gvb_tray_view	code/modules/mob/dead/observer/observer.dm:567	structured_args	yes	full	proc root
+proc	/mob/dead/observer	tray_view	code/modules/mob/dead/observer/observer.dm:567		yes	full	verb root
 proc	/mob/dead/observer	toggle_data_huds	code/modules/mob/dead/observer/observer.dm:575		no	-	verb root
 proc	/mob/dead/observer	__gvb_toggle_data_huds	code/modules/mob/dead/observer/observer.dm:575	structured_args	no	-	proc root
 proc	/mob/dead/observer	toggle_health_scan	code/modules/mob/dead/observer/observer.dm:583		no	-	verb root

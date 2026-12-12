@@ -129,17 +129,19 @@ public class StatPanelTests
     {
         var (r, bob) = Room(19043);
         client c = bob.client;
-        // the preference is on by default, so the login docks the panel
+        // DV1313: the preference is off by default, so the login leaves the panel closed
+        Assert.False(c.dm_stat_panel_shown);
+        r.In(() => Waiting.NoSleep(c.__gvb_toggle_stat_panel()));
+        Assert.True(Dm.truthy(r.In(() => c.prefs.read_preference(typeof(datum_preference_toggle_statpanel)))));
         Assert.True(c.dm_stat_panel_shown);
         r.In(() => Waiting.NoSleep(c.__gvb_toggle_stat_panel()));
         Assert.False(Dm.truthy(r.In(() => c.prefs.read_preference(typeof(datum_preference_toggle_statpanel)))));
-        Assert.False(c.dm_stat_panel_shown); // a human needs no panel of its own
-        r.In(() => Waiting.NoSleep(c.__gvb_toggle_stat_panel()));
-        Assert.True(c.dm_stat_panel_shown);
+        Assert.False(c.dm_stat_panel_shown);
 
-        // admin rights open it, as in tg; DV1313: the toggle (the window's close button) still closes it, and opens it again
-        r.In(() => Waiting.NoSleep(c.__gvb_toggle_stat_panel()));
+        // DV1313: admin rights do not open it (tg's needs_stat_panel); the toggle opens and closes it for admins too
         MakeAdmin(r, bob);
+        Assert.False(c.dm_stat_panel_shown);
+        r.In(() => Waiting.NoSleep(c.__gvb_toggle_stat_panel()));
         Assert.True(c.dm_stat_panel_shown);
         r.In(() => Waiting.NoSleep(c.__gvb_toggle_stat_panel()));
         Assert.False(c.dm_stat_panel_shown);
@@ -185,19 +187,19 @@ public class StatPanelTests
     {
         var (r, bob) = Room(19045);
         client c = bob.client;
-        Assert.True(c.dm_stat_panel_shown);
+        Assert.False(c.dm_stat_panel_shown);
         // tg's skin button runs the hidden Toggle Stat Panel verb by its command name
         r.In(() => ClientSeam.RunVerb(c, "toggle-stat-panel"));
         r.Step(2);
-        Assert.False(c.dm_stat_panel_shown);
+        Assert.True(c.dm_stat_panel_shown);
         // a verb tab's click: the name with dashes for spaces, the case aside
         r.In(() => ClientSeam.RunVerb(c, "Toggle-Stat-Panel"));
         r.Step(2);
-        Assert.True(c.dm_stat_panel_shown);
+        Assert.False(c.dm_stat_panel_shown);
         // a name nobody has is a click on nothing
         r.In(() => ClientSeam.RunVerb(c, "no-such-verb"));
         r.Step(2);
-        Assert.True(c.dm_stat_panel_shown);
+        Assert.False(c.dm_stat_panel_shown);
         r.AssertNoRuntimes();
     }
 

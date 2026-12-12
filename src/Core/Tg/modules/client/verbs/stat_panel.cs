@@ -26,7 +26,9 @@ public partial class client
     {
         //Flip it
         // DEVIATION(DV1313): flips what the player sees, and needs_stat_panel does not keep it open, so the close button closes it for admins too
-        prefs.write_preference(GLOB.preference_entries[typeof(datum_preference_toggle_statpanel)] as datum_preference, dm_stat_panel_shown ? FALSE : TRUE);
+        // write_preference takes the saved form (it deserializes it, as tgui's values), and this preference saves "open" as 2, not TRUE
+        var statpanel = GLOB.preference_entries[typeof(datum_preference_toggle_statpanel)] as datum_preference;
+        prefs.write_preference(statpanel, statpanel.serialize(dm_stat_panel_shown ? FALSE : TRUE));
         dm_stat_panel_shown = Dm.truthy(prefs.read_preference(typeof(datum_preference_toggle_statpanel)));
         await DmTask.CompletedTask;
     }

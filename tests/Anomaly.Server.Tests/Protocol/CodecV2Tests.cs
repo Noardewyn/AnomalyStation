@@ -555,7 +555,9 @@ public class CodecV2Tests
 
         byte[] Craft(Action<Msg.RawWriter> tail) => Msg.Raw(MessageId.MapGrid, r =>
         {
-            r.VarUInt(0).VarUInt(3).VarUInt(3).VarUInt(1).VarUInt(1).String("/t").VarUInt(1).VarUInt(9).VarUInt(0);
+            r.VarUInt(0).VarUInt(3).VarUInt(3).VarUInt(1);
+            r.VarUInt(0).VarUInt(0).VarUInt(0); // version 110: a whole map, not a growth
+            r.VarUInt(1).String("/t").VarUInt(1).VarUInt(9).VarUInt(0);
             tail(r);
             r.VarUInt(0).VarUInt(0).VarUInt(0).Bytes(0, 0, 0, 0); // version 3: no flag runs, no base lights, no base-light runs, no starlight
             r.VarUInt(0).VarUInt(0); // version 5: no gas kinds, no gas cells

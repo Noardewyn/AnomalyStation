@@ -1241,7 +1241,7 @@ public sealed class AdminSqlPanels2GameplayTests : IDisposable
                 DROP TABLE poll_question; DROP TABLE poll_option; DROP TABLE poll_textreply; DROP TABLE poll_vote;
                 DROP TABLE stickyban; DROP TABLE stickyban_matched_ckey; DROP TABLE stickyban_matched_ip; DROP TABLE stickyban_matched_cid;
                 DROP TABLE ipintel; DROP TABLE ipintel_whitelist; DROP TABLE achievements; DROP TABLE achievement_metadata;
-                DROP TABLE fish_progress; DROP TABLE pda_themes_progress;
+                DROP TABLE fish_progress; DROP TABLE pda_themes_progress; DROP TABLE tutorial_completions;
                 PRAGMA user_version = 3;
                 """;
             downgrade.ExecuteNonQuery();
@@ -1249,7 +1249,7 @@ public sealed class AdminSqlPanels2GameplayTests : IDisposable
 
         using var upgraded = new ServerDatabase(path);
         Assert.Equal(ServerDatabase.LatestVersion, upgraded.SchemaVersion);
-        Assert.Equal(5, ServerDatabase.LatestVersion);
+        Assert.True(ServerDatabase.LatestVersion >= 5);
         Assert.Single(upgraded.MessagesOfKey("oldkey"));
         Assert.Single(upgraded.KnownAlts());
         long poll = upgraded.SavePoll(new PollSave(null, "OPTION", null, "1", "DAY", "Upgraded?", null, false, null, "boss", "10.0.0.1", false, false)).Value;

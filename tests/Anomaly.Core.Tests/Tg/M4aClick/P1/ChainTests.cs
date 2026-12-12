@@ -104,10 +104,10 @@ public class ChainTests
         var target = P1.At<obj_item_test_p1_stub>(room, 6, 5);
         var item = P1.Hold<obj_item_test_p1_stub>(room, a);
         P1.Click(room, a, target, Left);
-        // /obj/attackby: an item is not CAN_BE_HIT, so no attack_atom and no afterattack; the chain ends at the tutorial.
+        // /obj/attackby: an item is not CAN_BE_HIT, so no attack_atom and no afterattack; the chain ends at the tutorials'
+        // suggestion, which needs a client (the dummy has none).
         Assert.Equal(new[] { "interact_with_atom ,", "pre_attack" }, item.Trace);
         Assert.Empty(target.Trace);
-        Assert.Contains("code/_onclick/item_attack.dm:79", P1.Deferred(room));
         room.AssertNoRuntimes();
     }
 

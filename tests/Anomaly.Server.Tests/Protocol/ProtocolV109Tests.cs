@@ -21,7 +21,7 @@ public class ProtocolV109Tests
     [Fact]
     public void ThePressHasItsBytesAndRoundTripsWithAndWithoutATurf()
     {
-        Assert.Equal(109, ProtocolVersion.Current);
+        Assert.True(ProtocolVersion.Current >= 109);
         Assert.Equal(32, (int)ActionKind.NamedKeybinding);
         Assert.Equal(ActionKind.KeyCombo, ActionKinds.Last);
         // id 10, seq 7, kind 32, "look up" (length plus one), flags 0

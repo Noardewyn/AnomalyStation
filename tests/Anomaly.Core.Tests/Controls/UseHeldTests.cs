@@ -145,7 +145,7 @@ public class UseHeldTests
         // tg's IsFoodGone: a strange plant that rolled no chemicals cannot be eaten, so neither the key nor its hint eats it
         var (r, bob) = Room();
         var plant = Hold<obj_item_food_grown_random>(r, bob);
-        r.In(() => ((datum_reagents)plant.reagents).clear_reagents());
+        r.In(() => Waiting.NoSleep(((datum_reagents)plant.reagents).clear_reagents()));
         Assert.Equal(HeldUse.InHand, Choice(r, plant));
         Assert.Null(r.In(() => HintExtras.Held(bob).Use));
         r.AssertNoRuntimes();

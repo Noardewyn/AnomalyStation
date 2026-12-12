@@ -673,7 +673,7 @@ annotation tag, the hover text, the floors, the toolbar's pens, eraser, clear an
 back as BYOND's mouse procs on tg's objects; the stat panel opens under the minimap (DV1357); a dev verb `action` presses an action.
 Part 3, the reconnaissance platform (`minimap_table.dm` whole): a touch, or a click from up to three tiles, plays the hologram's startup
 to every client and opens the station's nuclear display for the toucher 5.1 s later, with the pens for TRAIT_MINIMAP_TABLE_DRAW (the
-leader's implant); the projecting table's hologram overlay; its light centred on its two tiles and pulsing as tg's loops (protocol 114,
+leader's implant); the projecting table's hologram overlay (scaled to stand under the room's ceiling, DV1359); its light centred on its two tiles and pulsing as tg's loops (protocol 114,
 the light flags' bit 3, DV1358); its viewers' blips on their minimap (`MinimapSeam.BlipTagsOf`); the window's close button, a second
 touch or a walk out of range hides the map, and the hologram closes ten seconds after the last viewer or at a loss of power. The table's
 drawing reaches every viewer and the operatives' implant maps by the nuclear annotation tag. Nothing of `modules/minimap` is left.

@@ -5027,7 +5027,7 @@ three tiles plays the hologram's startup to every client and opens the station's
 pulsing light (protocol 114, DV1358), the viewers' blips on their minimap (`MinimapSeam.BlipTagsOf`), the drawing and labels shared with the
 operatives' implants by the nuclear annotation tag, the proximity monitor that hides the map from a viewer who walks out of range, the
 closing ten seconds after the last viewer and on a loss of power, and Destroy. The window's close button hides a table's map (DV1356). The
-hologram's emissive twins are not made (DV12).
+hologram's emissive twins are not made (DV12); the hologram is scaled to stand over the table under the room's ceiling (DV1359).
 
 Closed: nothing is left; the minimap's last file, the reconnaissance platform, is live (`modules/minimap/minimap_table.cs`).
 

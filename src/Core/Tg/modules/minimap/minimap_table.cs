@@ -90,6 +90,7 @@ public partial class obj_machinery_minimap_table : obj_machinery
     {
         duration ??= animation_duration;
         image img = image(hologram_icon_file, this, icon_state, ABOVE_MOB_LAYER, dir, animation_x, animation_y);
+        img.transform = HologramFit(); // DEVIATION(DV1359)
         // DEVIATION(DV12): the second image, the same frames on the emissive plane (_EMISSIVE_COLOR_NO_BLOOM), is not created
 
         flick_overlay_global(img, GLOB.clients, duration);
@@ -234,6 +235,7 @@ public partial class obj_machinery_minimap_table : obj_machinery
             var idle = (mutable_appearance)mutable_appearance(hologram_icon_file, holo_state, ABOVE_MOB_LAYER);
             idle.pixel_x = animation_x;
             idle.pixel_y = animation_y;
+            idle.transform = HologramFit(); // DEVIATION(DV1359)
             Dm.append(ref dot, idle);
             // DEVIATION(DV12): the hologram's emissive_appearance (EMISSIVE_NO_BLOOM) at the same offset is not created
         }
@@ -250,6 +252,22 @@ public partial class obj_machinery_minimap_table : obj_machinery
             return;
         if (Dm.@in(mob_gone, viewers))
             await hide_minimap(mob_gone);
+    }
+
+    // DEVIATION(DV1359): tg's 2D view draws the projection three tiles tall over the table (91x75 px from 18 px up); the first-person client
+    // stands the table's picture up at two metres a tile under a two-metre ceiling, which hid all but the beam's foot. The hologram is
+    // scaled to HologramScale about its centre and moved so it stands centred over the table from its screens (HologramBase px up) to
+    // just under the ceiling, at tg's offsets otherwise.
+    public const float HologramScale = 0.26f;
+    public const float HologramBase = 12f;
+
+    /// <summary>The hologram's transform (DV1359): <see cref="HologramScale"/> about its centre, its foot moved to <see cref="HologramBase"/> px and its centre over the table's.</summary>
+    public matrix HologramFit()
+    {
+        const float width = 91, height = 75; // minimap_table_hologram.dmi's frame
+        float centreX = animation_x + width / 2, centreY = animation_y + height / 2;
+        float tableCentre = Dm.num(bound_width) / 2;
+        return Dm.matrix(HologramScale, 0, tableCentre - centreX, 0, HologramScale, HologramBase - (centreY - height * HologramScale / 2));
     }
 
     // DEVIATION(DV1358): tg's light_pulsate translates the middleman's light 16 pixels, to the middle of the table's two tiles

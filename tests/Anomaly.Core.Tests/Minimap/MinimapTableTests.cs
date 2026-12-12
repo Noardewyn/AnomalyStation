@@ -114,6 +114,28 @@ public class MinimapTableTests
     }
 
     [Fact]
+    public void TheHologramStandsCentredOverTheTableUnderTheCeiling()
+    {
+        (AudioRoom r, obj_machinery_minimap_table table) = Room(19238);
+        matrix fit = r.In(() => table.HologramFit());
+        // the 91x75 frame at tg's offsets (-15, 18), scaled about its centre and moved by the matrix
+        float bottom = 18 + 37.5f - 75 * fit.e / 2 + fit.f, top = bottom + 75 * fit.e, centre = -15 + 45.5f + fit.c;
+        Assert.InRange(bottom, 8f, 20f); // from the table's screens
+        Assert.True(top <= 32f, "the hologram's top at " + top + " px rises over the table's own picture, above a two-metre ceiling");
+        Assert.Equal(32f, centre, 2); // over the middle of the two tiles
+        Assert.True(75 * fit.e >= 15f, "the hologram shrank to " + 75 * fit.e + " px");
+
+        mob_living_carbon_human bob = Operative<obj_item_implant_tacmap_nuclear>(r, 5, 4, "Bob");
+        Touch(r, table, bob);
+        Assert.True(r.In(() => Dm.each(bob.client.images).OfType<IDmAppearance>().Any(i => i.icon_state == "startup" && i.transform is matrix m && m.e == fit.e && m.f == fit.f)),
+            "the startup projection is not fitted");
+        r.Step(Startup);
+        Assert.True(r.In(() => Dm.each(table.overlays).OfType<IDmAppearance>().Any(o => o.icon_state == "idle" && o.pixel_x == -15 && o.transform is matrix m && m.a == fit.a && m.c == fit.c)),
+            "the idle projection is not fitted");
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void AnActiveTableOpensAtOnceAndASecondTouchHidesIt()
     {
         (AudioRoom r, obj_machinery_minimap_table table) = Room(19233);

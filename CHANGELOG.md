@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Dead xenomorphs and other basic mobs whose corpse is drawn from above now lie on their side instead of standing upright, also on tables.
 - Looking where a lost arm, leg or head would be now aims at that limb, so a surgeon can attach a new one.
 - An item lying on a table takes the click before the table, from any side and angle.
 - The game window now opens inside the usable screen area, clear of the taskbar.

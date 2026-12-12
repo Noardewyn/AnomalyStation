@@ -263,6 +263,8 @@ public partial class GameScene : Node3D
         _entities.Poses = _session.Poses;
         _map.Poses = _session.Poses; // a model carried along (a pulled closet) glides as the things do (DV67)
         _session.Poses.RampOn = _map.TryRampOn; // DV371: a climb up the flight is no level jump
+        // DEVIATION(DV1082): a dead basic mob is drawn and picked lying only when its picture is taller than wide (PoseSource.DrawnPosture)
+        _session.Poses.BindPictures(textures.Compositor, () => _feed.Replica == null ? null : textures.TablesOf(_feed.Replica));
         _fovShadow = FovShadow.Create(this);
         BuildUi(app);
         BuildAudio(); // before the dev menu applies its saved settings to it

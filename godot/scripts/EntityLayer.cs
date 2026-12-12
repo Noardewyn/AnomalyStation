@@ -812,6 +812,13 @@ public partial class EntityLayer : Node3D
         float flatLift = FloorLayers.TunedLift;
         bool liesFlat = !e.IsVisual && !e.OnSlot && (look.Mode == WorldLookMode.Floor || look.Mode == WorldLookMode.Auto && !e.Entity.IsMob()
             && _tables.TryGetAppearance(own, out AppearanceEntry layers) && FloorLayers.TryLift(layers.Plane, layers.Layer, e.Entity.TypePath, out flatLift));
+        // DEVIATION(DV1082): a dead basic mob lies on its side when its pose says so (PoseSource.DrawnPosture: taller than wide); its picture is turned by the posture's angle here
+        TableRef turned = BasicMobLying.TurnedLook(_insetLooks, tables, appearance, e.Entity.TypePath, pose.Posture, e.Entity.IsMob() && !liesFlat);
+        if (turned != appearance)
+        {
+            appearance = turned;
+            tables = _insetLooks;
+        }
         byte dir;
         // A lying mob is drawn like a standing one from the side it is seen from (its facing is the way it crawls, or the side it lies on).
         // The replicated yaw is the player's look: a body on the floor keeps the way it fell (LyingFacing). A conscious one lies face down (its back

@@ -475,14 +475,14 @@ public partial class EntityLayer : Node3D
             }
             if (e.Label != null)
             {
-                bool label = showNames && !(own && hideOwn) && e.NearFade >= 1f; // DV1430: not over a picture faded at the camera
+                bool label = showNames && !(own && hideOwn) && !e.NearCamera; // DV1430: not over a picture faded at the camera
                 e.Label.Visible = label;
                 if (label)
                     e.Label.Text = LabelText(e.Entity, own);
             }
             // the own mob's tag is hidden, not left as it was: a body one was a ghost of kept the lying body's tag in its face once revived
             if (e.Entity.IsMob())
-                UpdateNameTag(e, !own && PlayerNames && !showNames && e.NearFade >= 1f); // DV1430: its tag stood over the eye, cut by the view's top
+                UpdateNameTag(e, !own && PlayerNames && !showNames && !e.NearCamera); // DV1430: its tag stood over the eye, cut by the view's top
             if (!own && e.Entity.IsMob())
             {
                 if (_seenOthers.Add(e.Entity.Id))
@@ -878,11 +878,13 @@ public partial class EntityLayer : Node3D
         // or a particle (faded above).
         bool onFloor = liesFlat || e.IsVisual || e.InModel || e.OnSlot || !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)
             || lying && e.Entity.IsMob() && e.Mount == null;
-        e.NearFade = _nearCamera && !onFloor && !(e.Entity.Id == _ownId && _hideOwn) && !NearEyeFade.Applies(e.Entity.TypePath)
-            && e.Entity.TypePath?.StartsWith(PointArrowType, StringComparison.Ordinal) != true
-            ? LookDown.NearFade((position.X - _nearX) * _nearAheadX + (position.Z - _nearZ) * _nearAheadZ,
-                (position.X - _nearX) * -_nearAheadZ + (position.Z - _nearZ) * _nearAheadX, NearView.Pitch, NearView.FovDegrees, _nearPlane, NearView.EyeMetres, NearView.FirstPerson)
-            : 1f;
+        double nearAhead = (position.X - _nearX) * _nearAheadX + (position.Z - _nearZ) * _nearAheadZ;
+        double nearSide = (position.X - _nearX) * -_nearAheadZ + (position.Z - _nearZ) * _nearAheadX;
+        bool nearApplies = _nearCamera && !onFloor && !(e.Entity.Id == _ownId && _hideOwn) && !NearEyeFade.Applies(e.Entity.TypePath)
+            && e.Entity.TypePath?.StartsWith(PointArrowType, StringComparison.Ordinal) != true;
+        e.NearFade = nearApplies ? LookDown.NearFade(nearAhead, nearSide, NearView.Pitch, NearView.FovDegrees, _nearPlane, NearView.EyeMetres, NearView.FirstPerson) : 1f;
+        // its name tag stands over the eye: not drawn while it is near, even looked down at (the own body has none either)
+        e.NearCamera = nearApplies && LookDown.IsNear(nearAhead, nearSide);
         e.EyeFade *= e.NearFade;
         if (e.EyeFade <= 0f)
         {
@@ -2726,6 +2728,7 @@ public partial class EntityLayer : Node3D
         public bool VisualFlat; // on a wall decal's face, not turned to the viewer
         public float EyeFade = 1f; // DV46: a particle effect's alpha near the own eye (NearEyeFade); with DV1430's NearFade
         public float NearFade = 1f; // DV1430: a standing picture's alpha at the camera (LookDown.NearFade)
+        public bool NearCamera; // DV1430: within LookDown.NearShownMetres of the camera: no name tag
         public bool ShiftKnown; // DV46: a particle of the own body is drawn from the drawn body (NearEyeFade.OwnShift), fixed when it appears
         public float ShiftX, ShiftY;
     }

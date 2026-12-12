@@ -279,6 +279,9 @@ public class LookDownTests
         Assert.Equal(0f, AtFeet(-from + 0.05));
         Assert.Equal(0f, AtFeet(0));
         Assert.Equal(0f, AtFeet(-from - 0.01, firstPerson: false));
+        // its name tag, over the eye, is not drawn while it is near, as the own body has none
+        Assert.True(LookDown.IsNear(-LookDown.EyeOffset(-from - 0.01, Eye).Forward, 0));
+        Assert.False(LookDown.IsNear(0, LookDown.NearShownMetres));
         // a picture still ahead of the eye stays hidden however far down it looks: it would stand in the eye
         Assert.Equal(0f, LookDown.NearFade(0.1, 0, -LookDown.MaxDownDegrees * Degree, 75, Near, Eye, firstPerson: true));
         // a body too small to clear the near plane never shows its own body, nor one at its feet

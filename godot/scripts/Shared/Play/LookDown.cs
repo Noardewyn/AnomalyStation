@@ -99,6 +99,9 @@ public static class LookDown
     /// </summary>
     public const double NearShownMetres = 0.7;
 
+    /// <summary>Whether a standing picture is near enough the camera to be faded (<see cref="NearFade"/>) or looked down at: its name tag is not drawn.</summary>
+    public static bool IsNear(double aheadMetres, double sideMetres) => aheadMetres * aheadMetres + sideMetres * sideMetres < NearShownMetres * NearShownMetres;
+
     /// <summary>
     /// DEVIATION(DV1430): how much of a standing picture is drawn (its alpha factor, 0 to 1) that stands <paramref name="aheadMetres"/> along the
     /// way the view faces (<see cref="Ahead"/>) and <paramref name="sideMetres"/> across it from the camera, on the floor. tg's map draws what

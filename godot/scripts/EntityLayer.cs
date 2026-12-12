@@ -67,6 +67,16 @@ public partial class EntityLayer : Node3D
     public bool OwnBodyInView { get; set; }
 
     /// <summary>
+    /// DV1430 (<see cref="LookDown.NearFade"/>): the view the standing pictures near the camera are faded for: whether it is the first person,
+    /// its pitch (radians, up positive), its vertical field of view (degrees) and the eye's height over the feet (metres).
+    /// </summary>
+    public (bool FirstPerson, double Pitch, double FovDegrees, double EyeMetres) NearView { get; set; }
+
+    // this Update's camera on the floor (metres, Godot's x and z) and the way its view faces there (LookDown.Ahead); no camera: no fade
+    private bool _nearCamera;
+    private double _nearX, _nearZ, _nearAheadX, _nearAheadZ, _nearPlane;
+
+    /// <summary>
     /// shortcut: a mob farther than this from the mirror's own eye (tiles) keeps the main camera's facing in the mirror too (a long reach
     /// costs a second picture for every mob it covers, every frame; a mirror's own small room rarely has one this far in view anyway).
     /// </summary>
@@ -309,7 +319,11 @@ public partial class EntityLayer : Node3D
             Vector3 eye = camera.GlobalPosition;
             viewerX = eye.X / TileSpace.TileSize + 0.5;
             viewerY = -eye.Z / TileSpace.TileSize + 0.5;
+            Vector3 right = camera.GlobalTransform.Basis.X;
+            (_nearAheadX, _nearAheadZ) = LookDown.Ahead(right.X, right.Z);
+            (_nearX, _nearZ, _nearPlane) = (eye.X, eye.Z, camera.Near);
         }
+        _nearCamera = hasViewer;
         using (Dev.FrameProbe.Scope("entities/AddPending"))
             AddPending(viewerX, viewerY);
         DropLanded();
@@ -461,14 +475,14 @@ public partial class EntityLayer : Node3D
             }
             if (e.Label != null)
             {
-                bool label = showNames && !(own && hideOwn);
+                bool label = showNames && !(own && hideOwn) && e.NearFade >= 1f; // DV1430: not over a picture faded at the camera
                 e.Label.Visible = label;
                 if (label)
                     e.Label.Text = LabelText(e.Entity, own);
             }
             // the own mob's tag is hidden, not left as it was: a body one was a ghost of kept the lying body's tag in its face once revived
             if (e.Entity.IsMob())
-                UpdateNameTag(e, !own && PlayerNames && !showNames);
+                UpdateNameTag(e, !own && PlayerNames && !showNames && e.NearFade >= 1f); // DV1430: its tag stood over the eye, cut by the view's top
             if (!own && e.Entity.IsMob())
             {
                 if (_seenOthers.Add(e.Entity.Id))
@@ -859,6 +873,17 @@ public partial class EntityLayer : Node3D
         }
         // DV46: a particle effect fades out near the own eye (NearEyeFade).
         e.EyeFade = hasViewer && NearEyeFade.Applies(e.Entity.TypePath) ? NearEyeFade.Alpha(pose.X - (float)viewerX, pose.Y - (float)viewerY) : 1f;
+        // DV1430: a standing picture at the camera fades out (LookDown.NearFade). Not what is seen on the floor (a decal, an item, a lying body:
+        // they face the eye from below), the own mob the first person leaves out (LookDown.ShowsOwnBody), a visual on its host, a point arrow
+        // or a particle (faded above).
+        bool onFloor = liesFlat || e.IsVisual || e.InModel || e.OnSlot || !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)
+            || lying && e.Entity.IsMob() && e.Mount == null;
+        e.NearFade = _nearCamera && !onFloor && !(e.Entity.Id == _ownId && _hideOwn) && !NearEyeFade.Applies(e.Entity.TypePath)
+            && e.Entity.TypePath?.StartsWith(PointArrowType, StringComparison.Ordinal) != true
+            ? LookDown.NearFade((position.X - _nearX) * _nearAheadX + (position.Z - _nearZ) * _nearAheadZ,
+                (position.X - _nearX) * -_nearAheadZ + (position.Z - _nearZ) * _nearAheadX, NearView.Pitch, NearView.FovDegrees, _nearPlane, NearView.EyeMetres, NearView.FirstPerson)
+            : 1f;
+        e.EyeFade *= e.NearFade;
         if (e.EyeFade <= 0f)
         {
             e.Billboard.Visible = false;
@@ -2209,6 +2234,9 @@ public partial class EntityLayer : Node3D
             // through a water puff or a trail to what is behind it.
             if (NearEyeFade.Applies(e.Entity.TypePath))
                 continue;
+            // DV1430: a picture not drawn at the camera is not hit either (the crosshair would hit the body a ghost stands in)
+            if (e.NearFade <= 0f)
+                continue;
             // tg's short-lived visuals (the attack's flick visual, temp visuals, a shot's effects) are mouse-transparent too (ClickThrough); not for the map editor
             if (EffectsClickThrough && ClickThrough.IsType(e.Entity.TypePath))
                 continue;
@@ -2696,7 +2724,8 @@ public partial class EntityLayer : Node3D
         public bool InModel; // a visual helper drawn on its own in its host's model (UpdateOccupant), without its own icon
         public long AbsorbedBy; // the static thing whose model draws this visual as its overlay (MapRenderer.TryAbsorbVisual), else 0
         public bool VisualFlat; // on a wall decal's face, not turned to the viewer
-        public float EyeFade = 1f; // DV46: a particle effect's alpha near the own eye (NearEyeFade)
+        public float EyeFade = 1f; // DV46: a particle effect's alpha near the own eye (NearEyeFade); with DV1430's NearFade
+        public float NearFade = 1f; // DV1430: a standing picture's alpha at the camera (LookDown.NearFade)
         public bool ShiftKnown; // DV46: a particle of the own body is drawn from the drawn body (NearEyeFade.OwnShift), fixed when it appears
         public float ShiftX, ShiftY;
     }

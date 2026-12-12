@@ -11,7 +11,8 @@ namespace Anomaly.Client.Hud;
 /// DEVIATION(DV54): where a ghost's body lies (protocol version 23, <see cref="ReplicaWorld.OwnBody"/>). tg's own icon of the
 /// ghost HUD's Re-enter Corpse button (<c>icons/hud/screen_ghost.dmi</c>, <c>reenter_corpse</c>) is drawn over the world at the
 /// body's turf with the distance in tiles under it, on top of the walls; a body behind the camera or off the screen is shown
-/// at the screen's edge in its direction. Nothing is drawn when the own mob is no ghost with a body to re-enter.
+/// at the screen's edge in its direction. Nothing is drawn when the own mob is no ghost with a body to re-enter, nor while the ghost is on
+/// the body's tile (DV1430).
 /// </summary>
 public sealed partial class BodyMarker : Control
 {
@@ -19,6 +20,7 @@ public sealed partial class BodyMarker : Control
     private const float Margin = 40;
     private const float BottomMargin = 130; // above the HUD's bottom row (the ghost's buttons) and room for the label
     private const float RaiseMetres = 1.2f; // above the body lying on its tile
+    private const float OnBodyTiles = 0.5f; // nearer the body than this (tiles) the own mob is on its tile: the distance would read 0
 
     private TextureRect _icon;
     private Label _distance;
@@ -54,7 +56,8 @@ public sealed partial class BodyMarker : Control
     /// <summary>Places the marker for this frame: the body's turf seen from <paramref name="camera"/>, <paramref name="from"/> the own position in tiles.</summary>
     public void Update(Camera3D camera, MapCell? body, Vector2 from)
     {
-        if (body is not MapCell cell || camera == null || _icon.Texture == null)
+        // DV1430: nothing on the body's own tile ("0 tiles"), where the marker's point is at the eye and its body is not drawn at the camera
+        if (body is not MapCell cell || camera == null || _icon.Texture == null || new Vector2(cell.X, cell.Y).DistanceTo(from) < OnBodyTiles)
         {
             Visible = false;
             return;

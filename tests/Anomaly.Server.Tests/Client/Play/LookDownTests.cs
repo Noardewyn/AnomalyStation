@@ -247,6 +247,45 @@ public class LookDownTests
     }
 
     [Fact]
+    public void AStandingPictureAtTheCameraIsNotDrawnInAnyView()
+    {
+        // the body a ghost left on its own tile, under its first-person eye looking level, or the own ghost circling past a third-person camera
+        Assert.Equal(0f, LookDown.NearFade(0, 0, 0, 75, Near, Eye, firstPerson: true));
+        Assert.Equal(0f, LookDown.NearFade(0.3, 0.1, -10 * Degree, 75, Near, Eye, firstPerson: false));
+        // a neighbour whose capsule touches the own (0.7 m apart) and anything farther is whole
+        Assert.Equal(1f, LookDown.NearFade(LookDown.NearShownMetres, 0, 0, 75, Near, Eye, firstPerson: true));
+        Assert.Equal(1f, LookDown.NearFade(0, -3, 0, 75, Near, Eye, firstPerson: false));
+        // between, it fades out smoothly as it comes nearer
+        float last = 1f;
+        for (int i = 0; i <= 15; i++)
+        {
+            double d = LookDown.NearShownMetres - i * (LookDown.NearShownMetres - LookDown.NearHiddenMetres) / 15;
+            float fade = LookDown.NearFade(d * 0.6, d * 0.8, 0, 75, Near, Eye, firstPerson: true);
+            Assert.InRange(fade, 0f, last);
+            last = fade;
+        }
+        Assert.Equal(0f, last, 3);
+    }
+
+    [Fact]
+    public void ABodyOnTheOwnTileIsSeenLookingDownAsTheOwnBodyIs()
+    {
+        double from = LookDown.BodyFrom(75, Near, Eye);
+        // looking down far enough, the eye has turned ahead of the feet (LookDown.EyeOffset): the body standing there is behind it, rising in
+        // from the bottom of the view as the own body does
+        float AtFeet(double pitch, bool firstPerson = true) => LookDown.NearFade(-LookDown.EyeOffset(pitch, Eye).Forward, 0, pitch, 75, Near, Eye, firstPerson);
+        Assert.Equal(1f, AtFeet(-from - 0.01));
+        Assert.Equal(1f, AtFeet(-LookDown.MaxDownDegrees * Degree));
+        Assert.Equal(0f, AtFeet(-from + 0.05));
+        Assert.Equal(0f, AtFeet(0));
+        Assert.Equal(0f, AtFeet(-from - 0.01, firstPerson: false));
+        // a picture still ahead of the eye stays hidden however far down it looks: it would stand in the eye
+        Assert.Equal(0f, LookDown.NearFade(0.1, 0, -LookDown.MaxDownDegrees * Degree, 75, Near, Eye, firstPerson: true));
+        // a body too small to clear the near plane never shows its own body, nor one at its feet
+        Assert.Equal(0f, LookDown.NearFade(-0.05, 0, -LookDown.MaxDownDegrees * Degree, 75, Near, 0.2, firstPerson: true));
+    }
+
+    [Fact]
     public void TheHeldThingsGoDownAsTheBodyRisesIntoView()
     {
         double from = LookDown.BodyFrom(75, Near, Eye);

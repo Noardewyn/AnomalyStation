@@ -88,6 +88,40 @@ public static class LookDown
     /// </summary>
     public static bool HidesOwnMob(bool firstPerson, bool observing) => observing || firstPerson;
 
+    /// <summary>
+    /// DEVIATION(DV1430): nearer the camera than this across the floor (metres) a standing picture is not drawn (<see cref="NearFade"/>).
+    /// </summary>
+    public const double NearHiddenMetres = 0.4;
+
+    /// <summary>
+    /// From this far from the camera across the floor (metres) a standing picture is drawn whole: two people side by side, their capsules
+    /// touching, stand this far apart, so a neighbour at a level look is never faded.
+    /// </summary>
+    public const double NearShownMetres = 0.7;
+
+    /// <summary>
+    /// DEVIATION(DV1430): how much of a standing picture is drawn (its alpha factor, 0 to 1) that stands <paramref name="aheadMetres"/> along the
+    /// way the view faces (<see cref="Ahead"/>) and <paramref name="sideMetres"/> across it from the camera, on the floor. tg's map draws what
+    /// shares the viewer's turf under or over the viewer's own sprite; a first-person eye stands in that turf, so a standing card there (the
+    /// body a ghost left, a thing a ghost floats through, the own ghost's picture circling past a following camera) would stand in the eye or
+    /// fill the view. It fades out from <see cref="NearShownMetres"/> and is gone within <see cref="NearHiddenMetres"/>, in every camera.
+    /// In the <paramref name="firstPerson"/> view it is seen again as the own body is (<see cref="ShowsOwnBody"/>): looking down at
+    /// <paramref name="pitch"/> (radians, up positive) at least <see cref="BodyFrom"/>, once the eye has turned ahead of it past the near
+    /// plane's reach back, so it rises in from the bottom of the view, never cut.
+    /// </summary>
+    public static float NearFade(double aheadMetres, double sideMetres, double pitch, double fovDegrees, double nearMetres, double eyeMetres, bool firstPerson)
+    {
+        double distance = Math.Sqrt(aheadMetres * aheadMetres + sideMetres * sideMetres);
+        if (distance >= NearShownMetres)
+            return 1f;
+        if (firstPerson && -pitch >= BodyFrom(fovDegrees, nearMetres, eyeMetres) && -aheadMetres >= nearMetres / Math.Cos(fovDegrees / 2 * Degree))
+            return 1f;
+        if (distance <= NearHiddenMetres)
+            return 0f;
+        double t = (distance - NearHiddenMetres) / (NearShownMetres - NearHiddenMetres);
+        return (float)(t * t * (3 - 2 * t));
+    }
+
     /// <summary>Whether looking down far enough would show the own body (<see cref="ShowsOwnBody"/> at any pitch): a held drag of oneself ends when it would not.</summary>
     public static bool CanShowOwnBody(bool firstPerson, bool onTurf, bool ghost, bool observing, bool lying, bool limp, bool exosuit, bool scoped)
         => firstPerson && onTurf && !ghost && !observing && !lying && !limp && !exosuit && !scoped;

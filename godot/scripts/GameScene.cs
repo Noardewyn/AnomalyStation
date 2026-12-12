@@ -926,6 +926,7 @@ public partial class GameScene : Node3D
             onTurf, ghost, observing, PostureBits.IsLying(pose.Posture), PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f);
         _ownBodyShowable = LookDown.CanShowOwnBody(_rig.Mode == CameraMode.FirstPerson, onTurf, ghost, observing, PostureBits.IsLying(pose.Posture),
             PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f); // DV695: a held drag of oneself ends when the body cannot be shown
+        _entities.NearView = (_rig.Mode == CameraMode.FirstPerson && hasOwn, _rig.Pitch, _rig.FovDegrees, _rig.EyeUp); // DV1430
         using (Dev.FrameProbe.Scope("GameScene/entities.Update"))
             _entities.Update(_session.RenderTick, now, observing ? eye : own, LookDown.HidesOwnMob(_rig.Mode == CameraMode.FirstPerson, observing), _names);
 
@@ -1738,7 +1739,7 @@ public partial class GameScene : Node3D
         string[] names = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
         string facing = names[Mathf.RoundToInt(bearing / 45f) % 8];
         string where = _statsHasOwn ? string.Create(c, $"{Mathf.RoundToInt(_statsPose.X)},{Mathf.RoundToInt(_statsPose.Y)},{_statsPose.Z}") : "-";
-        return string.Create(c, $"pos {where}   look {facing} {bearing:0}   pitch {Mathf.RadToDeg(_rig.Pitch):0}");
+        return string.Create(c, $"pos {where}   look {facing} {bearing:0}   pitch {Mathf.RadToDeg(_rig.Pitch):0}   camera {_rig.Mode}");
     }
 
     private IEnumerable<string> ConnectionLines()

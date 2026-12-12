@@ -68,18 +68,18 @@ public sealed class StatPanelGameplayTests : IDisposable
         Assert.Contains(status, l => l.StartsWith("Map: ", StringComparison.Ordinal) || l == "Loading");
         Assert.Contains(status, l => l.StartsWith("Shift Time/PT: ", StringComparison.Ordinal));
         Assert.Contains(status, l => l.StartsWith("Round ID: ", StringComparison.Ordinal));
-        Assert.True(panel.Get("shown").Truthy); // tg's statpanel preference is on
+        Assert.False(panel.Get("shown").Truthy); // DV1313: the statpanel preference starts off
         Assert.Contains("OOC|Who", Lines(panel.Get("verbs")));
         Assert.False(panel.Get("admin")?.Truthy ?? false);
         Assert.Equal(UiValueKind.Null, panel.Get("mc")?.Kind ?? UiValueKind.Null);
 
-        // the Toggle Stat Panel button runs the hidden verb by its command name; the panel hides and comes back
-        bob.Session.RunVerb("toggle-stat-panel");
-        w.Run(Second);
-        Assert.False(Panel(bob).Get("shown").Truthy);
+        // the Toggle Stat Panel button runs the hidden verb by its command name; the panel shows and hides again
         bob.Session.RunVerb("toggle-stat-panel");
         w.Run(Second);
         Assert.True(Panel(bob).Get("shown").Truthy);
+        bob.Session.RunVerb("toggle-stat-panel");
+        w.Run(Second);
+        Assert.False(Panel(bob).Get("shown").Truthy);
         Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
     }
 

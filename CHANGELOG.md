@@ -92,6 +92,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Settings > Controls binds tg's other keys (targeting, emotes, robot and admin keys); alt-click an action button to bind it to a key.
 ### Changed
 
+- The smart fridge, the mop bucket and the janitorial cart have new models, and the cart carries real tools instead of box stand-ins.
 - The number keys now default to tg's bottom-bar slots, with hold-and-scroll to draw from the belt and backpack; servers can still choose the belt hotbar.
 - With an item in hand, the crosshair's prompt and the wheel no longer offer a generic left or right click on what you look at; tg's own lines and named actions such as loading a gun stay.
 

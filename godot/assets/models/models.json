@@ -14881,8 +14881,7 @@
         "model": {"file": "station_props/furniture_wave/janitorial_cart.glb", "node": "Cart_Frame"},
         "Wheels": {"file": "station_props/furniture_wave/janitorial_cart.glb", "node": "Wheels"},
         "Water_Surface": {"file": "station_props/furniture_wave/janitorial_cart.glb", "node": "Water_Surface", "overlays": ["cart_water"]},
-        // gaps H4: what the cart carries, tg's overlays (janitor.dm:359) as stand-in shapes at the model's anchors
-        // (tools/models/make_cart_tools.py; proper models in required-models.md)
+        // what the cart carries, tg's overlays (janitor.dm:359), each in its place on the cart
         "Mop": {"file": "station_props/furniture_wave/janitorial_cart_tools.glb", "node": "Mop", "overlays": ["cart_mop"]},
         "Broom": {"file": "station_props/furniture_wave/janitorial_cart_tools.glb", "node": "Broom", "overlays": ["cart_broom"]},
         "Trash_Bag": {"file": "station_props/furniture_wave/janitorial_cart_tools.glb", "node": "Trash_Bag", "overlays": ["cart_garbage"]},

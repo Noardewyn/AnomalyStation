@@ -182,10 +182,6 @@ the client draws meanwhile.
 - **Janicart** (gaps H4, `vehicles/pimpin_ride.dm`, `icons/mob/rideables/vehicles.dmi` state `pussywagon`, with tg's overlays
   `cart_garbage`, `cart_bluespace_garbage` and the upgrade's `janicart_upgrade`): the janitor's ridden cart, the rider seated on it
   (tg's rider offsets per direction), its hooked trash bag and the installed upgrade. Meanwhile the client draws tg's sprite.
-- **Janitorial cart's tools** (gaps H4, `structures/janitor.dm:359`, `icons/obj/service/janitor.dmi` overlays `cart_mop`, `cart_broom`,
-  `cart_garbage`, `cart_bluespace_garbage`, `cart_spray`, `cart_replacer`, `cart_sign1` to `cart_sign4`): the mop and push broom in
-  their clips, the trash bag, the spray bottle, the light replacer and up to four wet floor signs, at the cart model's anchor nodes.
-  Meanwhile `tools/models/make_cart_tools.py` draws them as box shapes in flat colours.
 - **Wet floor sign** (gaps H4, `suits/wetfloor.dm`, `icons/obj/clothing/suits/utility.dmi` state `caution`): the yellow A-frame sign
   standing on the floor. Meanwhile the client draws tg's sprite.
 

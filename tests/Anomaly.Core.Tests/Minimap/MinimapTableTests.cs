@@ -62,7 +62,7 @@ public class MinimapTableTests
         .Any(i => i.icon_state == state && i.icon is DmResource { Path: "icons/obj/machines/minimap_table_hologram.dmi" }));
 
     private static bool Hologram(AudioRoom r, obj_machinery_minimap_table table) => r.In(() => Dm.each(table.overlays).OfType<IDmAppearance>()
-        .Any(o => o.icon_state == "idle" && o.icon is DmResource { Path: "icons/obj/machines/minimap_table_hologram.dmi" } && o.pixel_x == -15));
+        .Any(o => o.icon_state == "idle" && o.icon is DmResource { Path: "icons/obj/machines/minimap_table_hologram.dmi" } && o.transform is matrix fit && fit.c != 0)); // tg's offsets in the fitted transform (DV1359)
 
     [Fact]
     public void TheTableIsLive()
@@ -118,19 +118,19 @@ public class MinimapTableTests
     {
         (AudioRoom r, obj_machinery_minimap_table table) = Room(19238);
         matrix fit = r.In(() => table.HologramFit());
-        // the 91x75 frame at tg's offsets (-15, 18), scaled about its centre and moved by the matrix
-        float bottom = 18 + 37.5f - 75 * fit.e / 2 + fit.f, top = bottom + 75 * fit.e, centre = -15 + 45.5f + fit.c;
-        Assert.InRange(bottom, 8f, 20f); // from the table's screens
+        // the 91x75 frame scaled about its centre and moved by the matrix, which carries tg's pixel offsets (the image and overlay have none)
+        float bottom = 37.5f - 75 * fit.e / 2 + fit.f, top = bottom + 75 * fit.e, centre = 45.5f + fit.c;
+        Assert.InRange(bottom, 2f, 20f); // from the table's front
         Assert.True(top <= 32f, "the hologram's top at " + top + " px rises over the table's own picture, above a two-metre ceiling");
         Assert.Equal(32f, centre, 2); // over the middle of the two tiles
-        Assert.True(75 * fit.e >= 15f, "the hologram shrank to " + 75 * fit.e + " px");
+        Assert.True(75 * fit.e >= 24f, "the hologram shrank to " + 75 * fit.e + " px: its panels no longer read");
 
         mob_living_carbon_human bob = Operative<obj_item_implant_tacmap_nuclear>(r, 5, 4, "Bob");
         Touch(r, table, bob);
-        Assert.True(r.In(() => Dm.each(bob.client.images).OfType<IDmAppearance>().Any(i => i.icon_state == "startup" && i.transform is matrix m && m.e == fit.e && m.f == fit.f)),
+        Assert.True(r.In(() => Dm.each(bob.client.images).OfType<IDmAppearance>().Any(i => i.icon_state == "startup" && i.pixel_x == 0 && i.pixel_y == 0 && i.transform is matrix m && m.e == fit.e && m.f == fit.f)),
             "the startup projection is not fitted");
         r.Step(Startup);
-        Assert.True(r.In(() => Dm.each(table.overlays).OfType<IDmAppearance>().Any(o => o.icon_state == "idle" && o.pixel_x == -15 && o.transform is matrix m && m.a == fit.a && m.c == fit.c)),
+        Assert.True(r.In(() => Dm.each(table.overlays).OfType<IDmAppearance>().Any(o => o.icon_state == "idle" && o.pixel_x == 0 && o.pixel_y == 0 && o.transform is matrix m && m.a == fit.a && m.c == fit.c)),
             "the idle projection is not fitted");
         r.AssertNoRuntimes();
     }

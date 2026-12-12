@@ -57,4 +57,14 @@ public class VisualAnchorTests
             Assert.True(Vector3.Dot(tile - p.Origin, front) > 0);
         }
     }
+
+    [Fact]
+    public void A_private_image_on_a_thing_the_map_draws_stands_where_the_map_draws_it()
+    {
+        Assert.True(VisualAnchor.OnMapDrawnHost(-7, 40, isOverride: false, hostIsEntity: false)); // the platform's hologram on the table
+        Assert.True(VisualAnchor.OnMapDrawnHost(12, 40, isOverride: false, hostIsEntity: false)); // a public visual on it, as before
+        Assert.False(VisualAnchor.OnMapDrawnHost(-7, 40, isOverride: true, hostIsEntity: false)); // it would not replace the map's picture
+        Assert.False(VisualAnchor.OnMapDrawnHost(-7, 40, isOverride: false, hostIsEntity: true)); // drawn on the entity layer's host
+        Assert.False(VisualAnchor.OnMapDrawnHost(-7, 0, isOverride: false, hostIsEntity: false)); // an image on a tile
+    }
 }

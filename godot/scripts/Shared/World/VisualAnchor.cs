@@ -38,6 +38,15 @@ public static class VisualAnchor
         new(Toward(new Vector3(TileSpace.WorldX(x), TileSpace.WorldY(z), TileSpace.WorldZ(y)), viewer), VisualSurface.Billboard, 0f, itemScale);
 
     /// <summary>
+    /// Whether a visual stands where the map renderer draws its host (<c>TryVisualAnchor</c>): a public visual on a thing the entity layer
+    /// does not draw, and also a private image (a client's own, its id below zero) on such a thing, as tg's reconnaissance platform shows its
+    /// hologram (minimap_table.dm:96, flick_overlay_global of an image on the table). An override image is left out there: the map renderer
+    /// would still draw the thing it replaces.
+    /// </summary>
+    public static bool OnMapDrawnHost(long visualId, long host, bool isOverride, bool hostIsEntity) =>
+        host != 0 && !hostIsEntity && (visualId >= 0 || !isOverride);
+
+    /// <summary>
     /// A visual on a host drawn as a billboard (a mob, a moving thing, a static prop) standing at <paramref name="hostFeet"/>:
     /// the same point, <see cref="BillboardLift"/> toward the viewer, at the host's scale (an item's, or the tile scale).
     /// </summary>

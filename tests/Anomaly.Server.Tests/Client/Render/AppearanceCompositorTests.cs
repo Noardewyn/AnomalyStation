@@ -267,6 +267,31 @@ public class AppearanceCompositorTests
     }
 
     [Fact]
+    public void AShrinkingTransformWithoutPixelScaleAveragesThePicture()
+    {
+        // Red and clear columns, shrunk to half: BYOND smooths an appearance without PIXEL_SCALE, so each pixel is half red; with
+        // PIXEL_SCALE (tg's movables) it samples nearest, and here every sample falls on a clear column.
+        Raster stripes = Raster.Solid(4, 4, 0);
+        for (int y = 0; y < 4; y++)
+        {
+            stripes.Set(0, y, Red);
+            stripes.Set(2, y, Red);
+        }
+        _icon.State("stripes", 1, 1, stripes);
+        float[] half = { 0.5f, 0, 0, 0, 0.5f, 0 };
+        ComposedRaster smooth = Compose(Add("stripes", e => e.Transform = half));
+        uint pixel = smooth.Image.Get(1, 1);
+        Assert.Equal(0xFF0000u, pixel >> 8);
+        Assert.InRange(pixel & 255, 120u, 136u);
+        Assert.Equal(pixel, smooth.Image.Get(2, 2));
+        Assert.Equal(0u, smooth.Image.Get(0, 0)); // outside the shrunk picture
+
+        ComposedRaster nearest = Compose(Add("stripes", e => { e.Transform = half; e.AppearanceFlags = AppearanceFlag.PixelScale; }));
+        Assert.Equal(0u, nearest.Image.Get(1, 1));
+        Assert.Equal(0u, nearest.Image.Get(2, 2));
+    }
+
+    [Fact]
     public void KeepTogetherAppliesAlphaToTheWholeGroup()
     {
         _icon.Solid("base", Red, 4).Solid("child", Green, 4);

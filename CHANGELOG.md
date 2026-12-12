@@ -66,6 +66,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - An away mission an admin loads mid-round no longer disconnects everyone: the joined players get the new level and keep playing.
 - The round-end report's purchase pictures are full size, and the loot panel is tall enough to show all of its rows.
 - Speech over a speaker's head shows again: its text was drawn far below the screen.
+- The reconnaissance platform's hologram shows over the table: its startup and closing played unseen, and its idle projection was a few red specks.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

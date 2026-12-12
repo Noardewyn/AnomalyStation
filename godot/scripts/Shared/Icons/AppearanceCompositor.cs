@@ -21,7 +21,8 @@ namespace Anomaly.Client.Shared.Icons;
 //  - A blend_mode of 0 is the parent's (overlay at the top); add, subtract, multiply and inset overlay change how a child joins
 //    what was drawn below it.
 //  - A child without an icon uses its parent's; without an icon state it draws the icon's default state (BYOND).
-//  - Transforms sample nearest (tg's PIXEL_SCALE).
+//  - Transforms sample nearest (tg's PIXEL_SCALE), but an appearance without PIXEL_SCALE whose own transform shrinks it (BYOND smooths
+//    it) is averaged over each pixel's footprint, so a projection scaled to a quarter keeps its shapes instead of a few scattered pixels.
 // What it does not follow: planes beyond ordering (lighting and emissive planes are not ported, DV12), filters, maptext (the HUD draws it over
 // the picture, Hud/Maptext, protocol version 18), vis_contents,
 // big icons' offsets (every icon sits at the parent's lower left), and invisibility (the entity rule of M1 is the server's).
@@ -66,6 +67,7 @@ public static class AppearanceFlag
     public const int ResetTransform = 8;
     public const int KeepTogether = 32;
     public const int KeepApart = 64;
+    public const int PixelScale = 512;
 }
 
 /// <summary>Composes appearances into pictures, caching them per appearance and direction. Main thread only.</summary>
@@ -316,13 +318,14 @@ public sealed partial class AppearanceCompositor
     // ---- the walk ----
 
     private readonly record struct Context(
-        Affine ToRoot, double PostX, double PostY, ColorMatrix Color, int Alpha, int Blend, string Icon, byte Dir, int Width, int Height)
+        Affine ToRoot, double PostX, double PostY, ColorMatrix Color, int Alpha, int Blend, string Icon, byte Dir, int Width, int Height, bool Smooth = false)
     {
         public static Context Root(byte dir) => new(Affine.Identity, 0, 0, ColorMatrix.Identity, 255, 1, null, dir, DefaultIconSize, DefaultIconSize);
     }
 
     private sealed class Sprite
     {
+        public int Samples = 1; // per side of a drawn pixel: 1 samples nearest, more average the source over the pixel's footprint
         public Raster Image;
         public int Left, Bottom;
         public Affine ToRoot;
@@ -501,7 +504,9 @@ public sealed partial class AppearanceCompositor
             int alpha = isRoot && _rootOpaque ? 255 : (flags & AppearanceFlag.ResetAlpha) != 0 ? e.Alpha : e.Alpha * parent.Alpha / 255;
             int blend = e.BlendMode switch { 1 => 1, 2 => 2, 3 => 3, 4 => 4, 5 => 5, _ => parent.Blend };
 
-            var context = new Context(own.Then(parentTransform), parent.PostX + e.PixelW, parent.PostY + e.PixelZ, color, alpha, blend, icon, dir, width, height);
+            // BYOND smooths a transformed appearance unless it has PIXEL_SCALE (tg's movables do; an image or mutable_appearance does not)
+            bool smooth = e.Transform != null && (flags & AppearanceFlag.PixelScale) == 0;
+            var context = new Context(own.Then(parentTransform), parent.PostX + e.PixelW, parent.PostY + e.PixelZ, color, alpha, blend, icon, dir, width, height, smooth);
 
             // Version 25 (D155): filters apply to the picture of the appearance with its children, so a filtered appearance is drawn as a
             // group, as KEEP_TOGETHER draws one; a render target keeps that picture by name for a later filter's render source, and one
@@ -547,6 +552,7 @@ public sealed partial class AppearanceCompositor
                             Blend = context.Blend,
                             Path = Append(path, 0.0),
                             Seq = _seq++,
+                            Samples = context.Smooth ? Supersampling(context.ToRoot) : 1,
                         });
                     }
                 }
@@ -618,6 +624,7 @@ public sealed partial class AppearanceCompositor
                 Blend = c.Blend,
                 Path = path,
                 Seq = _seq++,
+                Samples = c.Smooth ? Supersampling(c.ToRoot) : 1,
             });
         }
 
@@ -631,6 +638,62 @@ public sealed partial class AppearanceCompositor
     }
 
     // ---- the picture ----
+
+    // How many samples a side a drawn pixel takes of a sprite its transform shrinks: one per source pixel it covers, at most 8.
+    private static int Supersampling(Affine toRoot)
+    {
+        double scaleX = Math.Sqrt(toRoot.A * toRoot.A + toRoot.D * toRoot.D), scaleY = Math.Sqrt(toRoot.B * toRoot.B + toRoot.E * toRoot.E);
+        double least = Math.Min(scaleX, scaleY);
+        return least <= 0 || least >= 1 ? 1 : Math.Min(8, (int)Math.Ceiling(1 / least - 1e-6));
+    }
+
+    // A shrunk sprite drawn smooth: each pixel the average (alpha-weighted) of its samples x samples points of the source.
+    private static void DrawAveraged(Raster image, Sprite s, Affine inverse, int left, int top, byte[] scratch, bool tinted)
+    {
+        int width = image.Width, height = image.Height, n = s.Samples;
+        int imageWidth = s.Image.Width, imageHeight = s.Image.Height;
+        byte[] pixels = s.Image.Pixels;
+        for (int oy = 0; oy < height; oy++)
+        {
+            for (int ox = 0; ox < width; ox++)
+            {
+                double r = 0, g = 0, b = 0, a = 0;
+                for (int j = 0; j < n; j++)
+                {
+                    double py = top - oy - (j + 0.5) / n;
+                    for (int i = 0; i < n; i++)
+                    {
+                        double px = left + ox + (i + 0.5) / n;
+                        (double lx, double ly) = inverse.Apply(px, py);
+                        int col = (int)Math.Floor(lx - s.Left), fromBottom = (int)Math.Floor(ly - s.Bottom);
+                        if (col < 0 || col >= imageWidth || fromBottom < 0 || fromBottom >= imageHeight)
+                            continue;
+                        int src = ((imageHeight - 1 - fromBottom) * imageWidth + col) * 4;
+                        double alpha = pixels[src + 3];
+                        r += pixels[src] * alpha;
+                        g += pixels[src + 1] * alpha;
+                        b += pixels[src + 2] * alpha;
+                        a += alpha;
+                    }
+                }
+                if (a <= 0)
+                    continue;
+                scratch[0] = (byte)Math.Round(r / a);
+                scratch[1] = (byte)Math.Round(g / a);
+                scratch[2] = (byte)Math.Round(b / a);
+                scratch[3] = (byte)Math.Round(a / (n * n));
+                if (scratch[3] == 0)
+                    continue;
+                if (tinted)
+                {
+                    s.Color.Apply(scratch, 0);
+                    if (s.Alpha < 255)
+                        scratch[3] = Raster.Mul(scratch[3], s.Alpha);
+                }
+                DrawPixel(image.Pixels, (oy * width + ox) * 4, scratch, 0, s.Blend);
+            }
+        }
+    }
 
     private ComposedRaster Render(List<Sprite> sprites, int squareWidth, int squareHeight, bool animated)
     {
@@ -664,6 +727,11 @@ public sealed partial class AppearanceCompositor
                 continue;
             int imageWidth = s.Image.Width, imageHeight = s.Image.Height;
             bool tinted = !s.Color.IsIdentity || s.Alpha < 255;
+            if (s.Samples > 1 && s.Blend != 5)
+            {
+                DrawAveraged(image, s, inverse, left, top, scratch, tinted);
+                continue;
+            }
             for (int oy = 0; oy < height; oy++)
             {
                 double py = top - oy - 0.5;

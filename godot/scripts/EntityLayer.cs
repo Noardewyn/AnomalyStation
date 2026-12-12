@@ -1330,6 +1330,13 @@ public partial class EntityLayer : Node3D
             // Version 30 (DV75): a T-ray image (the replica numbers it below zero) of something that lies on the floor lies on its tile.
             if (v.Id < 0 && host == 0 && UpdateFlatImage(e, now))
                 continue;
+            // A private image on a thing the map renderer draws (the reconnaissance platform's hologram) stands where a public visual on it would
+            if (v.Id < 0 && VisualAnchor.OnMapDrawnHost(v.Id, host, v.IsOverride, _entries.ContainsKey(host)) && map != null && map.TryVisualAnchor(host, eye, out VisualPlacement onProp)
+                && _replica != null && _replica.TryGet(host, out ReplicaEntity prop))
+            {
+                e.Node.Visible = PlaceVisual(e, onProp, now, prop.State.X, prop.State.Y, prop.State.Z); // the image has no tile of its own: in sight where its thing is
+                continue;
+            }
             // M8 slice F (D185): a data HUD image on a mob (the replica numbers it below zero and names the mob as its host) is drawn over that
             // mob as a billboard, at the mob's scale and the image's own pixel offsets, where the mob is seen; on the own body only where it is
             // drawn (third person): tg's delusion and fake-shock images override the own picture, which had hidden the body with nothing in its place
@@ -1416,13 +1423,19 @@ public partial class EntityLayer : Node3D
             {
                 place = VisualAnchor.OnTurf(state.X, state.Y, state.Z, WorldScale.ItemScale, viewer);
             }
-            e.VisualScale = place.Scale;
-            e.VisualFlat = place.Surface == VisualSurface.WallFace;
-            e.Node.Position = new Vector3(place.Origin.X, place.Origin.Y, place.Origin.Z);
-            e.Node.Rotation = e.VisualFlat ? new Vector3(0f, place.Yaw, 0f) : Vector3.Zero;
-            var pose = new RenderPose(state.X, state.Y, state.Z, state.Dir, 0, 0);
-            e.Node.Visible = UpdateVisual(e, pose, e.Node.Position, now, false, 0, 0) && (InSight == null || InSight(state.X, state.Y, state.Z));
+            e.Node.Visible = PlaceVisual(e, place, now, state.X, state.Y, state.Z);
         }
+    }
+
+    // A visual at its placement (a billboard, or flat on a wall's face), drawn when it has a picture and its tile is in sight.
+    private bool PlaceVisual(Entry e, VisualPlacement place, double now, int x, int y, int z)
+    {
+        e.VisualScale = place.Scale;
+        e.VisualFlat = place.Surface == VisualSurface.WallFace;
+        e.Node.Position = new Vector3(place.Origin.X, place.Origin.Y, place.Origin.Z);
+        e.Node.Rotation = e.VisualFlat ? new Vector3(0f, place.Yaw, 0f) : Vector3.Zero;
+        var pose = new RenderPose(x, y, z, e.Entity.State.Dir, 0, 0);
+        return UpdateVisual(e, pose, e.Node.Position, now, false, 0, 0) && (InSight == null || InSight(x, y, z));
     }
 
     // Version 30 (DV75): tg's T-ray pulse (t_scanner.dm:50) shows a copy of each hidden cable, pipe and disposal pipe at alpha 128 at its tile (and the engineering goggles'

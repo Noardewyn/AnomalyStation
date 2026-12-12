@@ -65,6 +65,51 @@ public class AnimateReplicationTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void A_parallel_later_step_fades_out_beside_the_move_before_it()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7, TimeoutSteps = 400 });
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        mob_living aliceMob = w.MobOf(alice);
+        w.Run(10);
+        obj_item_crowbar crowbar;
+        using (w.World.Enter())
+            crowbar = Dm.@new<obj_item_crowbar>(aliceMob.loc);
+        w.Run(5);
+        using (w.World.Enter())
+        {
+            // tg's animate_ui_element (_tutorial.dm:144): fade in, wait, move, and a fade out marked ANIMATION_PARALLEL that runs beside the move
+            crowbar.alpha = 0;
+            Dm.animate(crowbar, Dm.named("time", 5), Dm.named("alpha", 255), Dm.named("easing", Dm.CUBIC_EASING));
+            Dm.animate(Dm.named("time", 14));
+            Dm.animate(Dm.named("transform", Dm.matrix(1, 0, -48, 0, 1, -100)), Dm.named("time", 20), Dm.named("easing", Dm.bitor(Dm.SINE_EASING, Dm.EASE_IN)));
+            Dm.animate(Dm.named("alpha", 0), Dm.named("time", 24), Dm.named("easing", Dm.bitor(Dm.CUBIC_EASING, Dm.EASE_IN)), Dm.named("flags", Dm.ANIMATION_PARALLEL));
+        }
+        EntityAnimation seen = null;
+        w.Run(3, _ => seen ??= alice.Session.Replica.Entities.SingleOrDefault(e => e.Id == crowbar.dm_id)?.Animation);
+        Assert.NotNull(seen);
+        Assert.Equal(2, seen.Tracks.Length);
+        AnimationTrack main = seen.Tracks[0], fade = seen.Tracks[1];
+        Assert.False(main.Parallel);
+        Assert.Equal(new[] { 5f, 14f, 20f }, main.Steps.Select(s => s.Time));
+        Assert.True(fade.Parallel);
+        Assert.Equal(main.StartTick, fade.StartTick);
+        // the sub-sequence waits until the move starts (5 + 14 ds), then fades over 2.4 s: transparent at 4.3 s, while the move ends at 3.9 s
+        Assert.Equal(new[] { 19f, 24f }, fade.Steps.Select(s => s.Time));
+        Assert.Equal(AnimatedVar.None, fade.Steps[0].Vars.Mask);
+        Assert.Equal(255f, fade.Start.Alpha);
+        Assert.False(main.Steps[2].Vars.Has(AnimatedVar.Alpha));
+
+        // The client's playback over the appearance (which holds the chain's end: alpha 0): opaque while it waits, transparent by 4.3 s.
+        var appearance = new Anomaly.Client.Shared.Icons.AnimatedBase(0, 0, 0, 0, 0, 0xFFFFFFFFu, Anomaly.Client.Shared.Icons.Affine.FromMatrix(new[] { 1f, 0f, -48f, 0f, 1f, -100f }));
+        double TicksAt(double seconds) => main.StartTick + seconds * MotionMath.TicksPerSecond;
+        Assert.True(Anomaly.Client.Shared.Icons.AnimationPlayback.TryEvaluate(seen, TicksAt(1.8), MotionMath.TicksPerSecond, appearance, out var waiting, composedAlpha: 255));
+        Assert.Equal(1.0, waiting.Alpha, 3);
+        Assert.True(Anomaly.Client.Shared.Icons.AnimationPlayback.TryEvaluate(seen, TicksAt(4.25), MotionMath.TicksPerSecond, appearance, out var late, composedAlpha: 255));
+        Assert.True(late.Alpha < 0.1, $"alpha {late.Alpha} at 4.25 s");
+        Assert.False(Anomaly.Client.Shared.Icons.AnimationPlayback.TryEvaluate(seen, TicksAt(4.4), MotionMath.TicksPerSecond, appearance, out _, composedAlpha: 255));
+    }
+
+    [Fact]
     public void A_staggered_mob_sways_on_the_replica()
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7, TimeoutSteps = 400 });

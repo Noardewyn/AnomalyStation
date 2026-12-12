@@ -1131,7 +1131,8 @@ call still stops the mob's other animations (it is not parallel).
 `Dm.animate` reports each step to `IAppearanceSink.AnimateStep` with its subject and the named vars' values before it applied the
 step (presentation-seam.md section 5). The replicator's recorder keeps, per movable id, the tracks: a call with an object starts a
 track (without `ANIMATION_PARALLEL` it replaces the running ones; `ANIMATION_CONTINUE` adds to the last); a call without one adds a
-step to the track of the last call with an object. A track starts in the tick the replicator next reads the entity (the tick of the
+step to the track of the last call with an object, or with `ANIMATION_PARALLEL` starts a parallel track (BYOND's sub-sequence) whose first
+step waits until the step before it starts, and which the next calls without an object continue. A track starts in the tick the replicator next reads the entity (the tick of the
 call). The read sends the field when a step was recorded since, and when the animation sent has ended (a poll at its end tick; an
 animation looping for ever stays until it is replaced). A chain recorded for an id that is no entity after the tick's reads (an item
 in a hand) is forgotten, but a dropped item's chain is read with its spawn, and a live screen object's is kept for the private blocks (version 11, section 20). The limits: the oldest track goes past 4;

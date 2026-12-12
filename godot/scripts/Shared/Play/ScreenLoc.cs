@@ -53,6 +53,12 @@ public readonly record struct HudMetrics(float Width, float Height, float Scale)
     /// <summary>Screen pixels per tg pixel.</summary>
     public float PixelScale => Tile / IconPixels;
 
+    /// <summary>
+    /// DEVIATION(DV1353): screen pixels per tg pixel of tg's own view, its 15 x 15 tiles fitted to the screen's height and centred on it whatever the
+    /// HUD scale: where an absolute screen_loc's tiles are counted and the moves tg measures in its view's pixels (screen_loc_to_offset) are made.
+    /// </summary>
+    public float ViewScale => Height / (GridTiles * IconPixels);
+
     /// <summary>The screen height from which the HUD's text has its full base size (twice P7's sizes, the owner's 2026-10-09).</summary>
     public const float TextReferenceHeight = 1080f;
 
@@ -229,13 +235,13 @@ public static class ScreenLoc
         if (fullscreen)
             return new HudRect(0, 0, screen.Width, screen.Height);
 
-        float u = screen.Tile, s = screen.PixelScale;
-        float left = TileStart(spec.X, screen.Width, u, s);
-        float bottom = TileStart(spec.Y, screen.Height, u, s);
+        float u = screen.Tile, s = screen.PixelScale, v = screen.ViewScale;
+        float left = TileStart(spec.X, screen.Width, u, s, v);
+        float bottom = TileStart(spec.Y, screen.Height, u, s, v);
         if (spec.HasRange)
         {
-            float right = TileStart(spec.X2, screen.Width, u, s) + u;
-            float top = TileStart(spec.Y2, screen.Height, u, s) + u;
+            float right = TileStart(spec.X2, screen.Width, u, s, v) + u;
+            float top = TileStart(spec.Y2, screen.Height, u, s, v) + u;
             return new HudRect(left, screen.Height - top, Math.Max(right - left, 0f), Math.Max(top - bottom, 0f));
         }
         float width = pixelWidth * s, height = pixelHeight * s;
@@ -283,9 +289,29 @@ public static class ScreenLoc
         return new HudRect(screen.Width - margin - shown, margin + (slot - 1) * step * fit, shown, shown);
     }
 
-    /// <summary>Where a coordinate's tile starts (its left or bottom edge), in pixels from the left or the bottom of the screen.</summary>
-    private static float TileStart(in ScreenAxis axis, float extent, float u, float s)
+    /// <summary>
+    /// DEVIATION(DV1353): how much further, in screen pixels (y down), a picture at an absolute screen_loc goes than its picture's own pixel scale takes it
+    /// when its transform moves it by (<paramref name="dx"/>, <paramref name="dy"/>) tg pixels: tg measures such a move in its view's pixels
+    /// (<see cref="HudMetrics.ViewScale"/>; tg's tutorial preview, _tutorial.dm:137, starts under the pointer and ends by the hand's box). Nothing on an
+    /// axis anchored to the screen's edges or its centre.
+    /// </summary>
+    public static (float X, float Y) ViewMove(in ScreenLocSpec spec, in HudMetrics screen, double dx, double dy)
     {
+        if (spec.HasRange)
+            return (0f, 0f);
+        float extra = screen.ViewScale - screen.PixelScale;
+        return (spec.X.Anchor == ScreenAnchor.Absolute ? (float)(dx * extra) : 0f, spec.Y.Anchor == ScreenAnchor.Absolute ? (float)(-dy * extra) : 0f);
+    }
+
+    /// <summary>
+    /// Where a coordinate's tile starts (its left or bottom edge), in pixels from the left or the bottom of the screen. DEVIATION(DV1353): an absolute
+    /// tile is counted in tg's view (<see cref="HudMetrics.ViewScale"/>, <paramref name="v"/> screen pixels a tg pixel), centred on the screen, as tg's
+    /// view is on BYOND's map window; the other anchors stand on the screen's edges and centre at the HUD's scale (D107).
+    /// </summary>
+    private static float TileStart(in ScreenAxis axis, float extent, float u, float s, float v)
+    {
+        if (axis.Anchor == ScreenAnchor.Absolute)
+            return (extent - HudMetrics.GridTiles * HudMetrics.IconPixels * v) / 2f + (axis.Tile * HudMetrics.IconPixels + axis.Pixels) * v + axis.Percent / 100f * extent;
         float tile = axis.Anchor switch
         {
             ScreenAnchor.Center => extent / 2f - u / 2f + axis.Tile * u,

@@ -191,6 +191,30 @@ public class MaptextTests
         Assert.Empty(collector.Collect(t, TableRef.None));
     }
 
+    [Fact]
+    public void ATextTakesItsEntrysColourAndAKeepApartChildKeepsItsOwn()
+    {
+        var t = new Tables();
+        // tg's "Remind me later" button (tutorial_skip.dm): a white icon tinted COLOR_NEARLY_ALL_BLACK with its own text, which that colour hides,
+        // and a KEEP_APART vis_contents child whose white text is the one that shows
+        TableRef shown = t.Add(new AppearanceEntry { Maptext = t.Text("Remind me later"), MaptextWidth = 200, MaptextX = 20, MaptextY = 9, AppearanceFlags = AppearanceFlag.KeepApart });
+        // an overlay that inherits: half grey from its parent, half transparent of its own
+        TableRef inherits = t.Add(new AppearanceEntry { Maptext = t.Text("x"), Alpha = 128 });
+        var button = new AppearanceEntry { Maptext = t.Text("Remind me later"), Rgba = 0x111111FF, Alpha = 245, Transform = new[] { 9f, 0f, 0f, 0f, 1f, 0f } };
+        button.Overlays.Add(shown);
+        TableRef grey = t.Add(new AppearanceEntry { Rgba = 0x808080FF, Overlays = { inherits } });
+        button.Overlays.Add(grey);
+        TableRef root = t.Add(button);
+
+        MaptextItem[] items = new MaptextCollector().Collect(t, root);
+        Assert.Equal(3, items.Length);
+        Assert.Equal(0x111111FFu, items[0].Tint); // the button's own text: its colour; the root's alpha is the HUD's to apply
+        Assert.Equal(root, items[0].Source);
+        Assert.Equal(0xFFFFFFFFu, items[1].Tint); // KEEP_APART: none of the button's colour
+        Assert.Equal(shown, items[1].Source);
+        Assert.Equal(0x09090980u, items[2].Tint); // 0x11 x 0x80, and its own alpha 128
+    }
+
     /// <summary>
     /// A hovered signboard's text (_signboard.dm:184-198: a 3.5 x 2.5 tile box a tile above the board) drawn in a first-person room: its box starts at
     /// the 2 m ceiling, so the quad keeps only the line's rows and is lowered under the ceiling, sampling the same rows of the box.

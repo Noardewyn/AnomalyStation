@@ -13,7 +13,8 @@ namespace Anomaly.Server.Replication;
 /// <para>
 /// BYOND's rules as the client needs them: a call with an object starts a chain (a track); a call without one adds a step to the chain
 /// of the last call that named an object (the shim's subject). A chain without <c>ANIMATION_PARALLEL</c> on its first step replaces
-/// every running track; a parallel one is added beside them; <c>ANIMATION_CONTINUE</c> adds the call's steps to the last track. A track
+/// every running track; a parallel one is added beside them; <c>ANIMATION_CONTINUE</c> adds the call's steps to the last track. A later
+/// step with <c>ANIMATION_PARALLEL</c> starts a parallel track (BYOND's sub-sequence) that waits until the step before it starts. A track
 /// starts from the vars' values before the call (the shim's <c>before</c>; BYOND starts an interrupted animation from where it is
 /// drawn, so a chain that interrupts another starts as <c>ANIMATION_END_NOW</c> would). Each step keeps its numbers as tg gave them
 /// (relative ones as deltas), its time, delay, easing and flags. <c>loop</c> is the first step's.
@@ -115,6 +116,22 @@ internal sealed class AnimationRecorder
         else if (_chain == null || !ReferenceEquals(subject, _chainSubject))
         {
             return;
+        }
+        else if (((int)NumberOr(arguments, "flags", 0) & Parallel) != 0 && _chain.Steps.Count > 0 && _current.TryGetValue(_chainId, out Entry chained))
+        {
+            // BYOND: ANIMATION_PARALLEL on a later step starts a sub-sequence that runs beside the chain from the start of the step before it;
+            // the steps after it belong to the sub-sequence (tg's tutorial preview fades out while it moves, _tutorial.dm:150; a balloon alert
+            // fades in while it rises). Here it is a parallel track whose first step waits until then.
+            float lead = 0f;
+            for (int i = 0; i < _chain.Steps.Count - 1; i++)
+                lead += _chain.Steps[i].Delay + _chain.Steps[i].Time;
+            var sub = new Track { Parallel = true, Loop = _chain.Loop, Filter = _chain.Filter, FilterType = _chain.FilterType };
+            if (lead > 0f)
+                sub.Steps.Add(new AnimationStep(Math.Min(lead, Limits.MaxAnimationTime), 0f, AnimationEasing.Linear, AnimationStepFlags.None, default));
+            chained.Tracks.Add(sub);
+            if (chained.Tracks.Count > Limits.MaxAnimationTracks)
+                chained.Tracks.RemoveAt(0);
+            _chain = sub;
         }
 
         _chain.Built = null;

@@ -54,6 +54,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The tutorials' "Remind me later" button is dark with one line of text; the hint picture starts under the crosshair and fades out.
 - The roulette table's window stacks its bet buttons as in tg and fits without a horizontal scrollbar.
 - A ghost in the first-person view no longer sees its own sprite filling the screen.
 - The stat panel opens under the minimap instead of covering it.

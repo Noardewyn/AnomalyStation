@@ -78,20 +78,22 @@ public sealed class MaptextRenderer
         // The box's top left: its bottom is Y above the icon's bottom, it is Height tall. The text is drawn relative to it, clipped to it.
         var boxTopLeft = new Vector2(Mathf.Round(iconLowerLeft.X + item.X * scale), Mathf.Round(iconLowerLeft.Y - (item.Y + boxHeight) * scale));
         Rid canvas = boxes.Box(new Rect2(boxTopLeft, new Vector2(boxWidth * scale, boxHeight * scale)));
+        Color tint = ToColor(item.Tint); // BYOND multiplies a maptext by its atom's colour and alpha (MaptextCollector.Tint)
         foreach (ClippedText clipped in placedText.Texts)
-            DrawText(canvas, clipped.Text, scale);
+            DrawText(canvas, clipped.Text, scale, tint);
     }
 
-    /// <summary>Draws one placed text on a canvas item whose origin is the text's box's top left.</summary>
-    public void DrawText(Rid canvas, in PlacedText placed, float scale)
+    /// <summary>Draws one placed text on a canvas item whose origin is the text's box's top left, multiplied by <paramref name="tint"/> (white when none).</summary>
+    public void DrawText(Rid canvas, in PlacedText placed, float scale, Color? tint = null)
     {
         MaptextStyle style = placed.Style;
         Font font = _fonts.Get(style.Font, style.Bold, style.Italic);
         int size = MaptextFonts.ScreenSize(style.SizePx, scale);
         var pos = new Vector2(Mathf.Round(placed.X * scale), Mathf.Round(placed.Baseline * scale));
-        Color color = ToColor(style.Rgba);
+        Color by = tint ?? Colors.White;
+        Color color = ToColor(style.Rgba) * by;
         if (style.OutlinePx > 0)
-            font.DrawStringOutline(canvas, pos, placed.Text, HorizontalAlignment.Left, -1, size, Math.Max(1, (int)MathF.Round(style.OutlinePx * scale)), ToColor(style.OutlineRgba));
+            font.DrawStringOutline(canvas, pos, placed.Text, HorizontalAlignment.Left, -1, size, Math.Max(1, (int)MathF.Round(style.OutlinePx * scale)), ToColor(style.OutlineRgba) * by);
         font.DrawString(canvas, pos, placed.Text, HorizontalAlignment.Left, -1, size, color);
         float width = placed.Width * scale;
         float thick = Mathf.Max(1f, scale);

@@ -1849,8 +1849,20 @@ void fragment() {
             rect = own != null ? TitleScreens.Cover(metrics.Width, metrics.Height, own.GetWidth(), own.GetHeight())
                 : TitleScreens.Cover(metrics.Width, metrics.Height, composed.PixelWidth, composed.PixelHeight);
         }
+        // DV1353: a picture at an absolute screen_loc goes as far as its transform's translation takes it in tg's view (the tutorial's preview)
+        bool viewMoved = item.HasSpec && RoleNow(item) == LiveHudRole.Tg && ActionSlotOf(item) == 0 && !_keyPlaces.ContainsKey(item.Entry.Id) && !fullscreen;
+        if (viewMoved && _replica.TryGetAppearance(shown, out AppearanceEntry placedLook) && placedLook.Transform is { Length: 6 } translated)
+        {
+            (float viewX, float viewY) = ScreenLoc.ViewMove(item.Spec, ViewMetrics(metrics), translated[2], translated[5]);
+            rect = rect with { Left = rect.Left + viewX, Top = rect.Top + viewY };
+        }
         Apply(item.Whole, displayedTexture, rect);
         HudLook moved = playing ? LiveHud.ChipLook(RoleNow(item), HudLook.Of(look, pixelScale), item.Role) : HudLook.None; // slice D: a chip's picture stays in it
+        if (playing && viewMoved)
+        {
+            (float viewX, float viewY) = ScreenLoc.ViewMove(item.Spec, ViewMetrics(metrics), look.Transform.C, look.Transform.F);
+            moved = moved with { MoveX = moved.MoveX + viewX, MoveY = moved.MoveY + viewY };
+        }
         if (playing)
         {
             float perPixel = composed.PixelWidth > 0 ? rect.Width / composed.PixelWidth : pixelScale;

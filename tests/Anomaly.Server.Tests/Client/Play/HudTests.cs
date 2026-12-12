@@ -77,6 +77,33 @@ public class HudTests
     }
 
     [Fact]
+    public void AnAbsolutePlaceAndItsMoveAreMeasuredInTgsViewCentredOnTheScreen()
+    {
+        // DV1353: tg's switch hands tutorial (_tutorial.dm:125) puts its hand picture at "1,1" moved by screen_loc_to_offset's view pixels: from a
+        // click at CENTER,CENTER (240, 240 of tg's 480 x 480 view) half a tile left and a tile and a half down, to its hand's place, CENTER:-16,SOUTH:5
+        // (224, 37), a tile and a half left and a tile down. On a 1280 x 720 screen at the HUD scale 1.5 tg's view is 720 pixels square in the middle.
+        var screen = new HudMetrics(1280, 720, 1.5f);
+        Assert.Equal(1.5f, screen.ViewScale);
+        Assert.Equal(2.25f, screen.PixelScale);
+        ScreenLocSpec spec = Parse("1,1");
+        HudRect corner = ScreenLoc.Place(spec, screen, 32, 32, 0, 0, out _);
+        Assert.Equal(280f, corner.Left, 3); // (1280 - 720) / 2
+        Assert.Equal(720f - 72f, corner.Top, 3); // the picture keeps the HUD's size
+
+        // The compositor draws the move at the picture's pixel scale; the view's makes the rest of it.
+        (float x, float y) start = ScreenLoc.ViewMove(spec, screen, 240 - 16, 240 - 48);
+        float startLeft = corner.Left + 224 * 2.25f + start.x, startTop = corner.Top - 192 * 2.25f + start.y;
+        Assert.Equal(616f, startLeft, 3); // half a tile of the view left of the click at 640
+        Assert.Equal(360f, startTop, 3); // its top at the click's height: the picture is under the crosshair
+        (float x, float y) end = ScreenLoc.ViewMove(spec, screen, 224 - 48, 37 - 32);
+        Assert.Equal(544f, corner.Left + 176 * 2.25f + end.x, 3);
+        Assert.Equal(720f - 72f - 7.5f, corner.Top - 5 * 2.25f + end.y, 3); // by the bottom edge, where the hands are
+
+        // Edge and centre anchors keep the HUD's scale: no view move.
+        Assert.Equal((0f, 0f), ScreenLoc.ViewMove(Parse("CENTER,SOUTH:5"), screen, 100, 100));
+    }
+
+    [Fact]
     public void TheAlertsStartInTheTopRightCornerAndNeverReachThePulse()
     {
         // tg's alert.dm get_ui_alert_placement: EAST-1:28,CENTER+(6 - i):(29 - 2i), five slots.

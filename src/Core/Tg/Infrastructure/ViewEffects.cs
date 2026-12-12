@@ -34,13 +34,14 @@ public static class ViewEffects
 {
     private enum Look { Stoned, Druggy, Toxic, Stimulant, DoubleVision, Count }
 
-    private static readonly string[][] Filters =
+    // a method, not a static array: the core keeps no mutable static state (NoStaticStateTests)
+    private static string[] Filters(Look look) => look switch
     {
-        new[] { "stoned_colour" },
-        new[] { "druggy_hue", "druggy_wave" },
-        new[] { "toxic_colour", "toxic_wave", "toxic_blur" },
-        new[] { "stimulant_colour", "stimulant_tunnel" },
-        new[] { "double_vision" },
+        Look.Stoned => new[] { "stoned_colour" },
+        Look.Druggy => new[] { "druggy_hue", "druggy_wave" },
+        Look.Toxic => new[] { "toxic_colour", "toxic_wave", "toxic_blur" },
+        Look.Stimulant => new[] { "stimulant_colour", "stimulant_tunnel" },
+        _ => new[] { "double_vision" },
     };
 
     private sealed class Levels
@@ -197,7 +198,7 @@ public static class ViewEffects
         if (levels.Of[(int)look] == level)
             return;
         levels.Of[(int)look] = level;
-        foreach (string name in Filters[(int)look])
+        foreach (string name in Filters(look))
             plane.remove_filter(name);
         if (level == 0)
             return;

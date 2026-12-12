@@ -64,15 +64,15 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | |
-| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | |
-| B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | |
-| B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | |
-| B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | |
-| B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | |
-| B20 | The events' admin setups left | 10 | 4 | |
-| B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | |
-| B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | |
-| B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | |
+| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | deferred (D433: player content first) |
+| B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | deferred (D433: player content first) |
+| B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | deferred (D433: player content first) |
+| B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | deferred (D433: player content first) |
+| B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | deferred (D433: player content first) |
+| B20 | The events' admin setups left | 10 | 4 | deferred (D433: player content first) |
+| B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | deferred (D433: player content first) |
+| B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | deferred (D433: player content first) |
+| B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | deferred (D433: player content first) |
 | B24 | The CTF minigame | 2 | 8 | |
 | B25 | The basketball minigame | 2 | 5 | |
 | B26 | The deathmatch minigame | 2 | 8 | |

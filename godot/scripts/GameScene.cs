@@ -572,7 +572,10 @@ public partial class GameScene : Node3D
     }
 
     /// <summary>D282: a panel over the game holds the keys and the pointer (the menu, the options, the dev console).</summary>
-    private bool PanelsOpen => _escMenu.IsOpen || _optionsPanel.IsOpen || _console.IsOpen || GuidebookOpen || _minimapWindow?.Visible == true; // tg's minimap display: drawn on with the pointer
+    private OpenPanels Panels => (_escMenu.IsOpen ? OpenPanels.EscMenu : 0) | (_optionsPanel.IsOpen ? OpenPanels.Options : 0) | (_console.IsOpen ? OpenPanels.Console : 0)
+        | (GuidebookOpen ? OpenPanels.Guidebook : 0) | (_minimapWindow?.Visible == true ? OpenPanels.MinimapWindow : 0);
+    private bool PanelsOpen => PanelGate.HoldsKeys(Panels); // a panel that takes the keys (and the pointer)
+    private bool PointerPanelsOpen => PanelGate.HoldsPointer(Panels); // also tg's minimap display, drawn on with the pointer while the player walks
 
     private bool GuidebookOpen => _guidebook?.IsOpen == true;
 
@@ -582,7 +585,7 @@ public partial class GameScene : Node3D
         if (App.Instance.Args.Automated || DisplayServer.GetName() == "headless" || !GetWindow().HasFocus())
             return;
         // the map editor: the pointer is free but while the right mouse button turns the view
-        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PanelsOpen || DevMenuHasMouse || _things.IsOpen)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PointerPanelsOpen || DevMenuHasMouse || _things.IsOpen)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
         if (Input.MouseMode != want)
             Input.MouseMode = want;
     }
@@ -1036,8 +1039,8 @@ public partial class GameScene : Node3D
         if (_mouse.Windows(WindowsOpen || _hudLayer?.CompactStorage > 0))
             CursorModeChanged();
         SyncMouse();
-        _cursorHint.Visible = _mouse.CursorMode && !PanelsOpen && !InLobby;
-        _lobbyCorner.Visible = InLobby && !PanelsOpen;
+        _cursorHint.Visible = _mouse.CursorMode && !PointerPanelsOpen && !InLobby;
+        _lobbyCorner.Visible = InLobby && !PointerPanelsOpen;
         // The owner (2026-11-02): the corner's buttons and margin keep their share of the screen, scaled about the screen's corner.
         _lobbyCorner.PivotOffset = _lobbyCorner.Size + new Vector2(16, 16);
         _lobbyCorner.Scale = Vector2.One * (GetViewport().GetVisibleRect().Size.Y / 1080f);

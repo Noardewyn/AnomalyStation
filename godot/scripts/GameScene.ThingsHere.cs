@@ -79,7 +79,7 @@ public partial class GameScene
     {
         if (_mouse.CursorMode)
             return "cursor mode";
-        if (WindowsOpen || PanelsOpen || DevMenuHasMouse)
+        if (WindowsOpen || PointerPanelsOpen || DevMenuHasMouse)
             return "a window opened";
         if (_emoteWheel.IsOpen || _radialModel.ServerMenu != 0 || _radialModel.Phase != RadialPhase.Closed && !_inventoryMenu)
             return "another wheel opened";

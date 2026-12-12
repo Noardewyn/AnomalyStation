@@ -42,8 +42,8 @@ public class ProtocolV29Tests
         Assert.False(own.GamePlaneChanged);
         d.Own.GamePlaneChanged = true;
         byte[] bytes = Codec.Encode(d);
-        Assert.Equal(quiet + 1, bytes.Length); // (5 << 1) | 1 = 11, one varuint byte
-        Assert.Equal(11, bytes[^1]);
+        Assert.Equal(quiet + 3, bytes.Length); // (5 << 1) | 1 = 11, one varuint byte; version 110: then reference tick 0 and no animation
+        Assert.Equal(new byte[] { 11, 0, 0 }, bytes[^3..]);
     }
 
     [Fact]

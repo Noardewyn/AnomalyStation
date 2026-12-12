@@ -54,8 +54,6 @@ public class DrinksGameplayTests(ITestOutputHelper output)
         var bobMob = (mob_living_carbon_human)w.MobOf(bob);
         var texts = new List<string>();
         alice.Client.ServerTextReceived += t => texts.Add(t.Html);
-        var bobShakes = new List<CameraShakeMessage>();
-        bob.Session.Replica.CameraShakeReceived += m => bobShakes.Add(m);
         w.Run(Second);
         Assert.DoesNotContain("drunk", ScreenStates(bob.Session.Replica));
 
@@ -72,13 +70,14 @@ public class DrinksGameplayTests(ITestOutputHelper output)
 
         // 2. Very drunk (85, as a few strong drinks make him; under 91, where he would black out): over 41 his view sways, over 71
         // it blurs, (drunk value * 2 - 140) seconds a tick
-        bobShakes.Clear();
         In(w, () => { Waiting.NoSleep(((datum_reagents)bobMob.reagents).clear_reagents()); Waiting.NoSleep(bobMob.set_drunk_effect(85)); return 0; });
         w.Run(5 * Second);
         drunkValue = In(w, () => Dm.num(bobMob.get_drunk_amount()));
         output.WriteLine($"drunk value a few ticks after 85 (4% and 0.01 off a tick): {drunkValue}");
         Assert.True(drunkValue >= 71, "Bob is not drunk enough to blur: " + drunkValue);
-        Assert.Contains(bobShakes, m => m.Kind == CameraShakeKind.Recoil && m.Steps.Count == 3);
+        // DV1436: the view sways by its own motion parameter, not tg's three-point camera snaps
+        Assert.True(bob.Session.Replica.Own.Params.Sway > 0, "Bob's view does not sway");
+        Assert.Equal(0, alice.Session.Replica.Own.Params.Sway);
         Assert.True(ViewBlur.Sigma(bob.Session.Replica.GamePlaneFilters, 1080) > 0f, "Bob's view is not blurred");
         Assert.Empty(alice.Session.Replica.GamePlaneFilters);
 

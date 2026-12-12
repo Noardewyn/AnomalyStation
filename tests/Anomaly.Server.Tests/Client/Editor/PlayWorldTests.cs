@@ -279,12 +279,14 @@ public sealed class PlayWorldTests : IDisposable
     public void ANewMapsUpperLevelsAreOpenSpaceAndItsBaseTurfAndMineAreKeptInTheJson()
     {
         Directory.CreateDirectory(_root);
-        // a map of one level is all space with the game's own of everything: it needs no json
+        // a map of one level is all space with the game's own of everything but the random dirt, which a new map starts without: its json holds that alone
         string flat = Path.Combine(_root, "flat" + MapText.Extension);
         using (EditorSession one = EditorSession.New(flat, 4, 4, 1))
         {
             one.Save();
-            Assert.False(File.Exists(Path.ChangeExtension(flat, ".json")));
+            string flatJson = File.ReadAllText(Path.ChangeExtension(flat, ".json"));
+            Assert.Contains("\"random_dirt\": false", flatJson);
+            Assert.DoesNotContain("traits", flatJson);
         }
 
         const string OpenSpace = "\"/turf/open/space/openspace\"", OpenAir = "/turf/open/openspace";

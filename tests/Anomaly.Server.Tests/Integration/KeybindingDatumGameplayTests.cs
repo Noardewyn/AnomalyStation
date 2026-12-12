@@ -99,7 +99,9 @@ public sealed class KeybindingDatumGameplayTests : IDisposable
                 if (mine.Title != Dm.str(kb.full_name) || mine.Category != Dm.str(kb.category))
                     problems.Add($"{n}: '{mine.Title}' {mine.Category}, tg '{Dm.str(kb.full_name)}' {Dm.str(kb.category)}");
                 var tgKeys = (kb.hotkey_keys == null ? Enumerable.Empty<object>() : Dm.each(kb.hotkey_keys)).Select(k => ClientKey(Dm.str(k))).ToHashSet();
-                foreach (string key in mine.ClassicKeys.Where(k => !tgKeys.Contains(k)))
+                // DV1321: tg's admin F keys take Shift here, so the plain F keys stay the port's own
+                string Tg(string key) => mine.Category == "ADMIN" ? key.Replace("Shift_", "") : key;
+                foreach (string key in mine.ClassicKeys.Where(k => !tgKeys.Contains(Tg(k))))
                     problems.Add($"{n}: Classic TG's {key} is not tg's");
             }
             problems.AddRange(table.Keys.Select(n => "no datum named " + n));

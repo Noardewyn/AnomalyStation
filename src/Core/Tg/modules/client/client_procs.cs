@@ -486,8 +486,9 @@ public partial class client : datum
         Dm.Deferred("code/modules/client/client_procs.dm:566", "client/New: validate_key_in_db (the player table is the host's: the key's first connection claims it)");
         // If we aren't already generating a ban cache, fire off a build request
         // This way hopefully any users of request_ban_cache will never need to yield
-        // tg: :569-570  if(!ban_cache_start && SSban_cache?.query_started) INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(build_ban_cache), src)
-        Dm.Deferred("code/modules/client/client_procs.dm:569", "client/New: the ban cache build request (SSban_cache; bans, M10+)");
+        // tg: :569-570  (INVOKE_ASYNC: the host's query does not sleep)
+        if (ban_cache_start == 0 && Dm.truthy(SSban_cache?.query_started))
+            build_ban_cache(this);
 
         // tg: :572  send_resources()
         Dm.Deferred("code/modules/client/client_procs.dm:572", "client/New: send_resources (the asset cache, M10+)");
@@ -502,9 +503,13 @@ public partial class client : datum
                 changelog();
         }
 
-        // tg: :581-584  if(ckey in GLOB.clientmessages) { for(var/message in GLOB.clientmessages[ckey]) to_chat(src, message);
-        // GLOB.clientmessages.Remove(ckey) }
-        Dm.Deferred("code/modules/client/client_procs.dm:581", "client/New: the messages admins left for the player (GLOB.clientmessages; admin tooling, M10+)");
+        // tg: :581-584
+        if (Dm.@in(ckey, GLOB.clientmessages))
+        {
+            foreach (object message in Dm.each<object>(GLOB.clientmessages[ckey]))
+                to_chat(this, message);
+            GLOB.clientmessages.Remove(ckey);
+        }
 
         // tg: :586-588  if(CONFIG_GET(flag/autoconvert_notes)) convert_notes_sql(ckey); display_admin_messages(src)
         if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_autoconvert_notes))))

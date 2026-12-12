@@ -223,6 +223,51 @@ public sealed partial class ServerDatabase : IAdminSql
     /// <inheritdoc/>
     public bool? IsServerBanned(string ckey) => Failed<bool?>(() => ActiveBans(ckey, null, "Server").Count > 0);
 
+    // ---- the role bans (sql_ban_system.dm, ban_cache.dm) ----
+
+    /// <inheritdoc/>
+    public List<(string Ckey, string Role, bool AppliesToAdmins)> ActiveRoleBans(IReadOnlyList<string> ckeys)
+        => Failed(() =>
+        {
+            var rows = new List<(string Ckey, string Role, bool AppliesToAdmins)>();
+            if (ckeys == null || ckeys.Count == 0)
+                return rows;
+            var parameters = new (string, object)[ckeys.Count + 1];
+            for (int i = 0; i < ckeys.Count; i++)
+                parameters[i] = ("$key" + i.ToString(CultureInfo.InvariantCulture), ckeys[i]);
+            string options = string.Join(", ", parameters.Take(ckeys.Count).Select(p => p.Item1));
+            parameters[ckeys.Count] = ("$now", Now());
+            using SqliteCommand c = Command($"""
+                SELECT ckey, role, applies_to_admins FROM ban WHERE ckey IN ({options}) AND unbanned_datetime IS NULL
+                AND (expiration_time IS NULL OR expiration_time > $now)
+                """, parameters);
+            using SqliteDataReader r = c.ExecuteReader();
+            while (r.Read())
+                rows.Add((r.GetString(0), r.GetString(1), r.GetInt64(2) != 0));
+            return rows;
+        });
+
+    /// <inheritdoc/>
+    public bool? IsBannedFrom(string ckey, IReadOnlyList<string> roles, bool mustApplyToAdmins)
+        => Failed<bool?>(() =>
+        {
+            if (roles == null || roles.Count == 0)
+                return false;
+            var parameters = new (string, object)[roles.Count + 3];
+            for (int i = 0; i < roles.Count; i++)
+                parameters[i] = ("$role" + i.ToString(CultureInfo.InvariantCulture), roles[i]);
+            string options = string.Join(", ", parameters.Take(roles.Count).Select(p => p.Item1));
+            parameters[roles.Count] = ("$ckey", ckey);
+            parameters[roles.Count + 1] = ("$admins", mustApplyToAdmins ? 1 : 0);
+            parameters[roles.Count + 2] = ("$now", Now());
+            using SqliteCommand c = Command($"""
+                SELECT 1 FROM ban WHERE ckey = $ckey AND role IN ({options}) AND unbanned_datetime IS NULL
+                AND (expiration_time IS NULL OR expiration_time > $now) AND (NOT $admins OR applies_to_admins = 1)
+                """, parameters);
+            using SqliteDataReader r = c.ExecuteReader();
+            return r.Read();
+        });
+
     // ---- the ticket log (blackbox.dm:295) and its history (player_ticket_history.dm) ----
 
     /// <inheritdoc/>

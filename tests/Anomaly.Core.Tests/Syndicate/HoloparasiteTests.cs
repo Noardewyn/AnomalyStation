@@ -16,7 +16,7 @@ namespace Anomaly.Core.Tests.Syndicate;
 /// prompt sound and chat line; a click signs up, an alt-click says never for this round, the opted-out ghost gets nothing, and a poll
 /// nobody answers times out empty. The tech injector's radial and poll make the chosen ghost the guardian bound to the user, which
 /// names and colours itself, manifests, recalls, shares its damage with the host and is pulled back by the leash. Then one ability of
-/// each type. (The role bans cannot be exercised: nobody is role banned, DV194.)
+/// each type. (The role bans need the server database, which these tests do not have.)
 /// </summary>
 public class HoloparasiteTests
 {

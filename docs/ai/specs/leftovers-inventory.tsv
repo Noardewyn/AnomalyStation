@@ -171,10 +171,8 @@ Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub
 Dm.Deferred	535	code/modules/reagents/reagent_containers/cups/glassbottle.dm:243	C	no icon operations on the server (D104): the broken bottle outline		mimic_broken: the torn outline blended on the bottle's sprite (an icon operation the client has no replica of): the broken bottle draws the whole bottle	src/Core/Tg/modules/reagents/reagent_containers/cups/glassbottle.cs:255	
 Dm.Deferred	544	code/modules/client/client_procs.dm:462	C	the BYOND skin and hub (rules 13)		client/New: winset .configure graphics-hwmode on (the BYOND skin, not ported)	src/Core/Tg/modules/client/client_procs.cs:344	
 Dm.Deferred	548	code/modules/client/client_procs.dm:538	C	the database (rules 13, D76)		client/New: set_client_age_from_db(tdata), the player's age and related accounts from the database (never, rules 13; null without a database, as in tg)	src/Core/Tg/modules/client/client_procs.cs:431	
-Dm.Deferred	550	code/modules/client/client_procs.dm:569	B	2: admin: SSban_cache		client/New: the ban cache build request (SSban_cache; bans, M10+)	src/Core/Tg/modules/client/client_procs.cs:457	B14
 Dm.Deferred	551	code/modules/client/client_procs.dm:572	C	the asset cache: the client has its assets (DV44)		client/New: send_resources (the asset cache, M10+)	src/Core/Tg/modules/client/client_procs.cs:460	
 Dm.Deferred	552	code/modules/client/client_procs.dm:574	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		client/New: apply_clickcatcher (the screen's click catcher, the HUD, M10+)	src/Core/Tg/modules/client/client_procs.cs:463	
-Dm.Deferred	553	code/modules/client/client_procs.dm:581	B	2: admin: messages		client/New: the messages admins left for the player (GLOB.clientmessages; admin tooling, M10+)	src/Core/Tg/modules/client/client_procs.cs:474	B14
 Dm.Deferred	555	code/modules/client/client_procs.dm:589	C	the BYOND skin and hub (rules 13)		client/New: winexists(src, \"asset_cache_browser\"), the custom skin warning (the BYOND skin, not ported)	src/Core/Tg/modules/client/client_procs.cs:479	
 Dm.Deferred	557	code/modules/client/client_procs.dm:591	C	DV349, D361: a first-person client has no tile view size; the zooms (scopes, binoculars, farsight) go through ViewZoom (DV875)	view size	client/New: the view size datum (/datum/view_data: client.view; the view, M2)	src/Core/Tg/modules/client/client_procs.cs:495	LO20
 Dm.Deferred	558	code/modules/client/client_procs.dm:610	C	the BYOND skin and hub (rules 13)		client/New: set_fullscreen (the fullscreen preference and the window, the BYOND skin, M10+)	src/Core/Tg/modules/client/client_procs.cs:502	
@@ -352,10 +350,8 @@ not-translated s1	line 60	code/game/atoms_movable.dm:293	SITE	the register row o
 not-translated s1	line 61	code/game/atoms_movable.dm:302	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 67	code/modules/client/client_procs.dm:462	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 70	code/modules/client/client_procs.dm:538	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 72	code/modules/client/client_procs.dm:569	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 73	code/modules/client/client_procs.dm:572	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 74	code/modules/client/client_procs.dm:574	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 75	code/modules/client/client_procs.dm:581	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 77	code/modules/client/client_procs.dm:589	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 79	code/modules/client/client_procs.dm:589	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 80	code/modules/client/client_procs.dm:610	SITE	the register row of a current Dm.Deferred site				
@@ -488,7 +484,6 @@ not-translated s61		`code/game/objects/structures/beds_chairs/bed.dm:208`, `:211
 not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client composition limit (one held visual per holder); no ported holder keeps two				
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
-not-translated s70		`code/modules/client/verbs/ooc.dm:29`	B	2: admin: the OOC role ban (is_banned_from with the ban cache; the rest of the row is done: asay, dsay, mutes, the prayer, the spam mute, the impediment)				B14
 not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	B6
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
 not-translated s73		the blackbox's broadcast count	C	blackbox statistics (LogBroadcast)				
@@ -579,7 +574,6 @@ not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stam
 not-translated s117		live-partial rows of section "Gaps S3"	B	2: admin VV, map export; screentips D264; 4: traitor stealing objectives				B16
 not-translated s117		`mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm	B	3: offstation: ruins; 4: antag: abductors (their papers); Station Collision's safe hints live (A11)				
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
-not-translated s130		antag_datum.dm:308	C	DV194: role bans are SQL bans, not ported				
 not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
 not-translated s131		uplink_items.dm:188-218	B	4: antag: spy (the only caller left is spy_uplink.dm:161)				
@@ -587,10 +581,8 @@ not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm,
 not-translated s132		dynamic_admin.dm:137	SITE					
 not-translated s132		_dynamic_ruleset.dm:120, dynamic_ruleset_latejoin.dm:11, _dynamic_tier.dm:106, t	B	2: admin VV (vv_edit_var)				B16
 not-translated s132		universal_icon.dm:443-452, :466-479	C	D104: the server reads no .dmi				
-not-translated s132		antags.dm:67-75	C	DV194: role bans (SQL) not ported				
 not-translated s132		antags.dm:146	C	DV44: lazy spritesheet, a deliberate shortcut				
 not-translated s139		polling.dm:98	SITE					
-not-translated s139		polling.dm:298-300 the role bans	C	DV194: role bans (SQL) not ported				
 not-translated s139		alert.dm:1098	C	tg's own behaviour (bug) kept				
 not-translated s139		leash.dm:182	SITE					
 not-translated s139		ranged_mob_full_auto.dm:118, :160	C	2D click catcher; the first-person client sends the thing under the crosshair				
@@ -672,7 +664,6 @@ not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*
 not-translated s181		vine_controller.dm:49, :54	B	2: admin VV (vv_get_dropdown)				B16
 not-translated s184		negative_traits.dm:477, station.dm:29	SITE					
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
-not-translated s185		brain_damage/imaginary_friend.dm:366-368	B	2: admin: the custom emote's Emote role ban (is_banned_from with the ban cache; the lag switch :274 and the mute :371 are done)				B14
 not-translated s185		antagonists/voidwalker/voidwalker_traumas.dm	B	4: antag: voidwalker				
 not-translated s185		the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the ex	B	4: heretic, wizard, abductors (their trauma calls)				
 not-translated s187		powers/spiders.dm:22	SITE					

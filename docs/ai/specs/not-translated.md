@@ -52,10 +52,8 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/client/client_procs.dm:529` | client/New: the player's last-seen time and unread admin notes (`SSdbcore.NewQuery`, `display_unread_notes`) | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:538` | client/New: `set_client_age_from_db(tdata)`, the player's age and related accounts (null without a database, as in tg, :719) | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:565` | client/New: `scream_about_watchlists`, `validate_key_in_db` | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
-| `code/modules/client/client_procs.dm:569` | client/New: the ban cache build request (`SSban_cache`, `build_ban_cache`) | `client/New` | M10 (bans) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:572` | client/New: `send_resources` (the asset cache) | `client/New` | M9 (assets, if any) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:574` | client/New: `apply_clickcatcher` (the screen's click catcher) | `client/New` | M2-M9 (the HUD) | `modules/client/client_procs.cs` |
-| `code/modules/client/client_procs.dm:581` | client/New: the messages admins left for the player (`GLOB.clientmessages`) | `client/New` | M10 (admin tooling) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:586` | client/New: `convert_notes_sql`, `display_admin_messages` | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:589` | client/New: `winexists(src, "asset_cache_browser")`, the custom skin warning | `client/New` | never (the BYOND skin, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:593` | client/New: `check_ip_intel` | `client/New` | never (IP intel) | `modules/client/client_procs.cs` |
@@ -986,7 +984,6 @@ and forced speech the earlier milestones had left as leaves (their rows in the s
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/client/verbs/ooc.dm:29` | the OOC role ban (`is_banned_from`, which answers no for every role until the ban cache is ported; the rest of this row, asay and dsay, the mutes, the prayer, the spam mute, the admin say macro and the speech impediment, is done, interface.md B14) | an OOC line | interface.md B14 part 2 (bans) | `modules/client/verbs/ooc.cs` |
 | `modules/client/preferences.dm:477` (DV161) | the say window's light mode (`tgui_say_light_mode`, an inert preference type: it reads its default); the speech preferences themselves (the heart, the ignore list and the Ignore and Unignore verbs, the runechat and chat toggles, the max chat length, the typing indicator) are read from the player's preferences | the say window | with the client preferences | `modules/client/preferences.cs` |
 | `code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78` | the tgui window of the say modal (its skin element, scripts, winset placement and the ui scale): the client's own window (D250, `Hud/SayWindow.cs`) | the say keys | never (rules 13) | `modules/tgui_input/say_modal/modal.cs` |
 
@@ -1206,7 +1203,7 @@ Not translated, each recorded at its site:
 |---|---|---|
 | the admin verbs and panels (the player panel, the ban and unban panels, the permissions panel, the variable editor, the readmin and deadmin verbs, the admin say channel), the admins' memos and login greeting | not ported (the console's commands stand in, D275) | `client_procs.cs`, `holder2.cs`, `admin_ranks.cs` (live-partial stubs) |
 | the database's admin tables, their sync and backup, the 2FA of admin connections | not ported (DV193) | `admin_ranks.cs`, `holder2.cs` |
-| role bans, the panic bunker, the whitelist, the population cap, the computer id, the related accounts and the player's age | not ported (DV194) | `sql_ban_system.cs`, `client_procs.cs` |
+| the panic bunker, the whitelist, the population cap, the computer id, the related accounts and the player's age | not ported (DV194) | `sql_ban_system.cs`, `client_procs.cs` |
 | the talk logs (log_talk), the blackbox statistics, the round's data and log files, the TGS relays | M10+ | their sites |
 
 ## 84. M10's leftovers re-tagged (M10 slice K)
@@ -1748,7 +1745,6 @@ these admin tools are tgui's prompts; the tools offer no inert antagonist or obj
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `antag_datum.dm:308` | `replace_banned_player` polls the ghosts and hands the body over since syndicate X2 (SSpolling); the role bans are not ported (DV194), so `is_banned` is never true and nothing calls it | a role-banned antagonist | the role bans (not ported) | `antag_datum.cs` |
 | `_mind.dm:256` | the traitor panel's Open VV (`Dm.Deferred`): the variable editor is not ported | the panel's link | D275 | `_mind.cs` |
 | `code/modules/mob/living/living.dm:1489`, `:1603` | `wabbajack`'s random animal: eleven of tg's results are inert types (`/mob/living/basic/blob_minion/blobbernaut`, `blood_worm/hatchling/polymorph`, `flesh_spider`, `living_limb_flesh`, `morph`, `seedling`, `seedling/meanie`, `spider/giant/ambush`, `breacher`, `tangle`, `tank`), so the new body appears but its `Initialize` (AI controller, abilities, elements) never runs | the staff of chaos, the Wabbajack, `curse_of_polymorph` and `cursed_spring` picking the animal class | each mob's own package | `modules/mob/living/living.wabbajack.cs` |
 | `objective.dm:665-673` | a custom steal target by type search in the admin's objective edit (`pick_closest_path`, `make_types_fancy`: the admin type picker; `Dm.Deferred`, the objective is unchanged) | the admin's steal objective edit, "custom" | the admin tools (D275) | `objective.cs` |
@@ -1814,7 +1810,6 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 | `_dynamic_ruleset.dm:120`, `dynamic_ruleset_latejoin.dm:11`, `_dynamic_tier.dm:106`, `tgui/states/admin.dm:28` | `vv_edit_var` (live-partial rows: the variable editor) | an admin's variable edit | D275 | (generated stubs) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
 | `universal_icon.dm:443-452`, `:466-479` | `get_flat_uni_icon`'s runtime icon files and the state's dir count (the server reads no .dmi, D104: the recipe names no dir, so the client draws the picture's own dir; `icon_exists` reads the generated state table since silicons SI4) | an antagonist's picture | not ported (D104) | `universal_icon.cs` |
-| `antags.dm:67-75` | the antagonist bans: `is_banned_from` reads no role bans (DV194), so no antagonist shows banned | the Antagonists page | DV194 | `middleware/antags.cs` |
 | `antags.dm:146` | the spritesheet's pictures are made the first time a menu asks (tg makes them at the assets' early init; a shortcut, so the dummies do not shift every round's world ids) | the Antagonists page | DV44 | `middleware/antags.cs` |
 
 ## 139. The holoparasites and the ghosts' polls (syndicate X2, D316)
@@ -1836,7 +1831,6 @@ and `ghost_direct_control`'s `request_ghost_control` (section 109). `healing_tou
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `polling.dm:98` | `window_flash`, the taskbar flash of a polled player's game window (`Dm.Deferred`) | every poll | the client window (M10+) | `polling.cs` |
-| `polling.dm:298-300` the role bans | `is_banned_from` answers no (DV194), so a role-banned ghost is polled | every poll with `check_jobban` | the role bans (not ported) | (`sql_ban_system.cs`) |
 | `alert.dm:1098` | tg's `update_stacks_overlay` never adds the stacks overlay ("2x"): kept | identical polls at once | tg's bug | `alert.cs` |
 | `leash.dm:182` | the blackbox tally of a forced leash teleport (`SSblackbox.record_feedback`; `Dm.Deferred`) | a forced leash teleport | statistics (M10+) | `leash.cs` |
 | `ranged_mob_full_auto.dm:118`, `:160` | the click catcher's turf under a press or a drag (`parse_caught_click_modifiers`, `Dm.NotTranslated` as the guns' full auto: the first-person client sends the world thing under the crosshair) | never from the 3D client | the 2D client's click catcher | `ranged_mob_full_auto.cs` |
@@ -2885,7 +2879,6 @@ one wins, so "slow down" sets the run intent and "run" only gives its cooldown (
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `brain_damage/imaginary_friend.dm:366-368` | the custom emote's Emote role ban (`is_banned_from` answers no until the ban cache is ported; the lag switch at `:274` and the mute at `:371` are done) | the friend's `me` | interface.md B14 part 2 (bans) | `datums/brain_damage/imaginary_friend.cs` |
 | `antagonists/voidwalker/voidwalker_traumas.dm` | the voided traumas (inert, never gained at random: `random_gain = FALSE`; the burdened and honorbound traumas came with gaps CH1) | the voidwalker | the voidwalker | (generated) |
 | the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the experimental cloner, the tinfoil hat, the drug and alcohol reagents, the drunk blackout, the deathmatch modifiers, the mind swap's trapped owner, the madness curse, the station trait jobs | their trauma calls come with them (the traumas they give are live) | those systems | theirs | (not translated) |
 
@@ -5099,10 +5092,14 @@ their rows now wait for the lead's look at the shots and the hand checks they na
 Part 1 of 3 made asay and dsay live from the say window's Admin channel (opened by the admin say key, DV1365) and the say keys (`:d`; a ghost admin's `:j`
 speaks with its body; the imaginary friend's keys too), the admins' VV speech impediment, the drone's silicon auto-deadmin,
 `adminGreet` (the admin login and logout notices; tg's `ANNOUNCE_ADMIN_LOGOUT` is on as tgstation ships it) with
-`handle_admin_logout`, and the charter's message to the admins with its REJECT link and gong. Parts 2 (the role bans with the ban
-cache, the admins' messages for a player) and 3 (the panic bunker's interviews) keep their rows in `leftovers-inventory.tsv`
-(package B14) and in the sections named there.
+`handle_admin_logout`, and the charter's message to the admins with its REJECT link and gong. Part 2 made the role bans live:
+`is_banned_from` with tg's ban cache (`retrieve_ban_cache`, `build_ban_cache`, SSban_cache, the build at `client/New`) on the
+server database's `ban` table through the admin SQL seam, so the OOC ban, the Emote ban (the custom say emote, the imaginary friend's
+custom emote), the ghost control's role ban and every other caller hold; and `addclientmessage` with `GLOB.clientmessages`, shown at
+`client/New`, filled by the host's IsBanned when an admin passes a server or sticky ban. Part 3 (the panic bunker's interviews) keeps
+its rows in `leftovers-inventory.tsv` (package B14).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
+| `code/modules/admin/IsBanned.dm:62` | the whitelist bypass's message for the admin (`addclientmessage`) | an admin not on the whitelist connecting | the whitelist (DV194) | `src/Server/ServerHost.Admin.cs` |
 | `code/modules/client/client_procs.dm:1294` | `send2adminchat`, the "no admins online" line sent to the admins' external chat through TGS (the line is picked as tg does) | the last admin logging out during the round | none (the server has no TGS) | `modules/client/client_procs.cs` |

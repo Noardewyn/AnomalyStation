@@ -372,9 +372,9 @@ public partial class datum_controller_subsystem_augury
     }
 }
 
-// tg: code/controllers/subsystem/ban_cache.dm:6
-[DmPath("/datum/controller/subsystem/ban_cache"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_ban_cache : datum_controller_subsystem
+// tg: code/controllers/subsystem/ban_cache.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/ban_cache")]
+public partial class datum_controller_subsystem_ban_cache
 {
     public float query_started = 0; // tg: code/controllers/subsystem/ban_cache.dm:9
 

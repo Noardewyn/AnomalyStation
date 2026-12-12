@@ -587,7 +587,11 @@ public partial class datum_emote_imaginary_friend_custom : datum_emote_imaginary
         intentional ??= FALSE;
         if (!Dm.truthy(await can_run_emote(user, TRUE, intentional)))
             return FALSE;
-        // tg: :366-368  is_banned_from(user.ckey, "Emote"): the port has no ban database (as mob_say.cs), nobody is banned
+        if (Dm.truthy(is_banned_from(user.ckey, "Emote")))
+        {
+            to_chat(user, span_boldwarning(I18n.T("You cannot send custom emotes (banned).")));
+            return FALSE;
+        }
         else if (QDELETED(user))
             return FALSE;
         // tg: :371

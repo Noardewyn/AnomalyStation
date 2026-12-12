@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The procs of the file (M9 slice B, docs/ai/specs/social.md; its emotes' vars are generated), the kiss's (it puts a hand item in the hand)
 // since M9 slice F, with the hand items and the offering. The custom emote's word filters read config/word_filter.toml
-// (chat_filter.cs); its emote ban asks is_banned_from, which bans nobody while the role bans are not ported.
+// (chat_filter.cs); its emote ban asks is_banned_from (the role bans of the server's database).
 
 // tg: code/modules/mob/living/emote.dm:7
 public partial class datum_emote_living_taunt : datum_emote_living

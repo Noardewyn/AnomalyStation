@@ -189,7 +189,7 @@ proc	/	add_to_nebula_shielding	code/datums/station_traits/negative_traits.dm:542
 proc	/	add_to_signaler_investigate_log	code/_globalvars/logging.dm:71	text	yes	full	global
 proc	/	add_trailing	code/__HELPERS/text.dm:331	text,count,char	no	-	global
 proc	/	add_verb	code/__HELPERS/verbs.dm:9	target,verb_or_list_to_add	yes	full	global
-proc	/	addclientmessage	code/modules/client/message.dm:3	ckey,message	no	-	global
+proc	/	addclientmessage	code/modules/client/message.dm:3	ckey,message	yes	full	global
 proc	/	admin_ticket_log	code/modules/admin/verbs/adminhelp.dm:842	what,message,player_message,log_in_blackbox	yes	full	global
 proc	/	adminscrub	code/__HELPERS/text.dm:53	text,limit	yes	full	global
 proc	/	age2agedescription	code/__HELPERS/mobs.dm:157	age	no	-	global
@@ -244,7 +244,7 @@ proc	/	border_diamond_range_turfs	code/__HELPERS/spatial_info.dm:368	center,radi
 proc	/	brainwash	code/modules/antagonists/brainwashing/brainwashing.dm:1	brainwash_victim,directives	yes	full	global
 proc	/	bring_doomsday	code/modules/antagonists/malf_ai/malf_ai_modules.dm:375	victim,source	yes	full	global
 proc	/	browse_messages	code/modules/admin/sql_message_system.dm:370	type,target_ckey,index,linkless,filter,agegate	yes	full	global
-proc	/	build_ban_cache	code/modules/admin/sql_ban_system.dm:151	player_client	no	-	global
+proc	/	build_ban_cache	code/modules/admin/sql_ban_system.dm:151	player_client	yes	full	global
 proc	/	build_chemical_reactions_lists	code/_globalvars/lists/reagents.dm:99		yes	full	global
 proc	/	build_context	code/datums/screentips/screentips.dm:20	context,key,allow_image	yes	full	global
 proc	/	build_exploration_site_ui_data	code/modules/explorer_drone/exploration_site.dm:182		yes	full	global
@@ -1303,7 +1303,7 @@ proc	/	reta_on_cooldown	code/modules/reta/reta_system.dm:25	origin,target	yes	fu
 proc	/	reta_push_ui_updates	code/modules/reta/reta_system.dm:167	origin,target	yes	full	global
 proc	/	reta_set_cooldown	code/modules/reta/reta_system.dm:33	origin,target,cd_ds	yes	full	global
 proc	/	reta_track_call	code/modules/reta/reta_system.dm:39	origin,target	yes	full	global
-proc	/	retrieve_ban_cache	code/modules/admin/sql_ban_system.dm:125	player_client	no	-	global
+proc	/	retrieve_ban_cache	code/modules/admin/sql_ban_system.dm:125	player_client	yes	full	global
 proc	/	return_atmos_handbooks	code/__HELPERS/atmospherics.dm:129		yes	full	global
 proc	/	return_escape_shuttle	code/modules/admin/verbs/secrets.dm:758	make_announcement	yes	full	global
 proc	/	return_generator_args	code/__HELPERS/generators.dm:7	target	no	-	global
@@ -2672,7 +2672,7 @@ proc	/datum/controller/global_vars	InitGlobalshared_crew_bounties	code/modules/c
 proc	/datum/controller/global_vars	InitGlobalpodlauncher	code/modules/cargo/centcom_podlauncher.dm:851		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalblacklisted_builds	code/modules/client/client_procs.dm:5		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalunrecommended_builds	code/modules/client/client_procs.dm:8		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalclientmessages	code/modules/client/message.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalclientmessages	code/modules/client/message.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpersistent_clients_by_ckey	code/modules/client/persistent_client.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpersistent_clients	code/modules/client/persistent_client.dm:5		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpreferences_datums	code/modules/client/preferences.dm:1		yes	full	proc root
@@ -3177,10 +3177,10 @@ proc	/datum/controller/subsystem/augury	stat_entry	code/controllers/subsystem/au
 proc	/datum/controller/subsystem/augury	register_doom	code/controllers/subsystem/augury.dm:17	new_doom,severity	yes	full	proc root
 proc	/datum/controller/subsystem/augury	unregister_doom	code/controllers/subsystem/augury.dm:21	old_doom	yes	full	proc root
 proc	/datum/controller/subsystem/augury	fire	code/controllers/subsystem/augury.dm:26		yes	full	proc
-type	/datum/controller/subsystem/ban_cache	/datum/controller/subsystem	code/controllers/subsystem/ban_cache.dm:6	inert	datum_controller_subsystem_ban_cache	0	0
-proc	/datum/controller/subsystem/ban_cache	New	code/controllers/subsystem/ban_cache.dm:3		no	-	proc
-proc	/datum/controller/subsystem/ban_cache	Initialize	code/controllers/subsystem/ban_cache.dm:11		no	-	proc
-proc	/datum/controller/subsystem/ban_cache	generate_queries	code/controllers/subsystem/ban_cache.dm:16		no	-	proc root
+type	/datum/controller/subsystem/ban_cache	/datum/controller/subsystem	code/controllers/subsystem/ban_cache.dm:6	live	datum_controller_subsystem_ban_cache	1	0
+proc	/datum/controller/subsystem/ban_cache	New	code/controllers/subsystem/ban_cache.dm:3		yes	full	proc
+proc	/datum/controller/subsystem/ban_cache	Initialize	code/controllers/subsystem/ban_cache.dm:11		yes	full	proc
+proc	/datum/controller/subsystem/ban_cache	generate_queries	code/controllers/subsystem/ban_cache.dm:16		yes	full	proc root
 type	/datum/controller/subsystem/blackbox	/datum/controller/subsystem	code/controllers/subsystem/blackbox.dm:2	base	datum_controller_subsystem_blackbox	1	0
 proc	/datum/controller/subsystem/blackbox	New	code/controllers/subsystem/blackbox.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/blackbox	Initialize	code/controllers/subsystem/blackbox.dm:21		yes	full	proc

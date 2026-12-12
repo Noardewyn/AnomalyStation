@@ -240,6 +240,10 @@ public sealed partial class ServerHost
 
         public bool? IsServerBanned(string ckey) => A(db => db.IsServerBanned(ckey));
 
+        public List<(string Ckey, string Role, bool AppliesToAdmins)> ActiveRoleBans(IReadOnlyList<string> ckeys) => A(db => db.ActiveRoleBans(ckeys));
+
+        public bool? IsBannedFrom(string ckey, IReadOnlyList<string> roles, bool mustApplyToAdmins) => A(db => db.IsBannedFrom(ckey, roles, mustApplyToAdmins));
+
         public bool LogTicket(long ticket, string action, string message, string recipient, string sender, string roundId, bool urgent)
             => A(db => db.LogTicket(ticket, action, message, recipient, sender, roundId, urgent));
 
@@ -384,6 +388,8 @@ public sealed partial class ServerHost
                         string msg = Dm.text("Admin [] has been allowed to bypass a matching non-admin ban on [] []-[].", ckey, ckey_of(i.Key), i.Ip, null);
                         log_admin(msg);
                         message_admins(msg);
+                        // tg: IsBanned.dm:105, shown to the admin when the client connects (client_procs.dm:581)
+                        addclientmessage(ckey, span_adminnotice(Dm.text("Admin [] has been allowed to bypass a matching non-admin ban on [] []-[].", ckey, i.Key, i.Ip, null)));
                         continue;
                     }
                 }
@@ -447,7 +453,8 @@ public sealed partial class ServerHost
             {
                 string msg = Dm.text("The admin [] has been allowed to bypass a matching host/sticky ban on []", ckey, bannedckey);
                 log_admin(msg);
-                message_admins(msg);
+                message_admins(span_adminnotice(msg));
+                addclientmessage(ckey, span_adminnotice(Dm.text("You have been allowed to bypass a matching host/sticky ban on []", bannedckey)));
                 return null;
             }
             _db.RecordStickyMatch(bannedckey, ckey, address);

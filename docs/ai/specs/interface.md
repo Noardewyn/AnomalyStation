@@ -63,7 +63,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | done |
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
-| B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | in progress (part 1 of 3 done; next: part 2, bans and messages), section 7 |
+| B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | in progress (part 2 of 3 done; next: part 3, interviews), section 7 |
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | deferred (D433: player content first) |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | deferred (D433: player content first) |
 | B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | deferred (D433: player content first) |
@@ -321,7 +321,7 @@ section 359+n; each package's section repeats them.
   `:642`), the charter's REJECT link (done); (2) bans and messages: `is_banned_from` with tg's ban cache (`sql_ban_system.dm`
   `retrieve_ban_cache`, `build_ban_cache`, SSban_cache, `client_procs.dm:569`) on the server's `ban` table, so the OOC and
   Emote role bans (`ooc.dm:29`, `imaginary_friend.dm:366-368`, `mob_say.dm:179`) hold; `addclientmessage` and
-  `GLOB.clientmessages` (`client_procs.dm:581`, filled by IsBanned's bypass notices); (3) the panic bunker's interviews
+  `GLOB.clientmessages` (`client_procs.dm:581`, filled by IsBanned's bypass notices) (done); (3) the panic bunker's interviews
   (`interview.dm`, `interview_manager.dm`, their windows, `client_procs.dm:289`, `:633`, the Tickets tab's counts
   `statpanel.dm:115-141`). The handoff is in the campaign scratch (`logs/b14/handoff.md`).
 
@@ -707,6 +707,18 @@ letter from asay in tg's own table), the ghost (with `:j`, the body it left spea
 charter's proposal to the admins with the proposer's links, the REJECT link (`topic.dm:879`, `reject_custom_name`) and the gong.
 Section 70's umbrella row was mostly done already (the OOC mutes, the prayer, the spam mute, the admin say macro, DV1320); it
 narrows to the OOC role ban, part 2's. Next: part 2 (the bans and messages), then part 3 (the interviews). Tests: `AdminSpeechGameplayTests` (19260-19265), `TgConfigTests`. Deviation DV1365.
+
+**B14 part 2 of 3: the role bans and the messages for a player.** `is_banned_from` is tg's: a connected player's ban cache
+(`retrieve_ban_cache`, `build_ban_cache`, built at `client/New` and by SSban_cache's batch when the subsystem starts) and, for a
+key without a client, tg's query, both on the server database's `ban` table through the admin SQL seam; a ban that does not
+apply to admins leaves an admin out. So the OOC ban (`ooc.dm:29`), the Emote ban (the custom say emote `mob_say.dm:179`, the
+imaginary friend's custom emote), the ghost control's role ban (`ghost_direct_control.dm:129`, which had a comment for it) and the
+callers that already asked (jobs, antagonists, polls, pAI, posibrains, the urgent ahelp) now hold; DV194 loses "without role
+bans" (the ban panel that writes them is B15). `addclientmessage` and `GLOB.clientmessages` (`message.dm`, `client_procs.dm:581`)
+are live, filled by the host's IsBanned when an admin passes a server ban or a sticky ban (`IsBanned.dm:105`, `:240`; the
+whitelist's `:62` waits for the whitelist, DV194, section 373). The host's queries never sleep, so `retrieve_ban_cache`'s wait
+for a running build never starts. No migration (the `ban` table has its role column). Tests: `RoleBanGameplayTests`
+(19266-19267). Next: part 3 (the interviews).
 
 ## Progress
 

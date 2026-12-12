@@ -312,7 +312,8 @@ public partial class mob : atom_movable
         float customsaypos = Dm.findtext(message, "*");
         if (customsaypos == 0)
             return message;
-        // tg: :179  if (!isnull(ckey) && is_banned_from(ckey, "Emote")): the bans are M10's admin tools; nobody is banned
+        if (ckey != null && Dm.truthy(is_banned_from(ckey, "Emote")))
+            return Dm.copytext(message, customsaypos + 1);
         mods[MODE_CUSTOM_SAY_EMOTE] = Dm.copytext(message, 1, customsaypos);
         message = Dm.copytext(message, customsaypos + 1);
         if (!Dm.truthy(message))

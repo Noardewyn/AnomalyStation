@@ -21,7 +21,7 @@ public partial class datum_controller_global_vars : datum_controller
     }
 }
 
-// The whole file but the role bans (gaps package C3); the ghosts' poll since syndicate X2 (SSpolling).
+// The whole file; the ghosts' poll since syndicate X2 (SSpolling).
 
 /**
  * Component which lets ghosts click on a mob to take control of it
@@ -177,7 +177,11 @@ public partial class datum_component_ghost_direct_control : datum_component
             to_chat(harbinger, span_warning("Offer to possess creature has expired!"));
             return;
         }
-        // is_banned_from: the role bans (admin tooling)
+        if (Dm.truthy(is_banned_from(harbinger.ckey, Dm.list(ban_type))))
+        {
+            to_chat(harbinger, span_warning(I18n.T("You are banned from playing as this role!")));
+            return;
+        }
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_SPAWNER)))
         {
             to_chat(harbinger, span_warning("Ghost roles have been temporarily disabled!"));

@@ -81,7 +81,11 @@ public partial class client : datum
                 return;
             }
         }
-        // tg: :29-31  if(is_banned_from(ckey, "OOC")): the bans are the admin tools (M10); nobody is banned
+        if (Dm.truthy(is_banned_from(ckey, "OOC")))
+        {
+            to_chat(this, span_danger(I18n.T("You have been banned from OOC.")));
+            return;
+        }
         if (QDELETED(this))
             return;
 

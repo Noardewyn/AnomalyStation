@@ -50,6 +50,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A shot's hit flash on a body is drawn where the beam struck it, not off to the side of the arm or leg it hit.
 - Smart fridge: clicking an item takes one, a right click takes them all, in both the list and the grid.
 - Food with nothing in it, such as a strange plant that rolled no chemicals, no longer shows the Z Eat hint.
 - Ripe tower caps are harvested into logs again; the click did nothing before.

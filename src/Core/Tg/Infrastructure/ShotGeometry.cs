@@ -594,6 +594,15 @@ public static class ShotGeometry
         double x = Dm.num(effect.x) * PixelsPerTile + effect.pixel_x, y = Dm.num(effect.y) * PixelsPerTile + effect.pixel_y;
         if (effect.loc is turf_closed && EnterTile(p.dm_origin_x, p.dm_origin_y, Dm.num(p.angle), Dm.num(effect.x), Dm.num(effect.y)) is { } side)
             (x, y) = side;
+        else
+        {
+            // tg's 2D offsets (a mob's clicked icon pixel, a floor hit's random spread) lie off the 3D line: the mark goes to the line's point nearest them
+            (double hx, double hy) = Heading(Dm.num(p.angle));
+            double along = (x - p.dm_origin_x) * hx + (y - p.dm_origin_y) * hy;
+            (x, y) = (p.dm_origin_x + hx * along, p.dm_origin_y + hy * along);
+            effect.pixel_x = (float)(x - Dm.num(effect.x) * PixelsPerTile);
+            effect.pixel_y = (float)(y - Dm.num(effect.y) * PixelsPerTile);
+        }
         // an effect on the level over the shot's (the floor above it, hit from under it) is on that level's floor, where the line met it (tg's impact
         // point is a few pixels farther on, which a rising line puts over that floor)
         bool above = effect.loc is turf on && p.loc is turf from && Dm.num(on.z) > Dm.num(from.z);

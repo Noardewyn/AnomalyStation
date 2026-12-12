@@ -62,7 +62,7 @@
     "scale": 0.7
   },
   "/obj/item/food/grown/pumpkin": {
-    "scale": 0.8
+    "scale": 0.55
   },
   "/obj/item/food/grown/sugarcane": {
     "scale": 0.4

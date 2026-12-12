@@ -301,6 +301,12 @@
     "y": 0.26,
     "z": -0.15
   },
+  "icons/obj/service/hydroponics/harvest.dmi:amanita": {
+    "yaw": -8,
+    "pitch": -4,
+    "roll": -125,
+    "y": 0.242
+  },
   "icons/obj/service/hydroponics/harvest.dmi:apple": {
     "roll": -5,
     "scale": 0.86,
@@ -309,6 +315,15 @@
   },
   "icons/obj/service/hydroponics/harvest.dmi:sugarcane": {
     "scale": 0.6
+  },
+  "icons/obj/service/janitor.dmi:bucket": {
+    "scale": 1.4,
+    "x": -0.066,
+    "y": 0.066
+  },
+  "icons/obj/service/janitor.dmi:mop": {
+    "scale": 1.4,
+    "flip_x": 1
   },
   "icons/obj/service/kitchen.dmi:butch": {
     "yaw": 14,
@@ -539,6 +554,14 @@
     "x": 0.032,
     "y": -0.075,
     "flip_y": 1
+  },
+  "icons/obj/weapons/flamethrower.dmi:flamethrowerbase": {
+    "yaw": 5,
+    "pitch": 36,
+    "roll": -43,
+    "scale": 1.44,
+    "x": -0.058,
+    "y": 0.087
   },
   "icons/obj/weapons/grenade.dmi:chemg_locked": {
     "scale": 1.18,

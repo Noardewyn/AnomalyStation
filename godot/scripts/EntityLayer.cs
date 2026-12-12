@@ -1019,7 +1019,7 @@ public partial class EntityLayer : Node3D
         }
         e.Billboard.ShiftAcross(across);
         if (liesFlat)
-            ground.Y = flatLift + FloorLayers.Tie(e.Entity.Id);
+            ground.Y = flatLift + FloorLayers.Tie(e.Entity.Id, e.Entity.TypePath);
         ground += new Vector3(look.X, look.Y, -look.Z);
         // protocol version 34: an impact a shot left stands with its picture's middle at the shot's height there
         if (e.Entity.Shot is ShotState impact && !e.OnSlot)

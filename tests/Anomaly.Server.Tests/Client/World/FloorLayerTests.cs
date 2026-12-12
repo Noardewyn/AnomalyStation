@@ -34,6 +34,15 @@ public sealed class FloorLayerTests : WalkFixBase
     }
 
     [Fact]
+    public void TwoCleanablesOfOneLayerGetTheirOwnHeightUnderAQuarterRankAndAPipeNone()
+    {
+        const string Puddle = "/obj/effect/decal/cleanable/blood";
+        Assert.NotEqual(FloorLayers.Tie(1, Puddle), FloorLayers.Tie(2, Puddle));
+        Assert.InRange(FloorLayers.Tie(7, Puddle), 0f, FloorLayers.RankStep * 0.25f - 0.00005f); // the next cleanable layer stays 0.05 mm above
+        Assert.Equal(0f, FloorLayers.Tie(7, "/obj/machinery/atmospherics/pipe/smart"));
+    }
+
+    [Fact]
     public void TheLayersStackInTgsOrderFromTheTurfsLayersUpToTheDuctsAndThePipeBridges()
     {
         float[] stack =

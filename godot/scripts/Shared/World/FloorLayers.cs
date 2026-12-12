@@ -166,11 +166,12 @@ public static class FloorLayers
     public static float LiftOf(float rank) => BaseLift + Math.Max(0f, rank) * RankStep;
 
     /// <summary>
-    /// A little more height for thing <paramref name="id"/>, one of eight steps within a rank's <see cref="RankStep"/>: two things of the
-    /// same layer on one tile (two puddles, blood over vomit) would otherwise lie in the same plane and flicker through each other.
-    /// tg draws such a pair in the order they were made; here the id decides, the same every frame.
+    /// A little more height for cleanable <paramref name="id"/>, one of eight small steps: two cleanables of the same layer on one tile (two
+    /// puddles, blood over vomit) would otherwise lie in the same plane and flicker through each other. tg draws such a pair in the order
+    /// they were made; here the id decides, the same every frame. The steps stay under a quarter rank, the cleanables' closest layers, so
+    /// the layers keep their order; other flat things get none, since a pipe's piping layers are only 0.15 rank apart.
     /// </summary>
-    public static float Tie(long id) => (id & 7) * (RankStep / 8f);
+    public static float Tie(long id, string typePath) => typePath != null && PropKinds.Is(typePath, CleanableType) ? (id & 7) * (RankStep / 40f) : 0f;
 
     /// <summary>
     /// Whether a thing of this plane and layer lies flat on its tile, and how high above the floor (metres). A thing that is not on the floor plane or in the pipe band stays

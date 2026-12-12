@@ -557,10 +557,10 @@ public static partial class LocomotionSeam
     // ---- following tg ----
 
     // tg's body position into the state: a lying capsule is prone (no capsule collisions, D51). The reserved drivers are
-    // left alone.
+    // left alone. DEVIATION(DV1082): a dead basic mob lying on its side is prone too (DeadBasicLying.Lies, as the wire says).
     internal static void SyncPosture(Capsule c)
     {
-        bool lying = Dm.num(c.Mob.body_position) == LYING_DOWN;
+        bool lying = DeadBasicLying.Lies(c.Mob);
         c.State.Posture = lying ? Posture.Lying : Posture.Standing;
         if (c.State.Driver == MotionDriver.Grounded || c.State.Driver == MotionDriver.Prone)
             c.State.Driver = lying ? MotionDriver.Prone : MotionDriver.Grounded;

@@ -69,6 +69,27 @@ public class VisInsetsTests
     }
 
     [Fact]
+    public void A_turned_copy_carries_the_transform_and_the_run_is_unchanged()
+    {
+        // DEVIATION(DV1082): a basic mob's picture turned on its side
+        var source = new Source();
+        TableRef look = new(1, false);
+        source.Entries[look] = new AppearanceEntry { Layer = 3f, PixelY = 4 };
+        var insets = new VisInsets(source);
+        float[] turn = { 0, 1, 0, -1, 0, 0 };
+
+        TableRef turned = insets.WithTransform(look, turn);
+        Assert.NotEqual(look, turned);
+        Assert.Equal(turned, insets.WithTransform(look, turn));
+        Assert.True(insets.TryGetAppearance(turned, out AppearanceEntry copy));
+        Assert.Equal(turn, copy.Transform);
+        Assert.Equal(4, copy.PixelY);
+        Assert.Null(source.Entries[look].Transform); // the run's entry is not changed
+        Assert.Equal(look, insets.WithTransform(look, null));
+        Assert.Equal(new TableRef(9, false), insets.WithTransform(new TableRef(9, false), turn)); // unknown: as it is
+    }
+
+    [Fact]
     public void A_fading_helper_is_drawn_at_the_alpha_its_chain_gives_it_now()
     {
         var source = new Source();
@@ -111,5 +132,49 @@ public class VisInsetsTests
         Assert.True(insets.TryGetAppearance(still.Overlays[^1], out AppearanceEntry own));
         Assert.Equal((4, -2), ((int)own.PixelW, (int)own.PixelZ));
         Assert.Equal(4, source.Entries[fish].PixelW); // the run's entry is not changed
+    }
+
+    [Fact]
+    public void A_turned_copy_still_resolves_after_a_With_fills_the_cap_and_forgets_the_copies()
+    {
+        var source = new Source();
+        TableRef host = new(1, false), inset = new(2, false), look = new(3, false);
+        source.Entries[host] = new AppearanceEntry { Layer = 3f };
+        source.Entries[inset] = new AppearanceEntry { Layer = 3.1f };
+        source.Entries[look] = new AppearanceEntry { Layer = 3f };
+        var insets = new VisInsets(source);
+        float[] turn = { 0, 1, 0, -1, 0, 0 };
+        TableRef before = insets.WithTransform(look, turn);
+
+        for (int x = 0; x < 2100; x++) // each With adds two copies: past the cap (4096) every copy is forgotten
+            insets.With(host, inset, x, 0);
+
+        TableRef after = insets.WithTransform(look, turn);
+        Assert.NotEqual(before, after); // the forgotten turned copy is not handed out again
+        Assert.True(insets.TryGetAppearance(after, out AppearanceEntry copy));
+        Assert.Equal(turn, copy.Transform);
+    }
+
+    [Fact]
+    public void A_turned_copy_still_resolves_after_a_WithoutIcon_fills_the_cap_and_forgets_the_copies()
+    {
+        var source = new Source();
+        TableRef look = new(1, false);
+        source.Entries[look] = new AppearanceEntry { Layer = 3f };
+        var insets = new VisInsets(source);
+        float[] turn = { 0, 1, 0, -1, 0, 0 };
+        TableRef before = insets.WithTransform(look, turn);
+
+        for (uint i = 0; i < 4200; i++) // each WithoutIcon adds one copy: past the cap every copy is forgotten
+        {
+            var visual = new TableRef(100 + i, false);
+            source.Entries[visual] = new AppearanceEntry { Icon = new TableRef(5, false) };
+            insets.WithoutIcon(visual);
+        }
+
+        TableRef after = insets.WithTransform(look, turn);
+        Assert.NotEqual(before, after);
+        Assert.True(insets.TryGetAppearance(after, out AppearanceEntry copy));
+        Assert.Equal(turn, copy.Transform);
     }
 }

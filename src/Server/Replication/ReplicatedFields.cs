@@ -71,7 +71,7 @@ public static class ReplicatedFields
         new(NetField.OwnMob, "per connection, never in an entity record: the own entity id of the Welcome, Snapshot and Delta headers, which the host gives", null),
         new(NetField.Pos, "the capsule mob's MotionState x and y (LocomotionSeam, M2 P4) in 1/256 tile; the tile centre once an entity has been a capsule and is not now", "polled every tick for every mob that is or was a capsule"),
         new(NetField.Yaw, "the high byte of the capsule's MotionState.Yaw (a buckled mob's dir as a yaw, DV126)", "polled with Pos"),
-        new(NetField.Posture, "mob_living.body_position, lying_angle and stat != CONSCIOUS (PostureBits)", "appearance changed (tg's update_transform and update_appearance), polled for capsule mobs"),
+        new(NetField.Posture, "mob_living.body_position, lying_angle and stat != CONSCIOUS (PostureBits); a dead basic mob is sent lying (DEVIATION(DV1082))","appearance changed (tg's update_transform and update_appearance), polled for capsule mobs"),
         new(NetField.Appearance, "the atom's builtin appearance vars and its overlays and underlays (IDmAppearance), interned in the run's public appearance table", "appearance changed (every aspect but Dir, Glide and Name)"),
         new(NetField.Light, "the atom's light_range, light_power, light_color, light_on, light_angle, light_dir, light_height, the visual offset and light_system (tg's light vars, read raw), none while range or power is 0; or the brightest light it carries (an overlay light shown on it, a COMPLEX_LIGHT in its contents; DV61)", "light changed (tg's update_light() and an overlay light's show and hide as IAppearanceSink.LightChanged, on the atom and its loc), the sweep, a visibility hint, creation"),
         new(NetField.Flags, "atom_movable.throwing != null (tg's throwing datum is set: EntityFlags.Thrown); a dense, unanchored obj whose move_resist a mob's MOVE_FORCE_DEFAULT pushes (EntityFlags.Pushable, version 56), read raw", "moved (SSthrowing moves the item each tick), appearance changed (a closet's density follows its door), the sweep (an anchored var set raw), polled every tick while a flag but Pushable is set (a throw can end without a move)"),
@@ -501,16 +501,27 @@ public static class ReplicatedFields
     public static byte WireYaw(atom_movable movable, ushort capsuleYaw)
         => movable is mob_living { buckled: not null } ? ShotGeometry.YawOfDir(WireDir(movable.dir)) : (byte)(capsuleYaw >> 8);
 
-    /// <summary>The wire posture byte of a living mob: lying, the quarter turns of its lying angle, whether it is limp, and the side it was turned to (<see cref="PostureBits"/>).</summary>
+    /// <summary>
+    /// The wire posture byte of a living mob: lying, the quarter turns of its lying angle, whether it is limp, and the side it was turned to (<see cref="PostureBits"/>).
+    /// DEVIATION(DV1082): a dead basic mob (<see cref="DeadBasicLying"/>) is sent lying on the side its lying angle gives when that is 90 or 270 (tg's
+    /// floored start picks east or west), and otherwise on the side <see cref="DeadBasicFallAngle"/> gives by its id (a lying angle of 0 after a seat forced
+    /// it upright and it was unbuckled, or any other angle). Seated upright (<c>buckle_lying</c> 0) it is sent standing, as tg draws it.
+    /// </summary>
     public static byte WirePosture(mob_living mob)
     {
-        bool lying = mob.body_position == Defines.LYING_DOWN;
+        bool lying = DeadBasicLying.Lies(mob);
         float angle = mob.lying_angle;
         int quarter = float.IsFinite(angle) ? (int)(angle / 90f) : 0;
-        return PostureBits.Encode(lying, lying ? quarter * 90 : 0, limp: Dm.num(mob.stat) != 0, // stat 0 is conscious (tg has no define for it);
+        int lyingAngle = quarter * 90;
+        if (DeadBasicLying.IsDeadBasicLying(mob) && quarter is not (1 or 3))
+            lyingAngle = DeadBasicFallAngle(mob.dm_id);
+        return PostureBits.Encode(lying, lying ? lyingAngle : 0, limp: Dm.num(mob.stat) != 0, // stat 0 is conscious (tg has no define for it);
             incorporeal: mob.incorporeal_move != 0, buckled: mob.buckled is not null, // an object or a mob (DV890: a carried body)
             turnedFaceUp: mob.dm_turned_face_up); // version 100 (DV690): the side the radial's Turn over put it on
     }
+
+    /// <summary>DEVIATION(DV1082): the side a dead basic mob lies on when its lying angle is not a side: east for an even dm_id, west for an odd one (no RNG draw).</summary>
+    private static int DeadBasicFallAngle(long id) => (id & 1) == 0 ? LYING_ANGLE_EAST : LYING_ANGLE_WEST;
 
     /// <summary>
     /// BYOND <c>dir</c> as the wire byte: one of the eight directions (NORTH 1, SOUTH 2, EAST 4, WEST 8 and the four

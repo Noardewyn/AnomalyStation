@@ -34,6 +34,21 @@ public sealed class PoseSource : IPoseSource
         _ladderAt = replica.LadderAt;
     }
 
+    // DEVIATION(DV1082): the pictures a dead basic mob's posture is decided by (DrawnPosture): the compositor and the tables of the replica,
+    // bound by the scene once its textures are made. Unbound, the posture is the wire's.
+    private AppearanceCompositor _pictures;
+    private Func<IAppearanceSource> _tablesOf;
+    private IAppearanceSource _tallTables;
+    private readonly Dictionary<(TableRef Look, byte Dir), bool> _tall = new();
+    private const int MaxTallLooks = 4096;
+
+    /// <summary>Binds the compositor and the appearance tables (<paramref name="tables"/>, asked each time: the replica's tables change with a snapshot).</summary>
+    public void BindPictures(AppearanceCompositor compositor, Func<IAppearanceSource> tables)
+    {
+        _pictures = compositor;
+        _tablesOf = tables;
+    }
+
     /// <summary>Starts a frame: the render time (server ticks with a fraction) and the real time since the last frame.</summary>
     public void BeginFrame(double renderTick, double dtSeconds)
     {
@@ -131,6 +146,49 @@ public sealed class PoseSource : IPoseSource
 
     public bool TryGetPose(ReplicaEntity entity, out RenderPose pose)
     {
+        if (!TrackedPose(entity, out pose))
+            return false;
+        pose = pose with { Posture = DrawnPosture(entity, pose) };
+        return true;
+    }
+
+    // DEVIATION(DV1082): the posture a dead basic mob is drawn and picked with (BasicMobLying.DrawnPosture): lying, turned, when its picture is
+    // taller than wide, else standing as main draws it. The picture is judged by the side the mob faces (no viewer here, so the pick and the
+    // drawing agree); a dead mob with no picture or no bound pictures keeps the wire's posture.
+    private byte DrawnPosture(ReplicaEntity entity, RenderPose pose)
+    {
+        if (_pictures == null || _tablesOf == null || !BasicMobLying.IsLimpLying(entity.TypePath, pose.Posture))
+            return pose.Posture;
+        return BasicMobLying.DrawnPosture(entity.TypePath, pose.Posture, () => TallPicture(entity, pose.Dir));
+    }
+
+    // Memoized per look and side: the picture of a look does not change while its tables stand (a snapshot's new tables start a new memo).
+    // A picture whose icon is still loading is not tall yet and is not remembered: it is asked again on a later frame.
+    private bool TallPicture(ReplicaEntity entity, byte dir)
+    {
+        IAppearanceSource tables = _tablesOf();
+        if (tables == null)
+            return true;
+        if (!ReferenceEquals(tables, _tallTables))
+        {
+            _tall.Clear();
+            _tallTables = tables;
+        }
+        byte side = dir == 0 ? ByondDir.South : dir;
+        TableRef look = entity.State.Appearance;
+        if (_tall.TryGetValue((look, side), out bool tall))
+            return tall;
+        if (_tall.Count >= MaxTallLooks)
+            _tall.Clear();
+        bool? known = BasicMobLying.IsTallPicture(_pictures, tables, look, side, 0);
+        if (known is not bool answer)
+            return false;
+        _tall[(look, side)] = answer;
+        return answer;
+    }
+
+    private bool TrackedPose(ReplicaEntity entity, out RenderPose pose)
+    {
         if (!_tracks.TryGetValue(entity.Id, out Track track))
         {
             track = new Track();
@@ -215,6 +273,11 @@ public sealed class PoseSource : IPoseSource
         return best;
     }
 
+    // DEVIATION(DV1082): a mob with no capsule (never player-controlled) has no sampled posture; its wire posture is kept only for a dead basic
+    // mob, so that it can be drawn lying (DrawnPosture). Every other such mob is drawn standing, as before.
+    private static byte UnsampledPosture(ReplicaEntity entity)
+        => BasicMobLying.IsLimpLying(entity.TypePath, entity.State.Posture) ? entity.State.Posture : (byte)0;
+
     private bool Evaluate(ReplicaEntity entity, Track track, out RenderPose pose)
     {
         EntityState state = entity.State;
@@ -271,7 +334,7 @@ public sealed class PoseSource : IPoseSource
         if (onTram)
         {
             (float tx, float ty) = _replica.TramDrawShift(state.X, state.Y, state.Z, _replica.Tick, DrawTick());
-            pose = new RenderPose(state.X + tx, state.Y + ty, state.Z, state.Dir, BillboardMath.YawOfDir(state.Dir), 0);
+            pose = new RenderPose(state.X + tx, state.Y + ty, state.Z, state.Dir, BillboardMath.YawOfDir(state.Dir), UnsampledPosture(entity));
             return true;
         }
         if (entity.SampleCount > 0)
@@ -288,7 +351,7 @@ public sealed class PoseSource : IPoseSource
             }
             track.HadFlight = false;
             (float gx, float gy, int gz) = TileDrift.Step(track.Drift ??= TileDrift.NewGlide(entity.TypePath), state.X, state.Y, state.Z, since, state.GlideSize);
-            pose = new RenderPose(gx, gy, gz, state.Dir, BillboardMath.YawOfDir(state.Dir), 0); // a mob with an AI turns by its dir
+            pose = new RenderPose(gx, gy, gz, state.Dir, BillboardMath.YawOfDir(state.Dir), UnsampledPosture(entity)); // a mob with an AI turns by its dir
             return true;
         }
         pose = default;
